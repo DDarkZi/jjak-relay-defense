@@ -989,7 +989,7 @@ function towerMesh2(b){const g=new THREE.Group(),sp=[],id=b.id,cl=b.col,wd=0x713
 const BODYS={archaeo:[.9,1.62,.86],archaeo_g:[.95,1.5,.9],eagle:[.86,1.62,.84],stormeagle:[.88,1.62,.86],falcon:[.76,1.68,.74],berserk:[1.26,1.36,1.12],pigeon:[1.2,1.12,1.14],crow:[.9,1.48,.86],starling:[.84,1.2,.82],starbro0:[.84,1.2,.82],starbro1:[.84,1.2,.82],starbro2:[.84,1.2,.82],starbro3:[.84,1.2,.82],starbro4:[.84,1.2,.82],ghostcrow:[.9,1.48,.86],bonecrow:[.86,1.5,.82],plague:[.94,1.42,.9],
  seagull:[.9,1.52,.84],blizgull:[.94,1.5,.88],albatross:[.82,1.64,.78],pirate:[1.04,1.4,.96],owl:[1.22,.96,1.22],shadowowl:[1.2,.96,1.2],lich:[1.16,.98,1.22],auroraowl:[1.2,.96,1.2],
  parrot:[.92,1.2,1.1],vampire:[.84,.9,.9],voltbat:[.86,.92,.92],phoenix:[.86,1.56,.88],plasmabird:[.86,1.56,.88],comet:[.8,1.64,.8],thunderbird:[.84,1.42,.8],pelican:[1.12,1.45,1.02],
- duck:[1.12,1.45,.86],goose:[1,1.42,1.02],turkey:[1.02,1.18,1],rooster:[1,1.18,1.14],dodo:[1.28,1.22,1.18],woodpecker:[.86,1.18,1.08],kiwi:[1.06,1.22,.98],peacock:[.96,1.3,.98],roadrunner:[.66,1.26,.64]};
+ duck:[1.12,1.45,.86],goose:[1,1.42,1.02],turkey:[1.02,1.18,1],rooster:[1,1.18,1.14],dodo:[1.28,1.22,1.18],woodpecker:[.86,1.18,1.08],kiwi:[1.16,1.14,1.12],peacock:[.96,1.3,.98],roadrunner:[.66,1.26,.64]};
 const PENG={penguin:1,frostpeng:1},CHICKY={chick:1,hatch_chick:1,hatch_fire:1,hatch_ice:1,hatch_thunder:1,hatch_wind:1,hatch_dark:1,hatch_gold:1};
 const LIFT={roadrunner:.2,crocbird:.26,knight:.3,egg_legs:.2,crane:.25,demcrane:.25,flamingo:.32};
 const HEADX={roadrunner:{hz:.7,hy:-.38,hr:.16},thunderbird:{hz:.52,hy:-.3,hr:.2},demcrane:{hz:.98,hy:-.3,hr:.13},archaeo_g:{hz:.6,hy:-.34,hr:.14},dodo:{hz:.74,hy:-.36,hr:.15},crocbird:{hz:.68,hy:-.2,hr:.12},hatch_chick:{hz:.56,hy:-.15,hr:.18},hatch_fire:{hz:.56,hy:-.15,hr:.18},hatch_ice:{hz:.56,hy:-.15,hr:.18},hatch_thunder:{hz:.56,hy:-.15,hr:.18},hatch_wind:{hz:.56,hy:-.15,hr:.18},hatch_dark:{hz:.56,hy:-.15,hr:.18},hatch_gold:{hz:.56,hy:-.15,hr:.18},frostpeng:{hz:.74,hy:-.08,hr:.15},auroraowl:{hz:.46,hy:-.3,hr:.2},crane:{hz:.98,hy:-.3,hr:.13},flamingo:{hz:1.06,hy:-.3,hr:.13},chick:{hz:.56,hy:-.15,hr:.18},penguin:{hz:.74,hy:-.08,hr:.15},swan:{hz:.86,hy:-.3,hr:.13},goose:{hz:.66,hy:-.36,hr:.14}};
@@ -1304,6 +1304,9 @@ let talkN=0;function sync3(dt){try{prevUpd()}catch(e){}try{guideUpd()}catch(e){}
    if(on)talkN++;if(sp){sp.visible=on;if(on){const tx=talkTex(u.bp,i);if(sp.material.map!==tx){sp.material.map=tx;sp.material.needsUpdate=true}const k=1/m.scale.y;sp.scale.set(2.5*k,.86*k,1)}}}
   if(u.bp.stealth){const st=u.y<BH*u.bp.stealth&&!u.seen;if(m.userData.st!==st){m.userData.st=st;m.traverse(o=>{if(o.material&&o.name!=='f'&&!(o.name||'').startsWith('art')){if(o.userData.op0===undefined)o.userData.op0=o.material.opacity;o.material.transparent=true;o.material.opacity=st?.3*o.userData.op0:o.userData.op0}})}}
   const sh=m.getObjectByName('shd');if(sh)sh.visible=u.sh>0;if(u.shb){u.shb=0;if(p.id===view&&!S.sim){PXS.play('ice/ice-shatter',u.x,BH-u.y,u.bp.t==='A'?1:0,{fit:1.2,add:true});artFx('crit',{u})}}
+  if(u.bp.id==='kiwi'){/* 🥝 v21.24 키위처럼 굴러가기: 간 거리만큼 앞으로 데굴데굴(체력바는 안 돌게 보정) */const ud=m.userData,sc=m.scale.y,hh=.26*sc;if(ud.lx===undefined){ud.lx=u.x;ud.ly=u.y;ud.rl=0}ud.rl+=Math.hypot(u.x-ud.lx,u.y-ud.ly);ud.lx=u.x;ud.ly=u.y;const th=ud.rl/(.3*sc),cs=Math.cos(th),sn=Math.sin(th);
+   m.rotation.x=th;m.position.y+=hh*sn;m.position.z+=hh*(1-cs);
+   ['f','bg'].forEach(n=>{const q=ud['b_'+n]||(ud['b_'+n]=m.getObjectByName(n));if(!q)return;if(!q.userData.p0)q.userData.p0=q.position.clone();const p0=q.userData.p0,y=p0.y,z=p0.z-.26,ry=y*cs+z*sn,rz=-y*sn+z*cs;q.position.y=ry;q.position.z=rz+.26;q.rotation.x=-th})}
   (m.userData.w||[]).forEach((q,i)=>q.rotation.y=(i?-1:1)*Math.sin(S.t*14+u.id)*.5);if(m.userData.an)m.userData.an(S.t+u.id*.37,m);const body=m.children[0];body.rotation.z=Math.sin(S.t*10+u.x*5)*.18;
   const f=m.getObjectByName('f'),r=Math.max(0,Math.min(1,u.hp/(u.mh||u.bp.hp)));f.scale.x=Math.max(.01,r);f.position.x=-(1-r)*.28;
   /* 체력바 = 보낸 사람 팀 색(길이로 체력), 보호막이면 하얗게 밝힘 */f.material.color.set(PC[u.owner]||'#22c55e');if(u.sh>0)f.material.color.lerp(WHT3,.55);
@@ -1983,9 +1986,12 @@ const ART=(()=>{
   const sides=f=>[-1,1].forEach(f);
   const D={
    // 과일 사칭범 키위: 배에 키위 단면, 몸은 털북숭이
-   kiwi(){const zc=z0-.03;S(0,-.29,zc,.17,.07,.17,0x84cc16);S(0,-.30,zc,.11,.07,.11,0xd9f99d);S(0,-.305,zc,.04,.07,.04,0xfffbe6);
-    for(let i=0;i<10;i++){const a=i*PI/5;Su(Math.cos(a)*.07,-.352,zc+Math.sin(a)*.07,.011,0x1f2937)}
-    [[.12,.1],[-.13,.05],[.02,.22],[-.08,.2],[.15,-.05]].forEach(([x,y])=>{const z=z0+.247*Math.sqrt(Math.max(0,1-(x/.26)**2-(y/.325)**2));S(x,y,z-.005,.055,.045,.04,mxc(c,0x2a1708,.5))});
+   kiwi(){const zc=z0-.02;S(0,-.285,zc,.2,.075,.2,0x84cc16);S(0,-.295,zc,.135,.075,.135,0xd9f99d);S(0,-.30,zc,.05,.075,.05,0xfffbe6);
+    for(let i=0;i<12;i++){const a=i*PI/6;Su(Math.cos(a)*.085,-.36,zc+Math.sin(a)*.085,.012,0x1f2937)}
+    /* v21.24 털북숭이: 몸 둘레에 갈색 털 뭉치 18개(앞 배의 단면 자리는 비움) + 꼭지·잎으로 과일처럼 */
+    for(let i=0;i<18;i++){const e=-.15+1.1*(i+.5)/18,th=i*2.399,r=Math.sqrt(Math.max(0,1-e*e)),nx=r*Math.cos(th),ny=r*Math.sin(th);if(ny<-.5&&e<.7)continue;
+     S(BX0*nx*1.03,BY0*ny*1.03,z0+BZ0*e*1.03,.062,.052,.05,mxc(c,0x2a1708,.15+(i%3)*.22))}
+    S(0,0,z0+BZ0*.98,.032,.032,.045,0x6b4a2b);S(.07,.02,z0+BZ0*.95,.075,.038,.014,0x65a30d,0,[0,0,.5]);
     sides(s=>Bx(s*.08,-.46,hz,.11,.012,.012,[0,0,s*.35],0x3b2a1a))},
    // 삐약이: 삐죽 머리카락 + 솜털 배
    chick(){belly(0xfef9c3,.8);[[-.035,.35],[0,0],[.035,-.35]].forEach(([x,l])=>K(x,hy+.02,zt+.015,.02,.1,[PI/2,0,l],c))},
@@ -2615,7 +2621,6 @@ const ART=(()=>{
     const b0=m.children[0];const jk=put(PROP.jacket(.26,b0?b0.scale.x:.66,b0?b0.scale.y:1.26,b0?b0.scale.z:.64),'propJacket',0,b0?b0.position.y:0,z0,1);m.userData.flap=jk.userData.flap;const sc=put(PROP.streamer(),'propScarf',0,H.hy+.14,H.hz-.14,1);m.userData.str=sc.userData.str;
     const ex=put(PROP.exhaust(),'propExhaust',0,.3,z0+.05,1);m.userData.flames=ex.userData.flames;const ng=put(PROP.neon(),'propNeon',0,0,0,1);m.userData.neon=ng.userData.neon;
     m.userData.wheel=[-1,1].map(s=>put(PROP.wheel(.24),'propWheel',s*.2,0,.25).userData.W)}
-   if(id==='kiwi')put(PROP.sign('과일 아님'),'propSign',.36,-.14,0,1,[0,0,-.3]);
    if(id==='rooster')put(PROP.clock(),'propClock',.3,-.14,z0-.06,1.35,[0,0,-.3]);
    if(id==='owl'){const om=mat('prop_dark',()=>basic(0x6d28d9,{transparent:true,opacity:.75}));eyes.forEach(([x,y,z,er])=>{er*=ek;const q=new THREE.Mesh(gk('prop_dk',()=>{const t=new THREE.TorusGeometry(1,.26,4,10,PI);t.rotateX(-PI/2);return t}),om);q.name='propDark';q.position.set(x,y-er*.7,z-er*.45);q.scale.setScalar(er*1.15);m.add(q)});
     put(PROP.badge(),'propBadge',.11,H.hy-.04,H.hz-.13,1.3,[.15,0,-.15]);put(PROP.zz(),'propZz',.16,H.hy+.06,H.hz+H.hr+.08,1,[0,-.4,0])}
