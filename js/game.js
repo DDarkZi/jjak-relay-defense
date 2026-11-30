@@ -2001,8 +2001,6 @@ const ART=(()=>{
    // 과일 사칭범 키위: 배에 키위 단면, 몸은 털북숭이
    kiwi(){const zc=z0-.02;S(0,-.285,zc,.2,.075,.2,0x84cc16);S(0,-.295,zc,.135,.075,.135,0xd9f99d);S(0,-.30,zc,.05,.075,.05,0xfffbe6);
     for(let i=0;i<12;i++){const a=i*PI/6;Su(Math.cos(a)*.085,-.36,zc+Math.sin(a)*.085,.012,0x1f2937)}
-    /* v21.24 과일 느낌: 꼭지와 잎(털은 몸 질감 furTex로) */
-    S(0,0,z0+BZ0*.98,.032,.032,.045,0x6b4a2b);S(.07,.02,z0+BZ0*.95,.075,.038,.014,0x65a30d,0,[0,0,.5]);
     sides(s=>Bx(s*.08,-.46,hz,.11,.012,.012,[0,0,s*.35],0x3b2a1a))},
    // 삐약이: 삐죽 머리카락 + 솜털 배
    chick(){belly(0xfef9c3,.8);[[-.035,.35],[0,0],[.035,-.35]].forEach(([x,l])=>K(x,hy+.02,zt+.015,.02,.1,[PI/2,0,l],c))},
@@ -2563,6 +2561,11 @@ const ART=(()=>{
    const B=new THREE.Mesh(gk('prop_wh_b',()=>{const q=new THREE.CircleGeometry(1,24);q.rotateY(PI/2);return q}),mat('prop_wh_bl',()=>basic(0xcbd5e1,{transparent:true,opacity:.45,depthWrite:false,side:THREE.DoubleSide})));B.scale.setScalar(L*1.05);g.add(B);
    const Rg=new THREE.Mesh(gk('prop_wh_r',()=>{const q=new THREE.TorusGeometry(1,.035,4,28);q.rotateY(PI/2);return q}),mat('prop_wh_rl',()=>basic(0xfb923c,{transparent:true,opacity:.9,blending:THREE.AdditiveBlending,depthWrite:false})));Rg.scale.setScalar(L*1.02);g.add(Rg);
    return this._fin(g)},
+  /* 🥝 키위 꼭지+잎(v21.24): 갈색 꼭지 막대 + 초록 잎 2장, 외곽선. 원점=몸 꼭대기(붙는 점) */
+  kiwiTop(){const g=new THREE.Group(),sm=mat('prop_kw_st',()=>std(0x6b4a2b,{flatShading:false,roughness:.9})),lm=mat('prop_kw_lf',()=>std(0x65a30d,{flatShading:false,roughness:.6,emissive:0x1a2e05,emissiveIntensity:.15}));
+   const st=new THREE.Mesh(gk('prop_kw_stg',()=>new THREE.CylinderGeometry(.016,.022,.06,7).rotateX(PI/2)),sm);st.position.z=.025;g.add(st);this._ol(g,st,1.5,1.5,1.08);
+   [[-1,.55],[1,-.45]].forEach(([s,r],i)=>{const lf=new THREE.Mesh(gk('hlS',()=>new THREE.SphereGeometry(1,10,6)),lm);lf.scale.set(.085,.035,.012);lf.position.set(s*.065,.01*s,.05);lf.rotation.set(0,s*-.35,r);g.add(lf);this._ol(g,lf,1.18,1.3,2.2)});
+   return this._fin(g)},
   /* 🥄 금수저 */
   spoon(){const g=new THREE.Group(),gm=mat('prop_gold',()=>std(0xfbbf24,{metalness:.15,roughness:.35,flatShading:false,emissive:0x92400e,emissiveIntensity:.2}));
    const bowl=new THREE.Mesh(gk('hlS',()=>new THREE.SphereGeometry(1,10,6)),gm);bowl.scale.set(.04,.055,.015);g.add(bowl);this._ol(g,bowl,1.2,1.15,1.6);
@@ -2636,6 +2639,7 @@ let FURT=null;function furTex(){if(FURT)return FURT;const c=document.createEleme
     const b0=m.children[0];const jk=put(PROP.jacket(.26,b0?b0.scale.x:.66,b0?b0.scale.y:1.26,b0?b0.scale.z:.64),'propJacket',0,b0?b0.position.y:0,z0,1);m.userData.flap=jk.userData.flap;const sc=put(PROP.streamer(),'propScarf',0,H.hy+.14,H.hz-.14,1);m.userData.str=sc.userData.str;
     const ex=put(PROP.exhaust(),'propExhaust',0,.3,z0+.05,1);m.userData.flames=ex.userData.flames;const ng=put(PROP.neon(),'propNeon',0,0,0,1);m.userData.neon=ng.userData.neon;
     m.userData.wheel=[-1,1].map(s=>put(PROP.wheel(.24),'propWheel',s*.2,0,.25).userData.W)}
+   if(id==='kiwi')put(PROP.kiwiTop(),'propKiwiTop',0,0,z0+.28,1);
    if(id==='kiwi'){/* v21.24 털 질감: 몸 재질을 복사해 잔털 무늬(furTex)를 입힘. 색은 그대로 곱해져서 팀색·피격색이 유지돼요 */const b0=m.children[0];if(b0&&b0.material&&b0.material.clone){const mt=b0.material.clone();mt.map=furTex();mt.roughness=1;mt.needsUpdate=true;b0.material=mt}}
    if(id==='rooster')put(PROP.clock(),'propClock',.3,-.14,z0-.06,1.35,[0,0,-.3]);
    if(id==='owl'){const om=mat('prop_dark',()=>basic(0x6d28d9,{transparent:true,opacity:.75}));eyes.forEach(([x,y,z,er])=>{er*=ek;const q=new THREE.Mesh(gk('prop_dk',()=>{const t=new THREE.TorusGeometry(1,.26,4,10,PI);t.rotateX(-PI/2);return t}),om);q.name='propDark';q.position.set(x,y-er*.7,z-er*.45);q.scale.setScalar(er*1.15);m.add(q)});
