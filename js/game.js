@@ -63,7 +63,7 @@ const U=[
 {id:'eagle',n:'제왕독수리',c:850,hp:1860,sp:1,t:'A',dm:4,inc:52,wig:1,ic:'🦅',col:0x6b4f3a,x:'가발 날리기: 체력 절반이 되면 가발이 날아가고, 번쩍이는 머리에 근처 타워가 2초 눈부심(공격 멈춤)'},
 {id:'phoenix',mat:'fire',n:'불사조',c:1300,hp:1950,sp:1.4,t:'A',dm:6,inc:85,revive:1,tech:'fire',ic:'🔥',col:0xf97316,x:'한 번 부활'},
 {id:'humbee',n:'벌새',c:360,hp:125,sp:1.9,t:'G',dm:1,inc:19,count:6,cntR:[5,7],swarm:1,ic:'🐝',col:0xfacc15,x:'5~7마리 떼 · 너무 작아서 강타형 타워(공격 간격 1.5초 이상)의 피해를 절반만 받아요'},
-{id:'starling',n:'찌르레기 5형제',c:1600,hp:3300,sp:1.0,t:'G',dm:6,inc:85,robo:5,ic:'🤖',col:0x4a3f7a,talk:['짹짹 합체! 찌르봇 출격!','파츠 갑옷 단단하지?','한 방은 하나도 안 아파~'],x:'평소엔 5형제가 합체한 로봇 찌르봇: 한 마리만 노리는 공격(한 방 타워 등) 피해 -40%, 광역·연쇄·전깃줄 피해 +30% · 쓰러지면 💥 5형제로 분리돼 사방으로 흩어져 날아가요(각자 7대 맞으면 쓰러짐, 빠름)'},
+{id:'starling',n:'찌르레기 5형제',c:1777,hp:3300,sp:1.0,t:'G',dm:6,inc:85,robo:5,ic:'🤖',col:0x4a3f7a,talk:['짹짹 합체! 찌르봇 출격!','파츠 갑옷 단단하지?','한 방은 하나도 안 아파~'],x:'평소엔 5형제가 합체한 로봇 찌르봇: 한 마리만 노리는 공격(한 방 타워 등) 피해 -40%, 광역·연쇄·전깃줄 피해 +30% · 쓰러지면 💥 5형제로 분리돼 사방으로 흩어져 날아가요(각자 7대 맞으면 쓰러짐, 빠름)'},
 {id:'starbro0',hidden:1,bro:0,hits:7,n:'찌르레기 짹레드',c:96,hp:100,sp:1.9,t:'A',dm:1,inc:0,ic:'🐦',col:0x4a3f7a,talk:['리더는 투구부터 챙긴다! …앞이 안 보여!','형 먼저 간다!'],x:'찌르봇 머리 담당 형제(분열하면 나와요)'},
 {id:'starbro1',hidden:1,bro:1,hits:7,n:'찌르레기 짹블루',c:96,hp:100,sp:1.9,t:'A',dm:1,inc:0,ic:'🐦',col:0x4a3f7a,talk:['몸통 담당인데 몸통이 제일 작아졌어…','후퇴! 각자 집으로!'],x:'찌르봇 몸통 담당 형제(분열하면 나와요)'},
 {id:'starbro2',hidden:1,bro:2,hits:7,n:'찌르레기 짹옐로',c:96,hp:100,sp:1.9,t:'A',dm:1,inc:0,ic:'🐦',col:0x4a3f7a,talk:['주먹이 나보다 무거운 건 비밀이야.','주먹밥 먹으러 간다~'],x:'찌르봇 오른팔 담당 형제(분열하면 나와요)'},
@@ -166,7 +166,7 @@ thunderbird:['정전 천둥새','지나가면 타워 전원이 나가요. 관리
 eagle:['대머리 독수리','대머리가 아니라 흰머리래요. 본인 주장이에요.'],
 phoenix:['부활절 불사조','한 번 죽는 건 그냥 준비운동이에요.'],
 humbee:['벌인 척 벌새','벌 옷 입고 위장 취업한 벌새 떼. 본인들도 벌인지 새인지 헷갈려요. 너무 작고 빨라서 느린 대포로는 맞히기 어려워요. 꿀은 안 줘요.','벌새 떼'],
-starling:['합체! 찌르봇','찌르레기 5형제가 합체한 1600G짜리 땅 위의 로봇. 투구·가슴판·주먹·방패·부츠가 다 형제들이라 한 방 공격은 갑옷이 막아 줘요. 머리 위 점 5개가 깜빡이면 곧 분리! 쓰러지면 쾅! 5형제가 각자 파츠를 등에 메고 사방으로 흩어져요. 형제들은 아무리 센 공격도 한 대는 한 대 — 7대 맞으면 기절해요(머리 위 하트 7개). 광역 공격엔 이음매가 약해요.','찌르봇'],
+starling:['합체! 찌르봇','찌르레기 5형제가 합체한 1777G짜리 땅 위의 로봇. 투구·가슴판·주먹·방패·부츠가 다 형제들이라 한 방 공격은 갑옷이 막아 줘요. 머리 위 점 5개가 깜빡이면 곧 분리! 쓰러지면 쾅! 5형제가 각자 파츠를 등에 메고 사방으로 흩어져요. 형제들은 아무리 센 공격도 한 대는 한 대 — 7대 맞으면 기절해요(머리 위 하트 7개). 광역 공격엔 이음매가 약해요.','찌르봇'],
 pelican:['만원 버스 펠리컨','부리 주머니에 승객을 꽉꽉 태운 하늘 버스. 격추되면 승객들이 "여기서 내릴게요!" 하고 우르르 쏟아져요.','만원 펠리컨'],
 demcrane:['철거반장 두루미','구청에서 나왔습니다. 허가 안 받은 타워는 부리로 번쩍 들어서 치워 버려요. 안전모는 필수!','철거 두루미'],
 archaeo:['1억 5천만 년 만의 외출 시조새','박물관 화석에서 깨어난 할아버지 새. 요즘 타워가 신기해서 자꾸 쳐다보다가, 많이 맞으면 돌 껍질이 깨지고 진짜 모습으로 깨어나요.','시조새'],
@@ -589,7 +589,7 @@ function dwPylon(p,b){const c=pyComp(p);if(!c.sz.length||pyN(p)>=((p.cfg&&p.cfg.
   p.grid[y][x]=1;const ok=allOK(p.grid);p.grid[y][x]=null;if(!ok)continue;const px=cellX(x,y),py=cellY(y);const v=(c.sz[k]<3?20:0)+3*pa.filter(q=>Math.hypot(cellX(q.x,q.y)-px,cellY(q.y)-py)<=1.3).length+Math.random();if(v>bs){bs=v;best=[x,y]}}
  if(!best)return false;p.grid[best[1]][best[0]]=mkR(b,p);p.gold-=tcost(p,b);if(S.st){S.st.ti[b.id]=(S.st.ti[b.id]||0)+tcost(p,b);S.st.tn[b.id]=(S.st.tn[b.id]||0)+1}refreshPaths(p);return true}
 function pickTower(p,g,minC){const pyK=g.fl&&g.fl.dw?(g.dwPy||0):rpOn(g)?(g.rpPy??GDEF.rpPy):0;if(pyK>.05&&!minC&&S.t>60&&pyN(p)<(g.pyMax??99)){/* 🔗 독바람: 전봇대를 지었으면 3개 이상 이어질 때까지 먼저 */const c=pyComp(p);if(c.sz.length&&Math.min(...c.sz)<3&&TB.pylon&&tcost(p,TB.pylon)<=p.gold&&Math.random()<pyK)return TB.pylon}if(!minC&&(g.sv||0)>0){/* 💰 v19.8 돈 모으기: 사람처럼 비싼 속성·조합 타워를 정해 두고 돈이 모일 때까지 기본 타워를 안 삼 */if(p.svB){const b=p.svB;if(!techOK(p,b)||S.t-p.svT>(g.svW||20)||p.life<(g.crisis||40))p.svB=null;else if(tcost(p,b)<=p.gold){p.svB=null;return b}else return null}else if(Math.random()<g.sv*.5){const L2=T.filter(b=>b.d>0&&!b.cctv&&b.id!=='wall'&&techOK(p,b)&&(b.tech||b.combo)&&tcost(p,b)>p.gold&&tcost(p,b)>=(g.svC||300));if(L2.length){let tw=0;const w2=L2.map(b=>{const v=(b.combo?(g.m_cx??.8):g['m_t'+(TECH[b.tech].t.indexOf(b.id)+1)]??.5)+.02;tw+=v;return v});let r=Math.random()*tw,c=L2[L2.length-1];for(let i=0;i<L2.length;i++){r-=w2[i];if(r<=0){c=L2[i];break}}p.svB=c;p.svT=S.t;return null}}}const l=T.filter(b=>b.id!=='wall'&&techOK(p,b)&&tcost(p,b)<=p.gold&&(!minC||(tcost(p,b)>=minC&&b.d>0))&&(!b.cctv||(p.sawSt&&cctvOK(p)))&&(!b.pylon||pyN(p)<(g.pyMax??99)));if(!l.length)return null;const th=g.adapt?threatOf(p):null;
- let tot=0;const w=l.map(b=>{const v=((b.combo?(g.m_cx??.8):b.tech?g['m_t'+(TECH[b.tech].t.indexOf(b.id)+1)]:(g['m_'+b.id]??(b.pylon?.25:b.cctv?.9:.3)))+.02)*(g.fl&&g.fl.dw?dwW(b,g):1)*(th?adaptW(b,th,g.adapt):1)*leakW(b,p,g.learnK||0)*eggW(b,p,g)*(S.t<180&&(g.atkE||0)>0?Math.max(.2,1+g.atkE*((EDPG[b.id]??5)/5-1)):1);tot+=v;/* ⚔️ atkE: 처음 3분엔 공격형 타워 우선 */return v});let r=Math.random()*tot;
+ let tot=0;const w=l.map(b=>{const v=((b.combo?(g.m_cx??.8):b.tech?g['m_t'+(TECH[b.tech].t.indexOf(b.id)+1)]:(g['m_'+b.id]??(b.pylon?.25:b.cctv?.9:.3)))+.02)*(g.fl&&g.fl.dw?dwW(b,g):1)*(th?adaptW(b,th,g.adapt):1)*leakW(b,p,g.learnK||0)*eggW(b,p,g)*roboW(b,p)*(S.t<180&&(g.atkE||0)>0?Math.max(.2,1+g.atkE*((EDPG[b.id]??5)/5-1)):1);tot+=v;/* ⚔️ atkE: 처음 3분엔 공격형 타워 우선 */return v});let r=Math.random()*tot;
  for(let i=0;i<l.length;i++){r-=w[i];if(r<=0)return l[i]}return l[l.length-1]}
 // 🐍 AI 미로 설계도(숙련 이상): 칸 목록을 위에서부터 순서대로 지어요. 길이 막히는 칸은 건너뛰어요.
 //   길이(7개 입구 평균, 빈 판 16칸): 가로 뱀 48 · 혼합 44 · 넓은 세로 42 · 세로 40 · 대각선 36 · 빗살 35 · 넓은 가로 30
@@ -713,8 +713,12 @@ function UPLIM(){return diff==='N'||diff==='M'||diff==='E'}
 /* 🦉🍤 v18.9 서포트 타워 판단(숙련 이상·알파고): 내 판에 숨은 새·샌 은신 새 → CCTV 가치, 공중 새 → 과자 가치 */const SUPD=()=>diff!=='A'&&(DIFF[diff].learn||0)>=.6;/* 2026-11-23 연구팀: AI끼리는 크게 강해짐(알파고 4.02 vs 4.98등), 사람 재생 봇 상대로는 차이 없음 → 숙련·어려움·헬만, 알파고는 기능별 검증 뒤 */
 function supThreat(p){const c=p.supC;if(c&&S.t-c.t<1)return c;let st=0,air=0;for(const u of p.units){if(u.owner===p.id||u.hp<=0)continue;if(u.bp.stealth&&!u.seen&&u.y<BH*u.bp.stealth)st++;if(u.bp.t==='A'&&!(u.gr>0))air++}const L=p.leak||{};return p.supC={t:S.t,st:st+3*(L.st||0),air:air+2*(L.air||0)}}
 /* 🍤 v21.24 알파고 과자 뿌리개 업그레이드: 과자 수·범위가 레벨마다 늘어 찌르봇 5형제 같은 공중 떼를 땅으로 내리는 핵심(공격력 0이라 예전엔 영영 안 올림). 시간이 갈수록 최소 레벨을 올려 4까지 */
-const AFX={snk:1,py:1,eff:1,tk:2000};/* tk: 알파고 인컴이 이 값 이상이면 칠면조 구매 막음(0=끔) *//* v21.24 알파고 개선 스위치(시뮬 비교용, 1=켬) */
-function snackUp(p){if(diff!=='A'||!AFX.snk||S.t<100)return false;const need=Math.min(4,1+Math.floor((S.t-60)/110));let bt=null;p.grid.forEach(row=>row.forEach(t=>{if(t&&t.bp&&t.bp.snack&&t.lv<need&&p.gold>=upc(t,p)&&(!bt||t.lv<bt.lv))bt=t}));if(!bt)return false;const k=upc(bt,p);p.gold-=k;bt.lv++;bt.d=Math.floor(bt.d*1.6);bt.r+=.25;bt.inv+=k;if(S.st){S.st.ti.snack=(S.st.ti.snack||0)+k;S.st.up++}return true}
+const AFX={snk:1,py:1,eff:1,tk:2000,rb:1};/* tk: 알파고 인컴이 이 값 이상이면 칠면조 구매 막음(0=끔) *//* v21.24 알파고 개선 스위치(시뮬 비교용, 1=켬) */
+function snackUp(p){if(diff!=='A'||!AFX.snk||S.t<100)return false;const need=Math.max(roboSeen(p)?3:0,Math.min(4,1+Math.floor((S.t-60)/110)));let bt=null;p.grid.forEach(row=>row.forEach(t=>{if(t&&t.bp&&t.bp.snack&&t.lv<need&&p.gold>=upc(t,p)&&(!bt||t.lv<bt.lv))bt=t}));if(!bt)return false;const k=upc(bt,p);p.gold-=k;bt.lv++;bt.d=Math.floor(bt.d*1.6);bt.r+=.25;bt.inv+=k;if(S.st){S.st.ti.snack=(S.st.ti.snack||0)+k;S.st.up++}return true}
+/* 🤖 v21.25 찌르봇 대비(알파고): 내 판에서 찌르봇·5형제를 보면 150초 동안 경계 — 과자 뿌리개를 2개 이상 짓고(레벨도 3 이상), 연쇄·광역·전깃줄 타워를 더 고르고 한 방 타워는 덜 고름(찌르봇은 한 방 피해 -40%, 5형제는 7대만 맞으면 쓰러져서 때리는 횟수가 중요) */
+function roboSeen(p){if(diff!=='A'||!AFX.rb)return false;if((p.rbC||-9)<S.t-2){p.rbC=S.t;for(const u of p.units){if(u.owner!==p.id&&u.hp>0&&(u.bp.robo||u.bp.bro!==undefined)){p.rbT=S.t;break}}}return S.t-(p.rbT??-999)<150}
+function roboW(b,p){if(!roboSeen(p))return 1;if(b.snack)return 2.4;if(b.pylon)return 2;if(b.chain||b.splash||b.burn||b.poison||b.self)return 1.8;if(b.t==='A'&&b.splash)return 1.8;if(b.d>=100&&!b.chain&&!b.splash)return .4;return 1}
+function roboTick(p){if(!roboSeen(p)||S.t-(p.rbB||-99)<8||!TB.snack||p.gold<tcost(p,TB.snack)+60)return false;let n=0;p.grid.forEach(row=>row.forEach(t=>{if(t&&t.bp&&t.bp.snack)n++}));if(n>=(S.t>360?3:2))return false;p.rbB=S.t;const g=p.cfg||{},g2=Object.assign({},g,{fl:Object.assign({},g.fl,{hb:0})});p.forceB=TB.snack;const ok=buildT(p,g2);p.forceB=null;return ok}
 /* 🔗 v21.24 나 홀로 전봇대 정리(알파고): 전봇대는 3개 이상 이어져야 전깃줄이 생김. 45초 넘게 1~2개로 남은 전봇대는 옆 빈칸에 이어 지어 3개를 채우고, 못 하면 철거해서 돈을 돌려받음 */
 function pyFix(p){if(diff!=='A'||!AFX.py||S.t<150||(p.pyT||0)>S.t)return false;p.pyT=S.t+6;const c=pyComp(p),g=p.grid;const lone=[];for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){const t=g[y][x];if(t&&t.bp&&t.bp.pylon){if(t.loneAt==null)t.loneAt=S.t}}
  /* 컴포넌트별로 다시 훑기 */const seen={};for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){const t=g[y][x];if(!t||!t.bp||!t.bp.pylon||seen[x+','+y])continue;const q=[[x,y]],cells=[];seen[x+','+y]=1;while(q.length){const[a,b]=q.pop();cells.push([a,b]);for(const[dx,dy]of NBR[b&1]){const nx=a+dx,ny=b+dy,o=g[ny]&&g[ny][nx];if(o&&o.bp&&o.bp.pylon&&!seen[nx+','+ny]){seen[nx+','+ny]=1;q.push([nx,ny])}}}
@@ -769,7 +773,7 @@ function aiTick(p){stTick(p);if(OP_D[diff]&&p.cfg&&p.cfg.fl&&p.cfg.fl.op&&!p.opD
   if(nT<capOf()&&p.gold>800&&buildT(p,g,false))return 1;
   if(nT>=capOf()&&p.gold>600&&((g.wrep&&wallSwap(p,g))||(g.tswap&&towerSwap(p,g))))return 1;/* 판이 꽉 차면 벽·약한 타워를 바꿈 */
   return 0};
- if(pyFix(p))return;
+ if(roboTick(p))return; if(pyFix(p))return;
  for(let n=(DIFF[diff].act||1)+Math.min(p.gold>20000?20:3,Math.floor(p.gold/1500));n--;)if(!act())break}/* 💰 후반 돈이 넘치면 한 번에 더 많이 씀 */
 
 // 🔄 재배치 미로(헬 전용): 지상 새가 아래쪽 깊이 들어오면 벽으로 길을 막아 되돌아가게 하고, 5초 뒤 철거해 다시 열어요
