@@ -1988,10 +1988,6 @@ const ART=(()=>{
    // 과일 사칭범 키위: 배에 키위 단면, 몸은 털북숭이
    kiwi(){const zc=z0-.02;S(0,-.285,zc,.2,.075,.2,0x84cc16);S(0,-.295,zc,.135,.075,.135,0xd9f99d);S(0,-.30,zc,.05,.075,.05,0xfffbe6);
     for(let i=0;i<12;i++){const a=i*PI/6;Su(Math.cos(a)*.085,-.36,zc+Math.sin(a)*.085,.012,0x1f2937)}
-    /* v21.24 털북숭이: 몸 둘레에 갈색 털 뭉치 18개(앞 배의 단면 자리는 비움) + 꼭지·잎으로 과일처럼 */
-    for(let i=0;i<18;i++){const e=-.15+1.1*(i+.5)/18,th=i*2.399,r=Math.sqrt(Math.max(0,1-e*e)),nx=r*Math.cos(th),ny=r*Math.sin(th);if(ny<-.5&&e<.7)continue;
-     S(BX0*nx*1.03,BY0*ny*1.03,z0+BZ0*e*1.03,.062,.052,.05,mxc(c,0x2a1708,.15+(i%3)*.22))}
-    S(0,0,z0+BZ0*.98,.032,.032,.045,0x6b4a2b);S(.07,.02,z0+BZ0*.95,.075,.038,.014,0x65a30d,0,[0,0,.5]);
     sides(s=>Bx(s*.08,-.46,hz,.11,.012,.012,[0,0,s*.35],0x3b2a1a))},
    // 삐약이: 삐죽 머리카락 + 솜털 배
    chick(){belly(0xfef9c3,.8);[[-.035,.35],[0,0],[.035,-.35]].forEach(([x,l])=>K(x,hy+.02,zt+.015,.02,.1,[PI/2,0,l],c))},
@@ -2552,6 +2548,11 @@ const ART=(()=>{
    const B=new THREE.Mesh(gk('prop_wh_b',()=>{const q=new THREE.CircleGeometry(1,24);q.rotateY(PI/2);return q}),mat('prop_wh_bl',()=>basic(0xcbd5e1,{transparent:true,opacity:.45,depthWrite:false,side:THREE.DoubleSide})));B.scale.setScalar(L*1.05);g.add(B);
    const Rg=new THREE.Mesh(gk('prop_wh_r',()=>{const q=new THREE.TorusGeometry(1,.035,4,28);q.rotateY(PI/2);return q}),mat('prop_wh_rl',()=>basic(0xfb923c,{transparent:true,opacity:.9,blending:THREE.AdditiveBlending,depthWrite:false})));Rg.scale.setScalar(L*1.02);g.add(Rg);
    return this._fin(g)},
+  /* 🥝 키위 꼭지+잎(v21.24): 갈색 꼭지 막대 + 초록 잎 2장, 외곽선. 원점=몸 꼭대기(붙는 점) */
+  kiwiTop(){const g=new THREE.Group(),sm=mat('prop_kw_st',()=>std(0x6b4a2b,{flatShading:false,roughness:.9})),lm=mat('prop_kw_lf',()=>std(0x65a30d,{flatShading:false,roughness:.6,emissive:0x1a2e05,emissiveIntensity:.15}));
+   const st=new THREE.Mesh(gk('prop_kw_stg',()=>new THREE.CylinderGeometry(.016,.022,.06,7).rotateX(PI/2)),sm);st.position.z=.025;g.add(st);this._ol(g,st,1.5,1.5,1.08);
+   [[-1,.55],[1,-.45]].forEach(([s,r],i)=>{const lf=new THREE.Mesh(gk('hlS',()=>new THREE.SphereGeometry(1,10,6)),lm);lf.scale.set(.085,.035,.012);lf.position.set(s*.065,.01*s,.05);lf.rotation.set(0,s*-.35,r);g.add(lf);this._ol(g,lf,1.18,1.3,2.2)});
+   return this._fin(g)},
   /* 🥄 금수저 */
   spoon(){const g=new THREE.Group(),gm=mat('prop_gold',()=>std(0xfbbf24,{metalness:.15,roughness:.35,flatShading:false,emissive:0x92400e,emissiveIntensity:.2}));
    const bowl=new THREE.Mesh(gk('hlS',()=>new THREE.SphereGeometry(1,10,6)),gm);bowl.scale.set(.04,.055,.015);g.add(bowl);this._ol(g,bowl,1.2,1.15,1.6);
@@ -2588,6 +2589,10 @@ const ART=(()=>{
  /* 소품 붙이기: 날개 끝 소켓(오른쪽 날개 그룹의 자식 → 같이 퍼덕임) */const wingTip=(m,side)=>{const w=m.userData.w;const P=w&&w[side>0?1:0];if(!P)return null;if(P.userData.tipX)return{P,x:P.userData.tipX*.78};let mx=0;P.children.forEach(o=>{mx=Math.max(mx,Math.abs(o.position.x))});return{P,x:side*mx*.78}};
  const ACG={};function accGeo(b,H){let r=ACG[b.id];if(!r){const[P,G]=accParts(b,H),mk=(k,L)=>L.length?gk(k+b.id,()=>merge(L)):null;r=ACG[b.id]={p:mk('acc_',P),g:mk('accG_',G)}}return r}
  const fadeSt=(o,m)=>{o.onBeforeRender=()=>{o.material.transparent=true;o.material.opacity=m.userData.st?.3:1}};
+/* 🥝 키위 털 질감: 흰 바탕에 짧은 잔털 선 수천 개(캔버스 1장을 모든 키위가 같이 씀) */
+let FURT=null;function furTex(){if(FURT)return FURT;const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.fillStyle='#bdbdbd';x.fillRect(0,0,256,256);let sd=7;const rn=()=>(sd=(sd*16807)%2147483647)/2147483647;
+ for(let i=0;i<5200;i++){const px=rn()*256,py=rn()*256,a=rn()*6.283,l=5+rn()*9,k=Math.floor(90+rn()*165);x.strokeStyle='rgb('+k+','+k+','+k+')';x.lineWidth=1+rn()*1.4;x.beginPath();x.moveTo(px,py);x.lineTo(px+Math.cos(a)*l,py+Math.sin(a)*l);x.stroke()}
+ FURT=new THREE.CanvasTexture(c);FURT.wrapS=FURT.wrapT=THREE.RepeatWrapping;FURT.repeat.set(2,1.5);return FURT}
  A.bird=({m,b,u,dex})=>{if(!m||!b||typeof GC==='undefined')return;const id=b.id,sc0=m.scale.y||1,air=b.t==='A',H=headOf(id);
   const ek=Math.max(1,Math.min(1.4,1.42-(sc0-.7)*.55));// 작은 새일수록 눈이 큼(아기 비율)
   const ev=findEyes(m,id);ev.forEach(o=>o.scale.multiplyScalar(ek));
@@ -2621,6 +2626,8 @@ const ART=(()=>{
     const b0=m.children[0];const jk=put(PROP.jacket(.26,b0?b0.scale.x:.66,b0?b0.scale.y:1.26,b0?b0.scale.z:.64),'propJacket',0,b0?b0.position.y:0,z0,1);m.userData.flap=jk.userData.flap;const sc=put(PROP.streamer(),'propScarf',0,H.hy+.14,H.hz-.14,1);m.userData.str=sc.userData.str;
     const ex=put(PROP.exhaust(),'propExhaust',0,.3,z0+.05,1);m.userData.flames=ex.userData.flames;const ng=put(PROP.neon(),'propNeon',0,0,0,1);m.userData.neon=ng.userData.neon;
     m.userData.wheel=[-1,1].map(s=>put(PROP.wheel(.24),'propWheel',s*.2,0,.25).userData.W)}
+   if(id==='kiwi')put(PROP.kiwiTop(),'propKiwiTop',0,0,z0+.28,1);
+   if(id==='kiwi'){/* v21.24 털 질감: 몸 재질을 복사해 잔털 무늬(furTex)를 입힘. 색은 그대로 곱해져서 팀색·피격색이 유지돼요 */const b0=m.children[0];if(b0&&b0.material&&b0.material.clone){const mt=b0.material.clone();mt.map=furTex();mt.roughness=1;mt.needsUpdate=true;b0.material=mt}}
    if(id==='rooster')put(PROP.clock(),'propClock',.3,-.14,z0-.06,1.35,[0,0,-.3]);
    if(id==='owl'){const om=mat('prop_dark',()=>basic(0x6d28d9,{transparent:true,opacity:.75}));eyes.forEach(([x,y,z,er])=>{er*=ek;const q=new THREE.Mesh(gk('prop_dk',()=>{const t=new THREE.TorusGeometry(1,.26,4,10,PI);t.rotateX(-PI/2);return t}),om);q.name='propDark';q.position.set(x,y-er*.7,z-er*.45);q.scale.setScalar(er*1.15);m.add(q)});
     put(PROP.badge(),'propBadge',.11,H.hy-.04,H.hz-.13,1.3,[.15,0,-.15]);put(PROP.zz(),'propZz',.16,H.hy+.06,H.hz+H.hr+.08,1,[0,-.4,0])}
