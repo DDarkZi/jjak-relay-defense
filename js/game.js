@@ -746,17 +746,17 @@ function aiTick(p){stTick(p);if(OP_D[diff]&&p.cfg&&p.cfg.fl&&p.cfg.fl.op&&!p.opD
  if(p.skU&&p.skCD<=0&&(p.units.length>=5||(p.life<40&&p.units.length>=2)))useSkill(p);
  {const m=Math.floor(S.t/60);if(!(p.mT||(p.mT=[]))[m]&&p.mT[m]!==0){p.mT[m]=cnt(p.grid);(p.mInc=p.mInc||[])[m]=p.income}}/* 📊 분별 타워 수·인컴 */
  if(p.leak&&S.t-(p.lkD||0)>10){p.lkD=S.t;for(const k in p.leak)p.leak[k]*=.85}/* 기억은 천천히 잊음 */
- let g=phaseG(p);if(g&&g.fl&&(g.fl.flex||g.fl.hstg))g=flexG(p,g);const t=S.t/60,crisis=p.life<=g.crisis,um={up:UPLIM()?((diff==='A'&&(g.up4||0)>.5)?4:Math.round(g.upMax)):4};/* 🧬 up4(알파고): 4단계까지 올릴지 학습으로 */
+ let g=phaseG(p);if(g&&g.fl&&(g.fl.flex||g.fl.hstg))g=flexG(p,g);const kp=diff==='A'&&AFX.kp&&S.t<480?Math.min(g.keep??600,AFX.kp):(g.keep??600);/* v21.26 8분 전엔 돈 남기기(keep) 상한: 빙결뇌전 계열 keep 700이 새 보내기를 막았음 */const t=S.t/60,crisis=p.life<=g.crisis,um={up:UPLIM()?((diff==='A'&&(g.up4||0)>.5)?4:Math.round(g.upMax)):4};/* 🧬 up4(알파고): 4단계까지 올릴지 학습으로 */
  /* 🦩 대형 새 모으기는 2026-11-15 사용자 요청으로 없앰(모으는 동안 새·타워를 전혀 안 사서 1~2분씩 멈췄음) */
  /* 🛡💸 안전 송출(알파고): 들어온 새가 safeT초 넘게 살아 있거나 판 safeY까지 오지 않았고, safeL초 동안 목숨을 안 잃었으면 '안전' → 남는 돈으로 새를 계속 보내 인컴을 올림 / 위험하면 여윳돈을 수비에 */
  const sfOn=diff==='A'&&(g.safeK||0)>.1&&S.t>45,lk=p.rLk&&p.rLk.length?p.rLk[p.rLk.length-1]:-99,safe=sfOn&&S.t-lk>g.safeL&&!p.units.some(u=>u.owner!==p.id&&(S.t-u.t0>g.safeT||u.y>BH*g.safeY));if(sfOn)p.safe=safe;
  const tgtT=g.fl&&g.fl.hstg?hstgTgt(p,g)+(crisis?4:0):g.fl&&g.fl.flex?flexTgt(p,g)+(crisis?4:0):Math.min(capOf(),g.tw0+g.twRate*t+(crisis?5:0)),tgtI=g.inc0+g.incRate*t,nT=cnt(p.grid),need=need8(S.t)*g.def8;
- const bu=dump=>{if(!dump&&burstWait(p,g))return false;const bst=diff==='A'&&(g.burstK||0)>.5&&S.t>=180;if(bst){p.bsT=S.t;escortBuy(p,g)}const rb=diff==='A'&&S.t>=180&&S.t<360?p.income*10*(g.rushBuf||0):0;if(rb>0&&p.gold<rb)return false;const g0=p.gold;if(!buyU(p,g,dump))return false;tankEscort(p,g,p.lastB);const b=p.lastB,A=diff==='A',bf=A?(DIFF.A.ball??(g.burstF||0)):0,k=bf>.05||bst?200:A?Math.round(g.burst||1):1,fl=Math.max(rb,bst?0:bf>=.99?0:Math.max(dump?0:(g.keep??600)*.5,g0*(1-bf)));/* burstF 1 = 남는 돈 전부 *//* 👆 꾹 누르기 연속 전송: burst=마리 수, burstF=가진 돈의 이 비율까지 같은 새로(싼 알은 수십 마리, 사람 기록 알 최대 132·공작 28마리 연속) */for(let i=1;i<k&&b&&p.gold-ucost(p,b)>=fl&&buyOne(p,b);i++);return true};
+ const bu=dump=>{if(!dump&&burstWait(p,g))return false;const bst=diff==='A'&&(g.burstK||0)>.5&&S.t>=180;if(bst){p.bsT=S.t;escortBuy(p,g)}const rb=diff==='A'&&S.t>=180&&S.t<360?p.income*10*(g.rushBuf||0):0;if(rb>0&&p.gold<rb)return false;const g0=p.gold;if(!buyU(p,g,dump))return false;tankEscort(p,g,p.lastB);const b=p.lastB,A=diff==='A',bf=A?(DIFF.A.ball??(g.burstF||0)):0,k=bf>.05||bst?200:A?Math.round(g.burst||1):1,fl=Math.max(rb,bst?0:bf>=.99?0:Math.max(dump?0:kp*.5,g0*(1-bf)));/* burstF 1 = 남는 돈 전부 *//* 👆 꾹 누르기 연속 전송: burst=마리 수, burstF=가진 돈의 이 비율까지 같은 새로(싼 알은 수십 마리, 사람 기록 알 최대 132·공작 28마리 연속) */for(let i=1;i<k&&b&&p.gold-ucost(p,b)>=fl&&buyOne(p,b);i++);return true};
  const act=()=>{
   const upOK=crisis||!MZ_TIER[diff]||p.mzFull||S.t>420||(diff==='A'&&(g.upGate||0)>.05&&S.t>420*(1-g.upGate))||stgUp(p,g);/* 🪜 단계 미로: 새가 미로 끝에 안 닿으면 업그레이드 자유 *//* 🧬 upGate(알파고): 미로 완성 전에도 업그레이드 시작 시각을 학습으로 */
   if(p.gold>20000&&!crisis&&Math.random()<.7&&bu(true))return 1;/* 💰 돈이 넘치면 새 보내기부터 */
   if(p.crHit&&mzRepair(p,g))return 1;/* 🏗 미로 복구 */
-  if(diff==='A'&&(g.slInc||0)>.05&&!crisis&&S.t>45&&p.gold>(g.keep??600)*.5){const E=p.units.filter(u=>u.owner!==p.id&&u.hp>0);if(E.length>=3&&E.filter(u=>u.slow>0||u.stun>0).length>=E.length*.5&&Math.random()<g.slInc*.5&&bu(true))return 1}/* 🧊💸 v20.8 느려진 틈에 새 보내기 */
+  if(diff==='A'&&(g.slInc||0)>.05&&!crisis&&S.t>45&&p.gold>kp*.5){const E=p.units.filter(u=>u.owner!==p.id&&u.hp>0);if(E.length>=3&&E.filter(u=>u.slow>0||u.stun>0).length>=E.length*.5&&Math.random()<g.slInc*.5&&bu(true))return 1}/* 🧊💸 v20.8 느려진 틈에 새 보내기 */
   if(g.crUp&&p.crSeen&&S.t-p.crSeen<150&&Math.random()<g.crUp*.5&&aiUp(p,{up:Math.max(3,um.up)}))return 1;/* 🏗 두루미 대비 3레벨 *//* ⬆️ 미로를 다 쌓기 전엔 업그레이드 안 함(돈이 미로로 가게) */
   if(diff==='A'&&(g.twF||0)>.05&&S.t>15&&nT<twFloorT(g)&&nT<capOf()){p.forceB=TB[earlyAtk(p,160)]||null;/* v19.5 고침: earlyAtk는 이름(문자)을 줘서 돈이 NaN이 되던 버그 */const ok=p.forceB&&buildT(p,g,false);p.forceB=null;if(ok)return 1}/* 🧱 최소 타워 수 */
   if(diff==='A'&&(g.leadEye||0)>.05&&Math.random()<g.leadEye&&leadWarn(p)){if(upOK&&aiUp(p,um))return 1;if(nT<capOf()&&buildT(p,g,false))return 1}/* 👀 앞사람이 돈을 모으면 미리 수비 */
@@ -764,12 +764,12 @@ function aiTick(p){stTick(p);if(OP_D[diff]&&p.cfg&&p.cfg.fl&&p.cfg.fl.op&&!p.opD
   if(upOK&&S.t>150&&nT>=tgtT*.8&&Math.random()<(g.wrep||0)*.35&&wallSwap(p,g))return 1;/* 🧱→🏹 */
   if(upOK&&S.t>240&&p.gold>450&&Math.random()<(g.tswap||0)*.2&&towerSwap(p,g))return 1;/* ♻️ */
   if(nT<tgtT&&buildT(p,g,(!(g.fl&&g.fl.flex)||p.mzGo)&&Math.random()<g.wall*(p.mzFill?.15:p.mzThick?.35:1)))return 1;/* 꽉 채우기 배치는 벽 대신 타워 */
-  if(safe&&p.gold>(g.keep??600)*(1-g.safeK)+60&&bu(true))return 1;/* 🛡💸 안전하면 여윳돈을 새로 */
+  if(safe&&p.gold>kp*(1-g.safeK)+60&&bu(true))return 1;/* 🛡💸 안전하면 여윳돈을 새로 */
   if(!crisis&&p.income<tgtI&&Math.random()<g.uShare&&bu(false))return 1;
   if(upOK&&Math.random()<g.upAgg&&aiUp(p,um))return 1;
   {const wv=diff==='A'&&(g.wave||0)>.08&&!crisis&&S.t>90;/* 🌊 몰아 보내기: 인컴 wave×80초어치가 모이면 한꺼번에 송출, 돈이 keep 밑으로 내려가면 다시 모음 */
-   if(wv){const thr=(g.keep??600)+p.income*20*g.wave*4;if(!p.wvOn&&p.gold>=thr)p.wvOn=1;if(p.wvOn){if(p.gold<(g.keep??600)+60)p.wvOn=0;else if(bu(true))return 1}}
-   else if((S.t>g.rush||p.gold>(g.keep??600))&&!(sfOn&&!safe&&p.gold<(g.keep??600)*2)&&bu(true))return 1}/* 위험할 땐 여윳돈을 수비용으로 남김 */
+   if(wv){const thr=kp+p.income*20*g.wave*4;if(!p.wvOn&&p.gold>=thr)p.wvOn=1;if(p.wvOn){if(p.gold<kp+60)p.wvOn=0;else if(bu(true))return 1}}
+   else if((S.t>g.rush||p.gold>kp)&&!(sfOn&&!safe&&p.gold<kp*2)&&bu(true))return 1}/* 위험할 땐 여윳돈을 수비용으로 남김 */
   if(nT<capOf()&&p.gold>800&&buildT(p,g,false))return 1;
   if(nT>=capOf()&&p.gold>600&&((g.wrep&&wallSwap(p,g))||(g.tswap&&towerSwap(p,g))))return 1;/* 판이 꽉 차면 벽·약한 타워를 바꿈 */
   return 0};
