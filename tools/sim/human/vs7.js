@@ -13,8 +13,9 @@ const PAGE=`window.vs7=function(R7,dk,aSeat){window.__aSeat=aSeat;R=R||__mk();Sc
   if(a==='s'){actSend(id,e[2]);return p.gold<g0||!UB[e[2]]}
   if(a==='t'){actTech(id,e[2]);return p.tech===e[2]||p.tech2===e[2]}
   if(a==='ku'||a==='k'){actSkill(id);return true}return true};
- const LF=[-1,-1,-1],AP=S.pl[aSeat];while(!over&&S.t<1800){step(.05);[180,360,600].forEach((tt,i)=>{if(LF[i]<0&&S.t>=tt)LF[i]=AP.alive?Math.round(AP.life):0});for(const h of H){if(!h.p.alive)continue;let n=0;while(h.q.length&&h.q[0][0]<=S.t&&n<40){let ok;try{ok=run(h.p,h.q[0])}catch(e){ok=true}/* 그 자리에서 못 하는 행동(전용 새 등)은 건너뜀 */if(ok){h.q.shift();n++}else{if(S.t-h.q[0][0]>90)h.q.shift();break}}}}
+ const LF=[-1,-1,-1],AP=S.pl[aSeat];while(!over&&S.t<1800){step(.05);if(!window.__NOEARLY&&!AP.alive)break;/* ⚡ 알파고가 탈락하면 등수가 이미 정해짐 → 거기서 끊음(NOEARLY=1이면 끝까지) */[180,360,600].forEach((tt,i)=>{if(LF[i]<0&&S.t>=tt)LF[i]=AP.alive?Math.round(AP.life):0});for(const h of H){if(!h.p.alive)continue;let n=0;while(h.q.length&&h.q[0][0]<=S.t&&n<40){let ok;try{ok=run(h.p,h.q[0])}catch(e){ok=true}/* 그 자리에서 못 하는 행동(전용 새 등)은 건너뜀 */if(ok){h.q.shift();n++}else{if(S.t-h.q[0][0]>90)h.q.shift();break}}}}
  const A=S.pl[aSeat],L=S.pl.slice().sort((a,b)=>(b.alive-a.alive)||((b.dieT||1e9)-(a.dieT||1e9)));return{rank:L.indexOf(A)+1,n:A.cfg&&A.cfg.pn||A.name,t:Math.round(S.t),inc3:(A.mInc||[])[3]||0,inc4:(A.mInc||[])[4]||0,inc5:(A.mInc||[])[5]||0,lf:LF.map(v=>v<0?0:v)}}`;
+if(process.env.NOEARLY)process.env.PATCH=(process.env.PATCH||"")+";window.__NOEARLY=1";
 (async()=>{const b=await chromium.launch();const jobs=[];for(let i=0;i<N;i++)jobs.push(i);const res=[];
  await Promise.all([0,1,2,3].map(async()=>{const pg=await b.newPage();pg.setDefaultTimeout(0);pg.on('pageerror',e=>console.log('ERR',String(e).slice(0,150)));await pg.route('**/three.min.js',r=>r.fulfill({body:STUB,contentType:'application/javascript'}));await pg.route('**/*.glb',r=>r.abort());await pg.route('**/fonts.googleapis.com/**',r=>r.fulfill({body:'',contentType:'text/css'}));
   await pg.goto('file://'+root+'/index.html');await pg.waitForTimeout(300);await pg.evaluate(PAGE);if(process.env.PATCH)await pg.evaluate(process.env.PATCH);
