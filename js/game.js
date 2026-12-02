@@ -6,7 +6,7 @@ const T=[
 {id:'air',n:'깃털 대공',c:130,d:61,r:4.2,cd:.55,t:'A',ic:'🪶',col:0x06b6d4},
 {id:'acorn',n:'도토리 중포',c:140,d:55,r:3,cd:.95,t:'G',ic:'🌰',col:0xd97706},
 {id:'snack',n:'과자 뿌리개',c:150,d:0,r:3.2,cd:4,snack:3,ic:'🍤',col:0xf59e0b,x:'4초마다 과자 3개 살포 · 공중 새가 1초간 내려와 먹어요(그동안 지상 판정)'},
-{id:'pylon',n:'참새 전봇대',c:90,d:25,r:1,cd:.25,pylon:1,ic:'🔗',col:0xfde047,x:'이어 지으면 전깃줄 · 공중 ×2(줄 위) · 지상 ×0.7(줄 옆 1칸) · 연결 많을수록 최대 3배'},
+{id:'pylon',n:'참새 전봇대',c:90,d:25,r:1,cd:.25,pylon:1,ic:'🔗',col:0xfde047,x:'이어 지으면 전깃줄 · 공중 ×2(줄 위) · 지상 ×0.7(줄 옆 1칸) · 연결 많을수록 최대 3배 · 이어진 전봇대 하나가 제어(쪼기·정전 등)를 받으면 전부 같이 멈춰요'},
 {id:'cctv',n:'부엉이 CCTV',c:220,d:0,r:3.5,cd:1,cctv:1,ic:'📹',col:0x8b5cf6,x:'은신 감지 반경 3.5칸(강화 시 +0.25) · 은신 새를 처음 목격하거나 4분 이후 해금 · 최대 2개'},
 {id:'net',n:'잠자리채 그물포',c:170,d:40,r:4.2,cd:1.1,splash:1.2,slow:1,t:'A',ic:'🥅',col:0x22d3ee,x:'공중 전용 · 광역 그물 + 감속'},
 {id:'ember',tech:'fire',n:'불씨 둥지',c:150,d:23,r:2.8,cd:.7,burn:10,ic:'🔥',col:0xf97316,x:'화상'},
@@ -907,6 +907,7 @@ function step(dt){const D=DIFF[diff];S.t+=dt;S.inc+=dt;recTick();
   if(p.clouds&&p.clouds.length){p.clouds=p.clouds.filter(c=>(c.life-=dt)>0);for(const c of p.clouds){c.tk-=dt;if(c.tk>0)continue;c.tk=.5;for(const u of p.units)if(!im(u,'poison')&&Math.hypot(u.x-c.x,u.y-c.y)<=c.r)addPois(u,c.pv,c.src)}}
   p.pyT=(p.pyT||0)+dt;if(p.pyT>=.25){const dtp=p.pyT;p.pyT=0;const W=pyWires(p);let zapped=0,mx=1;
    p.grid.forEach(r=>r.forEach(t=>{if(t&&t.bp&&t.bp.pylon&&t.dis>0)t.dis-=dtp}));
+   /* 🔗 v21.30 전깃줄 공유: 이어진 전봇대 중 하나가 제어(쪼기·정전·삐짐 등)를 받으면 같은 덩어리 전부가 남은 시간만큼 같이 멈춤(들려 올라간 99는 제외) */{const c=p.pyc,mx={};p.grid.forEach((r,y)=>r.forEach((t,x)=>{if(t&&t.bp&&t.bp.pylon&&t.dis>0&&t.dis<50){const k=c.id[x+','+y];if(k!==undefined)mx[k]=Math.max(mx[k]||0,t.dis)}}));if(Object.keys(mx).length)p.grid.forEach((r,y)=>r.forEach((t,x)=>{if(t&&t.bp&&t.bp.pylon&&!(t.dis>=50)){const k=c.id[x+','+y];if(k!==undefined&&mx[k]>(t.dis||0))t.dis=mx[k]}}))}
    const hid=u=>u.bp.stealth&&u.y<BH*u.bp.stealth&&!(p.reveal>0)&&!u.seen,air=u=>(u.bp.t==='A'||u.fl>0)&&!(u.gr>0),PY=BAL.py;
    for(const w of W){if(w.a.dis>0||w.b.dis>0)continue;const dps=(w.a.d+w.b.d)/2*w.m;
     for(const u of p.units){if(hid(u))continue;const d=segD(u.x,u.y,w),A=air(u);if(d<(A?PY.ar:PY.gr)){const ef=dmgU(u,dps*(A?PY.am:PY.gm)*dtp*(u.bp.robo?1.3:1),1,'py');if(S.st)S.st.td.pylon=(S.st.td.pylon||0)+ef;zapped++;mx=Math.max(mx,w.m)}}}
