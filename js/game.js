@@ -378,6 +378,9 @@ const has=(p,k)=>p.tech===k||p.tech2===k,techOK=(p,x)=>(!x.tech||has(p,x.tech))&
 const cnt=g=>g.flat().filter(Boolean).length;
 let LAB=false;/* 🧪 v19.9 실험실: 실제 난이도는 A(알파고)와 같고, 자리만 실험 알파고 7명 + 전원 기록 */let pend=null,S=null,diff='M',sel=null,view=0,insp=null,spd=1,paused=false,over=false,uid=0;
 
+/* 💖 v21.33 부활(광고 보고 1번): 출시 때 REVIVE_OPEN=true + 실제 광고(window.__showRewardedAd(cb))를 붙이면 켜져요. 지금은 주소 뒤에 ?revive=1을 붙여야 테스트용(광고 대신 3초 대기)으로 보여요. 온라인 대전·실험실은 불가 */
+const REVIVE_OPEN=false,REVIVE_TEST=/[?&]revive=1/.test(location.search),adReady=()=>typeof window.__showRewardedAd==='function',reviveOK=()=>!!(S&&!S.sim&&!S.net&&!LAB&&!S.revived&&!S.pl[0].alive&&(REVIVE_TEST||(REVIVE_OPEN&&adReady())));
+function doRevive(){if(!reviveOK()||S.rvBusy)return;S.rvBusy=1;const go=()=>{S.rvBusy=0;if(!S||S.revived||S.pl[0].alive)return;const me=S.pl[0];S.revived=1;me.alive=true;me.life=50;delete me.dieT;/* 맵의 모든 새 지우기(두루미가 든 타워는 내려놓기) */S.pl.forEach(q=>{q.units.forEach(u=>{if(u.carry&&u.carry.t){u.carry.t.dis=0;u.carry.t.carrier=null}});q.units=[]});S.pl.forEach(q=>{q.grid.forEach(r=>r.forEach(t=>{if(t&&t.dis>=50){t.dis=0;t.carrier=null}}))});over=false;S.spec=0;S.dvw=null;view=0;sel=null;insp=null;$('end').style.display='none';$('spx').style.display='none';document.querySelector('footer').style.opacity='';sfx('bgm_start');toast('💖 부활! 라이프 50 · 맵의 새를 모두 지웠어요');ui()};if(REVIVE_TEST&&!adReady()){toast('📺 (테스트) 3초 뒤 부활해요');setTimeout(go,3000)}else window.__showRewardedAd(go)}
 function nextAlive(i){for(let k=1;k<=8;k++){const n=(i+k)%8;if(S.pl[n].alive&&n!==i)return n}return null}
 const cctvN=p=>p.grid.flat().filter(t=>t&&t.bp&&t.bp.cctv).length,cctvOK=p=>(p.sawSt||S.t>=240)&&cctvN(p)<2;
 function spawnAt(t,b,owner,hp,x,y,ex){const c=nearCell(x,y);if(b.stealth&&!t.sawSt&&owner!==t.id){t.sawSt=1;if(t.id===0&&!S.sim){toast('🦉 은신 새 목격! 이제 부엉이 CCTV를 지을 수 있어요');sfx('unlock',{k:'cctv'});try{ui()}catch(e){}}}
@@ -954,7 +957,7 @@ function step(dt){const D=DIFF[diff];S.t+=dt;S.inc+=dt;recTick();
    if(b.bubble&&!im(tg,'kb')&&!(tg.fl>0)&&!(tg.bbt>0)&&tg.hp>0){tg.fl=b.bubble;tg.bbt=b.bubble+2;tg.fpop=t.d*2*crit;tg.fsrc=b.id}
    if(b.freeze&&!im(tg,'stun')&&!im(tg,'slow')&&Math.random()<b.freeze){tg.stun=Math.max(tg.stun,1.2);if(p.id===view&&!S.sim&&S.t-(S.pxIce||-9)>.15){S.pxIce=S.t;PXS.play('ice/ice-shatter',tg.x,BH-tg.y,tg.bp.t==='A'?1:0,{sc:.75,delay:.9})}}}});
  S.pl.forEach(p=>{if(p.alive&&p.life<=0){p.alive=false;p.dieT=S.t;if(p.id!==0)sfx('elim',{id:p.id});if(p.id!==0&&!S.sim&&typeof NEWS!=='undefined'&&!NEWS){const k=S.pl.filter(q=>q.alive).length;if(k>=2)try{newsBird(`📢 속보! ${(p.id+S.off)%8+1}번 진영 탈락 · 남은 ${k}명`)}catch(e){}}/* 💀 탈락해도 새를 한꺼번에 넘기지 않음: 타워는 그대로 두고 공격만 멈춰서 새들이 걸어서 지나간 뒤 다음 판으로(몰림 방지) */}});
- const al=S.pl.filter(p=>p.alive);if(S.spec&&!S.pl[view].alive&&al.length){const n=nextAlive(view);if(n!==null){view=n;sel=null;insp=null}}
+ const al=S.pl.filter(p=>p.alive);if(S.spec&&!S.pl[view].alive&&al.length&&S.dvw!==view){const n=nextAlive(view);if(n!==null){view=n;sel=null;insp=null}}
  if(S.net==='host'&&!S.spec&&!S.pl[0].alive&&al.length>1){S.spec=1;$('spx').style.display='';document.querySelector('footer').style.opacity=.4;view=al[0].id;toast('💀 탈락! 방장은 끝까지 게임을 이어서 돌려요 · 관전 중')}
  if(S.sim){if(al.length<=1)finish(false)}else if(S.spec){if(al.length<=1)specEnd(al[0])}else if(!S.pl[0].alive)finish(false);else if(al.length===1)finish(true)
  if(over&&S.net==='host'&&typeof NET!=='undefined')NET.over(al[0]?al[0].id:-1)}
@@ -965,8 +968,8 @@ function resultUI(){const e=$('eres');if(!e||!S||S.sim)return;const L=S.pl.slice
  e.innerHTML=h+'</table>'}
 function finish(win){over=true;sfx(win?'win':'lose');sfx('bgm_stop');$('eT').textContent=win?'🏆':'💀';$('eH').textContent=win?'최종 우승!':'탈락…';
  $('eP').textContent=`생존 시간 ${fmt(S.t)} · 처치 ${S.kills} · 가한 피해 ${S.dealt} · 💰 총 획득 ${Math.round(S.pl[0].earn||0).toLocaleString()}G`;try{recEnd();recBtn()}catch(e){}try{rewardUI(win)}catch(e){}try{resultUI()}catch(e){}try{aiEnd(win)}catch(e){}
- $('spec').style.display=!win&&!S.sim&&S.pl.filter(p=>p.alive).length>=2?'block':'none';$('end').style.display='flex';endBtnDelay()}
-/* ⏳ 결과 화면 버튼은 4초 뒤에(결과를 먼저 보게, 잘못 눌러 바로 나가는 것 방지) */function endBtnDelay(){const B=['again','home','spec'].map($).filter(Boolean),sv=B.map(b=>b.style.visibility);B.forEach(b=>{b.style.visibility='hidden'});let w=$('ewait');if(!w){w=document.createElement('p');w.id='ewait';w.className='m';$('again').parentNode.insertBefore(w,$('spec'))}let n=4;w.style.display='';w.textContent=`⏳ ${n}초 뒤 버튼이 나와요`;clearInterval(endBtnDelay.t);endBtnDelay.t=setInterval(()=>{n--;if(n>0){w.textContent=`⏳ ${n}초 뒤 버튼이 나와요`;return}clearInterval(endBtnDelay.t);w.style.display='none';B.forEach((b,i)=>{b.style.visibility=sv[i]||''})},1000)}
+ $('spec').style.display=!win&&!S.sim&&S.pl.filter(p=>p.alive).length>=2?'block':'none';{const rb=$('revive');if(rb)rb.style.display=!win&&reviveOK()?'block':'none'}$('end').style.display='flex';endBtnDelay()}
+/* ⏳ 결과 화면 버튼은 4초 뒤에(결과를 먼저 보게, 잘못 눌러 바로 나가는 것 방지) */function endBtnDelay(){const B=['again','home','spec','revive'].map($).filter(Boolean),sv=B.map(b=>b.style.visibility);B.forEach(b=>{b.style.visibility='hidden'});let w=$('ewait');if(!w){w=document.createElement('p');w.id='ewait';w.className='m';$('again').parentNode.insertBefore(w,$('spec'))}let n=4;w.style.display='';w.textContent=`⏳ ${n}초 뒤 버튼이 나와요`;clearInterval(endBtnDelay.t);endBtnDelay.t=setInterval(()=>{n--;if(n>0){w.textContent=`⏳ ${n}초 뒤 버튼이 나와요`;return}clearInterval(endBtnDelay.t);w.style.display='none';B.forEach((b,i)=>{b.style.visibility=sv[i]||''})},1000)}
 // 👀 탈락 후 관전: AI끼리 끝날 때까지 이어서 보기
 function specGo(){if(!S)return;S.spec=1;over=false;$('end').style.display='none';$('spx').style.display='';document.querySelector('footer').style.opacity=.4;const i=S.pl.findIndex(p=>p.alive);if(i>=0)view=i;sel=null;insp=null;sfx('bgm_start');toast('👀 관전 중 · 미니맵을 눌러 다른 진영을 볼 수 있어요');ui()}
 function specEnd(w){over=true;sfx('bgm_stop');sfx('win');$('spx').style.display='none';$('eT').textContent='👀';$('eH').textContent=w?`${w.name} 우승!`:'관전 종료';
@@ -1444,7 +1447,7 @@ async function wlReq(){try{if(navigator.wakeLock&&!WL){WL=await navigator.wakeLo
 function wlRel(){try{WL&&WL.release()}catch(e){}WL=null}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(inGame()&&!S.net)pmOpen()}else if(inGame())wlReq()});
 $('sp').onclick=()=>{if(S&&S.net)return toast('🌐 온라인 대전에서는 배속을 바꿀 수 없어요');spd=spd===1?2:1;$('sp').textContent=spd+'x'};
-$('go').onclick=()=>tryStart();$('again').onclick=()=>{$('spx').style.display='none';if(S&&S.net&&typeof NET!=='undefined'){NET.leave();return $('home').onclick()}start()};$('spec').onclick=specGo;$('spx').onclick=()=>{if(confirm('관전을 그만두고 메인 화면으로 나갈까요?'))$('home').onclick()};
+$('go').onclick=()=>tryStart();$('again').onclick=()=>{$('spx').style.display='none';if(S&&S.net&&typeof NET!=='undefined'){NET.leave();return $('home').onclick()}start()};$('spec').onclick=specGo;$('revive').onclick=doRevive;$('spx').onclick=()=>{if(confirm('관전을 그만두고 메인 화면으로 나갈까요?'))$('home').onclick()};
 $('home').onclick=()=>{try{wlRel()}catch(e){}if(S&&S.net&&typeof NET!=='undefined')NET.leave();$('end').style.display='none';$('spx').style.display='none';over=true;$('game').style.display='none';$('title').style.display='flex';S=null;renderTitle()};
 // 🔊 짹짹 스튜디오 사운드 모듈 (SFX) — 모든 소리를 Web Audio로 실시간 합성(오리지널, 음원 파일 0개)
 // 사용: SFX.play(name,args) · SFX.toggle() → true=음소거 · SFX.muted
@@ -3523,7 +3526,7 @@ $('dext').onclick=e=>{const p=e.target.dataset&&e.target.dataset.p;if(p){dxPage=
 $('dexx').onclick=dxClose;$('dxo').onclick=dxOpen;$('dxb').onclick=dxOpen;
 
 $('mm').addEventListener('pointerdown',e=>{if(!S)return;const r=$('mm').getBoundingClientRect(),dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2;
- if(Math.hypot(dx,dy)<8){if(!S.pl[0].alive)return toast('💀 내 진영은 탈락했어요');view=0;ui();return}let a=Math.atan2(dy,dx)+Math.PI/2;while(a<0)a+=Math.PI*2;{const v=(Math.floor(a/(Math.PI/4))%8-S.off+8)%8;if(!S.pl[v].alive)return toast('💀 탈락한 진영이에요');view=v}sel=null;insp=null;ui()});
+ if(Math.hypot(dx,dy)<8){if(!S.pl[0].alive)return toast('💀 내 진영은 탈락했어요');view=0;ui();return}let a=Math.atan2(dy,dx)+Math.PI/2;while(a<0)a+=Math.PI*2;{const v=(Math.floor(a/(Math.PI/4))%8-S.off+8)%8;if(!S.pl[v].alive&&!S.spec)return toast('💀 탈락한 진영이에요 · 관전하면 볼 수 있어요');S.dvw=S.pl[v].alive?null:v;view=v}sel=null;insp=null;ui()});
 /* 🎮 v21.4 난이도 버튼: 단계 색·위험 게이지·우승 깃털 (게임 화면처럼) */$('dif').innerHTML=Object.keys(DIFF).map((k,i)=>{const nm=DIFF[k].n,sp=nm.indexOf(' '),ic=sp>0?nm.slice(0,sp):'',lb=sp>0?nm.slice(sp+1):nm,lv=Math.min(6,i+1),cw=({N:2,M:3,H:4,X:6,Z:10,A:15})[k];return `<button data-k="${k}" class="dk dk-${k}"><i><img src="assets/ui/diff/${k}.png" alt="" onerror="this.replaceWith(document.createTextNode('${ic}'))"></i><b>${lb}</b><span class="dm">${k==='L'?'🧪 실험':'<u>'+'■'.repeat(lv)+'</u>'+'■'.repeat(6-lv)}</span>${cw?`<em>🪶+${cw}</em>`:''}</button>`}).join('');
 function setDiff(k){LAB=k==='L';diff=LAB?'A':k;try{if(SV&&SV.diff!==k){SV.diff=k;svSave()}}catch(e){}[...$('dif').children].forEach(b=>b.classList.toggle('on',b.dataset.k===k));$('dd').textContent='💡 '+DIFF[k].d;/* LAB이면 diff는 A */lobUI()}
 $('dif').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.k){setDiff(b.dataset.k);if($('modem').style.display==='flex'){gameMode='normal';ovl('modem',0);tryStart()}/* 🎯 v21.4 모드 창에서 난이도를 누르면 바로 시작 */}};

@@ -35,7 +35,7 @@
 - 소품: `PROP.xxx()`는 원점=붙는 점, `_rb`(둥근 상자)·`_ol`(검은 외곽선)·`_fin`(noStone) 사용, `A.bird`의 `put(...)` 블록에서 붙임(눈 위치 `EY`·`EW`, 날개 끝 `wingTip`). 날개 몸 메시는 'wb', 덮깃만 'cv'(조합 새 색칠용). 팀 색 부품은 `userData.noStone`. 환경맵이 없어 metalness 높이면 어둡고 emissive 세면 하얘짐.
 - 밸런스 배율은 `applyModeBal`(원래 값 `u.hp0`·`b.d0`·`b.cd0`). 업그레이드 비용 `upc = c × BAL.upk × lv × (1 + BAL.upg × (lv-1))`.
 - 난이도 내부 키 ↔ 이름: N 쉬움 · M 일반 · H 숙련 · X 어려움 · Z 헬 · A 🤖알파고(사람과 같은 돈). 옛 기록의 이름은 예전 기준이니 주의.
-- 스위치: `HERO_ALL_OPEN=true`(테스트 기간 영웅 전부 열림, 출시 때 false) · `RACE_OPEN=false`(종족 모드 닫음) · `SHOP_OPEN=false`(상점 닫음).
+- 스위치: `HERO_ALL_OPEN=true`(테스트 기간 영웅 전부 열림, 출시 때 false) · `RACE_OPEN=false`(종족 모드 닫음) · `SHOP_OPEN=false`(상점 닫음). · `REVIVE_OPEN=false`(광고 부활, 출시 때 true + `window.__showRewardedAd(cb)` 광고 연결 필요, 테스트는 주소 뒤 `?revive=1`).
 - 세이브 localStorage `jjj_save_v1`(`SV`: coins=깃털, hero{id,name}, diff, 설정들).
 
 ## 테스트 방법
@@ -56,4 +56,4 @@
 - 너프 후보: 알파 칠면조 철거, 해적갈매기 쏠림. 조정 후보: 악어새(돈 많이 쓰고 효율 낮음), 커피 올빼미 약함, 업그레이드 효율.
 - 이름 정리(사용자 11-25 '나중에'): 독 속성의 옛 이름 '어둠'이 남은 곳을 '독'으로 — 알파고 이름 '배치왕(화염+어둠)', docs(alphago_training 등) 표기. 코드 키 `dark`는 그대로.
 - 벽 업그레이드·조합 벽 아이디어(사용자 '더 고민') · 새 재질 후보 10종(사용자 허락 후) · 수익 구조 3단계(보상형 광고 1개 → 깃털 판매, 페이투윈·뽑기 안 함).
-- 출시: assetlinks에 Play 앱 서명 키 지문 추가 남음(`DDarkZi.github.io` 저장소). Tripo 무료 생성 모델은 쓰지 않음(권리 문제), Rodin은 OK.
+- 출시: (12-02 assetlinks 지문 추가 완료) Tripo 무료 생성 모델은 쓰지 않음(권리 문제), Rodin은 OK.
