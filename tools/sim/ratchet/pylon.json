@@ -1,0 +1,2 @@
+{"cmd":"node tools/sim/pylab.js 9 pigeon 5","metric":{"json":"avgDmgPct"},"goal":"target","target":40,"reps":4,"margin":2,"base":"",
+ "candidates":[{"id":"공중x1.8","patch":"BAL.py.am=1.8"},{"id":"공중x1.6","patch":"BAL.py.am=1.6"}]}
