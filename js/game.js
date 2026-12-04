@@ -6,7 +6,7 @@ const T=[
 {id:'air',n:'깃털 대공',c:130,d:61,r:4.2,cd:.55,t:'A',ic:'🪶',col:0x06b6d4},
 {id:'acorn',n:'도토리 중포',c:140,d:55,r:3,cd:.95,t:'G',ic:'🌰',col:0xd97706},
 {id:'snack',n:'과자 뿌리개',c:150,d:0,r:3.2,cd:4,snack:3,ic:'🍤',col:0xf59e0b,x:'4초마다 과자 3개 살포 · 공중 새가 1초간 내려와 먹어요(그동안 지상 판정)'},
-{id:'pylon',n:'참새 전봇대',c:90,d:25,r:1,cd:.25,pylon:1,ic:'🔗',col:0xfde047,x:'이어 지으면 전깃줄 · 공중 ×2(줄 위) · 지상 ×0.7(줄 옆 1칸) · 연결 많을수록 최대 3배 · 이어진 전봇대 하나가 제어(쪼기·정전 등)를 받으면 전부 같이 멈춰요'},
+{id:'pylon',n:'참새 전봇대',c:90,d:25,r:1,cd:.25,pylon:1,ic:'🔗',col:0xfde047,x:'이어 지으면 전깃줄 · 공중 ×1.6(줄 위) · 지상 ×0.7(줄 옆 1칸) · 연결 많을수록 최대 2.5배 · 이어진 전봇대 하나가 제어(쪼기·정전 등)를 받으면 전부 같이 멈춰요'},
 {id:'cctv',n:'부엉이 CCTV',c:220,d:0,r:3.5,cd:1,cctv:1,ic:'📹',col:0x8b5cf6,x:'은신 감지 반경 3.5칸(강화 시 +0.25) · 은신 새를 처음 목격하거나 4분 이후 해금 · 최대 2개'},
 {id:'net',n:'잠자리채 그물포',c:170,d:40,r:4.2,cd:1.1,splash:1.2,slow:1,t:'A',ic:'🥅',col:0x22d3ee,x:'공중 전용 · 광역 그물 + 감속'},
 {id:'ember',tech:'fire',n:'불씨 둥지',c:150,d:23,r:2.8,cd:.7,burn:10,ic:'🔥',col:0xf97316,x:'화상'},
@@ -137,7 +137,7 @@ U.sort((a,b)=>a.c-b.c);
 const TECH={fire:{n:'화염',ic:'🔥',col:0xf97316,t:['ember','lava','sun'],u:'phoenix',d:'화상 지속 피해'},ice:{n:'빙결',ic:'❄️',col:0x67e8f9,t:['ice','frost','bliz'],u:'penguin',d:'감속·빙결'},
  thunder:{n:'뇌전',ic:'⚡',col:0xfacc15,t:['static','thunder','storm'],u:'thunderbird',d:'연쇄 번개·기절'},wind:{n:'폭풍',ic:'🌪️',col:0x2dd4bf,t:['breeze','wind','twister'],u:'albatross',d:'넉백·방울·대공'},
  dark:{n:'독',ic:'☠️',col:0x84cc16,t:['flu','acid','flytrap'],u:'flamingo',d:'독·약화·산성'}},TK=Object.keys(TECH),TECH2C=300;
-const BAL=/*BAL*/{hpK:{duck:1.25,woodpecker:1.25,seagull:1.25,penguin:1.25,humbee:1.15,swan:1.2,owl:1.2,peacock:1.15,dodo:1.15,falcon:1.25,flamingo:1.25,albatross:1.25,eagle:1.3,crocbird:1.8,ostrich:1.6,demcrane:1.6,archaeo:1.6,pelican:1.2},shz:2,hatchT:6,eggHp:1,eggCap:1e9,eggHatchK:2,upk:1.05,upg:.2,rh:.15,rs:0.5,hcr:2,hmx:0.03,pk:0.35,pmax:5,pdur:4,bk:1.1,bdur:3,bsp:.7,cl:2.5,mode:{normal:{uh:0.95,td:0.84,as:1.02},race:{uh:1,td:0.85,as:0.97}},cap:44,ovs:.9,airInc:.8,kr:.2,ui:1,need:1,uhp:2.4,incS:400,incMin:.32,incF:500,late1:420,lm1:2,late2:540,lm2:3,py:{ar:.85,am:2,gr:1.1,gm:.7,lr:1.1,la:1.2,lg:.4}}/*BALEND*/;T.forEach(b=>{if(!b.d||b.pylon||b.snack||b.cctv)return;const tr=[];if(b.cd<=.8){b.rapid=1;tr.push('⚡연사 가속: 계속 쏘면 공속 최대 +50%')}else if(b.cd>=1.5){b.heavy=1;tr.push('💥강타: 3번째 공격마다 치명타 ×2 + 대상 최대체력 3% 추가 피해')}if(b.poison)tr.push('☠️독 중첩(최대 5)'+((b.splash||b.self)?' · 독연기 2.5초 잔류':''));if(b.burn)tr.push('🔥화상 번짐: 불탄 채 쓰러지면 옆으로 옮겨붙음');if(tr.length)b.x=(b.x?b.x+' · ':'')+tr.join(' · ')});U.forEach(u=>{u.inc=Math.round(u.inc*1.4*(u.t==='A'?BAL.airInc:1));u.hp=Math.round(u.hp*BAL.uhp);if(u.shield)u.shield*=BAL.uhp});const TICK=4;
+const BAL=/*BAL*/{hpK:{duck:1.25,woodpecker:1.25,seagull:1.25,penguin:1.25,humbee:1.15,swan:1.2,owl:1.2,peacock:1.15,dodo:1.15,falcon:1.25,flamingo:1.25,albatross:1.25,eagle:1.3,crocbird:1.8,ostrich:1.6,demcrane:1.6,archaeo:1.6,pelican:1.2},shz:2,hatchT:6,eggHp:1,eggCap:1e9,eggHatchK:2,upk:1.05,upg:.2,rh:.15,rs:0.5,hcr:2,hmx:0.03,pk:0.35,pmax:5,pdur:4,bk:1.1,bdur:3,bsp:.7,cl:2.5,mode:{normal:{uh:0.95,td:0.84,as:1.02},race:{uh:1,td:0.85,as:0.97}},cap:44,ovs:.9,airInc:.8,kr:.2,ui:1,need:1,uhp:2.4,incS:400,incMin:.32,incF:500,late1:420,lm1:2,late2:540,lm2:3,py:{cap:2.5,st:.2,ar:.85,am:1.6,gr:1.1,gm:.7,lr:1.1,la:1.2,lg:.4}}/*BALEND*/;T.forEach(b=>{if(!b.d||b.pylon||b.snack||b.cctv)return;const tr=[];if(b.cd<=.8){b.rapid=1;tr.push('⚡연사 가속: 계속 쏘면 공속 최대 +50%')}else if(b.cd>=1.5){b.heavy=1;tr.push('💥강타: 3번째 공격마다 치명타 ×2 + 대상 최대체력 3% 추가 피해')}if(b.poison)tr.push('☠️독 중첩(최대 5)'+((b.splash||b.self)?' · 독연기 2.5초 잔류':''));if(b.burn)tr.push('🔥화상 번짐: 불탄 채 쓰러지면 옆으로 옮겨붙음');if(tr.length)b.x=(b.x?b.x+' · ':'')+tr.join(' · ')});U.forEach(u=>{u.inc=Math.round(u.inc*1.4*(u.t==='A'?BAL.airInc:1));u.hp=Math.round(u.hp*BAL.uhp);if(u.shield)u.shield*=BAL.uhp});const TICK=4;
 const COMBO=T.filter(t=>t.combo).map(t=>({k:t.combo,t:t.id,u:U.find(u=>u.combo&&u.combo.join()===t.combo.join()).id,n:t.combo.map(k=>TECH[k].n).join('+'),ic:t.combo.map(k=>TECH[k].ic).join('')}));
 // 🎭 웃긴 이름 + 한 줄 설명 (도감용)
 const NM={
@@ -505,9 +505,9 @@ const pyN=p=>p.grid.flat().filter(t=>t&&t.bp&&t.bp.pylon).length;/* 🔗 전봇�
 function pyComp(p){const g=p.grid,id={},sz=[];let k=0;for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){const t=g[y][x];if(!t||!t.bp||!t.bp.pylon||id[x+','+y]!==undefined)continue;
   const q=[[x,y]];id[x+','+y]=k;let n=0;while(q.length){const[a,b]=q.pop();n++;for(const[dx,dy]of NBR[b&1]){const nx=a+dx,ny=b+dy,kk=nx+','+ny,o=g[ny]&&g[ny][nx];if(o&&o.bp&&o.bp.pylon&&id[kk]===undefined){id[kk]=k;q.push([nx,ny])}}}sz.push(n);k++}
  return{id,sz}}
-const pyMul=(p,x,y)=>{const c=p.pyc||pyComp(p),i=c.id[x+','+y];return i===undefined?1:Math.min(3,1+.25*(c.sz[i]-1))};
+const pyMul=(p,x,y)=>{const c=p.pyc||pyComp(p),i=c.id[x+','+y];return i===undefined?1:Math.min(BAL.py.cap,1+BAL.py.st*(c.sz[i]-1))};
 function pyWires(p){const c=pyComp(p);p.pyc=c;const W=[];for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){const t=p.grid[y][x];if(!t||!t.bp||!t.bp.pylon)continue;
-  for(const[dx,dy]of NBR[y&1]){const nx=x+dx,ny=y+dy;if(ny<y||(ny===y&&nx<x))continue;const o=p.grid[ny]&&p.grid[ny][nx];if(o&&o.bp&&o.bp.pylon)W.push({a:t,b:o,x1:cellX(x,y),y1:cellY(y),x2:cellX(nx,ny),y2:cellY(ny),m:Math.min(3,1+.25*(c.sz[c.id[x+','+y]]-1))})}}
+  for(const[dx,dy]of NBR[y&1]){const nx=x+dx,ny=y+dy;if(ny<y||(ny===y&&nx<x))continue;const o=p.grid[ny]&&p.grid[ny][nx];if(o&&o.bp&&o.bp.pylon)W.push({a:t,b:o,x1:cellX(x,y),y1:cellY(y),x2:cellX(nx,ny),y2:cellY(ny),m:Math.min(BAL.py.cap,1+BAL.py.st*(c.sz[c.id[x+','+y]]-1))})}}
  p.wires=W;return W}
 const segD=(px,py,w)=>{const dx=w.x2-w.x1,dy=w.y2-w.y1,l=dx*dx+dy*dy,t=Math.max(0,Math.min(1,((px-w.x1)*dx+(py-w.y1)*dy)/l));return Math.hypot(px-w.x1-t*dx,py-w.y1-t*dy)};
 const need8=t=>Math.max(0,Math.min(1,(t-90)/390))*27000*BAL.need;
