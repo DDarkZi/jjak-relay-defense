@@ -41,7 +41,7 @@
 ## 테스트 방법
 - 로컬: `python3 -m http.server 8123`(또는 `npx serve .`). 온라인 테스트는 `?net=local` 창 여러 개.
 - Playwright: 크로미움 내장. **서비스워커가 three CDN을 직접 받으므로 `serviceWorkers:'block'`** 필요. 3D 렌더는 `--use-gl=swiftshader`. 이 컨테이너엔 한글 시스템 글꼴이 없어 PIL로 한글을 그리면 깨짐 → 브라우저(Noto Sans KR)로 렌더.
-- 시뮬(3D 없이): `tools/sim/report.js 판수 out.json "M,H,X,Z,A"` → `report_an.py`(속성·새·타워·성향 등수), 성향 진화 `tools/sim/evolve.js`(ARCH·HUM·SEEDN 등 환경변수, 자세한 건 docs/alphago_training.md), 사람 기록 대결 `tools/sim/human/vs7.js`. 수치 후보 비교·채택 `tools/sim/ratchet.js 설정.json`(오차를 넘게 좋아질 때만 채택, 장부로 이어 돌리기), 전봇대 격자 `tools/sim/pylab.js`. 표본 오차가 크니 한 번 결과로 판단하지 말 것.
+- 시뮬(3D 없이): `tools/sim/report.js 판수 out.json "M,H,X,Z,A"` → `report_an.py`(속성·새·타워·성향 등수), 성향 진화 `tools/sim/evolve.js`(ARCH·HUM·SEEDN 등 환경변수, 자세한 건 docs/alphago_training.md), 사람 기록 대결 `tools/sim/human/vs7.js`. 수치 후보 비교·채택 `tools/sim/ratchet.js 설정.json`(오차를 넘게 좋아질 때만 채택, 장부로 이어 돌리기), 전봇대 격자 `tools/sim/pylab.js`. 타워 9개 4성 비교 `tools/sim/towerlab.js 새 마리수`. 표본 오차가 크니 한 번 결과로 판단하지 말 것.
 - 도감 캡처 다시 뽑기 `tools/codex/cap.js`.
 
 ## 🌐 온라인 대전 요약 (js/net.js)
