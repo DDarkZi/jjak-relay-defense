@@ -1991,20 +1991,50 @@ const ART=(()=>{
  // ---------- 새 꾸미기 ----------
  // 지오메트리는 (새 종류+눈 배치) 별로 1번만 만들어 캐시 → 유닛이 수백 마리 생겨도 지오메트리 수 고정
  const V3=(x,y,z)=>new THREE.Vector3(x,y,z),SG=()=>new THREE.SphereGeometry(1,12,9),CG=()=>new THREE.CircleGeometry(1,20),KG=()=>new THREE.ConeGeometry(1,1,12),BG=()=>new THREE.BoxGeometry(1,1,1),YG=()=>new THREE.CylinderGeometry(1,1,1,14);
- const FV={};const isDark=c=>c.r<.2&&c.g<.2&&c.b<.2;
+ const FV={},ECM={};const isDark=c=>c.r<.2&&c.g<.2&&c.b<.2;
  function headOf(id){const tall=id==='ostrich',z0=tall?.6:.26+(LIFT[id]||0),egg=id==='egg_legs',x=HEADX[id];if(x)return{tall,z0,egg,hz:x.hz,hy:x.hy,hr:x.hr};return{tall,z0,egg,hz:tall?1.3:z0+.2,hy:tall?-.28:-.3,hr:id==='owl'?.2:id==='chick'?.17:.15}}
  // 실제 눈 메시 찾기(다른 팀이 눈 모양을 바꿔도 따라감): 앞쪽의 작은 구, 어두운 색 또는 부엉이/흡혈 눈
  function findEyes(m,id){const out=[];m.children.forEach(o=>{if(!o.isMesh||!o.geometry||o.geometry.type!=='SphereGeometry')return;const r=o.geometry.parameters.radius*Math.max(o.scale.x,o.scale.y,o.scale.z);
   if(r>.09||r<.015||o.position.y>-.12||Math.abs(o.position.x)<.03||Math.abs(o.position.x)>.2)return;const c=o.material&&o.material.color;if(!c)return;
   if(isDark(c)||(id==='owl'&&c.r>.9&&c.g>.8)||(id==='vampire'&&c.r>.9&&c.g<.3))out.push(o)});return out.slice(0,2)}
- function faceParts(id,eyes,ek,H){// 하이라이트(큰 점+작은 점) + 볼터치 + (수상한 알: 삐딱한 눈썹·식은땀)
-  const parts=[],q=new THREE.Quaternion(),Z=V3(0,0,1),e=new THREE.Euler(),Hc=H.egg?V3(0,0,H.z0):V3(0,H.hy,H.hz);
+ /* 🎭 v21.38 새마다 다른 얼굴: FACE[id]={es:눈 크기 배율, ec:눈 색, hl:눈빛(dual 점2·single 큰점1·tri 점3·none 없음), lid:눈꺼풀(half 졸림·angry 화남·sad 처짐·lash 속눈썹), bl:[볼터치 색,크기,모양(round·oval·bars·dots·none)]} */
+ const FACE={
+  chick:{es:1.22,bl:[0xff8fb1,1.35,'round']},owl:{ec:0x7a3b00,lid:'half',bl:[0xd8b4fe,.8,'round']},eagle:{ec:0xf59e0b,hl:'single',lid:'angry',bl:'none'},
+  pigeon:{es:.95,hl:'single',bl:[0xfda4af,.7,'dots']},penguin:{hl:'single',bl:[0xbae6fd,1.1,'round']},falcon:{hl:'single',lid:'angry',bl:[0x94a3b8,.9,'bars']},
+  flamingo:{es:1.15,hl:'tri',lid:'lash',bl:[0xf43f8e,1.3,'oval']},swan:{hl:'dual',lid:'lash',bl:[0xfbcfe8,1,'oval']},crow:{ec:0xfacc15,hl:'single',lid:'angry',bl:'none'},
+  duck:{es:1.05,hl:'tri',bl:[0xfb923c,1.1,'bars']},parrot:{es:1.1,hl:'tri',lid:'angry',bl:[0xef4444,1,'bars']},kiwi:{es:.9,hl:'single',bl:[0x92400e,.8,'dots']},
+  albatross:{es:.9,hl:'single',bl:[0xbfdbfe,.8,'oval']},archaeo:{ec:0xfbbf24,hl:'none',lid:'half',bl:'none'},archaeo_g:{es:1.2,hl:'dual',bl:[0xd6d3d1,1,'round']},
+  auroraowl:{es:1.12,ec:0x312e81,hl:'tri',bl:[0x67e8f9,1.1,'oval']},berserk:{ec:0xdc2626,hl:'none',lid:'angry',bl:'none'},blizgull:{hl:'single',bl:[0xa5f3fc,.9,'round']},
+  bonecrow:{ec:0xa7f3d0,hl:'none',bl:'none'},comet:{hl:'single',lid:'angry',bl:[0xfb923c,1,'bars']},crane:{lid:'half',bl:[0xfb7185,1.3,'round']},
+  crocbird:{ec:0xfde047,hl:'single',lid:'half',bl:'none'},demcrane:{hl:'none',lid:'half',bl:'none'},dodo:{es:1.12,hl:'tri',bl:[0xfb923c,1.4,'round']},
+  eggchief:{hl:'single',lid:'half',bl:'none'},frostpeng:{es:1.08,hl:'single',bl:[0x93c5fd,1,'round']},ghostcrow:{ec:0xc4b5fd,hl:'none',bl:'none'},
+  goose:{hl:'single',lid:'half',bl:'none'},humbee:{es:1.3,hl:'tri',bl:[0xfb923c,.8,'dots']},knight:{hl:'single',lid:'angry',bl:'none'},
+  lich:{ec:0x86efac,hl:'none',bl:'none'},mosscrane:{lid:'half',bl:[0x86efac,1.1,'round']},ostrich:{es:1.2,hl:'tri',bl:[0xf9a8d4,1.3,'oval']},
+  peacock:{hl:'tri',lid:'lash',bl:[0x2dd4bf,1,'oval']},pelican:{hl:'single',lid:'half',bl:[0xfda4af,1,'round']},phoenix:{ec:0xf97316,hl:'single',lid:'angry',bl:[0xfbbf24,.9,'bars']},
+  pirate:{hl:'single',lid:'angry',bl:'none'},plague:{ec:0x84cc16,hl:'none',lid:'half',bl:[0x4d7c0f,1.1,'round']},plasmabird:{es:1.1,hl:'tri',bl:[0xfde047,1,'bars']},
+  priest:{hl:'single',lid:'half',bl:[0xfda4af,.8,'round']},rooster:{hl:'single',lid:'angry',bl:[0xef4444,1,'bars']},seagull:{hl:'single',lid:'angry',bl:'none'},
+  shadowowl:{ec:0xfacc15,hl:'none',bl:'none'},stormeagle:{ec:0x93c5fd,hl:'single',lid:'angry',bl:'none'},thunderbird:{ec:0xfde047,hl:'single',lid:'angry',bl:[0xfde047,.9,'bars']},
+  turkey:{es:1.05,hl:'dual',lid:'half',bl:[0xef4444,1.35,'round']},voltbat:{es:1.1,hl:'tri',bl:[0xf9a8d4,.8,'round']},warturkey:{hl:'single',lid:'angry',bl:[0x92400e,1,'bars']},
+  woodpecker:{hl:'single',lid:'angry',bl:[0xef4444,1,'bars']}};
+ const shadeC=(c,k)=>{const r=Math.round(((c>>16)&255)*k),g=Math.round(((c>>8)&255)*k),b=Math.round((c&255)*k);return(r<<16)|(g<<8)|b};
+ function faceParts(id,eyes,ek,H,b){// 하이라이트 + 볼터치 + 눈꺼풀·눈썹 + (수상한 알: 삐딱한 눈썹·식은땀)
+  const F=FACE[id]||{},parts=[],q=new THREE.Quaternion(),Z=V3(0,0,1),e=new THREE.Euler(),Hc=H.egg?V3(0,0,H.z0):V3(0,H.hy,H.hz),bc=(b&&b.col!=null)?b.col:0xfde68a;
   const onEgg=d=>{const a=.26,b=.325,c=.247,k=1/Math.sqrt((d.x/a)**2+(d.y/b)**2+(d.z/c)**2),p=d.clone().multiplyScalar(k);return[p.clone().add(Hc),V3(p.x/a/a,p.y/b/b,p.z/c/c).normalize()]};
+  const hs=F.hl||'dual';
   eyes.forEach(([x,y,z,er])=>{const s=Math.sign(x)||1,E=V3(x,y,z);er*=ek;
-   let h=E.clone().add(V3(s*.2,-.55,.8).normalize().multiplyScalar(er*.72));if(!H.egg){const d=h.clone().sub(Hc);if(d.length()<H.hr+.006)h=Hc.clone().add(d.setLength(H.hr+.006))}
-   parts.push([SG(),h.x,h.y,h.z,er*.38,er*.38,er*.38,0,0,0,0xffffff]);const h2=E.clone().add(V3(-s*.35,-.7,.15).normalize().multiplyScalar(er*.88));parts.push([SG(),h2.x,h2.y,h2.z,er*.17,er*.17,er*.17,0,0,0,0xffffff])});
-  [-1,1].forEach(s=>{const d=V3(s*.72,-.58,H.egg?-.05:.12).normalize();let p,n;if(H.egg)[p,n]=onEgg(d);else{n=d;p=Hc.clone().add(d.clone().multiplyScalar(H.hr))}
-   p.add(n.clone().multiplyScalar(.006));q.setFromUnitVectors(Z,n);e.setFromQuaternion(q);const cr=H.egg?.075:H.hr*.3;parts.push([CG(),p.x,p.y,p.z,cr,cr*.78,1,e.x,e.y,e.z,0xff8fb1])});
+   const onHead=h=>{if(!H.egg){const d=h.clone().sub(Hc);if(d.length()<H.hr+.006)h=Hc.clone().add(d.setLength(H.hr+.006))}return h};
+   if(hs!=='none'){let h=onHead(E.clone().add(V3(s*.2,-.55,.8).normalize().multiplyScalar(er*.72)));const k1=hs==='single'?.5:hs==='tri'?.3:.38;
+    parts.push([SG(),h.x,h.y,h.z,er*k1,er*k1,er*k1,0,0,0,0xffffff]);
+    if(hs==='dual'||hs==='tri'){const h2=E.clone().add(V3(-s*.35,-.7,.15).normalize().multiplyScalar(er*.88));const k2=hs==='tri'?.14:.17;parts.push([SG(),h2.x,h2.y,h2.z,er*k2,er*k2,er*k2,0,0,0,0xffffff])}
+    if(hs==='tri'){const h3=E.clone().add(V3(s*.55,-.4,.5).normalize().multiplyScalar(er*.86));parts.push([SG(),h3.x,h3.y,h3.z,er*.1,er*.1,er*.1,0,0,0,0xffffff])}}
+   const ld=F.lid;if(ld==='half')parts.push([SG(),x,y,z+er*.5,er*1.1,er*1.1,er*.62,0,0,0,shadeC(bc,.88)]);
+   else if(ld==='angry'||ld==='sad'){const dir=ld==='angry'?-1:1;parts.push([BG(),x,y-er*.15,z+er*1.12,er*2.1,er*.34,er*.3,0,dir*s*.55,0,0x2a1a1a])}
+   else if(ld==='lash'){[0,1].forEach(i=>parts.push([BG(),x+s*er*(.78+i*.1),y-er*.2,z+er*(.78+i*.45),er*.62,er*.13,er*.13,0,-s*(.6+i*.3),0,0x1a1020]))}});
+  const bl=F.bl===undefined?[0xff8fb1,1,'round']:F.bl;
+  if(bl!=='none')[-1,1].forEach(s=>{const d=V3(s*.72,-.58,H.egg?-.05:.12).normalize();let p,n;if(H.egg)[p,n]=onEgg(d);else{n=d;p=Hc.clone().add(d.clone().multiplyScalar(H.hr))}
+   p.add(n.clone().multiplyScalar(.006));q.setFromUnitVectors(Z,n);const cr=(H.egg?.075:H.hr*.3)*bl[1],sh=bl[2];
+   const put=(dx,dy,sx,sy,rz)=>{const qq=q.clone().multiply(new THREE.Quaternion().setFromAxisAngle(Z,rz||0)),o=V3(dx,dy,0).applyQuaternion(q);e.setFromQuaternion(qq);parts.push([CG(),p.x+o.x,p.y+o.y,p.z+o.z,sx,sy,1,e.x,e.y,e.z,bl[0]])};
+   if(sh==='oval')put(0,0,cr*1.35,cr*.7);else if(sh==='bars'){[-1,0,1].forEach(i=>put(i*cr*.62,0,cr*.2,cr*.78,s*.6))}else if(sh==='dots'){[[-.5,.25],[.5,.3],[0,-.45]].forEach(([dx,dy])=>put(dx*cr*1.1,dy*cr*1.1,cr*.24,cr*.24))}else put(0,0,cr,cr*.78)});
   if(H.egg){/* 눈썹은 v18.3 선글라스로 대체 */const[p]=onEgg(V3(.85,-.3,.55).normalize());parts.push([SG(),p.x+.015,p.y,p.z,.03,.03,.05,0,.3,0,0x93d5ff])}// 식은땀
   return parts}
  // 새 유닛 장식(수상한 알 연구소): 껍데기 모자/바지, 속성 토핑, 공룡 가시·꼬리, 근육 대장닭
@@ -2638,12 +2668,12 @@ let FURT=null;function furTex(){if(FURT)return FURT;const c=document.createEleme
  FURT=new THREE.CanvasTexture(c);FURT.wrapS=FURT.wrapT=THREE.RepeatWrapping;FURT.repeat.set(2,1.5);return FURT}
  A.bird=({m,b,u,dex})=>{if(!m||!b||typeof GC==='undefined')return;const id=b.id,sc0=m.scale.y||1,air=b.t==='A',H=headOf(id);
   const ek=Math.max(1,Math.min(1.4,1.42-(sc0-.7)*.55));// 작은 새일수록 눈이 큼(아기 비율)
-  const ev=findEyes(m,id);ev.forEach(o=>o.scale.multiplyScalar(ek));
+  const FC=FACE[id]||{},ev=findEyes(m,id);ev.forEach(o=>o.scale.multiplyScalar(ek*(FC.es||1)));if(FC.ec!=null)ev.forEach(o=>{const K='ec'+FC.ec+'_'+o.material.uuid;o.material=ECM[K]||(ECM[K]=(()=>{const c=o.material.clone();c.color.setHex(FC.ec);return c})())});
   let eyes=ev.map(o=>[o.position.x,o.position.y,o.position.z,o.geometry.parameters.radius*o.scale.x/ek]),ekey=eyes.map(e=>e.map(v=>v.toFixed(2)).join(',')).join(';');
   {const fv=FV[id]||(FV[id]={});if(!fv[ekey]){const ks=Object.keys(fv);if(ks.length>=4){ekey=ks[0];eyes=fv[ekey]}else fv[ekey]=eyes}}// 눈 배치가 매번 달라도 캐시 변형은 종류당 최대 4개(누수 방지)
   const st=!!b.stealth,cl=mm=>st?mm.clone():mm;// 은신 새는 투명도가 바뀌므로 재질 복제(복제본은 rmM이 정상 해제)
   const add=(g,mm,name)=>{const o=new THREE.Mesh(g,cl(mm));o.name=name;m.add(o);return o};
-  {const fo=add(gk('face_'+id+'_'+ek.toFixed(2)+'_'+ekey,()=>merge(faceParts(id,eyes,ek,H))),BMAT(),'artFace');if(st)fadeSt(fo,m)}
+  {const fo=add(gk('face_'+id+'_'+ek.toFixed(2)+'_'+ekey,()=>merge(faceParts(id,eyes,ek,H,b))),BMAT(),'artFace');if(st)fadeSt(fo,m)}
   // 반투명: 등 광택 + 바닥 그림자(공중 새는 땅에 그림자 → 높이감). 도감엔 그림자 없음
   const gz=((air?-1.4:-.05)+.035)/sc0;
   const so=add(gk('soft_'+id+(dex?'_d':'_'+sc0.toFixed(2)),()=>merge([[SG(),.075,-.07,H.z0+.222,.085,.11,.025,0,0,-.5,0xffffff]].concat(dex?[]:[[CG(),.06,-.06,gz,.27,.32,1,0,0,0,0x000000]]))),SMAT(),'artSoft');if(st)so.onBeforeRender=()=>{so.material.transparent=true;so.material.opacity=m.userData.st?.12:.36};
