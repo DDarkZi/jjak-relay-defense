@@ -1002,7 +1002,7 @@ function birdMesh(b,oc){const g=new THREE.Group(),air=b.t==='A';
  const body=M(new THREE.SphereGeometry(.24,10,8),b.col);body.scale.set(1,1.2,.9);g.add(body);
  const bk=M(new THREE.ConeGeometry(.07,.2,5),0xf59e0b);bk.rotation.z=Math.PI;bk.position.set(0,-.3,0);g.add(bk);
  [-1,1].forEach(s=>{const w=M(new THREE.BoxGeometry(air?.4:.16,.22,.04),oc);w.position.set(s*(air?.36:.26),0,.02);g.add(w)});
- const bg=new THREE.Mesh(new THREE.PlaneGeometry(.6,.09),new THREE.MeshBasicMaterial({color:0}));bg.position.set(0,.45,.6);
+ const bg=new THREE.Mesh(new THREE.PlaneGeometry(.6,.09),new THREE.MeshBasicMaterial({color:0}));bg.position.set(0,.45,.6);bg.name='bg';
  const f=new THREE.Mesh(new THREE.PlaneGeometry(.56,.06),new THREE.MeshBasicMaterial({color:0x22c55e}));f.position.set(0,.45,.61);f.name='f';g.add(bg,f);
  g.scale.setScalar(b.id==='crocbird'?1.2:.7+Math.min(.9,b.hp/3500));return g}
 const GCa={},GC=(k,f)=>{let g=GCa[k];if(!g){g=GCa[k]=f();g.userData.cached=1}return g};const PI=Math.PI,SP=(r,c,o)=>M(GC("s"+r,()=>new THREE.SphereGeometry(r,22,16)),c,o),KO=(r,h,c,o)=>M(GC("k"+r+","+h,()=>new THREE.ConeGeometry(r,h,16)),c,o),BX=(w,d,h,c,o)=>M(GC("b"+w+","+d+","+h,()=>new THREE.BoxGeometry(w,d,h)),c,o),TR=(R,r,c,o)=>M(GC("t"+R+","+r,()=>new THREE.TorusGeometry(R,r,12,28)),c,o),CY=(a,d,h,c,o)=>{const m=M(GC("c"+a+","+d+","+h,()=>new THREE.CylinderGeometry(a,d,h,18)),c,o);m.rotation.x=PI/2;return m},GL=c=>({emissive:c,emissiveIntensity:.7}),TP={transparent:true,opacity:.75};
@@ -1158,7 +1158,7 @@ const WTIP={starling:0x0f172a,starbro0:0x0f172a,starbro1:0x0f172a,starbro2:0x0f1
  if(id==='vampire')[-1,1].forEach(s=>{const f=KO(.02,.07,0xffffff);f.rotation.z=PI;at(f,s*.03,hy-.22,hz-.1)});
  if(id==='duck')at(TR(.14,.025,0xffffff),0,hy+.1,hz-.1);
  if(!A&&!tall&&id!=='egg_legs'&&id!=='crocbird'&&id!=='roadrunner')(id==='flamingo'?[0]:[-1,1]).forEach(s=>at(BX(LF?.03:.045,LF?.03:.045,z0,id==='knight'?0xef4444:id==='crane'?0x57534e:id==='flamingo'?0xec4899:0xf97316),s*.1,-.02,z0/2-.04));/* 🦩 플라맹독은 외다리 */
- const bz=tall?1.7:.85+LF,bg=new THREE.Mesh(new THREE.PlaneGeometry(.6,.09),new THREE.MeshBasicMaterial({color:0}));bg.position.set(0,.45,bz);
+ const bz=tall?1.7:.85+LF,bg=new THREE.Mesh(new THREE.PlaneGeometry(.6,.09),new THREE.MeshBasicMaterial({color:0}));bg.position.set(0,.45,bz);bg.name='bg';
  const f=new THREE.Mesh(new THREE.PlaneGeometry(.56,.06),new THREE.MeshBasicMaterial({color:0x22c55e}));f.position.set(0,.45,bz+.01);f.name='f';g.add(bg,f);
  g.scale.setScalar(b.id==='crocbird'?1.2:.7+Math.min(.9,b.hp/3500));return g}
 function rmM(m){Sc.remove(m);m.traverse(o=>{if(o.material)o.material.dispose();if(o.geometry&&!o.geometry.userData.cached)o.geometry.dispose()})}
@@ -1349,7 +1349,7 @@ let talkN=0;function sync3(dt){try{prevUpd()}catch(e){}try{guideUpd()}catch(e){}
   const sh=m.getObjectByName('shd');if(sh)sh.visible=u.sh>0;if(u.shb){u.shb=0;if(p.id===view&&!S.sim){PXS.play('ice/ice-shatter',u.x,BH-u.y,u.bp.t==='A'?1:0,{fit:1.2,add:true});artFx('crit',{u})}}
   if(u.bp.id==='kiwi'){/* 🥝 v21.24 키위처럼 굴러가기: 간 거리만큼 앞으로 데굴데굴(체력바는 안 돌게 보정) */const ud=m.userData,sc=m.scale.y,hh=.26*sc;if(ud.lx===undefined){ud.lx=u.x;ud.ly=u.y;ud.rl=0}ud.rl+=Math.hypot(u.x-ud.lx,u.y-ud.ly);ud.lx=u.x;ud.ly=u.y;const th=ud.rl/(.3*sc),cs=Math.cos(th),sn=Math.sin(th);
    m.rotation.x=th;m.position.y+=hh*sn;m.position.z+=hh*(1-cs);
-   ['f','bg'].forEach(n=>{const q=ud['b_'+n]||(ud['b_'+n]=m.getObjectByName(n));if(!q)return;if(!q.userData.p0)q.userData.p0=q.position.clone();const p0=q.userData.p0,y=p0.y,z=p0.z-.26,ry=y*cs+z*sn,rz=-y*sn+z*cs;q.position.y=ry;q.position.z=rz+.26;q.rotation.x=-th})}
+   ['f','bg','shd2'].forEach(n=>{const q=ud['b_'+n]||(ud['b_'+n]=m.getObjectByName(n));if(!q)return;if(!q.userData.p0)q.userData.p0=q.position.clone();const p0=q.userData.p0,y=p0.y,z=p0.z-.26,ry=y*cs+z*sn,rz=-y*sn+z*cs;q.position.y=ry;q.position.z=rz+.26;q.rotation.x=-th})}
   (m.userData.w||[]).forEach((q,i)=>q.rotation.y=(i?-1:1)*Math.sin(S.t*14+u.id)*.5);if(m.userData.an)m.userData.an(S.t+u.id*.37,m);const body=m.children[0];body.rotation.z=Math.sin(S.t*10+u.x*5)*.18;
   const f=m.getObjectByName('f'),r=Math.max(0,Math.min(1,u.hp/(u.mh||u.bp.hp)));f.scale.x=Math.max(.01,r);f.position.x=-(1-r)*.28;
   /* 체력바 = 보낸 사람 팀 색(길이로 체력), 보호막이면 하얗게 밝힘 */f.material.color.set(PC[u.owner]||'#22c55e');if(u.sh>0)f.material.color.lerp(WHT3,.55);
@@ -1998,6 +1998,7 @@ const ART=(()=>{
   if(r>.09||r<.015||o.position.y>-.12||Math.abs(o.position.x)<.03||Math.abs(o.position.x)>.2)return;const c=o.material&&o.material.color;if(!c)return;
   if(isDark(c)||(id==='owl'&&c.r>.9&&c.g>.8)||(id==='vampire'&&c.r>.9&&c.g<.3))out.push(o)});return out.slice(0,2)}
  /* 🎭 v21.38 새마다 다른 얼굴: FACE[id]={es:눈 크기 배율, ec:눈 색, hl:눈빛(dual 점2·single 큰점1·tri 점3·none 없음), lid:눈꺼풀(half 졸림·angry 화남·sad 처짐·lash 속눈썹), bl:[볼터치 색,크기,모양(round·oval·bars·dots·none)]} */
+ const FACE_ON=false;/* v21.39 사용자 요청으로 끔(옛 얼굴로 복귀). 새 20종 얼굴 만들 때 true로 다시 쓸 수 있음 */
  const FACE={
   chick:{es:1.22,bl:[0xff8fb1,1.35,'round']},owl:{ec:0x7a3b00,lid:'half',bl:[0xd8b4fe,.8,'round']},eagle:{ec:0xf59e0b,hl:'single',lid:'angry',bl:'none'},
   pigeon:{es:.95,hl:'single',bl:[0xfda4af,.7,'dots']},penguin:{hl:'single',bl:[0xbae6fd,1.1,'round']},falcon:{hl:'single',lid:'angry',bl:[0x94a3b8,.9,'bars']},
@@ -2018,7 +2019,7 @@ const ART=(()=>{
   woodpecker:{hl:'single',lid:'angry',bl:[0xef4444,1,'bars']}};
  const shadeC=(c,k)=>{const r=Math.round(((c>>16)&255)*k),g=Math.round(((c>>8)&255)*k),b=Math.round((c&255)*k);return(r<<16)|(g<<8)|b};
  function faceParts(id,eyes,ek,H,b){// 하이라이트 + 볼터치 + 눈꺼풀·눈썹 + (수상한 알: 삐딱한 눈썹·식은땀)
-  const F=FACE[id]||{},parts=[],q=new THREE.Quaternion(),Z=V3(0,0,1),e=new THREE.Euler(),Hc=H.egg?V3(0,0,H.z0):V3(0,H.hy,H.hz),bc=(b&&b.col!=null)?b.col:0xfde68a;
+  const F=(FACE_ON&&FACE[id])||{},parts=[],q=new THREE.Quaternion(),Z=V3(0,0,1),e=new THREE.Euler(),Hc=H.egg?V3(0,0,H.z0):V3(0,H.hy,H.hz),bc=(b&&b.col!=null)?b.col:0xfde68a;
   const onEgg=d=>{const a=.26,b=.325,c=.247,k=1/Math.sqrt((d.x/a)**2+(d.y/b)**2+(d.z/c)**2),p=d.clone().multiplyScalar(k);return[p.clone().add(Hc),V3(p.x/a/a,p.y/b/b,p.z/c/c).normalize()]};
   const hs=F.hl||'dual';
   eyes.forEach(([x,y,z,er])=>{const s=Math.sign(x)||1,E=V3(x,y,z);er*=ek;
@@ -2130,7 +2131,7 @@ const ART=(()=>{
    // 🦩 플라맹독: 핑크 몸에 독 반점·외다리(접은 다리)·휜 부리에서 똑똑 떨어지는 초록 침·짝짝이 눈·독 칵테일
    flamingo(){const TX=0x84cc16,PK=0xec4899;[[.12,.08,.1],[-.14,.02,.06],[.04,-.12,.14],[-.06,.15,.12],[.17,-.05,-.04]].forEach(([x,y,dz])=>S(x,y,z0+dz+.17,.04,.04,.018,TX));
     /* 접은 다리(ㄱ자) */Bx(-.08,.02,z0-.17,.025,.025,.17,[0,0,0],PK);Bx(-.08,.08,z0-.24,.025,.13,.025,[0,0,0],PK);Su(-.08,.14,z0-.24,.03,PK);
-    /* 짝짝이 눈: 한쪽 왕눈 */Su(.07,hy-.11,hz+.04,.05,0xffffff);Su(.075,hy-.155,hz+.04,.024,0x111827);
+    /* v21.39 짝짝이 왕눈은 뺐어요(사용자: 눈이 이상해) → 양쪽 눈이 같은 보통 눈 */
     /* 휜 부리 끝 + 초록 침 방울 */K(0,hy-.255,hz-.085,.026,.08,[-PI/2,0,0],0x111827);[0,1,2].forEach(i=>Su(0,hy-.255,hz-.15-i*.045,.022-i*.004,TX));
     /* 머리 위 독 거품 */[[-.03,.02],[.04,.05],[0,.09]].forEach(([x,z],i)=>Su(x,hy+.02,zt+z,.025-i*.004,0xbef264));
     /* 독 칵테일(날개에 듦): 잔+초록 음료+분홍 우산 *//* 칵테일은 PROP.cocktail(v18.1) */},
@@ -2668,7 +2669,7 @@ let FURT=null;function furTex(){if(FURT)return FURT;const c=document.createEleme
  FURT=new THREE.CanvasTexture(c);FURT.wrapS=FURT.wrapT=THREE.RepeatWrapping;FURT.repeat.set(2,1.5);return FURT}
  A.bird=({m,b,u,dex})=>{if(!m||!b||typeof GC==='undefined')return;const id=b.id,sc0=m.scale.y||1,air=b.t==='A',H=headOf(id);
   const ek=Math.max(1,Math.min(1.4,1.42-(sc0-.7)*.55));// 작은 새일수록 눈이 큼(아기 비율)
-  const FC=FACE[id]||{},ev=findEyes(m,id);ev.forEach(o=>o.scale.multiplyScalar(ek*(FC.es||1)));if(FC.ec!=null)ev.forEach(o=>{const K='ec'+FC.ec+'_'+o.material.uuid;o.material=ECM[K]||(ECM[K]=(()=>{const c=o.material.clone();c.color.setHex(FC.ec);return c})())});
+  const FC=(FACE_ON&&FACE[id])||{},ev=findEyes(m,id);ev.forEach(o=>o.scale.multiplyScalar(ek*(FC.es||1)));if(FC.ec!=null)ev.forEach(o=>{const K='ec'+FC.ec+'_'+o.material.uuid;o.material=ECM[K]||(ECM[K]=(()=>{const c=o.material.clone();c.color.setHex(FC.ec);return c})())});
   let eyes=ev.map(o=>[o.position.x,o.position.y,o.position.z,o.geometry.parameters.radius*o.scale.x/ek]),ekey=eyes.map(e=>e.map(v=>v.toFixed(2)).join(',')).join(';');
   {const fv=FV[id]||(FV[id]={});if(!fv[ekey]){const ks=Object.keys(fv);if(ks.length>=4){ekey=ks[0];eyes=fv[ekey]}else fv[ekey]=eyes}}// 눈 배치가 매번 달라도 캐시 변형은 종류당 최대 4개(누수 방지)
   const st=!!b.stealth,cl=mm=>st?mm.clone():mm;// 은신 새는 투명도가 바뀌므로 재질 복제(복제본은 rmM이 정상 해제)
@@ -2676,7 +2677,7 @@ let FURT=null;function furTex(){if(FURT)return FURT;const c=document.createEleme
   {const fo=add(gk('face_'+id+'_'+ek.toFixed(2)+'_'+ekey,()=>merge(faceParts(id,eyes,ek,H,b))),BMAT(),'artFace');if(st)fadeSt(fo,m)}
   // 반투명: 등 광택 + 바닥 그림자(공중 새는 땅에 그림자 → 높이감). 도감엔 그림자 없음
   const gz=((air?-1.4:-.05)+.035)/sc0;
-  const so=add(gk('soft_'+id+(dex?'_d':'_'+sc0.toFixed(2)),()=>merge([[SG(),.075,-.07,H.z0+.222,.085,.11,.025,0,0,-.5,0xffffff]].concat(dex?[]:[[CG(),.06,-.06,gz,.27,.32,1,0,0,0,0x000000]]))),SMAT(),'artSoft');if(st)so.onBeforeRender=()=>{so.material.transparent=true;so.material.opacity=m.userData.st?.12:.36};
+  const so=add(gk('soft_'+id+(dex?'_d':'_'+sc0.toFixed(2)),()=>merge([[SG(),.075,-.07,H.z0+.222,.085,.11,.025,0,0,-.5,0xffffff]].concat(dex||id==='kiwi'?[]:[[CG(),.06,-.06,gz,.27,.32,1,0,0,0,0x000000]]))),SMAT(),'artSoft');if(st)so.onBeforeRender=()=>{so.material.transparent=true;so.material.opacity=m.userData.st?.12:.36};if(id==='kiwi'&&!dex)add(gk('shd_'+id+'_'+sc0.toFixed(2),()=>merge([[CG(),.06,-.06,gz,.27,.32,1,0,0,0,0x000000]])),SMAT(),'shd2');/* v21.39 키위 그림자는 몸과 따로(구를 때 검은 줄 방지) */
   if(!H.egg&&OUTL[id]!==0){const b0=m.children[0],r0=(b0&&b0.geometry&&b0.geometry.parameters&&b0.geometry.parameters.radius)||.26,bp=b0?b0.position:V3(0,0,H.z0),bs=b0?b0.scale:V3(1,1,1),e=.016;
    const og=gk('outl2_'+id,()=>merge([[new THREE.SphereGeometry(1,16,12),bp.x,bp.y,bp.z,r0*bs.x+e*2.2,r0*bs.y+e*2.2,r0*bs.z+e*2.2,0,0,0,0x141420],[new THREE.SphereGeometry(1,14,10),0,H.hy,H.hz,H.hr+e*1.6,H.hr+e*1.6,H.hr+e*1.6,0,0,0,0x141420]]));
    const oo=add(og,mat('outl',()=>basic(0xffffff,{vertexColors:true,side:THREE.BackSide})),'artOutl');if(st)fadeSt(oo,m)}
