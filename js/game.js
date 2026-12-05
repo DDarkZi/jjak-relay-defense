@@ -1314,6 +1314,11 @@ function guideUpd(){const on=sel&&!sel.cctv&&S&&!S.sim&&!over&&view===0&&S.pl[0]
   add(ok?GUIDE.geo.ok:GUIDE.geo.bad,ok?GUIDE.mat.ok:GUIDE.mat.bad,cellX(x,y),BH-cellY(y),.045,Math.PI/6)}
  if(pend)G[pend.y][pend.x]=1;const pa=bfs(G,COLS>>1,0);if(pend)G[pend.y][pend.x]=null;
  if(pa)for(let i=0;i<pa.length;i++){const a=pa[i],ax=cellX(a.x,a.y),ay=BH-cellY(a.y);add(GUIDE.geo.dot,GUIDE.mat.dot2,ax,ay,.05,0,1.35);add(GUIDE.geo.dot,GUIDE.mat.dot,ax,ay,.055);const b=pa[i+1];if(b){const bx=cellX(b.x,b.y),by=BH-cellY(b.y);add(GUIDE.geo.dot,GUIDE.mat.dot,(ax+bx)/2,(ay+by)/2,.055,0,.6)}}}
+/* 🚀 v21.37 새떼 LOD: 화면에 새가 많으면 눈·발·작은 소품 같은 작은 부품을 숨겨 그리기 호출을 줄여요(팀 색·이름 붙은 부품은 그대로) */
+const LOD_R=[0,.08,.12,.16],LOD_N=[50,100,160];function lodLevel(n,cur){let L=0;while(L<3&&n>LOD_N[L]+(cur>L?-8:0))L++;return L}
+function lodBuild(m){const L=[],bb=new THREE.Box3(),sz=new THREE.Vector3(),ws=new THREE.Vector3();m.updateMatrixWorld(true);m.getWorldScale(ws);const k=Math.max(ws.x,ws.y,ws.z)||1;
+ m.traverse(o=>{if(!o.isMesh||o.name||o.userData.noStone||!o.visible)return;bb.setFromObject(o);bb.getSize(sz);L.push([o,Math.max(sz.x,sz.y,sz.z)/k/2])});m.userData.lodL=L}
+function lodApply(m,lv){const ud=m.userData;if(ud.lodV===lv||(lv===0&&!ud.lodL))return;if(!ud.lodL)lodBuild(m);ud.lodV=lv;const r=LOD_R[lv];for(const [o,d] of ud.lodL)o.visible=!(r>0&&d<r)}
 let talkN=0;function sync3(dt){try{prevUpd()}catch(e){}try{guideUpd()}catch(e){}sync3.talkOn=talkN;talkN=0;try{heroBoard(dt)}catch(e){}if(typeof PFX!=='undefined')PFX.update(dt);PXS.update(dt);if(typeof newsUpd==='function')newsUpd(dt);const p=S.pl[view],seen=new Set();
  p.grid.forEach((row,y)=>row.forEach((t,x)=>{if(!t)return;const k=y*8+x;seen.add(k);let m=tm.get(k);
   if(!m||m.userData.t!==t||m.userData.lv0!==t.lv){if(m)rmM(m);m=mkTowerMesh(t.bp,t.lv);m.userData.t=t;m.userData.lv0=t.lv;Sc.add(m);tm.set(k,m)}
@@ -1328,7 +1333,7 @@ let talkN=0;function sync3(dt){try{prevUpd()}catch(e){}try{guideUpd()}catch(e){}
   (m.userData.sp||[]).forEach(o=>o.rotation.z+=dt*o.userData.v*(t.dis>0?0:1))}));
  tm.forEach((m,k)=>{if(!seen.has(k)){rmM(m);tm.delete(k)}});craneCone(null);
  const us=new Set();
- p.units.forEach(u=>{us.add(u.id);let m=um.get(u.id);if(m&&m.userData.bp!==u.bp){rmM(m);um.delete(u.id);m=null}if(!m){m=birdMesh3(u.bp,parseInt(PC[u.owner].slice(1),16));artFx('bird',{m,b:u.bp,u});m.userData.bp=u.bp;Sc.add(m);um.set(u.id,m)}if(m.userData.fxm)matTick(m,S.t);
+ const LV=sync3.lv=lodLevel(p.units.length,sync3.lv||0);p.units.forEach(u=>{us.add(u.id);let m=um.get(u.id);if(m&&m.userData.bp!==u.bp){rmM(m);um.delete(u.id);m=null}if(!m){m=birdMesh3(u.bp,parseInt(PC[u.owner].slice(1),16));artFx('bird',{m,b:u.bp,u});m.userData.bp=u.bp;Sc.add(m);um.set(u.id,m)}if(m.userData.fxm)matTick(m,S.t);lodApply(m,LV);
   if(u.bp.flock){const cr=m.getObjectByName('propCrown');if(cr)cr.visible=!!u.ctr}
   if(u.bp.hits){const n=u.bp.hits,left=Math.max(0,Math.ceil(u.hp/((u.mh||u.bp.hp)/n)-1e-6));for(let i=0;i<n;i++){const h=m.getObjectByName('hp'+i);if(h)h.visible=i<left}}
   if(u.bp.robo){const lo=u.hp<(u.mh||u.bp.hp)*.3,on=!lo||Math.sin(S.t*18)>0;for(let i=0;i<5;i++){const d=m.getObjectByName('rdot'+i);if(d)d.visible=on}}
