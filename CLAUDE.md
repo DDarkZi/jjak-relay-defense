@@ -36,6 +36,7 @@
 - 밸런스 배율은 `applyModeBal`(원래 값 `u.hp0`·`b.d0`·`b.cd0`). 업그레이드 비용 `upc = c × BAL.upk × lv × (1 + BAL.upg × (lv-1))`.
 - 난이도 내부 키 ↔ 이름: N 쉬움 · M 일반 · H 숙련 · X 어려움 · Z 헬 · A 🤖알파고(사람과 같은 돈). 옛 기록의 이름은 예전 기준이니 주의.
 - 스위치: `HERO_ALL_OPEN=true`(테스트 기간 영웅 전부 열림, 출시 때 false) · `RACE_OPEN=false`(종족 모드 닫음) · `SHOP_OPEN=false`(상점 닫음). · `REVIVE_OPEN=false`(광고 부활, 출시 때 true + `window.__showRewardedAd(cb)` 광고 연결 필요, 테스트는 주소 뒤 `?revive=1`).
+- 💎 8,000G 순서 2속성 새(`U`의 `mega:1,ord:[몸,기술]`): 속성을 그 순서로 골라야 해금(`techOK`). 알파고는 `MEGA_AI=false`라 안 삼(시험은 PATCH='MEGA_AI=true'). 타워 사거리는 `trng(t)`로 읽을 것(사거리 감소). 새 능력 필드 설명은 `U.push` 위 주석, 시험은 `tools/sim/megalab.js`.
 - 세이브 localStorage `jjj_save_v1`(`SV`: coins=깃털, hero{id,name}, diff, 설정들).
 
 ## 테스트 방법
