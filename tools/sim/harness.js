@@ -7,9 +7,9 @@ function setTune(J){J=J||{};const bal=J.bal||{};for(const k in bal){if(k==='mode
 function shuf(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function sim1(mode,dt){dt=dt||.05;R=R||__mk();Sc=Sc||__mk();Cam=Cam||__mk();
  const order=shuf([0,1,2,3,4,5,6,Math.floor(Math.random()*7)]);const gs=order.map(i=>Object.assign({},AIS[i].g,{tech:Math.random()*5,tech2:Math.random()*5}));
- gs.races=mode==='race'?shuf(RK_KEYS.flatMap(k=>[k,k])).slice(0,8):Array(8).fill(null);
+ 
  S=null;over=false;diff='N';start(gs);S.st={td:{},ti:{},tn:{},us:{},un:{},ue:{},up:0};
  while(!over&&S.t<1800)step(dt);
  const al=S.pl.filter(p=>p.alive);
- return{mode,t:Math.round(S.t),win:al.length===1?al[0].id:-1,pl:S.pl.map(p=>({ai:order[p.id],race:p.race,tech:p.tech,tech2:p.tech2,die:p.dieT?Math.round(p.dieT):null,inc5:p.inc5||0})),st:S.st}}
+ return{mode,t:Math.round(S.t),win:al.length===1?al[0].id:-1,pl:S.pl.map(p=>({ai:order[p.id],tech:p.tech,tech2:p.tech2,die:p.dieT?Math.round(p.dieT):null,inc5:p.inc5||0})),st:S.st}}
 function simN(n,mode){const r=[];for(let i=0;i<n;i++){try{r.push(sim1(mode))}catch(e){r.push({err:e.message+' '+(e.stack||'').split('\n')[1]})}}return r}

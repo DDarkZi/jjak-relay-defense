@@ -24,7 +24,7 @@ const fixT=(g,i,j)=>{g.tech=i+.5;g.tech2=j+.5;return g};
  for(let G=0;G<GENS;G++){/* 후보 60명: 부모 30 + 자식 30 */const cand=[];st.slots.forEach((P,si)=>{cand.push({...P,si,par:1,gs:0,gc:0});const g=clampS(fixT(mut(P.g,.12),P.i,P.j),P.st);cand.push({...P,g,si,par:0,gs:0,gc:0,s:0,c:0})});
   /* 좌석: 모두 같은 횟수로 앉도록 차례대로 섞어 뽑기 */let q=[];const next8=()=>{const o=[];while(o.length<8){if(!q.length)q=cand.map((_,i)=>i).sort(()=>Math.random()-.5);const k=q.shift();if(!o.includes(k))o.push(k)}return o};
   let left=K;await Promise.all(pages.map(async pg=>{while(left>0){left--;const seat=next8();const cf=seat.map(k=>({n:cand[k].n,g:cand[k].g,fav:cand[k].fav,fl:cand[k].fl}));
-   const rk=await pg.evaluate(cf=>{R=R||__mk();Sc=Sc||__mk();Cam=Cam||__mk();diff='A';const gs=cf.map(c=>aiLearn({...mutG(c.g,0),tech:c.g.tech,tech2:c.g.tech2,fav:c.fav||{},pn:c.n,fl:c.fl||{}},0,c.n));gs.races=Array(8).fill(null);S=null;over=false;start(gs);
+   const rk=await pg.evaluate(cf=>{R=R||__mk();Sc=Sc||__mk();Cam=Cam||__mk();diff='A';const gs=cf.map(c=>aiLearn({...mutG(c.g,0),tech:c.g.tech,tech2:c.g.tech2,fav:c.fav||{},pn:c.n,fl:c.fl||{}},0,c.n));S=null;over=false;start(gs);
     while(!over&&S.t<1800)step(.05);const die=S.pl.map(p=>p.alive?1e9:p.dieT||0);return die.map(x=>1+die.filter(y=>y>x).length)},cf);
    seat.forEach((k,i)=>{cand[k].gs+=rk[i];cand[k].gc++});st.games++}}));
   /* 고르기: 부모는 지금까지 누적, 자식은 이번 세대만 */let sw=0;st.slots=st.slots.map((P,si)=>{const pa=cand[2*si],ch=cand[2*si+1];const ps=P.s+pa.gs,pc=P.c+pa.gc,pm=ps/Math.max(1,pc),cm=ch.gs/Math.max(1,ch.gc);

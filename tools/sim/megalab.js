@@ -10,7 +10,7 @@ const STUB="const __mk=()=>new Proxy(function(){},{get:(t,p)=>p===Symbol.toPrimi
   let tw=0;const o=twApply;twApply=function(p,u,e){const n=o(p,u,e);tw+=n;return n};
   for(const id of ids){const b=UB[id];let esc=0,tt=0,hp=0,tws=0,lastOK=0;
    for(let k=0;k<N;k++){diff='M';start();S.sim=true;S.cdn=0;S.pl.forEach(q=>{q.ai=false;q.cfg=null});const p=S.pl[0];p.gold=1e9;p.life=1e6;p.tech=b.ord[0];p.tech2=b.ord[1];
-    const com=T.filter(t=>t.d&&!t.pylon&&!t.snack&&!t.cctv&&!t.tech&&!t.combo&&!t.race&&t.c<=400),el=T.filter(t=>t.tech===b.ord[0]||t.tech===b.ord[1]);const pool=com.concat(el);
+    const com=T.filter(t=>t.d&&!t.pylon&&!t.snack&&!t.cctv&&!t.tech&&!t.combo&&t.c<=400),el=T.filter(t=>t.tech===b.ord[0]||t.tech===b.ord[1]);const pool=com.concat(el);
     let placed=0,g=0;while(placed<TN&&g++<400){const x=Math.floor(Math.random()*COLS),y=3+Math.floor(Math.random()*(ROWS-4)),t=pool[Math.floor(Math.random()*pool.length)];actBuild(p.id,x,y,t.id);placed=cnt(p.grid)}
     tw=0;const u=spawn(p,b,1);if(!u&&!p.units.length){continue}lastOK++;let t0=S.t;while(p.units.length&&S.t-t0<400&&!over)step(.05);const dt=S.t-t0;tt+=dt;if(p.life<1e6)esc++;tws+=tw}
    out.push({id,n:lastOK,escRate:+(esc/Math.max(1,lastOK)).toFixed(2),avgT:+(tt/Math.max(1,lastOK)).toFixed(1),twPerGame:+(tws/Math.max(1,lastOK)).toFixed(1),ok:techOK(S.pl[0],b)})}
