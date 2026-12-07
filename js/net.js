@@ -83,7 +83,8 @@ const NET=(()=>{
    let lb=pk!=null&&S.pl[pk]&&S.pl[pk].alive&&(cnt[pk]||!ids.length)?pk:null;if(lb==null)lb=ids.length?ids.sort((a,b)=>cnt[b]-cnt[a])[0]:nextAlive(k);
    if(lb!=null){addG(lb,S.pl[lb]);const rc=o2=>{const r={};Object.keys(o2).forEach(i=>r[rot(+i,k)]=o2[i]);return r},E={},K={};for(let i=0;i<8;i++){const q=k*8+i;if(S.escA&&S.escA[q])E[i]=S.escA[q];if(S.klA&&S.klA[q])K[i]=S.klA[q]}
     ln={b:rot(lb,k),c:rc(cnt),e:rc(E),k:rc(K),u:S.pl[lb].units.map(u=>[Math.round(u.x*20),Math.round(u.y*20),u.owner===k?1:0,Math.round(Math.max(0,u.hp)/u.bp.hp*100),u.bp.t==='A'&&!(u.gr>0)?1:0])}}}
-  const o={t:'s',T:Math.round(S.t*10)/10,c:Math.round(S.cdn*10)/10,i:Math.round(S.inc*10)/10,v:rot(vb,k),pl,g,u:us,eg:S.pl[k].egg||0,vz:visitorsOf(vb).map(j=>rot(j,k))};if(ln)o.ln=ln;if(st.nameT<=0)o.n=S.pl.map((p,i)=>S.pl[(i+k)%8].name);return o}
+  const sk={},P0=S.pl[k];if(P0.stk)for(const id in P0.stk){const b=UB[id];if(b&&P0.stk[id]<stkMax(b))sk[id]=[Math.round(P0.stk[id]*100)/100,Math.round((P0.stkT[id]||0)*10)/10]}/* 🚦 v22.3 손님 화면 재고 표시 */
+  const o={t:'s',sk,T:Math.round(S.t*10)/10,c:Math.round(S.cdn*10)/10,i:Math.round(S.inc*10)/10,v:rot(vb,k),pl,g,u:us,eg:S.pl[k].egg||0,vz:visitorsOf(vb).map(j=>rot(j,k))};if(ln)o.ln=ln;if(st.nameT<=0)o.n=S.pl.map((p,i)=>S.pl[(i+k)%8].name);return o}
  function htick(dt){if(!st.tr||!st.started)return;st.acc+=dt;const hz=Object.keys(st.cid2slot).length>=4?.15:HZ;/* 손님이 많으면 조금 덜 자주(방장 폰 업로드 줄이기) */if(st.acc<hz)return;st.acc=0;st.nameT-=HZ;Object.keys(st.cid2slot).forEach(cid=>{const k=st.cid2slot[cid];try{const o=snap(k);st.bytes+=JSON.stringify(o).length;st.tr.send(cid,o)}catch(e){}});if(st.nameT<=0)st.nameT=2}
  function hOver(w){if(st.ended||st.role!=='host')return;st.ended=true;Object.keys(st.cid2slot).forEach(cid=>st.tr.send(cid,{t:'end',w:w<0?-1:rot(w,st.cid2slot[cid])}))}
  function tell(pid,m){const cid=st.slot2cid[pid];if(cid&&st.tr)st.tr.send(cid,{t:'msg',m})}
@@ -117,7 +118,7 @@ const NET=(()=>{
   $n('title').style.display='none';$n('game').style.display='flex';if(!R)init3();resize();ui();lanePick=null;try{laneFit()}catch(e){}try{$n('t1').onclick&&$n('t1').onclick()}catch(e){}S.cdl=6;cdnUI();sfx('start');toast('🌐 온라인 대전 시작! 카운트다운 동안 속성을 골라요')}
  function gGrid(p,arr){const seen=new Set();arr.forEach(([ci,ti,lv,dd,r,dis,inv])=>{const x=ci%COLS,y=(ci/COLS)|0,b=T[ti];seen.add(ci);let t=p.grid[y][x];if(!t||t.bp!==b){t=mkR(b,p);p.grid[y][x]=t}t.lv=lv;t.d=dd;t.r=r/100;t.dis=dis?1:0;t.inv=inv});
   p.grid.forEach((row,y)=>row.forEach((t,x)=>{if(t&&!seen.has(y*COLS+x))row[x]=null}))}
- function gApply(d){S.vz=d.vz||[];S.t=d.T;S.cdn=d.c;S.inc=d.i;if(d.eg!=null&&d.eg!==EGG.n){const m=EGGM.find(m=>m.n===d.eg);EGG.n=d.eg;if(m&&d.eg>0){sfx('unlock',{k:m.k});toast(`${m.ic} 해금! ${m.t} — ${m.d}`)}}if(d.n)d.n.forEach((n,i)=>S.pl[i].name=n);
+ function gApply(d){S.vz=d.vz||[];S.t=d.T;if(d.sk){const P=S.pl[0],K={},Tm={};for(const id in d.sk){K[id]=d.sk[id][0];Tm[id]=d.sk[id][1]}P.stk=K;P.stkT=Tm}S.cdn=d.c;S.inc=d.i;if(d.eg!=null&&d.eg!==EGG.n){const m=EGGM.find(m=>m.n===d.eg);EGG.n=d.eg;if(m&&d.eg>0){sfx('unlock',{k:m.k});toast(`${m.ic} 해금! ${m.t} — ${m.d}`)}}if(d.n)d.n.forEach((n,i)=>S.pl[i].name=n);
   d.pl.forEach((a,i)=>{const p=S.pl[i];[p.gold,p.income,p.life]=a;p.alive=!!a[3];p.tech=a[4]||null;p.tech2=a[5]||null;p.skU=a[6];p.skCD=a[7];p.boost=a[8]?1:0;p.reveal=a[9]?1:0;if(a[10])p.dieT=a[10];p.dealt=a[11]||0;p.kills=a[12]||0;p.earn=a[13]||0});
   Object.keys(d.g).forEach(i=>gGrid(S.pl[+i],d.g[i]));
   const v=d.v,p=S.pl[v],old=new Map(p.units.map(u=>[u.id,u])),nu=[];
