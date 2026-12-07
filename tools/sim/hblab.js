@@ -20,7 +20,7 @@ const HK=['hbN','hbU','hbX','cS','cB','cK','cP'];
   let q=[];const next4=()=>{const o=[];while(o.length<4){if(!q.length)q=cand.map((_,i)=>i).sort(()=>Math.random()-.5);const k=q.shift();if(!o.includes(k))o.push(k)}return o};
   const pst={};let left=K;await Promise.all(pages.map(async pg=>{while(left>0){left--;const seat=next4(),opp=POOL.slice().sort(()=>Math.random()-.5).slice(0,4);
    const cf=[...seat.map(k=>({n:cand[k].n,g:cand[k].g,fav:cand[k].fav,fl:cand[k].fl})),...opp].sort(()=>Math.random()-.5);
-   const rk=await pg.evaluate(cf=>{R=R||__mk();Sc=Sc||__mk();Cam=Cam||__mk();diff='A';const gs=cf.map(c=>aiLearn({...mutG(c.g,0),tech:c.g.tech,tech2:c.g.tech2,fav:c.fav||{},pn:c.n,fl:c.fl||{}},0,c.n));gs.races=Array(8).fill(null);S=null;over=false;start(gs);
+   const rk=await pg.evaluate(cf=>{R=R||__mk();Sc=Sc||__mk();Cam=Cam||__mk();diff='A';const gs=cf.map(c=>aiLearn({...mutG(c.g,0),tech:c.g.tech,tech2:c.g.tech2,fav:c.fav||{},pn:c.n,fl:c.fl||{}},0,c.n));S=null;over=false;start(gs);
     while(!over&&S.t<1800)step(.05);const die=S.pl.map(p=>p.alive?1e9:p.dieT||0);return die.map(x=>1+die.filter(y=>y>x).length)},cf);
    cf.forEach((c,i)=>{const k=seat.find(k=>cand[k].n===c.n&&cand[k].g===c.g);if(k!=null){cand[k].gs+=rk[i];cand[k].gc++;if(rk[i]===1)cand[k].w++}else{const o=pst[c.n]=pst[c.n]||[0,0];o[0]+=rk[i];o[1]++}});st.games++}}));
   let sw=0;st.slots=st.slots.map((P,si)=>{const pa=cand[2*si],ch=cand[2*si+1];const ps=P.s+pa.gs,pc=P.c+pa.gc,pm=ps/Math.max(1,pc),cm=ch.gs/Math.max(1,ch.gc);

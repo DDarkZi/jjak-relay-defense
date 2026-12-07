@@ -9,6 +9,6 @@ const STUB="const __mk=()=>new Proxy(function(){},{get:(t,p)=>p===Symbol.toPrimi
   await pg.goto('file://'+root+'/index.html');await pg.waitForTimeout(300);await pg.addScriptTag({path:root+'/tools/sim/harness.js'});await pg.evaluate(()=>setTune({}));
   for(let k=0;k<per;k++){const r=await pg.evaluate(([AM,L])=>{R=R||__mk();Sc=Sc||__mk();Cam=Cam||__mk();diff='M';const pool=AIP.filter(a=>!a.hell).sort(()=>Math.random()-.5);const gs=[],taught=[];
     for(let i=0;i<8;i++){const a=pool[i];const g={...mutG(a.g,.07),tech:a.g.tech,tech2:a.g.tech2,fav:a.fav,fl:a.fl};const t=i%2===0;if(t)for(const k in AM)g[k]=g[k]+(AM[k]-g[k])*L;taught.push(t);gs.push(g)}
-    gs.races=Array(8).fill(null);S=null;over=false;start(gs);while(!over&&S.t<1800)step(.05);const L2=S.pl.slice().sort((a,b)=>(b.alive-a.alive)||((b.dieT||1e9)-(a.dieT||1e9)));
+    S=null;over=false;start(gs);while(!over&&S.t<1800)step(.05);const L2=S.pl.slice().sort((a,b)=>(b.alive-a.alive)||((b.dieT||1e9)-(a.dieT||1e9)));
     return{w:taught[L2[0].id]?1:0,sc:L2.reduce((s,p,rk)=>s+(taught[p.id]?7-rk:0),0)/4}},[AM,LEARN]);win+=r.w;sc+=r.sc;tot++}}));
  console.log(`learn ${LEARN}: ${tot}판 · 배운 AI 쪽 우승 ${(win/tot*100).toFixed(0)}% (기대 50%) · 배운 AI 평균 점수 ${(sc/tot).toFixed(2)} (기대 3.5)`);await br.close()})();

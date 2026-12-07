@@ -30,14 +30,15 @@
 ## 꼭 지킬 코딩 규칙·함정
 - ⚠️ 한 줄 코드 중간에 `//` 주석 금지(뒤 코드가 다 주석이 됨, 버그 2번) → `/* */` 쓰기.
 - 새 좌표계: 새는 **-y 방향**을 보고 z가 위. 몸통 (0,0,.26), 머리 (0,-.3,.46) 반지름 .15(부엉이 .2·병아리 .17), 타조만 큼.
-- 한국어 조사는 `jo(단어,'을','를')`. `.ban`은 안내 배너 클래스(종족 금지 카드는 `.rban`).
+- 한국어 조사는 `jo(단어,'을','를')`. `.ban`은 안내 배너 클래스.
 - `S.sim`이면 사운드·이펙트 건너뜀, 통계 훅은 `S.st` 있을 때만.
 - 소품: `PROP.xxx()`는 원점=붙는 점, `_rb`(둥근 상자)·`_ol`(검은 외곽선)·`_fin`(noStone) 사용, `A.bird`의 `put(...)` 블록에서 붙임(눈 위치 `EY`·`EW`, 날개 끝 `wingTip`). 날개 몸 메시는 'wb', 덮깃만 'cv'(조합 새 색칠용). 팀 색 부품은 `userData.noStone`. 환경맵이 없어 metalness 높이면 어둡고 emissive 세면 하얘짐.
 - 밸런스 배율은 `applyModeBal`(원래 값 `u.hp0`·`b.d0`·`b.cd0`). 업그레이드 비용 `upc = c × BAL.upk × lv × (1 + BAL.upg × (lv-1))`.
 - 난이도 내부 키 ↔ 이름: N 쉬움 · M 일반 · H 숙련 · X 어려움 · Z 헬 · A 🤖알파고(사람과 같은 돈). 옛 기록의 이름은 예전 기준이니 주의.
-- 스위치: `HERO_ALL_OPEN=true`(테스트 기간 영웅 전부 열림, 출시 때 false) · `RACE_OPEN=false`(종족 모드 닫음) · `SHOP_OPEN=false`(상점 닫음). · `REVIVE_OPEN=false`(광고 부활, 출시 때 true + `window.__showRewardedAd(cb)` 광고 연결 필요, 테스트는 주소 뒤 `?revive=1`).
+- 스위치: `HERO_ALL_OPEN=true`(테스트 기간 영웅 전부 열림, 출시 때 false) · `SHOP_OPEN=false`(상점 닫음). · `REVIVE_OPEN=false`(광고 부활, 출시 때 true + `window.__showRewardedAd(cb)` 광고 연결 필요, 테스트는 주소 뒤 `?revive=1`).
 - 💎 8,000G 순서 2속성 새(`U`의 `mega:1,ord:[몸,기술]`): 속성을 그 순서로 골라야 해금(`techOK`). 알파고는 `MEGA_AI=false`라 안 삼(시험은 PATCH='MEGA_AI=true'). 타워 사거리는 `trng(t)`로 읽을 것(사거리 감소). 새 능력 필드 설명은 `U.push` 위 주석, 시험은 `tools/sim/megalab.js`.
 - 세이브 localStorage `jjj_save_v1`(`SV`: coins=깃털, hero{id,name}, diff, 설정들).
+- 🧹 종족 모드는 v22.2(12-07)에 완전 삭제(사용자 요청). 되살릴 땐 커밋 `5c25f88`(삭제 직전). `tcost/ucost/refR/mkR`는 이름만 남은 단순 함수.
 
 ## 테스트 방법
 - 로컬: `python3 -m http.server 8123`(또는 `npx serve .`). 온라인 테스트는 `?net=local` 창 여러 개.
@@ -48,7 +49,7 @@
 ## 🌐 온라인 대전 요약 (js/net.js)
 - 방장 기기만 `step()`, 손님은 명령(`NET.cmd`)만 보내고 0.1초 스냅샷을 그림. 손님 화면에선 자기가 0번(번호 회전 `(i-k+8)%8`).
 - 행동 함수는 플레이어 번호를 받음: `actSend/actBuild/actUpg/actDem/actTech/actSkill(pid,…)`, UI 함수는 손님이면 `NET.cmd`. 안내는 `say(pid,msg)`.
-- 손님이 나가면 AI가 대신, 재연결 토큰 있음. 방장 앱이 백그라운드로 가면 게임 멈춤. 일반 모드만(종족 모드 온라인 X).
+- 손님이 나가면 AI가 대신, 재연결 토큰 있음. 방장 앱이 백그라운드로 가면 게임 멈춤.
 
 ## 📝 미뤄 둔 일 (자세한 내용은 docs/history.md 검색)
 - 1200G 지상 새: 후보는 `docs/bird_ideas.md`(팀 회의 10종 + 예전 안). 폭주 로드러너는 디자인 시안까지(게임 미반영). **사용자 결정(11-20): 나중에 인스타 릴스로 시청자에게 새 아이디어를 받아 보기**(릴스 대본·투표 문구는 그때 준비).

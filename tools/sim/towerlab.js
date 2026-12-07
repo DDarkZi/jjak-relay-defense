@@ -7,7 +7,7 @@ const STUB="const __mk=()=>new Proxy(function(){},{get:(t,p)=>p===Symbol.toPrimi
 (async()=>{const br=await chromium.launch();const pg0=await br.newPage();
  const boot=async pg=>{pg.setDefaultTimeout(0);pg.on('pageerror',e=>console.error('ERR',String(e).slice(0,160)));await pg.route('**/three.min.js',r=>r.fulfill({body:STUB,contentType:'application/javascript'}));await pg.route('**/fonts.googleapis.com/**',r=>r.fulfill({body:'',contentType:'text/css'}));
   await pg.goto('file://'+root+'/index.html');await pg.waitForTimeout(300);await pg.addScriptTag({path:root+'/tools/sim/harness.js'});if(process.env.PATCH)await pg.evaluate(process.env.PATCH)};
- await boot(pg0);const ids=await pg0.evaluate(()=>T.filter(b=>!b.race&&!b.hidden&&!['wall','snack','cctv'].includes(b.id)).map(b=>b.id));await pg0.close();
+ await boot(pg0);const ids=await pg0.evaluate(()=>T.filter(b=>!b.hidden&&!['wall','snack','cctv'].includes(b.id)).map(b=>b.id));await pg0.close();
  const list=(process.env.ONLY?process.env.ONLY.split(','):ids),rows=[];
  await Promise.all(Array.from({length:PAR},async()=>{const pg=await br.newPage();await boot(pg);
   while(list.length){const id=list.shift();const r=await pg.evaluate(([id,BIRD,CNT,N,TR])=>{R=R||__mk();Sc=Sc||__mk();Cam=Cam||__mk();const rs=[];let name='',d4=0,cd=0,cost=0;

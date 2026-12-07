@@ -35,7 +35,7 @@ allU=[]
 for ln in L[i0+1:]:
   if ln.startswith('// ----------') or ln.startswith('];'):break
   m=re.match(r"\{id:'(\w+)'",ln);c=re.search(r"\bc:(\d+)",ln)
-  if m and c and 'hidden:1' not in ln and 'race:' not in ln:allU.append((m[1],c[1]))
+  if m and c and 'hidden:1' not in ln:allU.append((m[1],c[1]))
 rows=[]
 for k,c in allU:
   if k=='archaeo_g':continue

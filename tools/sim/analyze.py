@@ -3,17 +3,11 @@ import json,sys,statistics as st,glob,collections as C
 fs=[]; [fs.extend(glob.glob(a)) for a in sys.argv[1:]]
 R=[];[R.extend(json.load(open(f))) for f in fs]
 R=[r for r in R if 'err' not in r]
-for mode in ('normal','race'):
+for mode in ('normal',):
   G=[r for r in R if r['mode']==mode]
   if not G:continue
   T=[r['t'] for r in G];print(f"\n== {mode}: {len(G)}판  게임시간 평균 {st.mean(T)/60:.1f}분 중앙 {st.median(T)/60:.1f}분 (10%~90%: {sorted(T)[len(T)//10]/60:.1f}~{sorted(T)[len(T)*9//10]/60:.1f}분)  무승부 {sum(r['win']<0 for r in G)}")
   ups=[r['st'].get('up',0) for r in G if r.get('st')];print(f"  업그레이드/판 {st.mean(ups):.0f}" if ups and any(ups) else '')
-  if mode=='race':
-    app=C.Counter();win=C.Counter()
-    for r in G:
-      for p in r['pl']:app[p['race']]+=1
-      if r['win']>=0:win[r['pl'][r['win']]['race']]+=1
-    print('  종족 승률(기대 12.5%):',{k:f"{win[k]/app[k]*100:.1f}%" for k in app})
   app=C.Counter();win=C.Counter()
   for r in G:
     for p in r['pl']:app[p['tech']]+=1
