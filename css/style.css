@@ -286,7 +286,7 @@ header button{min-width:44px;min-height:44px;font-size:18px;padding:2px 6px}
 #pm .big{min-height:52px;font-size:20px;background:linear-gradient(#fde047,#f59e0b);color:#1c1917;border:3px solid #000;border-radius:14px;box-shadow:0 4px 0 #000;font-weight:800}
 #pm .pmb{min-height:48px;font-size:15px;border:2px solid #000;border-radius:12px;box-shadow:0 3px 0 #000;background:#2e2a6b}
 /* 📱 v16.0: 알림 위치(게임판 첫 줄을 안 가리게 아래가 기본, 오른쪽 미니맵 피해서 판 가운데), 길게 누르기 정보, 목숨 경고 */
-#toast,.tip.bot{left:calc(50% - 52px);max-width:calc(100% - 124px);white-space:normal;text-align:center;line-height:1.35}
+#toast,.tip.bot{left:calc(50% - 52px);max-width:calc(100% - 124px);white-space:pre-line;text-align:center;line-height:1.35}
 #toast.bot{top:auto;bottom:3px;opacity:.92}
 #toast.top{top:40px;bottom:auto}
 .tip.bot{top:auto;bottom:52px;z-index:6;padding:6px 12px;border-radius:12px;font-size:12.5px}
@@ -356,3 +356,5 @@ header button{min-width:44px;min-height:44px;font-size:18px;padding:2px 6px}
 /* 🏷 v21.13 도감 분류 배지 */
 .ci .kb{position:absolute;left:6px;bottom:6px;display:flex;gap:3px;z-index:3}.ci .kb img{filter:drop-shadow(0 2px 0 #0008)}.ci .kb img{width:32px;height:32px}.ci .kb.k3 img{width:28px;height:28px}.ci .tg{position:absolute;right:6px;top:6px;display:flex;gap:3px;z-index:3}.ci .tg img{width:20px;height:20px;filter:drop-shadow(0 2px 0 #0008)}.ci .kb.tb img{width:34px;height:34px}.ci .kb.tb.k3 img{width:30px;height:30px}.ci .kb.tb{gap:2px}
 .kleg .kl{display:flex;flex-wrap:wrap;gap:6px 10px;margin:6px 0}.kleg .kl span{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:#e0e7ff}.kleg .kl img{width:22px;height:22px}
+
+/* 🚦 v22.3 새 보내기 재고(×남은 수 · ⏳다시 채우는 중) */.sh button .stk{position:absolute;top:2px;right:3px;font:800 9px system-ui;color:#fde68a;background:rgba(0,0,0,.6);border-radius:6px;padding:0 3px;pointer-events:none}.sh button .stk.wt{color:#fca5a5}.sh button .stk:empty{display:none}
