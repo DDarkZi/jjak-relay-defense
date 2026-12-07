@@ -84,7 +84,7 @@ const NET=(()=>{
    if(lb!=null){addG(lb,S.pl[lb]);const rc=o2=>{const r={};Object.keys(o2).forEach(i=>r[rot(+i,k)]=o2[i]);return r},E={},K={};for(let i=0;i<8;i++){const q=k*8+i;if(S.escA&&S.escA[q])E[i]=S.escA[q];if(S.klA&&S.klA[q])K[i]=S.klA[q]}
     ln={b:rot(lb,k),c:rc(cnt),e:rc(E),k:rc(K),u:S.pl[lb].units.map(u=>[Math.round(u.x*20),Math.round(u.y*20),u.owner===k?1:0,Math.round(Math.max(0,u.hp)/u.bp.hp*100),u.bp.t==='A'&&!(u.gr>0)?1:0])}}}
   const sk={},P0=S.pl[k];if(P0.stk)for(const id in P0.stk){const b=UB[id];if(b&&P0.stk[id]<stkMax(b))sk[id]=[Math.round(P0.stk[id]*100)/100,Math.round((P0.stkT[id]||0)*10)/10]}/* 🚦 v22.3 손님 화면 재고 표시 */
-  const o={t:'s',sk,T:Math.round(S.t*10)/10,c:Math.round(S.cdn*10)/10,i:Math.round(S.inc*10)/10,v:rot(vb,k),pl,g,u:us,eg:S.pl[k].egg||0,vz:visitorsOf(vb).map(j=>rot(j,k))};if(ln)o.ln=ln;if(st.nameT<=0)o.n=S.pl.map((p,i)=>S.pl[(i+k)%8].name);return o}
+  const o={t:'s',sk,T:Math.round(S.t*10)/10,c:Math.round(S.cdn*10)/10,i:Math.round(S.inc*10)/10,v:rot(vb,k),pl,g,u:us,eg:S.pl[k].egg||0,vz:visitorsOf(vb).map(j=>rot(j,k))};if(ln)o.ln=ln;if(v.torns&&v.torns.length)o.tn=v.torns.map(q=>[Math.round(q.x*100),Math.round(q.y*100),Math.round(q.r*100)]);/* 🌪 v23 토네이도 위치 */if(st.nameT<=0)o.n=S.pl.map((p,i)=>S.pl[(i+k)%8].name);return o}
  function htick(dt){if(!st.tr||!st.started)return;st.acc+=dt;const hz=Object.keys(st.cid2slot).length>=4?.15:HZ;/* 손님이 많으면 조금 덜 자주(방장 폰 업로드 줄이기) */if(st.acc<hz)return;st.acc=0;st.nameT-=HZ;Object.keys(st.cid2slot).forEach(cid=>{const k=st.cid2slot[cid];try{const o=snap(k);st.bytes+=JSON.stringify(o).length;st.tr.send(cid,o)}catch(e){}});if(st.nameT<=0)st.nameT=2}
  function hOver(w){if(st.ended||st.role!=='host')return;st.ended=true;Object.keys(st.cid2slot).forEach(cid=>st.tr.send(cid,{t:'end',w:w<0?-1:rot(w,st.cid2slot[cid])}))}
  function tell(pid,m){const cid=st.slot2cid[pid];if(cid&&st.tr)st.tr.send(cid,{t:'msg',m})}
@@ -125,16 +125,22 @@ const NET=(()=>{
   d.u.forEach(([id,bi,x,y,hp,ow,f,col])=>{const b=U[bi];let u=old.get(id);if(!u){u={id,bp:b,x:x/100,y:y/100,owner:ow,col:col||0};}else old.delete(id);
    u.bp=b;u.tx=x/100;u.ty=y/100;u.hp=hp/1000*b.hp;u.owner=ow;u.sh=f&1?1:0;u.fl=f&2?1:0;u.gr=f&4?1:0;u.stun=f&8?1:0;u.slow=f&16?1:0;u.bn=f&32?1:0;u.pois=f&64?1:0;u.ps=0;u.hit=f&128?.05:0;u.seen=!!(f&256);u.amp=f&512?1:0;u.col=col||0;nu.push(u)});
   if(v===view)old.forEach(u=>{if(u.hp/u.bp.hp<.3&&u.ty<EY-.6){artFx('die',{u,col:u.bp.col,air:u.bp.t==='A'});sfx('die',{unit:u.bp.id})}});
-  const lb0=S.laneNet?S.laneNet.b:-1;S.pl.forEach((q,i)=>{if(i!==v&&i!==lb0)q.units=[]});p.units=nu;
+  const lb0=S.laneNet?S.laneNet.b:-1;S.pl.forEach((q,i)=>{if(i!==v&&i!==lb0)q.units=[]});p.units=nu;p.gtn=(d.tn||[]).map(a=>({x:a[0]/100,y:a[1]/100,r:a[2]/100}));
   if(d.ln){S.laneNet=d.ln;S.esc=d.ln.e;S.kl=d.ln.k;const lb=d.ln.b;if(lb!==v){S.pl.forEach((q,i)=>{if(i!==v&&i!==lb)q.units=[]});S.pl[lb].units=d.ln.u.map(a=>({x:a[0]/20,y:a[1]/20,owner:a[2]?0:9,hp:a[3],bp:{hp:100,t:a[4]?'A':'G'},gr:0}))}}
   if(!S.pl[0].alive&&!st.lost&&!st.ended){st.lost=true;finish(false)}}
  function gtick(dt){if(!S)return;if(view!==st.lastView){st.lastView=view;st.tr&&st.tr.send({t:'view',v:(view+st.k)%8})}
   if(lanePick!==st.lastLane){st.lastLane=lanePick;st.tr&&st.tr.send({t:'lane',v:lanePick==null?-1:(lanePick+st.k)%8})}
   const p=S.pl[view],k=Math.min(1,dt*10);p.units.forEach(u=>{if(u.tx==null)return;u.x+=(u.tx-u.x)*k;u.y+=(u.ty-u.y)*k});
+  if(p.gtn)p.gtn.forEach(o=>{o.y-=1.6*dt;o.fx=(o.fx||0)-dt;if(o.fx<=0){o.fx=.06;artFx('torn',{x:o.x,y:BH-o.y,r:o.r})}});
   // 손님 화면용 연출: 사거리 안의 새를 향해 타워가 쏘는 모습(실제 피해 계산은 방장이 해요)
   p.grid.forEach((row,y)=>row.forEach((t,x)=>{if(!t||!t.d||t.bp.pylon||t.bp.snack||t.dis>0)return;t.gc=(t.gc||Math.random()*t.bp.cd)-dt;if(t.gc>0)return;const cx=cellX(x,y),cy=cellY(y);let tg=null,my=-1;
+   if(t.bp.glob){const C=p.units.filter(u=>u.seen);if(!C.length){t.gc=.2;return}t.gc=t.bp.cd;const g=C[Math.floor(Math.random()*C.length)];artFx('bolt',{x:g.x,y:BH-g.y,z:g.bp.t==='A'&&!(g.gr>0)?1.4:.3});sfx('shoot',{tower:t.bp.id});return}
    for(const u of p.units){const ty=u.gr>0?'G':u.fl>0?'A':u.bp.t;if((t.bp.t&&t.bp.t!==ty)||!u.seen)continue;if(Math.hypot(u.x-cx,u.y-cy)<=t.r&&u.y>my){my=u.y;tg=u}}
-   if(!tg){t.gc=.2;return}t.gc=t.bp.cd;beam(cx,BH-cy,tg,t.bp.col);sfx('shoot',{tower:t.bp.id});artFx('shoot',{tower:t.bp.id,x:cx,y:BH-cy,tx:tg.x,ty:BH-tg.y,air:tg.bp.t==='A',col:t.bp.col,b:t.bp})}))}
+   if(!tg){t.gc=.2;return}t.gc=t.bp.cd;const b=t.bp,lv=t.lv||1;
+   if(b.flame){artFx('flame',{x:cx,y:BH-cy,a:Math.atan2(tg.y-cy,tg.x-cx),ang:b.flame+(lv>=2?.25:0),r:t.r,ice:!!b.chill,lv});sfx('shoot',{tower:b.id});return}
+   if(b.arc){artFx('tesla',{x:cx,y:BH-cy,pts:p.units.filter(u=>u.seen&&Math.hypot(u.x-cx,u.y-cy)<=t.r).slice(0,b.arc+lv-1).map(u=>[u.x,BH-u.y,u.bp.t==='A'&&!(u.gr>0)?1.4:.4]),lv});sfx('shoot',{tower:b.id});return}
+   if(b.torn)return;if(b.cnf)artFx('stink',{x:tg.x,y:BH-tg.y,r:b.splash});
+   beam(cx,BH-cy,tg,t.bp.col);sfx('shoot',{tower:t.bp.id});artFx('shoot',{tower:t.bp.id,x:cx,y:BH-cy,tx:tg.x,ty:BH-tg.y,air:tg.bp.t==='A',col:t.bp.col,b:t.bp})}))}
  function cmd(c){if(st.tr)st.tr.send({t:'cmd',c})}
 
  // ---------- 공통 ----------
