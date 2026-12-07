@@ -37,8 +37,9 @@
 - 난이도 내부 키 ↔ 이름: N 쉬움 · M 일반 · H 숙련 · X 어려움 · Z 헬 · A 🤖알파고(사람과 같은 돈). 옛 기록의 이름은 예전 기준이니 주의.
 - 스위치: `HERO_ALL_OPEN=true`(테스트 기간 영웅 전부 열림, 출시 때 false) · `SHOP_OPEN=false`(상점 닫음). · `REVIVE_OPEN=false`(광고 부활, 출시 때 true + `window.__showRewardedAd(cb)` 광고 연결 필요, 테스트는 주소 뒤 `?revive=1`).
 - 💎 8,000G 순서 2속성 새(`U`의 `mega:1,ord:[몸,기술]`): 속성을 그 순서로 골라야 해금(`techOK`). 알파고는 `MEGA_AI=false`라 안 삼(시험은 PATCH='MEGA_AI=true'). 타워 사거리는 `trng(t)`로 읽을 것(사거리 감소). 새 능력 필드 설명은 `U.push` 위 주석, 시험은 `tools/sim/megalab.js`.
-- 🚦 v22.3 LTW 규칙(BAL): 보내기 한도 `skOn`(재고 `stkGet/stkUse`, 끄면 옛 규칙) · 목숨 훔치기 `lsK`(0=끔, 10초 최대 `lsMax`) · 철새 대이동 서든데스 `mig0`(초, 0=끔, `S.stg` 스테이지에선 안 옴) · `grw` 시간 성장(0=끔). 알파고는 옛 규칙 학습분이라 재학습 후보. 비교 `tools/sim/ltwlab.js`(VARS).
+- 🚦 v22.3 LTW 규칙(BAL): 보내기 한도 `skOn`(**0=꺼짐이 기본, 사용자 12-07 '원래대로'**, 재고 `stkGet/stkUse`) · 목숨 훔치기 `lsK`(0=끔, 10초 최대 `lsMax`) · 철새 대이동 서든데스 `mig0`(초, 0=끔, `S.stg` 스테이지에선 안 옴) · `grw` 시간 성장(0=끔). 알파고는 옛 규칙 학습분이라 재학습 후보. 비교 `tools/sim/ltwlab.js`(VARS).
 - 세이브 localStorage `jjj_save_v1`(`SV`: coins=깃털, hero{id,name}, diff, 설정들).
+- ⚠️ 큰 코드 덩어리를 지운 뒤엔 도감 그림을 지우기 전 버전과 비교할 것(v22.2 종족 삭제 때 바로 뒤의 `A.towerMesh`·찌르봇 로봇 옷까지 지워져 타워·새가 옛 모양으로 돌아감 → v22.4 복구). 비교는 `dxThumbs()`의 DXC 그림 문자열 비교.
 - 🧹 종족 모드는 v22.2(12-07)에 완전 삭제(사용자 요청). 되살릴 땐 커밋 `5c25f88`(삭제 직전). `tcost/ucost/refR/mkR`는 이름만 남은 단순 함수.
 
 ## 테스트 방법
