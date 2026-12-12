@@ -164,9 +164,12 @@ footer{background:linear-gradient(#1b1846,#0b0a24);border-top:2px solid #000}
 .sh button.tch{background:linear-gradient(#7c3aed,#3b0764)!important}
 .sh button.sel{background:linear-gradient(#059669,#064e3b)!important;box-shadow:0 0 0 3px #34d399,0 3px 0 #000!important}
 #dmgl{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden}
-#dmgl b{position:absolute;opacity:0;font:400 15px "Black Han Sans",system-ui;color:#fff;letter-spacing:.5px;transform:translate(-50%,-50%);
+#dmgl b{position:absolute;opacity:0;font:400 17px "Black Han Sans",system-ui;color:#fff;letter-spacing:.5px;transform:translate(-50%,-50%);
  text-shadow:-2px 0 #000,2px 0 #000,0 2px #000,0 -2px #000,0 3px 0 #000;white-space:nowrap}
-#dmgl b.c{color:#fde047;font-size:22px}
+#dmgl b.c{color:#ffd400;font-size:27px;text-shadow:-3px 0 #000,3px 0 #000,0 3px #000,0 -3px #000,0 4px 0 #000,0 0 14px #f59e0b}
+#dmgl b.c::before{content:"★"}
+#dmgl b.c.go{animation:dmgc .95s ease-out forwards}
+@keyframes dmgc{0%{opacity:1;transform:translate(-50%,-50%) scale(.4) rotate(-8deg)}15%{opacity:1;transform:translate(-50%,-95%) scale(1.45) rotate(4deg)}30%{transform:translate(-50%,-110%) scale(1.15) rotate(0)}100%{opacity:0;transform:translate(-50%,-240%) scale(1)}}
 #dmgl b.go{animation:dmgf .8s ease-out forwards}
 @keyframes dmgf{0%{opacity:1;transform:translate(-50%,-50%) scale(.5)}18%{opacity:1;transform:translate(-50%,-90%) scale(1.2)}100%{opacity:0;transform:translate(-50%,-230%) scale(1)}}
 #killb{position:absolute;left:50%;top:22%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;pointer-events:none;z-index:5;opacity:0}
@@ -376,3 +379,6 @@ header button{min-width:44px;min-height:44px;font-size:18px;padding:2px 6px}
 .augc em.cb{background:#7c3aed}
 .augx{margin-top:12px;background:#334155;border:2px solid #000;border-radius:99px;color:#fff;padding:6px 16px;font-size:12px;box-shadow:0 3px 0 #000}
 @keyframes augIn{from{opacity:0;transform:translateY(24px) scale(.9)}to{opacity:1;transform:none}}
+
+.augr{margin-top:12px;margin-right:6px;background:#7c3aed;border:2px solid #000;border-radius:99px;color:#fff;padding:6px 14px;font-size:12px;font-weight:700;box-shadow:0 3px 0 #000}
+.tch.tchA{background:linear-gradient(180deg,#a855f7,#6d28d9)}
