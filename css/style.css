@@ -164,9 +164,12 @@ footer{background:linear-gradient(#1b1846,#0b0a24);border-top:2px solid #000}
 .sh button.tch{background:linear-gradient(#7c3aed,#3b0764)!important}
 .sh button.sel{background:linear-gradient(#059669,#064e3b)!important;box-shadow:0 0 0 3px #34d399,0 3px 0 #000!important}
 #dmgl{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden}
-#dmgl b{position:absolute;opacity:0;font:400 15px "Black Han Sans",system-ui;color:#fff;letter-spacing:.5px;transform:translate(-50%,-50%);
+#dmgl b{position:absolute;opacity:0;font:400 17px "Black Han Sans",system-ui;color:#fff;letter-spacing:.5px;transform:translate(-50%,-50%);
  text-shadow:-2px 0 #000,2px 0 #000,0 2px #000,0 -2px #000,0 3px 0 #000;white-space:nowrap}
-#dmgl b.c{color:#fde047;font-size:22px}
+#dmgl b.c{color:#ffd400;font-size:27px;text-shadow:-3px 0 #000,3px 0 #000,0 3px #000,0 -3px #000,0 4px 0 #000,0 0 14px #f59e0b}
+#dmgl b.c::before{content:"★"}
+#dmgl b.c.go{animation:dmgc .95s ease-out forwards}
+@keyframes dmgc{0%{opacity:1;transform:translate(-50%,-50%) scale(.4) rotate(-8deg)}15%{opacity:1;transform:translate(-50%,-95%) scale(1.45) rotate(4deg)}30%{transform:translate(-50%,-110%) scale(1.15) rotate(0)}100%{opacity:0;transform:translate(-50%,-240%) scale(1)}}
 #dmgl b.go{animation:dmgf .8s ease-out forwards}
 @keyframes dmgf{0%{opacity:1;transform:translate(-50%,-50%) scale(.5)}18%{opacity:1;transform:translate(-50%,-90%) scale(1.2)}100%{opacity:0;transform:translate(-50%,-230%) scale(1)}}
 #killb{position:absolute;left:50%;top:22%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;pointer-events:none;z-index:5;opacity:0}
@@ -358,3 +361,24 @@ header button{min-width:44px;min-height:44px;font-size:18px;padding:2px 6px}
 .kleg .kl{display:flex;flex-wrap:wrap;gap:6px 10px;margin:6px 0}.kleg .kl span{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:#e0e7ff}.kleg .kl img{width:22px;height:22px}
 
 /* 🚦 v22.3 새 보내기 재고(×남은 수 · ⏳다시 채우는 중) */.sh button .stk{position:absolute;top:2px;right:3px;font:800 9px system-ui;color:#fde68a;background:rgba(0,0,0,.6);border-radius:6px;padding:0 3px;pointer-events:none}.sh button .stk.wt{color:#fca5a5}.sh button .stk:empty{display:none}
+
+/* 🎲 v24 속성 증강 카드 */
+#aug{position:absolute;inset:0;z-index:40;display:none;align-items:center;justify-content:center;background:#05041acc;padding:12px}
+.augw{width:100%;max-width:440px;text-align:center}
+.augw h2{margin:0;font-family:"Black Han Sans",system-ui;font-weight:400;font-size:26px;color:#facc15;text-shadow:0 3px 0 #000}
+.augw>small{display:inline-block;margin:4px 0 10px;background:#0b0a24;border:2px solid #000;border-radius:99px;padding:2px 12px;font-size:12px}
+.augl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.augc{position:relative;min-width:0;overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 5px 8px;border:3px solid #000;border-radius:14px;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 45%,#1b1846),#1b1846 70%);box-shadow:0 4px 0 #000,inset 0 0 0 2px var(--c);color:#fff;animation:augIn .35s both}
+.augc:nth-child(2){animation-delay:.08s}.augc:nth-child(3){animation-delay:.16s}
+.augc:active{transform:translateY(3px);box-shadow:0 1px 0 #000,inset 0 0 0 2px var(--c)}
+.augc i{font-style:normal;font-size:38px;line-height:1.1;filter:drop-shadow(0 3px 0 #000)}
+.augc b{font-size:17px}.augc s{text-decoration:none;font-size:11px;color:#e0e7ff;min-height:28px}
+.augc p{margin:2px 0;display:flex;flex-direction:column;gap:1px;font-size:10px;color:#cbd5e1;text-align:left;width:100%;padding:0 3px}
+.augc p span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.augc em{font-style:normal;font-size:9.5px;line-height:1.25;background:#0b0a24;border-radius:8px;padding:2px 6px;max-width:100%;word-break:keep-all}
+.augc em.cb{background:#7c3aed}
+.augx{margin-top:12px;background:#334155;border:2px solid #000;border-radius:99px;color:#fff;padding:6px 16px;font-size:12px;box-shadow:0 3px 0 #000}
+@keyframes augIn{from{opacity:0;transform:translateY(24px) scale(.9)}to{opacity:1;transform:none}}
+
+.augr{margin-top:12px;margin-right:6px;background:#7c3aed;border:2px solid #000;border-radius:99px;color:#fff;padding:6px 14px;font-size:12px;font-weight:700;box-shadow:0 3px 0 #000}
+.tch.tchA{background:linear-gradient(180deg,#a855f7,#6d28d9)}
