@@ -41,6 +41,7 @@
 - 🚦 v22.3 LTW 규칙(BAL): 보내기 한도 `skOn`(**0=꺼짐이 기본, 사용자 12-07 '원래대로'**, 재고 `stkGet/stkUse`) · 목숨 훔치기 `lsK`(0=끔, 10초 최대 `lsMax`) · 철새 대이동 서든데스 `mig0`(초, 0=끔, `S.stg` 스테이지에선 안 옴) · `grw` 시간 성장(0=끔). 알파고는 옛 규칙 학습분이라 재학습 후보. 비교 `tools/sim/ltwlab.js`(VARS).
 - 🏗 v23 특수 타워(`nox:1`, 연사·강타 특성 안 붙음, 공격은 `spTower`/`spGlob`): `flame`(부채꼴: ember 화염방사·cryo 냉동 `chill`→`u.chl` 냉기 6이면 빙결) · `rocket`(firework) · `arc`(tesla) · `torn`(tornado, `p.torns`·`tornTick`, 손님은 snap `tn`) · `cnf`(skunk, `u.cnf` 뒤로 걷기 `cnfMove`) · `glob`(thunder 낙뢰 예보기, 사거리 무시). 레벨별 변화는 `t.lv`로 그때그때 계산(업그레이드 함수 여러 곳이라). 속성 4번째 타워의 AI 가중치 `m_t4`는 학습 전이라 m_t1~3 평균. 4번째 타워 이름 `EVO`·`NM`, 디자인 `TD.*`(td 주석 '🏗 v23').
 - 🎲 v24 속성 증강: `rollOff(p)`가 후보 3개 `p.tOff`(Fisher–Yates), 첫째 무료·둘째 `TECH2C`=1000G, 판마다 무료 다시 뽑기 1번 `p.rrl`/`actReroll`(온라인 'rr', 스냅샷 14 tOff·15 rrl), 카드 창 `augOpen/augClose`(혼자 할 땐 고르는 동안 카운트다운 멈춤). AI도 같은 규칙(성향 속성이 후보에 없으면 1번 다시 뽑고 그래도 없으면 무작위). 경제 BAL ui .8·kr .3·upk 1.26(v24). 알파고는 옛 규칙 학습분.
+- 📏 v24.1 새 크기 `bSc(b)`(일반 모드 체력의 로그, .75~1.65, 악어새 1.2). 새 머리·몸 비율은 BODYS·HEADX(🎨 v24.1 덮어쓰기 블록) — 몸 길이 1.5 안팎, 맹금·떼 새는 머리 크게. 회의록 docs/meetings/2026-12-12-디자인회의_새비율·새타워.md.
 - 세이브 localStorage `jjj_save_v1`(`SV`: coins=깃털, hero{id,name}, diff, 설정들).
 - ⚠️ 큰 코드 덩어리를 지운 뒤엔 도감 그림을 지우기 전 버전과 비교할 것(v22.2 종족 삭제 때 바로 뒤의 `A.towerMesh`·찌르봇 로봇 옷까지 지워져 타워·새가 옛 모양으로 돌아감 → v22.4 복구). 비교는 `dxThumbs()`의 DXC 그림 문자열 비교.
 - 🧹 종족 모드는 v22.2(12-07)에 완전 삭제(사용자 요청). 되살릴 땐 커밋 `5c25f88`(삭제 직전). `tcost/ucost/refR/mkR`는 이름만 남은 단순 함수.
