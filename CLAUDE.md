@@ -10,6 +10,7 @@
 - **답은 항상 한국어로, 초보자 눈높이로.** 사용자는 주로 휴대폰으로 작업·테스트.
 - 바꾼 뒤엔 달라진 점을 짧게 정리하고, **폰 화면으로 확인 못 한 것(3D 모양·이펙트)은 솔직히** 말하기.
 - 큰 변경 전엔 커밋으로 되돌릴 지점 남기기.
+- **(사용자 12-12) main에 올리기 전엔 회의를 거치고, 백업(되돌릴 지점)을 남긴 뒤 사용자에게 물어서 허락받기.** 작업 브랜치 push는 그대로.
 - 변경을 끝내면: ① `index.html` 업데이트 내역 맨 위에 `<li><b>vX.Y</b> …</li>` ② **`docs/history.md` 맨 아래 '🆕 이후 기록'에 한 줄 메모**(CLAUDE.md엔 새 규칙일 때만) ③ 작업 브랜치에 push + `git push origin HEAD:main`.
 - 디자인(날개·꼬리·소품)을 바꾸면 `docs/design/README.md` 표 + 전후 비교 그림 추가.
 - 알파고 학습·검증을 하면 `docs/alphago_training.md` 학습 이력·총 판 수와 `DIFF.A.d`('지금까지 N판 학습', 지금 31,154) 갱신. 검증 판은 안 셈.
@@ -39,6 +40,7 @@
 - 💎 8,000G 순서 2속성 새(`U`의 `mega:1,ord:[몸,기술]`): 속성을 그 순서로 골라야 해금(`techOK`). 알파고는 `MEGA_AI=false`라 안 삼(시험은 PATCH='MEGA_AI=true'). 타워 사거리는 `trng(t)`로 읽을 것(사거리 감소). 새 능력 필드 설명은 `U.push` 위 주석, 시험은 `tools/sim/megalab.js`.
 - 🚦 v22.3 LTW 규칙(BAL): 보내기 한도 `skOn`(**0=꺼짐이 기본, 사용자 12-07 '원래대로'**, 재고 `stkGet/stkUse`) · 목숨 훔치기 `lsK`(0=끔, 10초 최대 `lsMax`) · 철새 대이동 서든데스 `mig0`(초, 0=끔, `S.stg` 스테이지에선 안 옴) · `grw` 시간 성장(0=끔). 알파고는 옛 규칙 학습분이라 재학습 후보. 비교 `tools/sim/ltwlab.js`(VARS).
 - 🏗 v23 특수 타워(`nox:1`, 연사·강타 특성 안 붙음, 공격은 `spTower`/`spGlob`): `flame`(부채꼴: ember 화염방사·cryo 냉동 `chill`→`u.chl` 냉기 6이면 빙결) · `rocket`(firework) · `arc`(tesla) · `torn`(tornado, `p.torns`·`tornTick`, 손님은 snap `tn`) · `cnf`(skunk, `u.cnf` 뒤로 걷기 `cnfMove`) · `glob`(thunder 낙뢰 예보기, 사거리 무시). 레벨별 변화는 `t.lv`로 그때그때 계산(업그레이드 함수 여러 곳이라). 속성 4번째 타워의 AI 가중치 `m_t4`는 학습 전이라 m_t1~3 평균. 4번째 타워 이름 `EVO`·`NM`, 디자인 `TD.*`(td 주석 '🏗 v23').
+- 🎲 v24 속성 증강: `rollOff(p)`가 후보 3개 `p.tOff`(Fisher–Yates), 첫째 무료·둘째 `TECH2C`=1000G, 판마다 무료 다시 뽑기 1번 `p.rrl`/`actReroll`(온라인 'rr', 스냅샷 14 tOff·15 rrl), 카드 창 `augOpen/augClose`(혼자 할 땐 고르는 동안 카운트다운 멈춤). AI도 같은 규칙(성향 속성이 후보에 없으면 1번 다시 뽑고 그래도 없으면 무작위). 경제 BAL ui .8·kr .3·upk 1.26(v24). 알파고는 옛 규칙 학습분.
 - 세이브 localStorage `jjj_save_v1`(`SV`: coins=깃털, hero{id,name}, diff, 설정들).
 - ⚠️ 큰 코드 덩어리를 지운 뒤엔 도감 그림을 지우기 전 버전과 비교할 것(v22.2 종족 삭제 때 바로 뒤의 `A.towerMesh`·찌르봇 로봇 옷까지 지워져 타워·새가 옛 모양으로 돌아감 → v22.4 복구). 비교는 `dxThumbs()`의 DXC 그림 문자열 비교.
 - 🧹 종족 모드는 v22.2(12-07)에 완전 삭제(사용자 요청). 되살릴 땐 커밋 `5c25f88`(삭제 직전). `tcost/ucost/refR/mkR`는 이름만 남은 단순 함수.
