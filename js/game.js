@@ -4036,12 +4036,15 @@ const CHERO=[{id:'c_chick',n:'3D 삐약이',ic:'🐣',by:'Avian Influencer',p:50
 const CHB=Object.fromEntries(CHERO.map(c=>[c.id,c]));
 const chOn=c=>!c.until||Date.now()<new Date(c.until+'T23:59:59+09:00').getTime();
 /* 영웅 정보: 새 종류(UB) 또는 제작 영웅 */
-function hInfo(id){const c=CHB[id];if(c)return{id,n:c.n,ic:c.ic,custom:1,c};const u=UB[id]||UB.chick;return{id:u.id,n:u.sn||u.n,ic:u.ic,u}}
-const heroValid=id=>!!(CHB[id]||(UB[id]&&heroPool().some(u=>u.id===id)));
+/* 👑 v25.7 보스 영웅(사용자 12-13 '깨면 새가 내 편'): 스테이지 챕터 보스를 깨면(SV.stgB[id]) 왕관 쓴 그 보스가 영웅으로 열림. HERO_ALL_OPEN과 상관없이 깨야 열림. 왕관은 stage.js birdMesh3 감싸기(b.boss) */
+const BOSSH=[{id:'b_turkey',b:'turkey',n:'대왕 칠면조',c:0},{id:'b_pelican',b:'pelican',n:'해적선장 펠리컨',c:1},{id:'b_stormking',b:'b_stormking',n:'폭풍왕 콘도르',c:2},{id:'b_vulture',b:'b_vulture',n:'사막 대왕 대머리수리',c:3},{id:'b_nightowl',b:'b_nightowl',n:'밤의 여왕 수리부엉이',c:4},{id:'b_gyr',b:'b_gyr',n:'빙하 제왕 흰매',c:5}];
+const BHB=Object.fromEntries(BOSSH.map(x=>[x.id,x]));
+function hInfo(id){const c=CHB[id];if(c)return{id,n:c.n,ic:c.ic,custom:1,c};const x=BHB[id];if(x){const u=UB[x.b];return{id,n:x.n,ic:u.ic,u,boss:x}}const u=UB[id]||UB.chick;return{id:u.id,n:u.sn||u.n,ic:u.ic,u}}
+const heroValid=id=>!!(CHB[id]||BHB[id]||(UB[id]&&heroPool().some(u=>u.id===id)));
 /* 🪶 영웅 해금: 기본 3마리 무료, 나머지는 깃털로. 테스트 기간엔 HERO_ALL_OPEN=true로 전부 열어 둠(출시 때 false) */
 const HERO_ALL_OPEN=true,HERO_FREE=['chick','duck','penguin'];
 const heroPrice=u=>u.c<300?10:u.c<700?20:u.c<2000?30:50;
-const heroOwn=id=>CHB[id]?(SV.heroes||[]).includes(id):HERO_ALL_OPEN||HERO_FREE.includes(id)||(SV.heroes||[]).includes(id);
+const heroOwn=id=>BHB[id]?!!(SV.stgB&&SV.stgB[id]):CHB[id]?(SV.heroes||[]).includes(id):HERO_ALL_OPEN||HERO_FREE.includes(id)||(SV.heroes||[]).includes(id);
 let hOwned=null;/* 꾸미기 창을 열 때 마지막으로 가진 영웅(잠긴 새를 구경만 하고 닫으면 되돌림) */
 if(!SV.hero||!heroValid(SV.hero.id))SV.hero={id:'chick',name:'짹짹이'};delete SV.hero.col;delete SV.hero.hat;delete SV.hero.face;
 function heroTag(){try{return hInfo(SV.hero.id).ic+SV.hero.name}catch(e){return '나'}}
@@ -4062,7 +4065,7 @@ function skinClone(src){const c=src.clone(true),sL=new Map(),cL=new Map();const 
 function heroMeshAI(cfg,b0){const src=hglbGet(cfg.id);if(!src)return null;const m=new THREE.Group(),c=skinClone(src);m.add(c);
  if(src.userData.clips.length){const mx=new THREE.AnimationMixer(c),A={};src.userData.clips.forEach(k=>A[k.name]=mx.clipAction(k));m.userData.mix={mx,A,cur:null,t:null,ft:3+Math.random()*3}}
  m.userData.w=[];m.userData.b=b0;m.userData.ai=1;return m}
-function heroMesh(cfg){const b0=UB[cfg.id]||UB.chick,ai=heroMeshAI(cfg,b0);if(ai)return ai;const b=b0.t==='A'?Object.assign({},b0,{t:'G'}):b0,m=birdMesh3(b,0x60a5fa);artFx('bird',{m,b,dex:true});// 영웅은 받침대 위에 서 있으니 공중 새도 날개 접고 발로 서게
+function heroMesh(cfg){const bx=BHB[cfg.id],b0=bx?Object.assign({},UB[bx.b],{boss:1}):UB[cfg.id]||UB.chick,ai=heroMeshAI(cfg,b0);if(ai)return ai;const b=b0.t==='A'?Object.assign({},b0,{t:'G'}):b0,m=birdMesh3(b,0x60a5fa);artFx('bird',{m,b,dex:true});// 영웅은 받침대 위에 서 있으니 공중 새도 날개 접고 발로 서게
  m.traverse(o=>{if(o.name==='artOutl'||(o.geometry&&o.geometry.type==='TorusGeometry'&&o.material&&o.material.color&&o.material.color.getHex()===0x60a5fa))o.visible=false;});// 영웅은 가까이 보니까 게임판용 외곽선·팀 고리는 숨겨요
  m.traverse(o=>{if(o.geometry&&o.geometry.type==='PlaneGeometry')o.visible=false;});
  m.userData.b=b0;return m}
@@ -4134,9 +4137,11 @@ function openMode(){ovl('modem',1);renderTitle()}
 function heroOpt(){const h=SV.hero,o=$('hopt');
  {const cu=hInfo(h.id),lk=!heroOwn(h.id),pr=cu.custom?cu.c.p:heroPrice(cu.u),sold=cu.custom&&!chOn(cu.c);
   const btn=u=>{const own=heroOwn(u.id),c=CHB[u.id];return `<button data-v="${u.id}" class="${h.id===u.id?'on':''}${own?'':' hlk'}${c?' hcus':''}"><i>${u.ic}</i>${c?c.n:u.sn||u.n}${own?'':c&&!chOn(c)?'<small>판매 종료</small>':`<small>🔒🪶${c?c.p:heroPrice(u)}</small>`}</button>`};
-  o.innerHTML=(lk?`<div class="hbuy">🔒 <b>${cu.n}</b> 구경 중 · ${sold?'판매가 끝났어요':`🪶${pr}로 해금 <button id="hbuyb">🔓 해금</button>`}</div>`:HERO_ALL_OPEN&&!cu.custom?'<div class="hnote">🧪 테스트 기간: 기본 영웅은 모두 열려 있어요</div>':'')+
+  const bbtn=x=>{const own=heroOwn(x.id);return `<button data-v="${x.id}" class="hboss${h.id===x.id?' on':''}${own?'':' hlk'}"><i>${UB[x.b].ic}</i>${x.n}${own?'':`<small>챕터 ${x.c+1} 보스</small>`}</button>`};
+  o.innerHTML=(lk&&cu.boss?`<div class="hbuy">🔒 <b>${cu.n}</b> 구경 중 · 스테이지 챕터 ${cu.boss.c+1} 보스를 깨면 내 영웅이 돼요</div>`:lk?`<div class="hbuy">🔒 <b>${cu.n}</b> 구경 중 · ${sold?'판매가 끝났어요':`🪶${pr}로 해금 <button id="hbuyb">🔓 해금</button>`}</div>`:HERO_ALL_OPEN&&!cu.custom?'<div class="hnote">🧪 테스트 기간: 기본 영웅은 모두 열려 있어요</div>':'')+
    `<div class="hsec">🐣 제작 영웅 <small>신작은 한 달 한정 판매</small></div>`+CHERO.map(c=>btn({id:c.id,ic:c.ic})).join('')+
    (cu.custom?`<div class="hcred">🎨 제작: ${cu.c.by} · ${cu.c.d}${cu.c.until?` · ${chOn(cu.c)?`${cu.c.until.slice(5).replace('-','/')}까지 판매`:'판매 종료'}`:''}</div>`:'')+
+   `<div class="hsec">👑 보스 영웅 <small>스테이지 보스를 깨면 열려요</small></div>`+BOSSH.map(bbtn).join('')+
    `<div class="hsec">🐦 기본 영웅</div>`+heroPool().map(btn).join('');
   const bb=$('hbuyb');if(bb)bb.onclick=e=>{e.stopPropagation();if(SV.coins<pr){$('hbuyb').textContent=`🪶 ${SV.coins}/${pr} 부족`;return}SV.coins-=pr;(SV.heroes=SV.heroes||[]).push(h.id);hOwned=h.id;svSave();sfx('unlock',{k:'hero'});heroOpt();lobUI();renderTitle()}}}
 function openHero(){hOwned=heroOwn(SV.hero.id)?SV.hero.id:HERO_FREE[0];lobMode='hero';ovl('herom',1);lobAttach($('hpv'));$('hname').value=SV.hero.name;heroOpt()}
