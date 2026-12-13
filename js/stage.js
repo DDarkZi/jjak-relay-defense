@@ -63,9 +63,10 @@ function stgTick(dt){const st=S.stg;if(!st||st.done||S.cdn>0)return;const p=S.pl
 function stgCall(){const st=S&&S.stg;if(!st||st.q.length||st.wi>=st.d.W.length-1||S.cdn>0)return;const g=Math.max(0,Math.round(st.nt*2));S.pl[0].gold+=g;st.nt=0;st.calls=(st.calls||0)+1;if(g)toast(`⏩ 일찍 부르기 +${g}G`);stgUI()}
 function stgUI(force){const e=$('stgI');if(!e||!S||!S.stg)return;const st=S.stg,d=st.d,n=d.W.length,wi=Math.max(0,st.wi+1),left=st.q.length+S.pl[0].units.length;
  const canCall=!st.q.length&&st.wi<n-1&&S.cdn<=0;/* 📱 v25.3 버튼을 매초 새로 만들면 폰에서 누름이 씹힘 → 한 번 만들고 글자만 바꿈 */
- if(!e._b){e._b=1;e.innerHTML=`<div class="sk"></div><div class="sw"></div><div class="sl"></div><button id="stgC"><span></span><small></small></button>`;$('stgC').onclick=stgCall}
+ if(!e._b){e._b=1;e.innerHTML=`<div class="sk"></div><div class="sw"></div><div class="sl"></div><div class="sn"></div><button id="stgC"><span></span><small></small></button>`;$('stgC').onclick=stgCall}
  const q=e.children,T=(el,t)=>{if(el.textContent!==t)el.textContent=t},sec=Math.ceil(Math.max(0,st.nt));T(q[0],d.lb);T(q[1],`🌊 ${Math.min(wi,n)}/${n}`);T(q[2],`🐦 ${left}`);
- const b=q[3];b.style.display=canCall?'':'none';if(canCall){T(b.children[0],`⏩ ${sec}s`);T(b.children[1],`+${Math.round(Math.max(0,st.nt)*2)}G`)}
+ const nw=canCall&&d.W[st.wi+1];T(q[3],nw?`다음 ${stgPeek(nw)}`:'');q[3].style.display=nw?'':'none';/* 👀 v25.4 다음 웨이브 미리보기 */
+ const b=q[4];b.style.display=canCall?'':'none';if(canCall){T(b.children[0],`⏩ ${sec}s`);T(b.children[1],`+${Math.round(Math.max(0,st.nt)*2)}G`)}
  const bb=$('stgBB');if(bb){const B=S.pl[0].units.find(u=>u.bp.boss&&u.hp>0);if(B){const r=Math.max(0,Math.min(1,B.hp/(B.mh||B.bp.hp)));bb.style.display='block';bb.innerHTML=`<span>${B.bp.n}</span><i><b style="width:${(r*100).toFixed(1)}%"></b></i><em>${Math.ceil(r*100)}%</em>`}else if(bb.style.display!=='none')bb.style.display='none'}}
 function stgStars(life){return life>=80?3:life>=40?2:1}
 function stgEnd(win){if(over)return;over=true;const st=S.stg,d=st.d,me=S.pl[0];sfx(win?'win':'lose');sfx('bgm_stop');
