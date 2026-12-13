@@ -100,6 +100,8 @@ function stgInfo(c,s,h){const d=stgMake(c,s,h),C=STG_CH[c],n=stgSV()[d.key]||0,i
   const band=new THREE.Mesh(new THREE.CylinderGeometry(.09,.08,.05,12,1,true),G);band.material.side=THREE.DoubleSide;band.rotation.x=Math.PI/2;cr.add(band);
   for(let i=0;i<5;i++){const a=i/5*Math.PI*2,k=new THREE.Mesh(new THREE.ConeGeometry(.026,.07,6),G);k.rotation.x=Math.PI/2;k.position.set(Math.cos(a)*.085,Math.sin(a)*.085,.055);cr.add(k);const j=new THREE.Mesh(new THREE.SphereGeometry(.016,8,6),R);j.position.set(Math.cos(a)*.088,Math.sin(a)*.088,.0);cr.add(j)}
   let top=hz+hr;try{g.updateMatrixWorld(true);const bx=new THREE.Box3().setFromObject(g),k=g.scale.z||1;top=Math.max(top,bx.max.z/k)}catch(e){}/* 모자·꼬리 위로 떠 있는 왕관 */cr.scale.setScalar(1.35);cr.position.set(0,hy+.02,top+.05);cr.rotation.x=-.15;cr.userData.noStone=1;g.add(cr)}catch(e){}}return g}})();
+/* 스테이지엔 받을 사람이 없으니 새 보내기는 막음(보내면 인컴만 오르는 구멍 방지) */
+(function(){const _s=actSend;actSend=function(pid,...a){if(S&&S.stg)return;return _s(pid,...a)}})();
 /* 로비 버튼 */
 (function(){const go=$('go');if(!go||$('stgb'))return;const b=document.createElement('button');b.id='stgb';b.className='lstg';b.innerHTML='<i>🗺️</i><span>스테이지</span>';go.parentNode.insertBefore(b,go);b.onclick=stgMenu;
  const ag=$('again');if(ag){const o=ag.onclick;ag.onclick=()=>{if(S&&S.stg&&STG.cur){$('end').style.display='none';return stgStart(STG.cur.c,STG.cur.s,STG.cur.h)}o&&o()}}
