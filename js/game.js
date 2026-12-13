@@ -53,11 +53,11 @@ const U=[
 {id:'parrot',n:'앵무새',c:240,hp:250,sp:1.9,t:'A',dm:1,inc:11,ic:'🦜',col:0x43a047,sulk:1,talk:['이 삐-! 타워야!','삐-삐-! 비켜라!','니 미로 꼬라지 삐-!'],x:'욕쟁이: 2.2초마다 근처 타워 하나에 욕을 해서 1.5초 삐지게 해요(공격 멈춤)'},
 {id:'crow',n:'까마귀',c:260,hp:270,sp:1.9,t:'A',dm:1,inc:13,stealth:.5,ic:'🐦',col:0x4a4463,x:'진영 절반까지 은신'},
 {id:'pirate',n:'북극해적갈매기',c:280,hp:341,sp:1.7,t:'A',dm:1,inc:12,steal:6,ic:'🏴‍☠️',col:0x6b5444,x:'탈출 시 내 인컴 +6'},
-{id:'duck',n:'청둥오리',c:300,hp:747,sp:1,t:'G',dm:3,inc:16,ic:'🦆',col:0x9a8f7e},
+{id:'duck',n:'청둥오리',c:300,hp:747,sp:1,t:'G',dm:3,inc:16,ic:'🦆',col:0xa4a199},
 {id:'woodpecker',n:'딱따구리',c:320,hp:540,sp:1.5,t:'G',dm:2,inc:16,peck:1,ic:'🪵',col:0x1f2937,x:'근처 타워를 쪼아 2초 마비'},
 {id:'seagull',n:'폭격갈매기',c:360,hp:415,sp:1.3,t:'A',dm:2,inc:20,poop:1,ic:'🕊️',col:0xe2e8f0,x:'똥 폭격: 2.5초마다 아래 타워에 똥 → 3초 동안 공격이 느려져요(×1.6)'},
 {id:'swan',n:'백조',c:380,hp:377,sp:1.3,t:'A',dm:2,inc:19,shield:580,ic:'🦢',col:0xffffff,x:'보호막 · 보호막 동안 독·화상·감속 면역 · ⚡번개에 약함'},
-{id:'penguin',n:'황제펭귄',c:400,hp:390,sp:1.2,t:'G',dm:1,inc:22,count:3,imm:['slow'],tech:'ice',ic:'🐧',col:0x3f4d6e,x:'3마리 무리 · 감속 면역'},
+{id:'penguin',n:'황제펭귄',c:400,hp:390,sp:1.2,t:'G',dm:1,inc:22,count:3,imm:['slow'],tech:'ice',ic:'🐧',col:0x2b303b,x:'3마리 무리 · 감속 면역'},
 {id:'flamingo',n:'플라맹독',c:540,hp:1320,sp:1.45,t:'G',dm:2,inc:30,acid:1,tech:'dark',ic:'🦩',col:0xf472b6,x:'4초마다 산성 침: 근처 타워 공격력 -30%(4초)'},/* 🦩 2026-11-17 흡혈박쥐새 대신(사용자 요청) */
 {id:'peacock',n:'공작',c:460,hp:720,sp:1.1,t:'G',dm:2,inc:24,heal:1,hlA:.02,hlT:1,hlS:1,ic:'🦚',col:0x1d6fd8,x:'주변 아군·자신 치유(1초마다 2%)'},
 {id:'dodo',n:'도도새',c:500,hp:1400,sp:.8,t:'G',dm:4,inc:30,ic:'🦤',col:0x7a4e2d,talk:['죽지도 않고 또 왔네!','얼씨구씨구 들어간다~','절씨구씨구 들어간다~'],extinct:2,x:'멸종 거부: 쓰러지면 30% 확률로 체력 30%로 벌떡(최대 2번) · 각설이 타령'},
@@ -114,14 +114,14 @@ U.push(
 {id:'m_hammer',mega:1,ord:['thunder','fire'],n:'대장장이 해머코프',c:8000,hp:11500,sp:.9,t:'G',dm:29,inc:440,imm:['stun'],ha:{p:.15,R:1.8},tw:[{k:'ts',R:1.6,n:2,d:4,p:.2,ev:3,t:'🔥 그을림!'}],wk:'dark',ic:'🔨',col:0x7a5634,x:'기절 면역 · 가속 오라(주변 새 +15%) · 지나가는 타워 공속 -20%'},
 {id:'m_bittern',mega:1,ord:['thunder','ice'],n:'갈대아저씨 해오라기',c:8000,hp:12500,sp:.8,t:'G',dm:27,inc:420,imm:['stun'],rs:{k:'thunder',p:.3,R:2},tw:[{k:'zp',R:2.2,n:1,d:1.5,ev:3,t:'🧊 얼음땡!'}],wk:'dark',ic:'🌾',col:0xc9a46a,x:'기절 면역 · 뇌전 저항 오라 · 3초마다 얼음땡: 타워 1개 1.5초 봉인'},
 {id:'m_kingf',mega:1,ord:['thunder','wind'],n:'초특급 물총새',c:8000,hp:9500,sp:1.4,t:'A',dm:27,inc:430,imm:['stun'],tiny:.35,tw:[{k:'gs',R:2,n:1,d:1,ev:5,t:'💦 물대포!'}],wk:'dark',ic:'🚄',col:0x1a9fd0,x:'기절 면역 · 너무 작아서 전선 35% 회피 · 5초마다 물대포: 타워 1개 흔들림'},
-{id:'m_kakapo',mega:1,ord:['thunder','dark'],n:'부우웅 카카포',c:8000,hp:12500,sp:.9,t:'G',dm:27,inc:420,imm:['stun'],tw:[{k:'ts',R:1.4,n:2,d:5,p:.25,ev:2.5,t:'💨 냄새 장판!'}],wk:'dark',ic:'💨',col:0x6f9a2e,x:'기절 면역 · 튼튼 · 지나간 자리 타워 공속 -25%(5초)'},
+{id:'m_kakapo',mega:1,ord:['thunder','dark'],n:'부우웅 카카포',c:8000,hp:12500,sp:.9,t:'G',dm:27,inc:420,imm:['stun'],tw:[{k:'ts',R:1.4,n:2,d:5,p:.25,ev:2.5,t:'💨 냄새 장판!'}],wk:'dark',ic:'💨',col:0x55803a,x:'기절 면역 · 튼튼 · 지나간 자리 타워 공속 -25%(5초)'},
 {id:'m_kite',mega:1,ord:['wind','fire'],n:'불쏘시개 솔개',c:8000,hp:11500,sp:1.2,t:'A',dm:29,inc:440,imm:['kb','slow'],zz:{f:3.2,a:.8},tw:[{k:'dz',R:2.2,n:2,d:2,ev:7,t:'🔥 연기!'}],wk:'thunder',ic:'🔥',col:0x6b4a2e,x:'넉백·감속 면역 · 나선 비행 · 7초마다 연기: 타워 2개 2초 눈부심'},
 {id:'m_swift',mega:1,ord:['wind','ice'],n:'빙판질주 칼새',c:8000,hp:8500,sp:2,t:'A',dm:29,inc:440,imm:['kb','slow'],evd:.2,ha:{p:.2,R:1.6},wk:'thunder',ic:'⛸️',col:0x23434d,x:'넉백·감속 면역 · 초고속 · 뒤따르는 새 속도 +20%(얼음판)'},
 {id:'m_rrun',mega:1,ord:['wind','thunder'],n:'찰칵 금조',c:8000,hp:9000,sp:1.9,t:'G',dm:29,inc:440,imm:['kb'],dash:{ev:5,m:3,d:.5},tw:[{k:'zp',R:1.6,n:2,d:1.5,ev:8,t:'📸 찰칵!'}],wk:'thunder',ic:'📸',col:0x5e7f86,x:'넉백 면역 · 5초마다 순간 질주(0.5초 3배) · 8초마다 번개: 타워 2개 1.5초 마비'},
 {id:'m_fulmar',mega:1,ord:['wind','dark'],n:'코집게 후투티',c:8000,hp:11500,sp:1.4,t:'A',dm:29,inc:440,imm:['kb'],tw:[{k:'rd',R:2.2,n:1,d:4,p:.25,ev:7,t:'🤢 악취 폭탄!'}],wk:'thunder',ic:'🧷',col:0xd98e58,x:'넉백 면역 · 고속 · 7초마다 악취 폭탄: 타워 1개 사거리 -25%(4초)'},
 {id:'m_ifrit',mega:1,ord:['dark','fire'],n:'열기도깨비 이프리트',c:8000,hp:10500,sp:1.1,t:'A',dm:32,inc:450,imm:['poison'],rs:{k:'dark',p:.3,R:2},dd:[{k:'ts',R:2.2,n:3,d:5,p:.25}],tw:[{k:'rd',R:2,n:3,d:3,p:.2,ev:6,t:'🔥 아지랑이!'}],wk:'wind',ic:'👹',col:0x9ccb3b,x:'독 면역 · 독 저항 오라 · 6초마다 아지랑이: 타워 3개 사거리 -20% · 쓰러지면 독 웅덩이(타워 공속↓)'},
 {id:'m_pitohui',mega:1,ord:['dark','ice'],n:'독개구리 후드 피토휘',c:8000,hp:11500,sp:1.2,t:'A',dm:29,inc:440,imm:['poison','burn'],dd:[{k:'ts',R:2.2,n:3,d:5,p:.25}],tw:[{k:'ts',R:1.8,n:1,d:5,p:.4,ev:6,t:'🧊 독침 서리!'}],wk:'wind',ic:'🐸',col:0xff8a1e,x:'독·화상 면역 · 6초마다 독침 서리: 타워 1개 공속 -40% · 쓰러지면 독 웅덩이'},
-{id:'m_secretary',mega:1,ord:['dark','thunder'],n:'깃펜비서 킥수리',c:8000,hp:10500,sp:.85,t:'G',dm:32,inc:450,imm:['poison'],chg:20,tw:[{k:'zp',R:2,n:2,d:1.5,ch:1,t:'⚡ 풀충전 킥!'}],wk:'wind',ic:'✒️',col:0x8f86a8,x:'독 면역 · 맞을수록 충전 → 가득 차면 타워 2개 1.5초 마비'},
+{id:'m_secretary',mega:1,ord:['dark','thunder'],n:'깃펜비서 킥수리',c:8000,hp:10500,sp:.85,t:'G',dm:32,inc:450,imm:['poison'],chg:20,tw:[{k:'zp',R:2,n:2,d:1.5,ch:1,t:'⚡ 풀충전 킥!'}],wk:'wind',ic:'✒️',col:0xb7bcc2,x:'독 면역 · 맞을수록 충전 → 가득 차면 타워 2개 1.5초 마비'},
 {id:'m_condor',mega:1,ord:['dark','wind'],n:'고무장갑 콘도르',c:8000,hp:10500,sp:1,t:'A',dm:32,inc:450,imm:['poison'],dd:[{k:'ts',R:2.2,n:3,d:5,p:.25}],tw:[{k:'gs',R:2.2,n:2,d:1,ev:6,t:'🌪️ 날개 돌풍!'},{k:'rd',R:2.2,n:2,d:3,p:.15,ev:6}],wk:'fire',ic:'🧤',col:0x2a2a31,x:'독 면역 · 거대 · 6초마다 날개 돌풍: 타워 2개 흔들림 + 사거리 -15% · 쓰러지면 독 웅덩이'});
 U.sort((a,b)=>a.c-b.c);
 const TECH={fire:{n:'화염',ic:'🔥',col:0xf97316,t:['ember','lava','sun','firework'],u:'phoenix',d:'화상 지속 피해'},ice:{n:'빙결',ic:'❄️',col:0x67e8f9,t:['ice','frost','bliz','cryo'],u:'penguin',d:'감속·빙결'},
@@ -1157,6 +1157,9 @@ Object.assign(MHC,{m_hammer:0x6e4c2e,m_bittern:0xc49c60,m_kingf:0x1584bd,m_kite:
 Object.assign(WINGC,{plague:0x30343a,m_puffin:0x26282f,m_hammer:0x5e4026,m_bittern:0xa8844e,m_kingf:0x1678b0,m_kite:0x5a3d26,m_condor:0x222228,falcon:0x4c5a6e});
 Object.assign(WCV,{m_puffin:0x67e8f9,m_kingf:0x3fe0e8,m_kite:0xc9a77a,m_condor:0xf1f1ee});Object.assign(WSTR,{pigeon:[0x23262e,2,.09,.3,.17]});/* 비둘기 날개 검은 줄 2개 [색,개수,폭,시작,간격] */
 NECK.m_cassowary[5]=0x2f86d6;NECK.m_bittern[5]=0xd2b07a;
+/* 🐦 v24.4 진짜 새 2차(12-13): 카카포 이끼색·뱀잡이수리 회색 몸+검은 날개깃·제비갈매기 연회색 날개(덮깃 얼음색)·청둥오리 회색 몸+흰 테 두른 파란 날개 거울(지상 새 접은 날개 W에 붙임, id==='duck') */
+Object.assign(MHC,{m_kakapo:0x4e7a34,m_secretary:0xc6cacf});Object.assign(WINGC,{m_kakapo:0x4f7a36,m_secretary:0x2a2a30,m_tern:0xb6c1cc,duck:0x8c8578});
+Object.assign(WCV,{m_secretary:0xb7bcc2,m_tern:0xbfe9ff});NECK.m_secretary[5]=0xc6cacf;
 function birdMesh2(b,oc){const g=new THREE.Group(),id=b.id,A=b.t==='A',c=b.col,w=[],tall=id==='ostrich',LF=LIFT[id]||0,z0=tall?.6:.26+LF;g.userData.w=w;
  const at=(m,x,y,z,s)=>{m.position.set(x,y,z);if(s)m.scale.set(s[0],s[1],s[2]);g.add(m);return m};
  if(PENG[id])at(SP(.26,c),0,0,.34,[.95,.85,1.25]);else if(CHICKY[id])at(SP(.26,c),0,.02,.3,[1,1,1.05]);else if(tall)at(SP(.26,c),0,0,z0,[1.15,1.3,.95]);else if(id==='crocbird')at(SP(.26,c),0,.02,z0+.02,[.68,.85,.68]);else at(SP(.26,c),0,0,z0,BODYS[id]||[1,1.25,.95]);if(TILT[id])g.children[0].rotation.x=TILT[id];
@@ -1169,7 +1172,7 @@ function birdMesh2(b,oc){const g=new THREE.Group(),id=b.id,A=b.t==='A',c=b.col,w
   const k=KO(bk[0],bk[1],bk[2]);k.rotation.z=PI;at(k,0,hy-hr-bk[1]/2+.04,hz-.03,id==='duck'?[1.8,1,.5]:tall?[1.6,1,.55]:null)}
 const WTIP={starling:0x0f172a,starbro0:0x0f172a,starbro1:0x0f172a,starbro2:0x0f172a,starbro3:0x0f172a,starbro4:0x0f172a,seagull:0x1f2937,albatross:0x1f2937,blizgull:0x334155,pelican:0x1f2937,pigeon:0x475569,eagle:0x3b2414,stormeagle:0x0f4c5c,falcon:0x44403c,crow:0x111827,ghostcrow:0x475569,plague:0x365314,pirate:[0x3b2a1e,0xf1f5f9,0xe5e7eb,0x4a3a2e],owl:0x5b3a1e,auroraowl:0x6366f1,thunderbird:0xfde047,parrot:[0xe53935,0x1e88e5],phoenix:[0xef4444,0xfde047],plasmabird:[0xfb923c,0x60a5fa],comet:[0xf43f5e,0xfde047],hatch_wind:0x5eead4};
 Object.assign(WTIP,{m_ibis:0x1a1a2e,m_andes:0x1e1e24,m_macaw:0x1f6fe0,m_puffin:0x1d3d63,m_ptarm:[0x1a1a1a,0xcfe8f7],m_tern:0xbfe9ff,m_snowpet:0xdff4ff,m_hammer:0x2a1f3d,m_bittern:0x5b3a8c,m_kingf:0x3de0d0,m_kakapo:0x5d7a22,m_kite:0x3fc7c0,m_swift:0x9fe3ff,m_rrun:0x2fb7b0,m_fulmar:[0xf4f7f7,0x1e2a2e],m_ifrit:0x8e44ad,m_pitohui:[0x8fd8ff,0x1a0d22],m_secretary:0x2a2233,m_condor:0x1a1326});
-Object.assign(WTIP,{m_puffin:0x16181e,m_hammer:0x3e2a18,m_bittern:0x6b4a2a,m_kite:0x2b1d12,m_condor:0x141418,falcon:0x2b3240});/* 🐦 v24.3 진짜 새 날개 끝 색 */
+Object.assign(WTIP,{m_kakapo:0x35521f,m_secretary:0x1c1c22,m_tern:0x4b5560});Object.assign(WTIP,{m_puffin:0x16181e,m_hammer:0x3e2a18,m_bittern:0x6b4a2a,m_kite:0x2b1d12,m_condor:0x141418,falcon:0x2b3240});/* 🐦 v24.3 진짜 새 날개 끝 색 */
 /* 📏 v24.1 새 전체 크기: 체력(일반 모드 기준)의 로그 → 비싼 새끼리도 크기 차이(예전엔 체력 3150↑ 전부 1.6배) */
 function bSc(b){if(b.id==='crocbird')return 1.2;const hk=(BAL.hpK&&BAL.hpK[b.id])||1,m=((BAL.mode||{}).normal||{}).uh||1,h=(b.hp0??b.hp)*m*hk;return Math.max(.75,Math.min(1.65,.62+.4*Math.log10(Math.max(100,h)/100)))}
  if(id!=='kiwi'&&id!=='egg_legs'&&id!=='roadrunner'&&!PENG[id]&&!tall){const big=b.mega||['eagle','phoenix','owl','vampire','stormeagle','auroraowl','pelican'].includes(id),wl=b.mega?(A?.46:.36)*(WMUL[id]||1):A?(big?.46:id==='hatch_wind'?.17:.34):id==='roadrunner'?.08:.15,wc=WINGC[id]??(A?dkn3(c,.85):c);
@@ -1258,7 +1261,7 @@ function bSc(b){if(b.id==='crocbird')return 1.2;const hk=(BAL.hpK&&BAL.hpK[b.id]
   /* 💎 지상 새 접은 날개: 날개 한 장을 몸 옆에 세워 뒤로 붙임(카카포만 쓸데없이 파닥) */
   const foldW=(s,P)=>{const F=new THREE.Group(),BS=BODYS[id]||[1,1.25,.95];F.position.set(s*.26*BS[0]*.88,-.26*BS[1]*.2,z0+.26*BS[2]*.5);F.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(0,s,0),new THREE.Vector3(0,0,-1),new THREE.Vector3(-s,0,0)));g.remove(P);P.position.set(0,0,0);if(id==='m_kakapo'){P.scale.setScalar(.6);F.position.z=z0+.26*BS[2]*.15}F.add(P);g.add(F);if(id!=='m_kakapo'){const i=w.indexOf(P);if(i>=0)w.splice(i,1)}};
   const WTYPE={sea:['seagull','albatross','blizgull','pelican'],raptor:['eagle','pirate','crow','falcon','plague','stormeagle','archaeo','ghostcrow'],round:['pigeon','parrot','comet','auroraowl','starling','starbro0','starbro1','starbro2','starbro3','starbro4']};
-  [-1,1].forEach(s=>{if(id==='m_cassowary')return;const P=new THREE.Group();P.position.set(s*.2,0,z0+.06);g.add(P);if(TILT[id]){const t=TILT[id];P.rotation.x=t;P.position.set(s*.2,-.06*Math.sin(t),z0+.06*Math.cos(t))}if(b.mega){(id==='m_kingf'?boltWing:id==='m_swift'?crescentWing:['m_tern','m_snowpet'].includes(id)?seaWing:['m_ibis','m_kite','m_condor','m_secretary'].includes(id)?raptorWing:roundWing)(s,P);if(!A)foldW(s,P);return}if(id==='thunderbird'){boltWing(s,P);return}if(WTYPE.sea.includes(id)){seaWing(s,P);return}if(WTYPE.raptor.includes(id)){raptorWing(s,P);return}if(WTYPE.round.includes(id)){roundWing(s,P);return}if(id==='phoenix'||id==='plasmabird'){fireWing(s,P);return}if(id==='voltbat'){batWing(s,P);return}if(A&&id!=='swan'){featherWing(s,P);return}const W=SP(1,A?wc:(WINGC[id]??dkn3(c,.88)),id==='phoenix'?GL(0xf97316):{});if(A){W.scale.set(wl,.25,.045);W.position.set(s*wl*.95,.04,0)}else{W.scale.set(.06,.19,.12);W.position.set(s*.05,.03,-.02);W.rotation.y=s*.25}if(A)W.rotation.z=s*.2;if(id==='swan'){W.rotation.y=-s*.4;W.position.set(s*wl*.9,.04,wl*.39)}P.add(W);
+  [-1,1].forEach(s=>{if(id==='m_cassowary')return;const P=new THREE.Group();P.position.set(s*.2,0,z0+.06);g.add(P);if(TILT[id]){const t=TILT[id];P.rotation.x=t;P.position.set(s*.2,-.06*Math.sin(t),z0+.06*Math.cos(t))}if(b.mega){(id==='m_kingf'?boltWing:id==='m_swift'?crescentWing:['m_tern','m_snowpet'].includes(id)?seaWing:['m_ibis','m_kite','m_condor','m_secretary'].includes(id)?raptorWing:roundWing)(s,P);if(!A)foldW(s,P);return}if(id==='thunderbird'){boltWing(s,P);return}if(WTYPE.sea.includes(id)){seaWing(s,P);return}if(WTYPE.raptor.includes(id)){raptorWing(s,P);return}if(WTYPE.round.includes(id)){roundWing(s,P);return}if(id==='phoenix'||id==='plasmabird'){fireWing(s,P);return}if(id==='voltbat'){batWing(s,P);return}if(A&&id!=='swan'){featherWing(s,P);return}const W=SP(1,A?wc:(WINGC[id]??dkn3(c,.88)),id==='phoenix'?GL(0xf97316):{});if(A){W.scale.set(wl,.25,.045);W.position.set(s*wl*.95,.04,0)}else{W.scale.set(.06,.19,.12);W.position.set(s*.05,.03,-.02);W.rotation.y=s*.25}if(A)W.rotation.z=s*.2;if(id==='swan'){W.rotation.y=-s*.4;W.position.set(s*wl*.9,.04,wl*.39)}P.add(W);if(id==='duck'){const e=SP(1,0xf4f4f0);e.scale.set(.36,.62,.42);e.position.set(s*.72,.3,-.1);W.add(e);const q=SP(1,0x2f4fd0);q.scale.set(.4,.44,.4);q.position.set(s*.74,.3,-.1);W.add(q)}/* 🦆 v24.4 청둥오리 날개 거울(파랑+흰 테) */
    if(A&&id!=='vampire'){const cv=SP(1,ltn3(wc));cv.scale.set(wl*.55,.16,.05);cv.position.set(s*wl*.55,-.03,id==='swan'?wl*.22+.012:.012);if(id==='swan')cv.rotation.y=-s*.4;P.add(cv)}
    if(A){const tp=SP(1,oc);tp.userData.noStone=1;tp.scale.set(wl*.5,.15,.035);tp.rotation.z=s*.45;tp.position.set(s*wl*1.6,.16,id==='swan'?wl*.72:0);if(id==='swan')tp.rotation.y=-s*.4;P.add(tp);w.push(P)}})}
  /* 팀 색 목 고리는 디자인을 해쳐서 뺐음(2026-11-11) — 팀 표시는 나중에 다른 방식으로 */
@@ -1297,7 +1300,7 @@ function bSc(b){if(b.id==='crocbird')return 1.2;const hk=(BAL.hpK&&BAL.hpK[b.id]
  if(id==='phoenix'){[-1,0,1].forEach(s=>up(.04,.2,0xfde047,s*.07,hy+.02,hz+.2,GL(0xfde047)))}
  if(id==='eagle'||id==='stormeagle')at(BX(.2,.04,.03,id==='eagle'?0x451a03:0x0f3b47),0,hy-.08,hz+.1);
  if(id==='vampire')[-1,1].forEach(s=>{const f=KO(.02,.07,0xffffff);f.rotation.z=PI;at(f,s*.03,hy-.22,hz-.1)});
- if(id==='duck')at(TR(.14,.025,0xffffff),0,hy+.1,hz-.1);
+ if(id==='duck')at(TR(.138,.022,0xffffff),0,hy,hz-.058);/* v24.4 흰 목테: 머리와 몸이 만나는 곳 */
  if(!A&&!tall&&id!=='egg_legs'&&id!=='crocbird'&&id!=='roadrunner')(id==='flamingo'?[0]:[-1,1]).forEach(s=>at(BX(MLEG[id]?MLEG[id][0]:LF?.03:.045,MLEG[id]?MLEG[id][0]:LF?.03:.045,z0,MLEG[id]?MLEG[id][1]:id==='crane'?0x57534e:id==='flamingo'?0xec4899:0xf97316),s*.1,-.02,z0/2-.04));/* 🦩 플라맹독은 외다리 */
  const bz=tall?1.7:.85+LF,bg=new THREE.Mesh(new THREE.PlaneGeometry(.6,.09),new THREE.MeshBasicMaterial({color:0}));bg.position.set(0,.45,bz);bg.name='bg';
  const f=new THREE.Mesh(new THREE.PlaneGeometry(.56,.06),new THREE.MeshBasicMaterial({color:0x22c55e}));f.position.set(0,.45,bz+.01);f.name='f';g.add(bg,f);
@@ -2216,7 +2219,7 @@ const ART=(()=>{
     S(.15,.02,z0+.225,.05,.05,.055,0xd6b98a);Y(.15,.02,z0+.275,.02,.014,O,0x7c4a1e);[[.135,.005,.287],[.16,.03,.29],[.15,.015,.305]].forEach(([x,y,z])=>S(x,y,z0+z,.02,.02,.008,0xfacc15));
     /* 🗡 해적 칼은 v17.1부터 소품 상자 PROP.sword로 만들어 오른 날개 끝에 붙임(날개와 같이 퍼덕임) */},
    // 꽥꽥 오리: 밤색 가슴 + 말린 꼬리 + 반짝 머리
-   duck(){S(0,-.14,z0+.04,.21,.18,.18,0x7c2d12);K(0,.36,z0+.12,.03,.1,[-.9,0,0],0x111827);K(0,.39,z0+.17,.02,.07,[.6,0,0],0x111827);
+   duck(){S(0,-.25,z0+.05,.2,.17,.16,0x6b3a26);/* v24.4 밤색 가슴이 몸 밖으로 보이게 */K(0,.36,z0+.12,.03,.1,[-.9,0,0],0x111827);K(0,.39,z0+.17,.02,.07,[.6,0,0],0x111827);
     S(0,.02,z0-.05,.36,.42,.09,0xffffff);for(let i=0;i<4;i++){const a=i*PI/2+PI/4;S(Math.cos(a)*.34,Math.sin(a)*.4,z0-.05,.11,.11,.095,0xef4444,0,[0,0,a])}
     sides(s=>{Bx(s*.065,hy-.125,hz+.06,.08,.02,.055,O,0x111827);Bx(s*.065,hy-.135,hz+.06,.06,.01,.04,O,0x38bdf8,1)});Bx(0,hy-.13,hz+.075,.05,.015,.012,O,0x111827);
     Y(0,hy,zt-.02,.2,.012,UP,0xeab308);Hm(0,hy,zt-.04,.1,UP,0xfacc15);Y(0,hy,zt-.005,.102,.025,UP,0xef4444)},
@@ -2244,7 +2247,7 @@ const ART=(()=>{
    swan(){Su(.19,hy+.02,hz+.1,.034,0x7dd3fc,1);K(.19,hy+.02,hz+.15,.026,.06,UP,0x7dd3fc,1);sides(s=>Bx(s*.045,-.43,hz-.01,.03,.03,.045,O,0x111827));
     S(0,-.44,hz,.045,.03,.04,0x1f2937);sides(s=>{K(s*.1,.1,z0+.22,.06,.3,[PI/2-.5,0,-s*.2],0xffffff);Su(s*.18,hy+.05,hz+.1,.02,0x7dd3fc,1)});Su(.2,hy+.1,hz,.015,0x7dd3fc,1)},
    // 펭귄 삼형제: 빨간 목도리 + 볼의 노란 무늬
-   penguin(){/* 목도리는 PROP.scarf(v17.9) */S(0,hy-hr-.035,hz-.045,.028,.05,.014,0xf59e0b);[0,PI/3,-PI/3].forEach(a=>Bx(0,hy,zt+.11,.12,.012,.016,[0,a,0],0xbae6fd,1));Su(0,hy,zt+.11,.018,0xffffff,1)},
+   penguin(){/* 목도리는 PROP.scarf(v17.9) */S(0,hy-hr-.035,hz-.045,.028,.05,.014,0xf59e0b);sides(s=>S(s*hr*.84,hy+.02,hz-.06,.03,.055,.085,0xfbbf24,0,[0,s*.25,0]));/* v24.4 황제펭귄 귀 무늬 */[0,PI/3,-PI/3].forEach(a=>Bx(0,hy,zt+.11,.12,.012,.016,[0,a,0],0xbae6fd,1));Su(0,hy,zt+.11,.018,0xffffff,1)},
    // 드라큘라 박쥐: 뾰족 귀 + 높은 칼라 + 나비넥타이
    vampire(){sides(s=>{K(s*.1,hy+.02,zt+.0,.04,.16,[PI/2,0,-s*.25],0x450a0a);Bx(s*.13,hy+.16,hz-.1,.1,.02,.2,[0,s*.5,0],0x1f1020);K(s*.04,-.35,.36,.035,.06,[0,0,-s*PI/2],0xdc2626)});Su(0,-.35,.36,.025,0xdc2626)},
    // 🦩 플라맹독: 핑크 몸에 독 반점·외다리(접은 다리)·휜 부리에서 똑똑 떨어지는 초록 침·짝짝이 눈·독 칵테일
@@ -2955,10 +2958,10 @@ const ART=(()=>{
    const w=k.wt(1);if(w){const gn=P(w.P,[w.x,-.03,.06]);R(gn,0xff8a1e,[0,0,0],[.06,.035,.03]);C(gn,0xff8a1e,[0,-.08,.01],[.014,.014,.04],FWD);S(gn,0x3de0d0,[0,.01,.045],[.035,.035,.03],null,{op:.8});B(gn,0x222222,[0,.02,-.04],[.008,.008,.02],null,{ol:0});
     const st=P(gn,[0,-.12,.01]);C(st,0x7ff3ea,[0,-.1,0],[.01,.01,.1],FWD,{op:.6});k.an(t=>{const a=(t/5)%1,v=a<.3?1:0;st.visible=!!v;st.scale.y=.4+a*2})}};
   /* 12 💨 부우웅 카카포: 얼굴 원반·수염·노랑·보라 얼룩·부밍 목풍선(⚡고리)·나무 방향제·냄새 발자국 */
-  M.m_kakapo=k=>{const{g,d,H}=k,Ye=0xf2d43a,Pu=0x7a4fc9;belly(k,0xd9e36a,1);
-   S(g,0xe8e7a0,[0,H.hy-.075,H.hz-.01],[H.hr*1.02,.05,H.hr*.9],null,{ol:0});S(g,0xd9d4c4,[0,H.hy-H.hr-.0,H.hz-.07],[.045,.05,.05]);const hk=N(g,0xd9d4c4,[0,H.hy-H.hr-.04,H.hz-.12],[.022,.022,.04]);aim(hk,[0,.3,-1]);
+  M.m_kakapo=k=>{const{g,d,H}=k,Ye=0xf2d43a,Pu=0x7a4fc9;belly(k,0xc9cf72,1);/* v24.4 진짜 카카포: 이끼색 몸에 검은 잔무늬·노랑 점, 황갈 얼굴 원반 */
+   S(g,0xd2c27a,[0,H.hy-.075,H.hz-.01],[H.hr*1.02,.05,H.hr*.9],null,{ol:0});S(g,0xd9d4c4,[0,H.hy-H.hr-.0,H.hz-.07],[.045,.05,.05]);const hk=N(g,0xd9d4c4,[0,H.hy-H.hr-.04,H.hz-.12],[.022,.022,.04]);aim(hk,[0,.3,-1]);
    sd.forEach(s=>[-.3,0,.3].forEach(a=>{const q=B(g,0xf5f0d0,[s*(H.hr*.75),H.hy-.12,H.hz-.05+a*.06],[.06,.004,.004],[0,0,s*a],{ol:0})}));
-   [[.8,.2,.6,Ye],[-.7,.3,.65,Ye],[.3,.7,.7,Pu],[-.3,.6,.75,Ye],[.6,.6,.3,Pu],[-.65,.65,.2,Ye],[0,.3,1,Ye],[.0,.9,.4,Pu]].forEach(([x,y,z,c])=>S(g,c,onB(k,x,y,z),.035,null,{ol:0}));
+   [[.8,.2,.6],[-.7,.3,.65],[.3,.7,.7],[-.3,.6,.75],[.6,.6,.3],[-.65,.65,.2],[0,.3,1],[0,.9,.4],[.45,.05,.9],[-.45,.1,.88],[.2,-.15,.97],[-.2,.85,.55],[.75,.45,.45],[-.8,.45,.35]].forEach(([x,y,z],i)=>S(g,i%3?0x26321a:Ye,onB(k,x,y,z),i%3?[.055,.016,.016]:.024,i%3?[0,0,x*.6]:null,{ol:0}));
    const sac=P(d,[0,H.hy+.03,H.hz-H.hr-.12]);S(sac,Ye,[0,0,0],[.11,.1,.1],null,{g:.15});const rg=P(d,[0,H.hy-.05,H.hz-H.hr-.12]);[0,1].forEach(i=>T(rg,Ye,[0,-i*.04,0],.12+i*.04,.009,FWD,{op:0,ol:0}).material=MG.MT(0xffe14a,{g:.6,op:.6}));
    k.an(t=>{const a=(t*.7)%1,b=Math.max(0,Math.sin(a*PI*2));sac.scale.setScalar(.85+b*.35);rg.scale.setScalar(.5+a);rg.visible=a>.2});
    const af=P(g,[.1,-k.by*.92,k.z0+.0],[0,0,.15]);X(af,'tree',.015,0xb7d65a,[0,-.02,-.05],[.13,.18,1],FRONT);C(af,0xffffff,[0,-.015,.07],[.003,.003,.05],null,{ol:0});
@@ -3016,8 +3019,8 @@ const ART=(()=>{
   M.m_secretary=k=>{const{g,d,H}=k,Ye=0xffd93b;
    S(g,0x9aa0aa,[0,H.hy-H.hr*.9,H.hz-.02],[.035,.05,.04]);const hk=N(g,0x3a3440,[0,H.hy-H.hr-.045,H.hz-.06],[.018,.018,.035]);aim(hk,[0,.3,-1]);
    k.eyes.forEach(([x,y,z])=>{const q=T(g,0xff7a1a,[x,y,z],.045,.017,null,{ol:0});aim(q,[x,y-H.hy,z-H.hz])});
-   for(let i=0;i<6;i++){const a=-.15+i*.22,q=P(g,[0,H.hy+.05,H.hz+.03],[a,0,(i%2?.18:-.18)]);C(q,0x2a2233,[0,.12,.02],[.006,.006,.1],[PI/2,0,0],{ol:.004});S(q,0x2a2233,[0,.15,.03],[.018,.05,.008],null,{ol:.006});N(q,Ye,[0,.23,.03],[.01,.01,.025],[-PI/2,0,0],{g:.6,ol:.004})}
-   sd.forEach(s=>{S(g,0x3a2457,[s*.09,.0,k.z0-k.bz*.55],[.07,.08,.1]);const sg=P(g,[s*.1,-.05,k.z0*.45]);R(sg,0xf4f4f8,[0,0,0],[.03,.012,.08]);[0,1,2].forEach(i=>B(sg,i<2?Ye:0x777777,[0,-.014,(i-1)*.045],[.02,.004,.016],null,i<2?{g:.6,ol:0}:{ol:0}))});
+   for(let i=0;i<6;i++){const a=-.15+i*.22,q=P(g,[0,H.hy+.05,H.hz+.03],[a,0,(i%2?.18:-.18)]);C(q,0x1e1e24,[0,.12,.02],[.006,.006,.1],[PI/2,0,0],{ol:.004});S(q,0x1e1e24,[0,.15,.03],[.018,.05,.008],null,{ol:.006});N(q,Ye,[0,.23,.03],[.01,.01,.025],[-PI/2,0,0],{g:.6,ol:.004})}
+   sd.forEach(s=>{S(g,0x1e1e24,[s*.09,.0,k.z0-k.bz*.55],[.07,.08,.1]);const sg=P(g,[s*.1,-.05,k.z0*.45]);R(sg,0xf4f4f8,[0,0,0],[.03,.012,.08]);[0,1,2].forEach(i=>B(sg,i<2?Ye:0x777777,[0,-.014,(i-1)*.045],[.02,.004,.016],null,i<2?{g:.6,ol:0}:{ol:0}))});
    chain(g,9,(t,i)=>{const u=2*t-1;return[u*.14,H.hy-H.hr-.08,H.hz-.07-.16*Math.pow(Math.abs(u),1.3),.022,i%2?0x7a3fb8:0x9be03a]});
    const sh=P(g,[.14,H.hy-H.hr-.08,H.hz-.25]);S(sh,0x9be03a,[0,0,-.02],[.03,.035,.025]);sd.forEach(s=>{B(sh,0x111111,[s*.012,-.03,-.01],[.012,.003,.003],[0,PI/4,0],{ol:0});B(sh,0x111111,[s*.012,-.03,-.01],[.012,.003,.003],[0,-PI/4,0],{ol:0})});
    const cb=P(g,[k.bx+.03,-.04,k.z0-.02],[0,.15,0]);R(cb,0x9a6a3a,[0,0,0],[.008,.08,.1]);R(cb,0xffffff,[.012,0,-.01],[.004,.065,.08],null,{ol:0});R(cb,0xc0c8d0,[.01,0,.09],[.01,.03,.012],null,{ol:.006});
