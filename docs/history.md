@@ -318,3 +318,4 @@
 - v25.4 추가: 웨이브 사이 `#stgI .sn`에 다음 웨이브 미리보기(`stgPeek`), 오류 0.
 - v25.4 추가: 로비 스테이지 버튼 배지 `stgBtn()`(보통 별 합, 처음엔 NEW, stgEnd 저장 뒤 갱신).
 - v25.5 (12-13, 작업 브랜치) 스테이지 챕터 6 ❄️ 얼음 빙하(th 2 바위산 + `snow:1` → `stgNight(2)` 차가운 빛, G chick·penguin·goose·duck·frostpeng / A seagull·swan·albatross·blizgull, hp0 .22, g0 1450) · 새 숨은 새 `b_gyr`(빙하 제왕 흰매, 감속 면역, shield → 보스면 체력의 25% 보호막, U 끝 push) · 디자인 D.b_gyr. 보통 AI: 6-1 6/6(hp0 .2)·4/5(.22), 6-3 5/6, 6-5 3/6·1/5(마지막 보스라 조금 더 어려움). 그림 docs/design/39·40.
+- v25.6 (12-13, 사용자 결정 '깃털 절반'·'main에 올려') `STG_F`={clr:2,boss:6,star:1,ch:10}, `STG_MSG` 2(하드는 첫 클리어·완주 ×2) → 6챕터 보통+하드 다 모으면 약 1,480 → 730. 확인: 1-2 첫 클리어 ⭐3+과제 = 7, 🔥1-1 = 9, 오류 0. main 올림(되돌릴 지점 태그 backup-v24.4-before-v25).

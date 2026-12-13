@@ -17,13 +17,15 @@ function stgHP(C,b,t){const L=C.G.map(i=>UB[i].hp),ref=Math.exp(L.reduce((a,v)=>
 const stgKey=(c,s,h)=>`${h?'H':''}${c+1}-${s+1}`,stgLb=(c,s,h)=>`${h?'🔥':''}${c+1}-${s+1}`;/* 저장 키(하드는 H1-1)·화면 이름(🔥1-1). 코드 안 번호는 c·s 0부터 */
 /* 🔥 v25.3 하드 모드: 보통 챕터를 다 깨면(SV.stgC[c]) 그 챕터 하드가 열림. 새 체력 STG_HARD배, 첫 클리어·챕터 완주 깃털 2배. 별·도전 기록은 H 키로 따로 */
 const STG_HARD=1.5;
+/* 🪶 v25.6 깃털 보상(사용자 12-13 '절반으로'): 첫 클리어·보스 첫 클리어·새 별 1개·챕터 완주(하드는 첫 클리어·완주 2배), 도전 과제는 STG_MSG. 다 모으면 약 730개 */
+const STG_F={clr:2,boss:6,star:1,ch:10};
 function stgSV(){SV.stg=SV.stg||{};return SV.stg}
 function stgOpen(c,s,h){if(h)return s>0?!!stgSV()[stgKey(c,s-1,1)]:!!(SV.stgC&&SV.stgC[c]);if(c===0&&s===0)return true;const k=s>0?stgKey(c,s-1):stgKey(c-1,STG_N-1);return !!stgSV()[k]}
 /* 웨이브 만들기: 스테이지가 뒤로 갈수록 새 수·체력·섞이는 종류가 늘어남. 그룹 [새 id, 마리, 간격(초), 목표 체력, 속도 배율]
    스테이지 특징(STG_MOD, 챕터 안 순서): 1 기본 · 2 🎯 공중 새 주의 · 3 ⚡ 빠른 새(속도 1.15배, 체력 0.78배) · 4 🐦 떼 공격(작은 새 떼 추가, 체력 0.85배) · 5 👑 보스 */
 const STG_MOD=[null,{k:'air',n:'🎯 공중 새 주의'},{k:'fast',n:'⚡ 빠른 새'},{k:'swarm',n:'🐦 떼 공격'},{k:'boss',n:'👑 보스'}];
 /* 🎯 v25.2 도전 과제: 스테이지마다 1개(골라진 규칙대로), 클리어하면서 해내면 처음 한 번 깃털 +3. 저장 SV.stgM */
-const STG_MS=[{k:'perfect',n:'❤️ 목숨을 하나도 잃지 않기'},{k:'nowall',n:'🧱 벽 둥지 없이 깨기'},{k:'tw8',n:'🏹 타워 8개 이하로 깨기'},{k:'call',n:'⏩ 웨이브 일찍 부르기 3번 이상'}],STG_MSG=3;
+const STG_MS=[{k:'perfect',n:'❤️ 목숨을 하나도 잃지 않기'},{k:'nowall',n:'🧱 벽 둥지 없이 깨기'},{k:'tw8',n:'🏹 타워 8개 이하로 깨기'},{k:'call',n:'⏩ 웨이브 일찍 부르기 3번 이상'}],STG_MSG=2;
 function stgMsOK(d,st,me){const k=d.ms.k,tw=me.grid.flat().filter(t=>t&&t.bp);return k==='perfect'?me.life>=st.l0:k==='nowall'?!tw.some(t=>t.bp.id==='wall'):k==='tw8'?tw.filter(t=>t.bp.id!=='wall').length<=8:k==='call'?(st.calls||0)>=3:false}
 function stgMsSV(){SV.stgM=SV.stgM||{};return SV.stgM}
 function stgMake(c,s,h){h=h?1:0;const C=STG_CH[c],gi=c*STG_N+s,boss=s===STG_N-1,nW=6+s+(boss?1:0),M=STG_MOD[s]||{},hp=STG_T0*Math.pow(STG_K,gi)*(C.hp0||1)*(M.k==='fast'?.78:M.k==='swarm'?.85:1)*(h?STG_HARD:1),sp=M.k==='fast'?1.15:1,W=[];/* hp = 이 스테이지 새 1마리 목표 체력(종류별 차이는 stgHP에서 줄여서) */
@@ -72,7 +74,7 @@ function stgUI(force){const e=$('stgI');if(!e||!S||!S.stg)return;const st=S.stg,
 function stgStars(life){return life>=80?3:life>=40?2:1}
 function stgEnd(win){if(over)return;over=true;const st=S.stg,d=st.d,me=S.pl[0];sfx(win?'win':'lose');sfx('bgm_stop');
  const sv=stgSV(),old=sv[d.key]||0,star=win?stgStars(me.life):0;let gain=0;
- let chB=0,mok=win&&stgMsOK(d,st,me),msB=0;if(win){if(!old)gain+=(d.boss?12:5)*(d.h?2:1);if(mok&&!stgMsSV()[d.key]){SV.stgM[d.key]=1;msB=STG_MSG;gain+=msB}gain+=Math.max(0,star-old)*2;if(star>old)sv[d.key]=star;SV.stgC=SV.stgC||{};let all=1;for(let i=0;i<STG_N;i++)if(!sv[stgKey(d.c,i,d.h)])all=0;const ck=d.h?'H'+d.c:d.c;if(all&&!SV.stgC[ck]){SV.stgC[ck]=1;chB=d.h?40:20;gain+=chB}SV.coins+=gain;svSave();stgBtn()}/* 🏅 챕터 5스테이지를 다 깨면 한 번 +20 */
+ let chB=0,mok=win&&stgMsOK(d,st,me),msB=0;if(win){if(!old)gain+=(d.boss?STG_F.boss:STG_F.clr)*(d.h?2:1);if(mok&&!stgMsSV()[d.key]){SV.stgM[d.key]=1;msB=STG_MSG;gain+=msB}gain+=Math.max(0,star-old)*STG_F.star;if(star>old)sv[d.key]=star;SV.stgC=SV.stgC||{};let all=1;for(let i=0;i<STG_N;i++)if(!sv[stgKey(d.c,i,d.h)])all=0;const ck=d.h?'H'+d.c:d.c;if(all&&!SV.stgC[ck]){SV.stgC[ck]=1;chB=STG_F.ch*(d.h?2:1);gain+=chB}SV.coins+=gain;svSave();stgBtn()}/* 🏅 챕터 5스테이지를 다 깨면 한 번 +20 */
  $('eT').textContent=win?'⭐'.repeat(star)+'☆'.repeat(3-star):'💀';$('eH').textContent=win?`${d.lb} 클리어!`:`${d.lb} 실패…`;
  $('eP').textContent=`${d.n} · 웨이브 ${Math.min(st.wi+1,d.W.length)}/${d.W.length} · 남은 목숨 ${me.life} · 처치 ${S.kills} · ⏱ ${fmt(S.t)}`;
  $('eres').innerHTML=(win?`<p class="m">⭐ 목숨 80↑ 별 3개 · 40↑ 별 2개</p>`:`<p class="m">💡 ${stgHint(d)}</p>`)+`<p class="m">🎯 도전: ${d.ms.n} ${mok?'✅ 성공':win?'❌':'—'}${msB?` +${msB}🪶`:''}</p>`;
