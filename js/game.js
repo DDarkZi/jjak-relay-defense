@@ -77,9 +77,6 @@ const U=[
 {id:'pelican',n:'펠리컨',c:3000,hp:5200,sp:.8,t:'A',dm:10,inc:190,carry:8,ic:'🚌',col:0xf8fafc,x:'쓰러지면 부리 주머니에서 승객 새 8마리가 쏟아져 지상으로 걸어가요'},
 {id:'demcrane',n:'철거반장 두루미',c:4800,hp:8200,sp:.75,t:'G',dm:14,inc:250,grab:1,ic:'🏗️',col:0xf1f5f9,talk:['이거 불법 건축물이에요~','철거 들어갑니다!','민원 접수됐습니다'],x:'6초마다 멈춰서 근처 타워를 부리로 집어 4초 동안 머리에 이고 걸어가요(그동안 공격 불가). Lv.2 이하는 근처 빈칸으로 옮겨 놓고(미로는 절대 안 막아요), 더 높거나 빈칸이 없으면 제자리에 돌려놔요'},
 {id:'archaeo',n:'시조새',c:5500,hp:8600,sp:.75,t:'A',dm:21,inc:330,fossil:1,stone:1,ic:'🦖',col:0xa8a08f,talk:['요즘 타워는 처음 보네…','1억 5천만 년 만의 외출!','깃털… 내 깃털…'],x:'체력이 절반이 되면 화석이 깨지며 땅에 쿵! 착지해요(주변 타워 2초 기절). 그 뒤로는 공룡처럼 땅으로 달려요'},
-{id:'b_stormking',hidden:1,n:'폭풍왕 콘도르',c:900,hp:3200,sp:1.2,t:'A',dm:30,inc:0,imm:['stun','kb'],zap:1,ic:'⛈️',col:0x2a2a31,x:'🗺️ 스테이지 3챕터 보스 · 기절·넉백 면역 · 번개 지팡이로 근처 타워 마비'},
-{id:'b_vulture',hidden:1,n:'모래폭풍 이집트대머리수리',sn:'사막 대왕 대머리수리',c:900,hp:3600,sp:1.1,t:'A',dm:30,inc:0,imm:['slow','burn'],ic:'🏜️',col:0xf1ece2,x:'🗺️ 스테이지 4챕터 보스 · 감속·화상 면역 · 노란 얼굴에 선글라스, 모래 스카프'},
-{id:'b_nightowl',hidden:1,n:'밤의 여왕 수리부엉이',c:900,hp:3400,sp:1,t:'A',dm:30,inc:0,imm:['poison','stun'],smn:'crow',ic:'🌙',col:0xb27a43,x:'🗺️ 스테이지 5챕터 보스 · 독·기절 면역 · 부엉! 울면 숨는 까마귀 부하 2마리를 불러요'},
 {id:'archaeo_g',hidden:1,n:'갓 깨어난 시조새',c:5500,hp:8600,sp:1.05,t:'G',dm:21,inc:0,stone:2,ic:'🦖',col:0x0f9488,x:'화석 껍질을 깨고 나와 공룡처럼 땅으로 달려요'},
 {id:'crocbird',n:'악어새',c:1600,hp:3300,sp:.75,t:'G',dm:6,inc:110,rage:1,imm:['slow','burn','stun','kb'],ic:'🐊',col:0xb8bec9,x:'악어를 타고 와요 · 감속·화상·기절·넉백 면역(독은 걸려요) · 체력이 35% 아래로 떨어지면 악어가 화나서 1.6배 빨라져요'},
 {id:'ostrich',n:'타조타이탄',c:1900,hp:4950,sp:.7,t:'G',dm:8,inc:130,ic:'🦩',col:0x292524,leap:8,x:'그랑 주떼: 8초마다 길을 따라 2칸 반을 훌쩍 점프 · 착지하면 주변 타워 0.6초 흔들림'},
@@ -127,6 +124,8 @@ U.push(
 {id:'m_secretary',mega:1,ord:['dark','thunder'],n:'깃펜비서 킥수리',c:8000,hp:10500,sp:.85,t:'G',dm:32,inc:450,imm:['poison'],chg:20,tw:[{k:'zp',R:2,n:2,d:1.5,ch:1,t:'⚡ 풀충전 킥!'}],wk:'wind',ic:'✒️',col:0xb7bcc2,x:'독 면역 · 맞을수록 충전 → 가득 차면 타워 2개 1.5초 마비'},
 {id:'m_condor',mega:1,ord:['dark','wind'],n:'고무장갑 콘도르',c:8000,hp:10500,sp:1,t:'A',dm:32,inc:450,imm:['poison'],dd:[{k:'ts',R:2.2,n:3,d:5,p:.25}],tw:[{k:'gs',R:2.2,n:2,d:1,ev:6,t:'🌪️ 날개 돌풍!'},{k:'rd',R:2.2,n:2,d:3,p:.15,ev:6}],wk:'fire',ic:'🧤',col:0x2a2a31,x:'독 면역 · 거대 · 6초마다 날개 돌풍: 타워 2개 흔들림 + 사거리 -15% · 쓰러지면 독 웅덩이'});
 U.sort((a,b)=>a.c-b.c);
+/* 🗺️ v25 스테이지 보스는 정렬 뒤 맨 끝에 붙임 → 온라인이 주고받는 새 번호(U 순서)가 v24.4와 같게 */
+U.push({id:'b_stormking',hidden:1,n:'폭풍왕 콘도르',c:900,hp:3200,sp:1.2,t:'A',dm:30,inc:0,imm:['stun','kb'],zap:1,ic:'⛈️',col:0x2a2a31,x:'🗺️ 스테이지 3챕터 보스 · 기절·넉백 면역 · 번개 지팡이로 근처 타워 마비'},{id:'b_vulture',hidden:1,n:'모래폭풍 이집트대머리수리',sn:'사막 대왕 대머리수리',c:900,hp:3600,sp:1.1,t:'A',dm:30,inc:0,imm:['slow','burn'],ic:'🏜️',col:0xf1ece2,x:'🗺️ 스테이지 4챕터 보스 · 감속·화상 면역 · 노란 얼굴에 선글라스, 모래 스카프'},{id:'b_nightowl',hidden:1,n:'밤의 여왕 수리부엉이',c:900,hp:3400,sp:1,t:'A',dm:30,inc:0,imm:['poison','stun'],smn:'crow',ic:'🌙',col:0xb27a43,x:'🗺️ 스테이지 5챕터 보스 · 독·기절 면역 · 부엉! 울면 숨는 까마귀 부하 2마리를 불러요'});
 const TECH={fire:{n:'화염',ic:'🔥',col:0xf97316,t:['ember','lava','sun','firework'],u:'phoenix',d:'화상 지속 피해'},ice:{n:'빙결',ic:'❄️',col:0x67e8f9,t:['ice','frost','bliz','cryo'],u:'penguin',d:'감속·빙결'},
  thunder:{n:'뇌전',ic:'⚡',col:0xfacc15,t:['static','thunder','storm','tesla'],u:'thunderbird',d:'연쇄 번개·기절'},wind:{n:'폭풍',ic:'🌪️',col:0x2dd4bf,t:['breeze','wind','twister','tornado'],u:'albatross',d:'넉백·방울·대공'},
  dark:{n:'독',ic:'☠️',col:0x84cc16,t:['flu','acid','flytrap','skunk'],u:'flamingo',d:'독·약화·산성'}},TK=Object.keys(TECH),TECH2C=1000;
@@ -3978,7 +3977,8 @@ function dxRender(){[...$('dext').children].forEach(b=>b.className=b.dataset.p==
  if(dxPage==='u'){const nx=eggNext();h+=dxLegend();h+=H('🥚 수상한 알 연구소',S?`이번 판에 보낸 알 ${EGG.n}개`+(nx?` · 다음 해금까지 ${nx.n-EGG.n}개`:' · 완전 해금!'):'한 판 안에서 알을 많이 보낼수록 해금돼요');
   h+=`<div class="cd wide ${nx?'rr':'lg'}"><div class="cn">🥚 수상한 알 ${EGG.n}개</div><div class="pbar"><i style="width:${Math.min(100,EGG.n/1.5)}%"></i>${EGGM.map(m=>`<b style="left:${Math.min(m.n/1.5,95)}%">${m.ic}</b>`).join('')}</div><div class="cf">“이번 판에서 보낸 알 수예요. 숫자가 찰 때마다 알이 이상해지고, 판이 끝나면 다시 0부터!”</div></div>`;
   EGGM.forEach(m=>{const ok=EGG.n>=m.n,u=m.u&&UB[m.u];h+=`<div class="cd ${ok?'lg':'lock'}"><div class="ci">${u?dxImg('u_'+u.id):`<i class="noimg">${m.ic}</i>`}<span class="tr ${ok?'lg':''}">🥚${m.n}</span></div><div class="cn">${m.ic} ${ok?m.t:'???'}</div><div class="cf">${ok?m.d:`한 판에 수상한 알 ${m.n}개를 보내면 열려요 (${EGG.n}/${m.n})`}</div></div>`});
-  if(eggHas('hatch'))h+=H('🐣 부화 병아리','내 속성에 따라 달라져요')+U.filter(u=>u.hidden).filter(u=>(u.id!=='hatch_gold'||eggHas('gold'))&&(u.id!=='hatch_dino'||eggHas('dino'))).map(cardU).join('');
+  if(SV.stg&&Object.keys(SV.stg).length)h+=H('👑 스테이지 보스','스테이지 5번째 판에서 왕관을 쓰고 나와요')+U.filter(u=>u.id.startsWith('b_')).map(cardU).join('');/* 🗺️ v25.3 */
+  if(eggHas('hatch'))h+=H('🐣 부화 병아리','내 속성에 따라 달라져요')+U.filter(u=>u.hidden&&!u.id.startsWith('b_')).filter(u=>(u.id!=='hatch_gold'||eggHas('gold'))&&(u.id!=='hatch_dino'||eggHas('dino'))).map(cardU).join('');
   h+=H('🐣 기본 새','누구나 보낼 수 있어요')+U.filter(u=>!u.x&&!u.tech&&!u.combo&&!u.ord&&!u.hidden&&!u.secret).map(cardU).join('');
   h+=H('★ 특수 능력 새','지나가며 말썽을 부려요')+U.filter(u=>u.x&&!u.tech&&!u.combo&&!u.ord&&!u.hidden&&(!u.secret||eggHas(u.secret))).map(cardU).join('');
   h+=H('🔮 속성 전용 새','그 속성을 골라야 해금')+U.filter(u=>u.tech).map(cardU).join('');

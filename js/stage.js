@@ -8,9 +8,9 @@ const STG_CH=[
  {n:'풀밭 마을',ic:'🌱',G:['chick','kiwi','turkey','rooster','goose','duck'],A:['pigeon','parrot'],th:0,boss:'turkey',bn:'대왕 칠면조',bk:'꼬르륵… 추수감사절은 취소다!',bt:'체력만 아주 많아요. 벽으로 길을 늘려요',hp0:1,g0:650},
  {n:'바닷가 항구',ic:'🏖',G:['penguin','duck','woodpecker','flamingo'],A:['seagull','pirate','swan','crow'],th:4,boss:'pelican',bn:'해적선장 펠리컨',bk:'부리 주머니에 보물(과 갈매기)을 가득 담았다!',bt:'쓰러지면 부리 주머니에서 새들이 쏟아져요. 광역 타워를 준비해요',hp0:.9,g0:800},
  {n:'폭풍 산맥',ic:'⛰',G:['rooster','woodpecker','goose','peacock'],A:['crow','falcon','albatross','eagle'],th:2,boss:'b_stormking',bn:'폭풍왕 콘도르',bk:'번개 왕관이 번쩍! 하늘이 내 편이다!',bt:'⚡ 지나가는 길 근처 타워를 마비시켜요. 대공 타워를 길에서 조금 떨어뜨려요',hp0:.62,g0:1000},
- {n:'모래 사막',ic:'🏜',G:['turkey','rooster','peacock','ostrich'],A:['parrot','crow','falcon','eagle'],th:1,boss:'b_vulture',bn:'사막 대왕 대머리수리',bk:'선글라스 끼면 모래바람도 끄떡없지!',bt:'감속·화상이 안 통해요. 독·번개·한 방 타워로 때려요',hp0:.55,g0:1150},
+ {n:'모래 사막',ic:'🏜',G:['turkey','rooster','goose','duck','peacock'],E:'ostrich',A:['parrot','crow','falcon','eagle'],th:1,boss:'b_vulture',bn:'사막 대왕 대머리수리',bk:'선글라스 끼면 모래바람도 끄떡없지!',bt:'감속·화상이 안 통해요. 독·번개·한 방 타워로 때려요',hp0:.55,g0:1150},
  {n:'달밤 숲',ic:'🌙',night:1,G:['kiwi','chick','turkey','owl','dodo'],A:['crow','crow','pigeon','ghostcrow'],th:3,boss:'b_nightowl',bn:'밤의 여왕 수리부엉이',bk:'부엉! 까마귀들아, 숨어서 몰려가라!',bt:'7초마다 숨는 까마귀 2마리를 불러요. 🦉 부엉이 CCTV가 꼭 필요해요',hp0:.34,g0:1300}];
-const STG_N=5,STG_T0=170,STG_K=1.13,STG_BOSS=24;
+const STG_N=5,STG_T0=170,STG_K=1.13,STG_BOSS=24,STG_BW=.78;/* STG_BW v25.3: 보스 판 일반 웨이브 체력(8판 시험에서 4~7번째 웨이브에서 많이 져서) */
 /* 새 1마리 체력 = 목표 × (그 새 체력 / 챕터 지상 새 평균)^0.3 → 튼튼한 새는 조금 더 튼튼, 챕터가 바뀌어도 난이도가 이어짐 */
 function stgHP(C,b,t){const L=C.G.map(i=>UB[i].hp),ref=Math.exp(L.reduce((a,v)=>a+Math.log(v),0)/L.length);return Math.round(t*Math.pow(b.hp/ref,.3))}
 const stgKey=(c,s,h)=>`${h?'H':''}${c+1}-${s+1}`,stgLb=(c,s,h)=>`${h?'🔥':''}${c+1}-${s+1}`;/* 저장 키(하드는 H1-1)·화면 이름(🔥1-1). 코드 안 번호는 c·s 0부터 */
@@ -27,9 +27,10 @@ function stgMsOK(d,st,me){const k=d.ms.k,tw=me.grid.flat().filter(t=>t&&t.bp);re
 function stgMsSV(){SV.stgM=SV.stgM||{};return SV.stgM}
 function stgMake(c,s,h){h=h?1:0;const C=STG_CH[c],gi=c*STG_N+s,boss=s===STG_N-1,nW=6+s+(boss?1:0),M=STG_MOD[s]||{},hp=STG_T0*Math.pow(STG_K,gi)*(C.hp0||1)*(M.k==='fast'?.78:M.k==='swarm'?.85:1)*(h?STG_HARD:1),sp=M.k==='fast'?1.15:1,W=[];/* hp = 이 스테이지 새 1마리 목표 체력(종류별 차이는 stgHP에서 줄여서) */
  let seed=gi*977+13;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
- for(let w=0;w<nW;w++){const k=w/Math.max(1,nW-1),g=[],tier=Math.min(C.G.length-1,Math.floor(k*(C.G.length-1)+rnd()*1.2+s*.35)),hm=hp*(.65+.75*k);/* 첫 웨이브는 약하게, 마지막은 1.4배 */
+ for(let w=0;w<nW;w++){const k=w/Math.max(1,nW-1),g=[],tier=Math.min(C.G.length-1,Math.floor(k*(C.G.length-1)+rnd()*1.2+s*.35)),hm=hp*(.65+.75*k)*(boss?STG_BW:1);/* 첫 웨이브는 약하게, 마지막은 1.4배. 보스 판의 일반 웨이브는 STG_BW배(보스 체력은 그대로) */
   const gb=C.G[tier],ng=Math.round(4+w*.9+s*.6+c*.5);g.push([gb,ng,Math.max(.4,.85-.03*w),hm,sp]);
   if((s>=1||c>0)&&(w%2===1||(M.k==='air'&&w>=1))){const ab=C.A[Math.min(C.A.length-1,Math.floor(k*C.A.length*.9+rnd()*.6+(s>=3?.6:0)))];g.push([ab,Math.round(2+w*.5+s*.4),.7,hm,sp])}
+  if(C.E&&w>=Math.floor(nW/2)&&w%2===0)g.push([C.E,1+Math.floor(s/2),1.6,hm,sp]);/* 💪 정예 새(타조): 뒤쪽 웨이브에 몇 마리만(떼로 오면 못 막음, v25.3) */
   if((w>=3&&rnd()<.5)||(M.k==='swarm'&&w>=1)){const fb=C.G[Math.max(0,tier-1)];g.push([fb,Math.round(3+w*.8)+(M.k==='swarm'?3:0),.35,hm*(M.k==='swarm'?.5:.7),sp])}/* 빠른 잔챙이 떼 */
   W.push({g})}
  if(boss){const bw=W[nW-1];bw.boss=1;bw.g.unshift(['@boss',1,0,hp*1.4])}
@@ -48,7 +49,7 @@ function stgInit(){const gm=$('game');if(!STG.pend||(S&&S.sim)){if(gm)gm.classLi
  setTimeout(()=>{try{toast(`${d.n}${d.mod&&!d.boss?` · ${d.mod}`:''} · 웨이브 ${d.W.length}개를 막으면 클리어!`)}catch(e){}},400);setTimeout(()=>{try{if(S&&S.stg&&!over)toast(`🎯 도전: ${d.ms.n}${stgMsSV()[d.key]?' ✅':` (+${STG_MSG}🪶)`}`)}catch(e){}},4200)}
 function stgWaveGo(){const st=S.stg,d=st.d;st.wi++;const w=d.W[st.wi];if(!w)return;st.wt=0;st.call=0;const C=STG_CH[d.c];
  w.g.forEach(([id,n,gap,hm,sp],gi)=>{let b=id==='@boss'?stgBoss(C,hm):UB[id];if(!b)return;if(sp&&sp!==1&&id!=='@boss'&&b.sp<2.2)b=Object.assign({},b,{sp:b.sp*sp,hp0:b.hp0??b.hp});/* 원래 빠른 새(송골매 등)는 그대로 */const h=id==='@boss'?b.hp:stgHP(C,b,hm);for(let i=0;i<n;i++)st.q.push({t:st.wt+(gi*1.2)+i*gap,b,h})});
- st.q.sort((a,b)=>a.t-b.t);if(!S.sim){sfx('alarm',{mul:1});if(w.boss){stgBan(`⚠️ 보스 등장! 👑 ${C.bn}`,C.bk);haptic([120,80,120])}else stgBan(`🌊 웨이브 ${st.wi+1} / ${d.W.length}`,stgPeek(w))}}
+ st.q.sort((a,b)=>a.t-b.t);if(!S.sim){sfx('alarm',{mul:1});if(w.boss){stgBan(`⚠️ 보스 등장! 👑 ${C.bn}`,`${C.bk}${C.bt?`<br>💡 ${C.bt}`:''}`);haptic([120,80,120])}else stgBan(`🌊 웨이브 ${st.wi+1} / ${d.W.length}`,stgPeek(w))}}
 function stgPeek(w){return w.g.map(([id,n])=>id==='@boss'?'👑':`${UB[id].ic}×${n}`).join('  ')}
 function stgBan(a,b){const e=$('stgB');if(!e)return;e.innerHTML=`<b>${a}</b>${b?`<small>${b}</small>`:''}`;e.classList.remove('on');void e.offsetWidth;e.classList.add('on')}
 function stgTick(dt){const st=S.stg;if(!st||st.done||S.cdn>0)return;const p=S.pl[0],d=st.d;
@@ -60,8 +61,10 @@ function stgTick(dt){const st=S.stg;if(!st||st.done||S.cdn>0)return;const p=S.pl
 /* 웨이브 일찍 부르기: 남은 시간 × 2G 보너스 */
 function stgCall(){const st=S&&S.stg;if(!st||st.q.length||st.wi>=st.d.W.length-1||S.cdn>0)return;const g=Math.max(0,Math.round(st.nt*2));S.pl[0].gold+=g;st.nt=0;st.calls=(st.calls||0)+1;if(g)toast(`⏩ 일찍 부르기 +${g}G`);stgUI()}
 function stgUI(force){const e=$('stgI');if(!e||!S||!S.stg)return;const st=S.stg,d=st.d,n=d.W.length,wi=Math.max(0,st.wi+1),left=st.q.length+S.pl[0].units.length;
- const canCall=!st.q.length&&st.wi<n-1&&S.cdn<=0;const h=`<div class="sk">${d.lb}</div><div class="sw">🌊 ${Math.min(wi,n)}/${n}</div><div class="sl">🐦 ${left}</div>`+(canCall?`<button id="stgC">⏩ ${Math.ceil(Math.max(0,st.nt))}s<small>+${Math.round(Math.max(0,st.nt)*2)}G</small></button>`:'');
- if(h!==e._h){e._h=h;e.innerHTML=h;const b=$('stgC');if(b)b.onclick=stgCall}
+ const canCall=!st.q.length&&st.wi<n-1&&S.cdn<=0;/* 📱 v25.3 버튼을 매초 새로 만들면 폰에서 누름이 씹힘 → 한 번 만들고 글자만 바꿈 */
+ if(!e._b){e._b=1;e.innerHTML=`<div class="sk"></div><div class="sw"></div><div class="sl"></div><button id="stgC"><span></span><small></small></button>`;$('stgC').onclick=stgCall}
+ const q=e.children,T=(el,t)=>{if(el.textContent!==t)el.textContent=t},sec=Math.ceil(Math.max(0,st.nt));T(q[0],d.lb);T(q[1],`🌊 ${Math.min(wi,n)}/${n}`);T(q[2],`🐦 ${left}`);
+ const b=q[3];b.style.display=canCall?'':'none';if(canCall){T(b.children[0],`⏩ ${sec}s`);T(b.children[1],`+${Math.round(Math.max(0,st.nt)*2)}G`)}
  const bb=$('stgBB');if(bb){const B=S.pl[0].units.find(u=>u.bp.boss&&u.hp>0);if(B){const r=Math.max(0,Math.min(1,B.hp/(B.mh||B.bp.hp)));bb.style.display='block';bb.innerHTML=`<span>${B.bp.n}</span><i><b style="width:${(r*100).toFixed(1)}%"></b></i><em>${Math.ceil(r*100)}%</em>`}else if(bb.style.display!=='none')bb.style.display='none'}}
 function stgStars(life){return life>=80?3:life>=40?2:1}
 function stgEnd(win){if(over)return;over=true;const st=S.stg,d=st.d,me=S.pl[0];sfx(win?'win':'lose');sfx('bgm_stop');
