@@ -412,3 +412,4 @@ header button{min-width:44px;min-height:44px;font-size:18px;padding:2px 6px}
 .stgtab button.on{background:#fde047;color:#422006;border-color:#422006}.stgtab button:disabled{opacity:.5}
 .stgbox.hard{background:linear-gradient(#7f1d1d,#450a0a)!important}.stgbox.hard .stgch{background:rgba(0,0,0,.25)}.stgbox.hard .stgtab button{background:#991b1b;color:#fecaca;border-color:#450a0a}.stgbox.hard .stgtab button.on{background:#fb923c;color:#431407}
 #stgI .sn{font-size:11px;line-height:1.25;color:#fde68a;max-width:92px;word-break:keep-all;white-space:normal}
+.lstg small{font-family:system-ui,sans-serif;font-size:12px;font-weight:900;background:#1f2937;color:#fde047;border:2px solid #000;border-radius:9px;padding:1px 5px;text-shadow:none}

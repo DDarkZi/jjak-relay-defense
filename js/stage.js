@@ -71,7 +71,7 @@ function stgUI(force){const e=$('stgI');if(!e||!S||!S.stg)return;const st=S.stg,
 function stgStars(life){return life>=80?3:life>=40?2:1}
 function stgEnd(win){if(over)return;over=true;const st=S.stg,d=st.d,me=S.pl[0];sfx(win?'win':'lose');sfx('bgm_stop');
  const sv=stgSV(),old=sv[d.key]||0,star=win?stgStars(me.life):0;let gain=0;
- let chB=0,mok=win&&stgMsOK(d,st,me),msB=0;if(win){if(!old)gain+=(d.boss?12:5)*(d.h?2:1);if(mok&&!stgMsSV()[d.key]){SV.stgM[d.key]=1;msB=STG_MSG;gain+=msB}gain+=Math.max(0,star-old)*2;if(star>old)sv[d.key]=star;SV.stgC=SV.stgC||{};let all=1;for(let i=0;i<STG_N;i++)if(!sv[stgKey(d.c,i,d.h)])all=0;const ck=d.h?'H'+d.c:d.c;if(all&&!SV.stgC[ck]){SV.stgC[ck]=1;chB=d.h?40:20;gain+=chB}SV.coins+=gain;svSave()}/* 🏅 챕터 5스테이지를 다 깨면 한 번 +20 */
+ let chB=0,mok=win&&stgMsOK(d,st,me),msB=0;if(win){if(!old)gain+=(d.boss?12:5)*(d.h?2:1);if(mok&&!stgMsSV()[d.key]){SV.stgM[d.key]=1;msB=STG_MSG;gain+=msB}gain+=Math.max(0,star-old)*2;if(star>old)sv[d.key]=star;SV.stgC=SV.stgC||{};let all=1;for(let i=0;i<STG_N;i++)if(!sv[stgKey(d.c,i,d.h)])all=0;const ck=d.h?'H'+d.c:d.c;if(all&&!SV.stgC[ck]){SV.stgC[ck]=1;chB=d.h?40:20;gain+=chB}SV.coins+=gain;svSave();stgBtn()}/* 🏅 챕터 5스테이지를 다 깨면 한 번 +20 */
  $('eT').textContent=win?'⭐'.repeat(star)+'☆'.repeat(3-star):'💀';$('eH').textContent=win?`${d.lb} 클리어!`:`${d.lb} 실패…`;
  $('eP').textContent=`${d.n} · 웨이브 ${Math.min(st.wi+1,d.W.length)}/${d.W.length} · 남은 목숨 ${me.life} · 처치 ${S.kills} · ⏱ ${fmt(S.t)}`;
  $('eres').innerHTML=(win?`<p class="m">⭐ 목숨 80↑ 별 3개 · 40↑ 별 2개</p>`:`<p class="m">💡 ${stgHint(d)}</p>`)+`<p class="m">🎯 도전: ${d.ms.n} ${mok?'✅ 성공':win?'❌':'—'}${msB?` +${msB}🪶`:''}</p>`;
@@ -81,6 +81,8 @@ function stgEnd(win){if(over)return;over=true;const st=S.stg,d=st.d,me=S.pl[0];s
  let nx=d.s<STG_N-1?[d.c,d.s+1,d.h]:d.c<STG_CH.length-1?[d.c+1,0,d.h]:null;if(nx&&!stgOpen(nx[0],nx[1],nx[2]))nx=null;nb._nx=win&&nx?nx:null;nb.textContent=nx?`▶ 다음 스테이지 ${stgLb(nx[0],nx[1],nx[2])}`:'';nb.style.display=win&&nx?'':'none';
  $('end').style.display='flex';try{endBtnDelay()}catch(e){}}
 function stgHint(d){const C=STG_CH[d.c];return d.boss?`보스: ${C.bt||'체력이 아주 많아요'}. 길을 벽으로 늘리고 강한 타워를 업그레이드해요`:C.A.length&&d.s>=1?'🎯 공중 새는 알 새총·깃털 대공·그물포로 막아요':'🧱 벽 둥지로 길을 길게 만들면 타워가 더 오래 때려요'}
+/* 로비 버튼에 모은 별 수 표시 */
+function stgBtn(){const b=$('stgb');if(!b)return;const n=Object.entries(stgSV()).reduce((a,[k,v])=>a+(k[0]==='H'?0:v),0);b.innerHTML=`<i>🗺️</i><span>스테이지</span>${n?`<small>⭐${n}</small>`:'<small>NEW</small>'}`}
 /* 🗺️ 스테이지 고르기 창 */
 function stgMenu(){let m=$('stgm');if(!m){m=document.createElement('div');m.id='stgm';m.className='ovl';document.body.append(m)}
  const sv=stgSV(),hOK=!!(SV.stgC&&SV.stgC[0]);if(!hOK)STG.h=0;const H=STG.h?1:0,tot=Object.entries(sv).reduce((a,[k,v])=>a+((k[0]==='H')===!!H?v:0),0);
@@ -108,7 +110,7 @@ function stgInfo(c,s,h){const d=stgMake(c,s,h),C=STG_CH[c],n=stgSV()[d.key]||0,i
 /* 스테이지엔 받을 사람이 없으니 새 보내기는 막음(보내면 인컴만 오르는 구멍 방지) */
 (function(){const _s=actSend;actSend=function(pid,...a){if(S&&S.stg)return;return _s(pid,...a)}})();
 /* 로비 버튼 */
-(function(){const go=$('go');if(!go||$('stgb'))return;const b=document.createElement('button');b.id='stgb';b.className='lstg';b.innerHTML='<i>🗺️</i><span>스테이지</span>';go.parentNode.insertBefore(b,go);b.onclick=stgMenu;
+(function(){const go=$('go');if(!go||$('stgb'))return;const b=document.createElement('button');b.id='stgb';b.className='lstg';go.parentNode.insertBefore(b,go);b.onclick=stgMenu;stgBtn();
  const ag=$('again');if(ag){const o=ag.onclick;ag.onclick=()=>{if(S&&S.stg&&STG.cur){$('end').style.display='none';return stgStart(STG.cur.c,STG.cur.s,STG.cur.h)}o&&o()}}
  const hm=$('home');if(hm){const o=hm.onclick;hm.onclick=(...a)=>{const was=!!(S&&S.stg&&STG.cur),r=o&&o(...a);try{$('game').classList.remove('stgm')}catch(e){}stgNight(0);if(was)setTimeout(()=>{try{stgMenu()}catch(e){}},80);return r}}
  const mn=document.querySelector('#game main');if(mn&&!$('stgB')){const e=document.createElement('div');e.id='stgB';mn.append(e);const f=document.createElement('div');f.id='stgBB';f.style.display='none';mn.append(f)}
