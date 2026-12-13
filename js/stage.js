@@ -5,10 +5,11 @@
    - game.js 훅: start() 끝의 stgInit() · step() 처음 stgTick() · 승패 판정 stgEnd() · lateMul·처치 보상(체력×kr) · bSc의 b.bs(보스 크기) */
 const STG={pend:null};
 const STG_CH=[
- {n:'풀밭 마을',ic:'🌱',G:['chick','kiwi','turkey','rooster','goose','duck'],A:['pigeon','parrot'],th:0,boss:'turkey',bn:'대왕 칠면조',bk:'꼬르륵… 추수감사절은 취소다!',hp0:1,g0:650},
- {n:'바닷가 항구',ic:'🏖',G:['penguin','duck','woodpecker','flamingo'],A:['seagull','pirate','swan','crow'],th:4,boss:'pelican',bn:'해적선장 펠리컨',bk:'부리 주머니에 보물(과 갈매기)을 가득 담았다!',hp0:.9,g0:800},
- {n:'폭풍 산맥',ic:'⛰',G:['rooster','woodpecker','goose','peacock'],A:['crow','falcon','albatross','eagle'],th:2,boss:'b_stormking',bn:'폭풍왕 콘도르',bk:'번개 왕관이 번쩍! 하늘이 내 편이다!',hp0:.62,g0:1000},
- {n:'모래 사막',ic:'🏜',G:['turkey','rooster','peacock','ostrich'],A:['parrot','crow','falcon','eagle'],th:1,boss:'b_vulture',bn:'사막 대왕 대머리수리',bk:'선글라스 끼면 모래바람도 끄떡없지!',hp0:.55,g0:1150}];
+ {n:'풀밭 마을',ic:'🌱',G:['chick','kiwi','turkey','rooster','goose','duck'],A:['pigeon','parrot'],th:0,boss:'turkey',bn:'대왕 칠면조',bk:'꼬르륵… 추수감사절은 취소다!',bt:'체력만 아주 많아요. 벽으로 길을 늘려요',hp0:1,g0:650},
+ {n:'바닷가 항구',ic:'🏖',G:['penguin','duck','woodpecker','flamingo'],A:['seagull','pirate','swan','crow'],th:4,boss:'pelican',bn:'해적선장 펠리컨',bk:'부리 주머니에 보물(과 갈매기)을 가득 담았다!',bt:'쓰러지면 부리 주머니에서 새들이 쏟아져요. 광역 타워를 준비해요',hp0:.9,g0:800},
+ {n:'폭풍 산맥',ic:'⛰',G:['rooster','woodpecker','goose','peacock'],A:['crow','falcon','albatross','eagle'],th:2,boss:'b_stormking',bn:'폭풍왕 콘도르',bk:'번개 왕관이 번쩍! 하늘이 내 편이다!',bt:'⚡ 지나가는 길 근처 타워를 마비시켜요. 대공 타워를 길에서 조금 떨어뜨려요',hp0:.62,g0:1000},
+ {n:'모래 사막',ic:'🏜',G:['turkey','rooster','peacock','ostrich'],A:['parrot','crow','falcon','eagle'],th:1,boss:'b_vulture',bn:'사막 대왕 대머리수리',bk:'선글라스 끼면 모래바람도 끄떡없지!',bt:'감속·화상이 안 통해요. 독·번개·한 방 타워로 때려요',hp0:.55,g0:1150},
+ {n:'달밤 숲',ic:'🌙',night:1,G:['kiwi','chick','turkey','owl','dodo'],A:['crow','crow','pigeon','ghostcrow'],th:3,boss:'b_nightowl',bn:'밤의 여왕 수리부엉이',bk:'부엉! 까마귀들아, 숨어서 몰려가라!',bt:'7초마다 숨는 까마귀 2마리를 불러요. 🦉 부엉이 CCTV가 꼭 필요해요',hp0:.34,g0:1300}];
 const STG_N=5,STG_T0=170,STG_K=1.13,STG_BOSS=24;
 /* 새 1마리 체력 = 목표 × (그 새 체력 / 챕터 지상 새 평균)^0.3 → 튼튼한 새는 조금 더 튼튼, 챕터가 바뀌어도 난이도가 이어짐 */
 function stgHP(C,b,t){const L=C.G.map(i=>UB[i].hp),ref=Math.exp(L.reduce((a,v)=>a+Math.log(v),0)/L.length);return Math.round(t*Math.pow(b.hp/ref,.3))}
@@ -29,13 +30,15 @@ function stgMake(c,s){const C=STG_CH[c],gi=c*STG_N+s,boss=s===STG_N-1,nW=6+s+(bo
  return {c,s,key:stgKey(c,s),n:`${C.ic} ${C.n} ${stgKey(c,s)}${boss?' 👑보스':''}`,W,gold:C.g0+s*40,boss,mod:M.n||''}}
 /* 보스: 원래 새 디자인 그대로 크게(bs) + 왕관. 체력 = 그 새 기본 체력 × 배율 */
 function stgBoss(C,hm){const base=UB[C.boss]||UB.turkey,c=STG_CH.indexOf(C),h=Math.round(hm*STG_BOSS);/* 보스 체력 = 마지막 웨이브 목표 체력 × STG_BOSS */
- return Object.assign({},base,{n:`👑 ${C.bn}`,sn:C.bn,boss:1,bs:C.boss==='pelican'?2.1:2.3,hp:h,hp0:h,c:900,dm:30,sp:base.sp*.75,count:1,carry:C.boss==='pelican'?6:base.carry})}
-function stgStart(c,s){STG.pend=stgMake(c,s);ovl('stgm',0);try{start()}catch(e){console.error(e);STG.pend=null}}
+ return Object.assign({},base,{n:`👑 ${C.bn}`,sn:C.bn,boss:1,bs:C.boss==='pelican'?2.1:2.3,hp:h,hp0:h,c:900,dm:30,sp:base.sp*.75,count:1,carry:C.boss==='pelican'?6:base.carry,smh:base.smn?Math.round(stgHP(C,UB[base.smn],hm/1.4)*.6):0})}
+function stgStart(c,s){STG.pend=stgMake(c,s);if($('stgm'))ovl('stgm',0);try{start()}catch(e){console.error(e);STG.pend=null}}
 /* start() 끝에서 부름: 스테이지면 판 구성, 아니면 스테이지 표시 지우기 */
-function stgInit(){const gm=$('game');if(!STG.pend||(S&&S.sim)){if(gm)gm.classList.remove('stgm');if(S)S.stg=null;return}
+/* 🌙 밤 챕터: 장면 조명을 푸르스름하게 낮춤(원래 값 기억했다가 되돌림) */
+function stgNight(on){try{if(typeof Sc==='undefined'||!Sc)return;Sc.children.forEach(o=>{if(!o.isLight)return;const u=o.userData;if(u.l0==null){u.l0=o.intensity;u.c0=o.color.getHex()}o.intensity=on?u.l0*(o.isAmbientLight?.55:.7):u.l0;o.color.setHex(on?(o.isAmbientLight?0x8fa3e0:0xbcd0ff):u.c0)})}catch(e){}}
+function stgInit(){const gm=$('game');if(!STG.pend||(S&&S.sim)){if(gm)gm.classList.remove('stgm');if(S)S.stg=null;stgNight(0);return}
  const d=STG.pend;STG.pend=null;STG.cur=d;try{REC=null}catch(e){}/* 스테이지 판은 알파고 학습용 사람 기록에 넣지 않음 */
  S.stg={d,wi:-1,q:[],nt:8,wt:0,kr:.3,done:0,ui:0};S.pl.forEach((p,i)=>{if(!i){p.gold=d.gold;p.income=36;return}p.alive=false;p.cfg=null;p.units=[];p.dieT=0});
- S.off=STG_CH[d.c].th||0;/* 바닥 테마 = (보는 판+S.off)%8%5 → 챕터 테마 */S.pl[0].name=`${d.n}`;if(gm)gm.classList.add('stgm');try{$('t1').onclick()}catch(e){}stgUI(1);
+ S.off=STG_CH[d.c].th||0;stgNight(!!STG_CH[d.c].night);/* 바닥 테마 = (보는 판+S.off)%8%5 → 챕터 테마 */S.pl[0].name=`${d.n}`;if(gm)gm.classList.add('stgm');try{$('t1').onclick()}catch(e){}stgUI(1);
  setTimeout(()=>{try{toast(`${d.n}${d.mod&&!d.boss?` · ${d.mod}`:''} · 웨이브 ${d.W.length}개를 막으면 클리어!`)}catch(e){}},400)}
 function stgWaveGo(){const st=S.stg,d=st.d;st.wi++;const w=d.W[st.wi];if(!w)return;st.wt=0;st.call=0;const C=STG_CH[d.c];
  w.g.forEach(([id,n,gap,hm,sp],gi)=>{let b=id==='@boss'?stgBoss(C,hm):UB[id];if(!b)return;if(sp&&sp!==1&&id!=='@boss'&&b.sp<2.2)b=Object.assign({},b,{sp:b.sp*sp,hp0:b.hp0??b.hp});/* 원래 빠른 새(송골매 등)는 그대로 */const h=id==='@boss'?b.hp:stgHP(C,b,hm);for(let i=0;i<n;i++)st.q.push({t:st.wt+(gi*1.2)+i*gap,b,h})});
@@ -45,6 +48,7 @@ function stgBan(a,b){const e=$('stgB');if(!e)return;e.innerHTML=`<b>${a}</b>${b?
 function stgTick(dt){const st=S.stg;if(!st||st.done||S.cdn>0)return;const p=S.pl[0],d=st.d;
  if(st.wi<0||(!st.q.length&&st.wi<d.W.length-1)){st.nt-=dt;if(st.wi>=0&&!p.units.length&&st.nt>4)st.nt=4;if(st.nt<=0){if(st.wi>=0){const bn=40+15*st.wi;p.gold+=bn;p.earn=(p.earn||0)+bn;if(!S.sim)toast(`💰 웨이브 보너스 +${bn}G`)}stgWaveGo();st.nt=28+st.wi*1.5}}
  st.wt+=dt;while(st.q.length&&st.q[0].t<=st.wt){const e=st.q.shift(),h=e.h;spawn(p,e.b,1,h,{mig:1,mh:h})}
+ for(const u of p.units){const b=u.bp;if(!b.boss||!b.smn||u.hp<=0)continue;u.smT=(u.smT??5)-dt;if(u.smT<=0){u.smT=7;const sb=UB[b.smn],h=b.smh||200;for(let i=0;i<2;i++)spawnAt(p,sb,1,h,u.x+(i?.35:-.35),Math.max(.2,u.y-.2),{mig:1,mh:h});if(!S.sim){try{popTxt(u,'🌙 부엉! 부하 소환')}catch(e){}if(!st.smw){st.smw=1;toast(`🌙 ${b.sn||b.n}가 숨는 ${sb.n} 부하를 불렀어요! 🦉 CCTV로 찾아요`)}}}}/* 🌙 보스 부하 소환 */
  if(st.wi>=d.W.length-1&&!st.q.length&&!p.units.length&&p.alive&&!over){st.done=1;stgEnd(true)}
  if((st.ui-=dt)<=0){st.ui=.25;stgUI()}}
 /* 웨이브 일찍 부르기: 남은 시간 × 2G 보너스 */
@@ -65,7 +69,7 @@ function stgEnd(win){if(over)return;over=true;const st=S.stg,d=st.d,me=S.pl[0];s
  let nb=$('stgN');if(!nb){nb=document.createElement('button');nb.id='stgN';nb.className=$('again').className;$('again').parentNode.insertBefore(nb,$('again'));nb.onclick=()=>{const x=nb._nx;if(x)stgStart(x[0],x[1])}}
  const nx=d.s<STG_N-1?[d.c,d.s+1]:d.c<STG_CH.length-1?[d.c+1,0]:null;nb._nx=win&&nx?nx:null;nb.textContent=nx?`▶ 다음 스테이지 ${stgKey(nx[0],nx[1])}`:'';nb.style.display=win&&nx?'':'none';
  $('end').style.display='flex';try{endBtnDelay()}catch(e){}}
-function stgHint(d){const C=STG_CH[d.c];return d.boss?'보스는 체력이 아주 많아요. 길을 벽으로 늘리고 강한 타워를 업그레이드해요':C.A.length&&d.s>=1?'🎯 공중 새는 알 새총·깃털 대공·그물포로 막아요':'🧱 벽 둥지로 길을 길게 만들면 타워가 더 오래 때려요'}
+function stgHint(d){const C=STG_CH[d.c];return d.boss?`보스: ${C.bt||'체력이 아주 많아요'}. 길을 벽으로 늘리고 강한 타워를 업그레이드해요`:C.A.length&&d.s>=1?'🎯 공중 새는 알 새총·깃털 대공·그물포로 막아요':'🧱 벽 둥지로 길을 길게 만들면 타워가 더 오래 때려요'}
 /* 🗺️ 스테이지 고르기 창 */
 function stgMenu(){let m=$('stgm');if(!m){m=document.createElement('div');m.id='stgm';m.className='ovl';document.body.append(m)}
  const sv=stgSV(),tot=Object.values(sv).reduce((a,b)=>a+b,0);
@@ -80,7 +84,7 @@ function stgInfo(c,s){const d=stgMake(c,s),C=STG_CH[c],n=stgSV()[d.key]||0,ids=[
  const air=ids.some(i=>UB[i].t==='A'),stl=ids.some(i=>UB[i].stealth);let e=$('stgP');if(!e){e=document.createElement('div');e.id='stgP';$('stgm').append(e)}
  e.innerHTML=`<div class="stgpc"><div class="stgpt">${d.n}</div><div class="stgps">${n?'⭐'.repeat(n)+'<em>'+'☆'.repeat(3-n)+'</em>':'첫 도전'} · 🌊 웨이브 ${d.W.length}개${d.mod&&!d.boss?` · ${d.mod}`:''}</div>
   <div class="stgpb">${ids.map(i=>`<span title="${UB[i].n}">${UB[i].ic}<small>${UB[i].sn||UB[i].n}</small></span>`).join('')}</div>
-  ${d.boss?`<div class="stgpk">👑 보스: <b>${C.bn}</b><br><small>${C.bk}</small></div>`:''}
+  ${d.boss?`<div class="stgpk">👑 보스: <b>${C.bn}</b><br><small>${C.bk}</small>${C.bt?`<br><small>💡 ${C.bt}</small>`:''}</div>`:''}
   <p class="m">${air?'🎯 공중 새가 나와요(알 새총·깃털 대공·그물포)':'🧱 지상 새만 나와요 · 벽으로 길을 늘려요'}${stl?' · 🦉 숨는 새는 부엉이 CCTV':''}</p>
   <div class="stgpbtn"><button id="stgPx">닫기</button><button id="stgPg">▶ 시작</button></div></div>`;
  e.style.display='flex';$('stgPx').onclick=()=>{e.style.display='none'};$('stgPg').onclick=()=>{e.style.display='none';stgStart(c,s)}}
