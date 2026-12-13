@@ -77,6 +77,7 @@ const U=[
 {id:'pelican',n:'펠리컨',c:3000,hp:5200,sp:.8,t:'A',dm:10,inc:190,carry:8,ic:'🚌',col:0xf8fafc,x:'쓰러지면 부리 주머니에서 승객 새 8마리가 쏟아져 지상으로 걸어가요'},
 {id:'demcrane',n:'철거반장 두루미',c:4800,hp:8200,sp:.75,t:'G',dm:14,inc:250,grab:1,ic:'🏗️',col:0xf1f5f9,talk:['이거 불법 건축물이에요~','철거 들어갑니다!','민원 접수됐습니다'],x:'6초마다 멈춰서 근처 타워를 부리로 집어 4초 동안 머리에 이고 걸어가요(그동안 공격 불가). Lv.2 이하는 근처 빈칸으로 옮겨 놓고(미로는 절대 안 막아요), 더 높거나 빈칸이 없으면 제자리에 돌려놔요'},
 {id:'archaeo',n:'시조새',c:5500,hp:8600,sp:.75,t:'A',dm:21,inc:330,fossil:1,stone:1,ic:'🦖',col:0xa8a08f,talk:['요즘 타워는 처음 보네…','1억 5천만 년 만의 외출!','깃털… 내 깃털…'],x:'체력이 절반이 되면 화석이 깨지며 땅에 쿵! 착지해요(주변 타워 2초 기절). 그 뒤로는 공룡처럼 땅으로 달려요'},
+{id:'b_stormking',hidden:1,n:'폭풍왕 콘도르',c:900,hp:3200,sp:1.2,t:'A',dm:30,inc:0,imm:['stun','kb'],ic:'⛈️',col:0x2a2a31,x:'🗺️ 스테이지 3챕터 보스 · 기절·넉백 면역 · 왕 망토와 번개 지팡이'},
 {id:'archaeo_g',hidden:1,n:'갓 깨어난 시조새',c:5500,hp:8600,sp:1.05,t:'G',dm:21,inc:0,stone:2,ic:'🦖',col:0x0f9488,x:'화석 껍질을 깨고 나와 공룡처럼 땅으로 달려요'},
 {id:'crocbird',n:'악어새',c:1600,hp:3300,sp:.75,t:'G',dm:6,inc:110,rage:1,imm:['slow','burn','stun','kb'],ic:'🐊',col:0xb8bec9,x:'악어를 타고 와요 · 감속·화상·기절·넉백 면역(독은 걸려요) · 체력이 35% 아래로 떨어지면 악어가 화나서 1.6배 빨라져요'},
 {id:'ostrich',n:'타조타이탄',c:1900,hp:4950,sp:.7,t:'G',dm:8,inc:130,ic:'🦩',col:0x292524,leap:8,x:'그랑 주떼: 8초마다 길을 따라 2칸 반을 훌쩍 점프 · 착지하면 주변 타워 0.6초 흔들림'},
@@ -239,6 +240,7 @@ m_snowpet:['천사인 척 눈풀머','천사 고리를 쓴 새하얀 새… 인 
 m_hammer:['대장장이 해머코프','망치 머리에 앞치마를 두른 대장장이. 가속 오라로 부하 새들을 재촉하고, 달군 망치 그을림으로 타워 손을 느리게 해요.','대장장이 해머코프'],
 m_bittern:['갈대아저씨 해오라기','갈대 묶음을 등에 지고 하늘을 보며 서 있는 위장 고수. "얼음땡!" 하면 타워가 얼고, 우르릉 울음으로 번개 저항 오라를 줘요.','갈대아저씨 해오라기'],
 m_kingf:['초특급 물총새','고속열차 부리에 물총을 든 꼬마 새. 너무 작아서 전깃줄 사이를 쏙쏙 빠져나가고, 물대포에 타워가 흠뻑 흔들려요.','초특급 물총새'],
+b_stormking:['폭풍왕 콘도르','스테이지 폭풍 산맥의 왕. 빨간 망토를 휘날리며 번개 지팡이로 하늘을 다스려요. 기절도 넉백도 안 통해요!','폭풍왕 콘도르'],
 m_kakapo:['부우웅 카카포','날지 못하는 뚱보 앵무. 목풍선으로 부우웅 울고, 걸어온 자리에 냄새 장판이 깔려 타워가 코를 막고 느려져요.','부우웅 카카포'],
 m_kite:['불쏘시개 솔개','불붙은 나뭇가지를 들고 다니는 방화범. 빙글빙글 날며 연기를 뿜어 타워 눈을 따갑게 해요.','불쏘시개 솔개'],
 m_swift:['빙판질주 칼새','초승달 날개에 스케이트를 신은 등번호 1번. 쌩! 지나간 얼음판 위에서 따라오는 새들이 더 빨라져요.','빙판질주 칼새'],
@@ -395,7 +397,7 @@ function spawn(t,b,owner,hp,ex){const x=Math.floor(Math.random()*COLS),first=hp=
  if(t.id===0&&owner!==0&&b.c>=280&&!S.sim&&!(ex&&ex.mig)&&S.t-(S.la||-9)>4){S.la=S.t;toast(`🚨 ${S.pl[owner].name}의 ${b.n} 접근!`)}
  if(b.flock){/* 💃 찌르레기단: 1초 안에 같이 들어온 멤버는 2줄 대형으로 붙어서 */let f=t._fk;if(!f||f.b!==b||f.o!==owner||S.t-f.t>1)f=t._fk={b,o:owner,t:S.t,x:Math.max(1,Math.min(COLS-2,x)),k:0};else f.k=(f.k+1)%8;f.t=S.t;const u=spawnAt(t,b,owner,hp,cellX(f.x,0)+((f.k%4)-1.5)*.3,cellY(0)-Math.floor(f.k/4)*.32,ex);if(u&&gk>1)u.mh=u.hp;return u}
  const u=spawnAt(t,b,owner,hp,cellX(x,0),cellY(0),ex);if(u&&gk>1)u.mh=u.hp;return u}
-const gainInc=(p,b)=>Math.max(1,Math.round(b.inc*BAL.ui*(BAL.incMin+(1-BAL.incMin)*BAL.incS/(BAL.incS+Math.max(0,p.income-BAL.incF)))))/* v19.7: 인컴 incF(500)까지는 깎임 없이 표시값 그대로, 그 뒤부터 줄어듦(6분 2000 근처는 예전과 비슷) */,lateMul=()=>S.t>=BAL.late2?BAL.lm2:S.t>=BAL.late1?BAL.lm1:1;
+const gainInc=(p,b)=>Math.max(1,Math.round(b.inc*BAL.ui*(BAL.incMin+(1-BAL.incMin)*BAL.incS/(BAL.incS+Math.max(0,p.income-BAL.incF)))))/* v19.7: 인컴 incF(500)까지는 깎임 없이 표시값 그대로, 그 뒤부터 줄어듦(6분 2000 근처는 예전과 비슷) */,lateMul=()=>S.stg?1:S.t>=BAL.late2?BAL.lm2:S.t>=BAL.late1?BAL.lm1:1;
 /* 🚦 v22.3 보내기 한도(Line Tower Wars 재고 방식): 새마다 재고 stkMax마리, stkR초마다 1마리씩 다시 참. 싼 새는 많이·빨리, 비싼 새는 적게·천천히. 무리 새(벌새 등)는 한 번 보내기 = 재고 1 */
 const MIG=['duck','pigeon','goose','eagle','owl','dodo'];/* 🌪 철새 대이동 순서(1분마다 다음 새) */
 const stkMax=b=>Math.max(1,Math.min(BAL.skMax,Math.floor(BAL.skB/b.c))),stkR=b=>Math.max(BAL.skR0,Math.min(BAL.skR1,b.c/BAL.skG));
@@ -896,7 +898,7 @@ function start(gs,p0h){const D=DIFF[diff];const cf=(diff==='A'?AIP.filter(a=>a.a
   S.pl.push({id:i,name:gs?`G${i}`:(i?`${(i+S.off)%8+1}번 ${TECH[tech].ic}${TECH[t2].ic}${cf[i-1].lab||cf[i-1].exp||cf[i-1].v198?(/실험/.test(cf[i-1].n)?'':'🧪'):''}${cf[i-1].n}`:`${S.off+1}번 ${heroTag()}`)/* 🧪 v21.3 실험 알파고 표시(이름에 '실험'이 없으면 🧪 붙임, 기록 이름 pn은 그대로) */,tech,tech2:null,tech2plan:t2,tOff:ao.tOff,rrl:ao.rrl,skU:0,skCD:0,boost:0,reveal:0,color:PC[i],gold:(i||(gs&&!p0h))?D.g:500,income:(i||(gs&&!p0h))?D.i:30,ai:!!(i||(gs&&!p0h)),life:100,alive:true,grid:g,units:[],cfg:ai,dealt:0,pi:0,aiT:Math.random()*1.5})}
  recStart();if(!gs){histPush();wlReq()}pend=null;$('pm')&&($('pm').style.display='none');sel=null;insp=null;view=0;paused=false;over=false;spd=1;document.querySelector('footer').style.opacity='';$('pz').textContent='⏸';$('sp').textContent='1x';$('end').style.display='none';
  $('title').style.display='none';$('game').style.display='flex';
- if(!R)init3();resize();ui();lanePick=null;try{laneFit()}catch(e){}if(!gs){try{$('t1').onclick&&$('t1').onclick()}catch(e){}S.cdl=6;cdnUI();sfx('start');augOpen();toast('🔮 카운트다운 동안 타워 탭에서 속성을 골라요')}}
+ if(!R)init3();resize();ui();lanePick=null;try{laneFit()}catch(e){}if(!gs){try{$('t1').onclick&&$('t1').onclick()}catch(e){}S.cdl=6;cdnUI();sfx('start');augOpen();toast('🔮 카운트다운 동안 타워 탭에서 속성을 골라요')}try{typeof stgInit==='function'&&stgInit()}catch(e){console.error(e)}}
 /* 📢 v22.3 뚫림 알림: 사람(방장·손님)에게 2.5초 동안 뚫은 새를 모아 '무엇이·얼마나 남은 체력으로' 뚫었는지 + 막는 요령, 보낸 사람에겐 훔친 목숨, 큰 도둑질은 뉴스 */
 function lkNote(p,u,o,dm,g){if(S.sim)return;const k=u.src||(u.hatch?'egg_legs':u.bp.id),hp=Math.max(0,Math.min(1,u.hp/(u.mh||u.bp.hp)));
  if(!p.ai){const R=p.lkR||(p.lkR={t:S.t,m:{},dm:0,g:{}});const e=R.m[k]||(R.m[k]=[0,0,u.bp]);e[0]++;e[1]+=hp;R.dm+=dm;if(o)R.g[o.id]=(R.g[o.id]||0)+g}
@@ -930,8 +932,8 @@ async function recShare(){let L=[];try{L=JSON.parse(localStorage.getItem(REC_KEY
  const d=new Date(),nm=`jjak_rec_${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}_${L.length}.json`,txt=JSON.stringify({app:'jjak',v:1,recs:L});
  try{const file=new File([txt],nm,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'새떼 주의보 플레이 기록'});return}}catch(e){if(e&&e.name==='AbortError')return}
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'application/json'}));a.download=nm;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);toast('📋 기록 파일을 저장했어요 · 개발자에게 보내 주세요')}
-function step(dt){const D=DIFF[diff];S.t+=dt;S.inc+=dt;recTick();if(!S.sim&&(S.lkF=(S.lkF||0)+dt)>=.5){S.lkF=0;lkFlush()}
- {if(!S.sim&&typeof newsBird==='function'){const pw=[[BAL.late1-30,BAL.lm1],[BAL.late2-30,BAL.lm2]].find(([t])=>S.t>=t&&S.t<t+1&&S.pw!==t);if(pw){S.pw=pw[0];newsBird(`30초 뒤 탈출 피해 ${pw[1]}배!`)}}
+function step(dt){const D=DIFF[diff];S.t+=dt;S.inc+=dt;recTick();if(S.stg&&typeof stgTick==='function')stgTick(dt);/* 🗺️ v25.0 스테이지 웨이브 */if(!S.sim&&(S.lkF=(S.lkF||0)+dt)>=.5){S.lkF=0;lkFlush()}
+ {if(!S.sim&&!S.stg&&typeof newsBird==='function'){const pw=[[BAL.late1-30,BAL.lm1],[BAL.late2-30,BAL.lm2]].find(([t])=>S.t>=t&&S.t<t+1&&S.pw!==t);if(pw){S.pw=pw[0];newsBird(`30초 뒤 탈출 피해 ${pw[1]}배!`)}}
   const lm=lateMul();if(lm!==S.lm){S.lm=lm;sfx('alarm',{mul:lm});if(!S.sim){if(typeof newsBird==='function'&&typeof Sc!=='undefined'&&Sc)newsBird(`${Math.floor(S.t/60)}분 돌파! 탈출 피해 ${lm}배!`);else toast(`⏰ ${Math.floor(S.t/60)}분 돌파! 이제 탈출한 새의 피해가 ${lm}배예요`)}}}
  S.pl.forEach(p=>{if(p.skCD>0)p.skCD-=dt;if(p.boost>0)p.boost-=dt;if(p.reveal>0)p.reveal-=dt});
  if(S.t>=300&&!S.snap){S.snap=1;S.pl.forEach(q=>q.inc5=q.income)}
@@ -957,7 +959,7 @@ function step(dt){const D=DIFF[diff];S.t+=dt;S.inc+=dt;recTick();if(!S.sim&&(S.l
     if(u.bn>0&&!u.rv){for(const o of p.units)if(o!==u&&o.hp>0&&!im(o,'burn')&&Math.hypot(o.x-u.x,o.y-u.y)<1.3&&(o.bn||0)<1){o.bn=2;o.bv=Math.max(o.bv||0,u.bv*BAL.bsp);o.bsrc=u.bsrc}if(p.id===view)artFx('ignite',{u})}
     if(u.rv){u.rv=0;u.hp=b.hp*.5;u.pois=0;u.ps=0;u.pst=0;u.bn=0;u.stun=0;if(p.id===view){sfx('revive');artFx('revive',{u})}if(p.id===0&&!S.sim)toast('🔥 불사조가 되살아났어요!');return true}
     if(b.extinct&&(u.ext||0)<b.extinct&&Math.random()<.3){u.ext=(u.ext||0)+1;u.hp=b.hp*.3;u.pois=0;u.ps=0;u.pst=0;u.bn=0;u.stun=0;/* 🦤 멸종 거부 */if(p.id===view&&!S.sim){sfx('revive');artFx('revive',{u});popTxt(u,'🦤 멸종 거부!')}return true}
-    if(p.id===view&&!S.sim&&b.c>=600)killBanner(b);{const v=Math.ceil(b.c/(b.count||1)*BAL.kr);p.gold+=v;p.earn=(p.earn||0)+v}p.kills=(p.kills||0)+1;if(p.id===0)S.kills++;if(u.owner===0&&p.id!==0){S.kl=S.kl||{};S.kl[p.id]=(S.kl[p.id]||0)+1}if(u.owner!==p.id){const K=S.klA||(S.klA={}),q=u.owner*8+p.id;K[q]=(K[q]||0)+1}if(p.id===view){sfx('die',{unit:b.id});artFx('die',{u,col:b.col,air:b.t==='A'})}
+    if(p.id===view&&!S.sim&&b.c>=600)killBanner(b);{const v=Math.ceil(b.c/(b.count||1)*BAL.kr*(S.stg?S.stg.kr:1));p.gold+=v;p.earn=(p.earn||0)+v}p.kills=(p.kills||0)+1;if(p.id===0)S.kills++;if(u.owner===0&&p.id!==0){S.kl=S.kl||{};S.kl[p.id]=(S.kl[p.id]||0)+1}if(u.owner!==p.id){const K=S.klA||(S.klA={}),q=u.owner*8+p.id;K[q]=(K[q]||0)+1}if(p.id===view){sfx('die',{unit:b.id});artFx('die',{u,col:b.col,air:b.t==='A'})}
     for(let k=0;k<(b.split||0);k++)born.push(u);if(b.robo)robo.push(u);if(b.dd)b.dd.forEach(e=>twApply(p,u,e));
     if(b.carry)for(let k=0;k<b.carry;k++)drop.push(u);
     if(b.grab&&u.carry)craneDrop(p,u,false);
@@ -1060,7 +1062,7 @@ function step(dt){const D=DIFF[diff];S.t+=dt;S.inc+=dt;recTick();if(!S.sim&&(S.l
  S.pl.forEach(p=>{if(p.alive&&p.life<=0){p.alive=false;p.dieT=S.t;if(p.id!==0)sfx('elim',{id:p.id});if(p.id!==0&&!S.sim&&typeof NEWS!=='undefined'&&!NEWS){const k=S.pl.filter(q=>q.alive).length;if(k>=2)try{newsBird(`📢 속보! ${(p.id+S.off)%8+1}번 진영 탈락 · 남은 ${k}명`)}catch(e){}}/* 💀 탈락해도 새를 한꺼번에 넘기지 않음: 타워는 그대로 두고 공격만 멈춰서 새들이 걸어서 지나간 뒤 다음 판으로(몰림 방지) */}});
  const al=S.pl.filter(p=>p.alive);if(S.spec&&!S.pl[view].alive&&al.length&&S.dvw!==view){const n=nextAlive(view);if(n!==null){view=n;sel=null;insp=null}}
  if(S.net==='host'&&!S.spec&&!S.pl[0].alive&&al.length>1){S.spec=1;$('spx').style.display='';document.querySelector('footer').style.opacity=.4;view=al[0].id;toast('💀 탈락! 방장은 끝까지 게임을 이어서 돌려요 · 관전 중')}
- if(S.sim){if(al.length<=1)finish(false)}else if(S.spec){if(al.length<=1)specEnd(al[0])}else if(!S.pl[0].alive)finish(false);else if(al.length===1)finish(true)
+ if(S.stg){if(!S.pl[0].alive&&!over)stgEnd(false)}else if(S.sim){if(al.length<=1)finish(false)}else if(S.spec){if(al.length<=1)specEnd(al[0])}else if(!S.pl[0].alive)finish(false);else if(al.length===1)finish(true)
  if(over&&S.net==='host'&&typeof NET!=='undefined')NET.over(al[0]?al[0].id:-1)}
 // 🏁 게임 결과 표: 등수(살아남은 순 → 늦게 탈락한 순), 인컴, 상대에게 준 라이프 피해, 막은 새, 버틴 시간
 function resultUI(){const e=$('eres');if(!e||!S||S.sim)return;const L=S.pl.slice().sort((a,b)=>(b.alive-a.alive)||(b.alive?b.life-a.life:(b.dieT||0)-(a.dieT||0)));
@@ -1160,6 +1162,8 @@ NECK.m_cassowary[5]=0x2f86d6;NECK.m_bittern[5]=0xd2b07a;
 /* 🐦 v24.4 진짜 새 2차(12-13): 카카포 이끼색·뱀잡이수리 회색 몸+검은 날개깃·제비갈매기 연회색 날개(덮깃 얼음색)·청둥오리 회색 몸+흰 테 두른 파란 날개 거울(지상 새 접은 날개 W에 붙임, id==='duck') */
 Object.assign(MHC,{m_kakapo:0x4e7a34,m_secretary:0xc6cacf});Object.assign(WINGC,{m_kakapo:0x4f7a36,m_secretary:0x2a2a30,m_tern:0xb6c1cc,duck:0x8c8578});
 Object.assign(WCV,{m_secretary:0xb7bcc2,m_tern:0xbfe9ff});NECK.m_secretary[5]=0xc6cacf;
+/* ⛈️ v25.0 폭풍왕 콘도르(스테이지 보스): 진짜 안데스콘도르처럼 검은 몸·흰 날개 띠·흰 목도리·붉은 대머리 + 왕 망토·번개 지팡이(소품은 D.b_stormking) */
+Object.assign(MHC,{b_stormking:0xc8786c});Object.assign(WINGC,{b_stormking:0x222228});Object.assign(WCV,{b_stormking:0xf1f1ee});Object.assign(BODYS,{b_stormking:[1.1,1.35,.95]});
 function birdMesh2(b,oc){const g=new THREE.Group(),id=b.id,A=b.t==='A',c=b.col,w=[],tall=id==='ostrich',LF=LIFT[id]||0,z0=tall?.6:.26+LF;g.userData.w=w;
  const at=(m,x,y,z,s)=>{m.position.set(x,y,z);if(s)m.scale.set(s[0],s[1],s[2]);g.add(m);return m};
  if(PENG[id])at(SP(.26,c),0,0,.34,[.95,.85,1.25]);else if(CHICKY[id])at(SP(.26,c),0,.02,.3,[1,1,1.05]);else if(tall)at(SP(.26,c),0,0,z0,[1.15,1.3,.95]);else if(id==='crocbird')at(SP(.26,c),0,.02,z0+.02,[.68,.85,.68]);else at(SP(.26,c),0,0,z0,BODYS[id]||[1,1.25,.95]);if(TILT[id])g.children[0].rotation.x=TILT[id];
@@ -1172,10 +1176,10 @@ function birdMesh2(b,oc){const g=new THREE.Group(),id=b.id,A=b.t==='A',c=b.col,w
   const k=KO(bk[0],bk[1],bk[2]);k.rotation.z=PI;at(k,0,hy-hr-bk[1]/2+.04,hz-.03,id==='duck'?[1.8,1,.5]:tall?[1.6,1,.55]:null)}
 const WTIP={starling:0x0f172a,starbro0:0x0f172a,starbro1:0x0f172a,starbro2:0x0f172a,starbro3:0x0f172a,starbro4:0x0f172a,seagull:0x1f2937,albatross:0x1f2937,blizgull:0x334155,pelican:0x1f2937,pigeon:0x475569,eagle:0x3b2414,stormeagle:0x0f4c5c,falcon:0x44403c,crow:0x111827,ghostcrow:0x475569,plague:0x365314,pirate:[0x3b2a1e,0xf1f5f9,0xe5e7eb,0x4a3a2e],owl:0x5b3a1e,auroraowl:0x6366f1,thunderbird:0xfde047,parrot:[0xe53935,0x1e88e5],phoenix:[0xef4444,0xfde047],plasmabird:[0xfb923c,0x60a5fa],comet:[0xf43f5e,0xfde047],hatch_wind:0x5eead4};
 Object.assign(WTIP,{m_ibis:0x1a1a2e,m_andes:0x1e1e24,m_macaw:0x1f6fe0,m_puffin:0x1d3d63,m_ptarm:[0x1a1a1a,0xcfe8f7],m_tern:0xbfe9ff,m_snowpet:0xdff4ff,m_hammer:0x2a1f3d,m_bittern:0x5b3a8c,m_kingf:0x3de0d0,m_kakapo:0x5d7a22,m_kite:0x3fc7c0,m_swift:0x9fe3ff,m_rrun:0x2fb7b0,m_fulmar:[0xf4f7f7,0x1e2a2e],m_ifrit:0x8e44ad,m_pitohui:[0x8fd8ff,0x1a0d22],m_secretary:0x2a2233,m_condor:0x1a1326});
-Object.assign(WTIP,{m_kakapo:0x35521f,m_secretary:0x1c1c22,m_tern:0x4b5560});Object.assign(WTIP,{m_puffin:0x16181e,m_hammer:0x3e2a18,m_bittern:0x6b4a2a,m_kite:0x2b1d12,m_condor:0x141418,falcon:0x2b3240});/* 🐦 v24.3 진짜 새 날개 끝 색 */
+Object.assign(WTIP,{b_stormking:0x141418,m_kakapo:0x35521f,m_secretary:0x1c1c22,m_tern:0x4b5560});Object.assign(WTIP,{m_puffin:0x16181e,m_hammer:0x3e2a18,m_bittern:0x6b4a2a,m_kite:0x2b1d12,m_condor:0x141418,falcon:0x2b3240});/* 🐦 v24.3 진짜 새 날개 끝 색 */
 /* 📏 v24.1 새 전체 크기: 체력(일반 모드 기준)의 로그 → 비싼 새끼리도 크기 차이(예전엔 체력 3150↑ 전부 1.6배) */
-function bSc(b){if(b.id==='crocbird')return 1.2;const hk=(BAL.hpK&&BAL.hpK[b.id])||1,m=((BAL.mode||{}).normal||{}).uh||1,h=(b.hp0??b.hp)*m*hk;return Math.max(.75,Math.min(1.65,.62+.4*Math.log10(Math.max(100,h)/100)))}
- if(id!=='kiwi'&&id!=='egg_legs'&&id!=='roadrunner'&&!PENG[id]&&!tall){const big=b.mega||['eagle','phoenix','owl','vampire','stormeagle','auroraowl','pelican'].includes(id),wl=b.mega?(A?.46:.36)*(WMUL[id]||1):A?(big?.46:id==='hatch_wind'?.17:.34):id==='roadrunner'?.08:.15,wc=WINGC[id]??(A?dkn3(c,.85):c);
+function bSc(b){if(b.bs)return b.bs;if(b.id==='crocbird')return 1.2;const hk=(BAL.hpK&&BAL.hpK[b.id])||1,m=((BAL.mode||{}).normal||{}).uh||1,h=(b.hp0??b.hp)*m*hk;return Math.max(.75,Math.min(1.65,.62+.4*Math.log10(Math.max(100,h)/100)))}
+ if(id!=='kiwi'&&id!=='egg_legs'&&id!=='roadrunner'&&!PENG[id]&&!tall){const big=b.mega||['eagle','phoenix','owl','vampire','stormeagle','auroraowl','pelican','b_stormking'].includes(id),wl=b.mega?(A?.46:.36)*(WMUL[id]||1):A?(big?.46:id==='hatch_wind'?.17:.34):id==='roadrunner'?.08:.15,wc=WINGC[id]??(A?dkn3(c,.85):c);
   // 🪶 공중 새 날개: 팔 부분 + 덮깃 + 팀 색 띠 + 부채꼴 첫째날개깃(새마다 끝 색), 박쥐는 뾰족한 손가락 + 막
 
   const featherWing=(s,P)=>{const bat=id==='vampire'||id==='voltbat',T=WTIP[id],n=big?5:id==='hatch_wind'?3:4,tc2=i=>Array.isArray(T)?T[i%T.length]:(T??dkn3(wc,.68)),go=id==='phoenix'||id==='plasmabird'||id==='comet'?GL(0xf97316):{};
@@ -1260,7 +1264,7 @@ function bSc(b){if(b.id==='crocbird')return 1.2;const hk=(BAL.hpK&&BAL.hpK[b.id]
    const tm=SP(1,oc);tm.userData.noStone=1;tm.scale.set(.07,.025,.022);tm.rotation.z=.75;tm.position.set(.93,.33,.012);Wg.add(tm);P.userData.tipX=s*L*.95;w.push(P)};
   /* 💎 지상 새 접은 날개: 날개 한 장을 몸 옆에 세워 뒤로 붙임(카카포만 쓸데없이 파닥) */
   const foldW=(s,P)=>{const F=new THREE.Group(),BS=BODYS[id]||[1,1.25,.95];F.position.set(s*.26*BS[0]*.88,-.26*BS[1]*.2,z0+.26*BS[2]*.5);F.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(0,s,0),new THREE.Vector3(0,0,-1),new THREE.Vector3(-s,0,0)));g.remove(P);P.position.set(0,0,0);if(id==='m_kakapo'){P.scale.setScalar(.6);F.position.z=z0+.26*BS[2]*.15}F.add(P);g.add(F);if(id!=='m_kakapo'){const i=w.indexOf(P);if(i>=0)w.splice(i,1)}};
-  const WTYPE={sea:['seagull','albatross','blizgull','pelican'],raptor:['eagle','pirate','crow','falcon','plague','stormeagle','archaeo','ghostcrow'],round:['pigeon','parrot','comet','auroraowl','starling','starbro0','starbro1','starbro2','starbro3','starbro4']};
+  const WTYPE={sea:['seagull','albatross','blizgull','pelican'],raptor:['eagle','pirate','crow','falcon','plague','stormeagle','archaeo','ghostcrow','b_stormking'],round:['pigeon','parrot','comet','auroraowl','starling','starbro0','starbro1','starbro2','starbro3','starbro4']};
   [-1,1].forEach(s=>{if(id==='m_cassowary')return;const P=new THREE.Group();P.position.set(s*.2,0,z0+.06);g.add(P);if(TILT[id]){const t=TILT[id];P.rotation.x=t;P.position.set(s*.2,-.06*Math.sin(t),z0+.06*Math.cos(t))}if(b.mega){(id==='m_kingf'?boltWing:id==='m_swift'?crescentWing:['m_tern','m_snowpet'].includes(id)?seaWing:['m_ibis','m_kite','m_condor','m_secretary'].includes(id)?raptorWing:roundWing)(s,P);if(!A)foldW(s,P);return}if(id==='thunderbird'){boltWing(s,P);return}if(WTYPE.sea.includes(id)){seaWing(s,P);return}if(WTYPE.raptor.includes(id)){raptorWing(s,P);return}if(WTYPE.round.includes(id)){roundWing(s,P);return}if(id==='phoenix'||id==='plasmabird'){fireWing(s,P);return}if(id==='voltbat'){batWing(s,P);return}if(A&&id!=='swan'){featherWing(s,P);return}const W=SP(1,A?wc:(WINGC[id]??dkn3(c,.88)),id==='phoenix'?GL(0xf97316):{});if(A){W.scale.set(wl,.25,.045);W.position.set(s*wl*.95,.04,0)}else{W.scale.set(.06,.19,.12);W.position.set(s*.05,.03,-.02);W.rotation.y=s*.25}if(A)W.rotation.z=s*.2;if(id==='swan'){W.rotation.y=-s*.4;W.position.set(s*wl*.9,.04,wl*.39)}P.add(W);if(id==='duck'){const e=SP(1,0xf4f4f0);e.scale.set(.36,.62,.42);e.position.set(s*.72,.3,-.1);W.add(e);const q=SP(1,0x2f4fd0);q.scale.set(.4,.44,.4);q.position.set(s*.74,.3,-.1);W.add(q)}/* 🦆 v24.4 청둥오리 날개 거울(파랑+흰 테) */
    if(A&&id!=='vampire'){const cv=SP(1,ltn3(wc));cv.scale.set(wl*.55,.16,.05);cv.position.set(s*wl*.55,-.03,id==='swan'?wl*.22+.012:.012);if(id==='swan')cv.rotation.y=-s*.4;P.add(cv)}
    if(A){const tp=SP(1,oc);tp.userData.noStone=1;tp.scale.set(wl*.5,.15,.035);tp.rotation.z=s*.45;tp.position.set(s*wl*1.6,.16,id==='swan'?wl*.72:0);if(id==='swan')tp.rotation.y=-s*.4;P.add(tp);w.push(P)}})}
@@ -1273,7 +1277,7 @@ function bSc(b){if(b.id==='crocbird')return 1.2;const hk=(BAL.hpK&&BAL.hpK[b.id]
   if(id==='parrot'){[[-1,0xe53935,0x7f1d1d],[1,0x1e88e5,0x1e3a8a]].forEach(([sd,c1,c2])=>{const G2=leaf('par',.62,.1,sd*.05),q=new THREE.Group();q.rotation.z=-sd*.16;Tg.add(q);q.add(ol(G2));q.add(M(G2,c1,{side:THREE.DoubleSide,flatShading:false}));const tp=M(leaf('part',.2,.07,sd*.03),c2,{side:THREE.DoubleSide,flatShading:false});tp.position.set(sd*.05,.44,.008);q.add(tp)})}
   else{const G1=leaf('cmo',.85,.2,0),G2=leaf('cmi',.6,.11,0),A1=M(G1,0xf43f5e,Object.assign({side:THREE.DoubleSide,flatShading:false,transparent:true,opacity:.62,depthWrite:false},GL(0xf43f5e))),A2=M(G2,0xfde047,Object.assign({side:THREE.DoubleSide,flatShading:false,transparent:true,opacity:.85,depthWrite:false},GL(0xfb923c)));A2.position.z=.012;Tg.add(A1,A2)}}else if(id==='rooster')tc(3,.5,[0x16a34a,0x111827],.3);else if(id==='ghostcrow'){/* 👻 유령 꼬리: 점점 가늘어지며 위로 말려 올라가는 연기 꼬리, matTick에서 살랑 */const ty=.26*BODYS[id][1]*.86,gt=[];for(let i=0;i<8;i++){const k=i/7,sg=SP(1,[0x94a3b8,0xa5b4c8,0xb8c4d6,0xcbd5e1,0xd8e0ea,0xe2e8f0,0xeef2f7,0xf8fafc][i]);const r=.16*(1-k*.8);sg.scale.set(r*1.15,r*1.3,r*.7);const y=ty-.06+i*.062,z=z0+.03+(k>.55?(k-.55)*(k-.55)*1.1:0)-k*.03;at(sg,0,y,z);sg.userData.gx=0;gt.push(sg)}const tip=KO(.025,.09,0xf8fafc);tip.rotation.x=-.5;at(tip,0,ty-.06+8*.062,z0+.25);gt.push(tip);g.userData.gtail=gt}
  else if((A||b.mega)&&id!=='swan'&&id!=='hatch_wind'&&id!=='m_cassowary'&&id!=='m_rrun'){/* 🪶 v17.3 꼬리 타입(한 장 Shape+Extrude, 검은 외곽선, 끝 띠 색, 팀 색 없음 — 디자인 팀: 가운데 팀 색 깃이 '토끼 귀'처럼 보였음) */
-  const TT={fan:'pigeon,crow,plague,auroraowl,thunderbird,m_ibis,m_snowpet,m_ptarm,m_pitohui,m_fulmar',fork:'pirate,seagull,albatross,blizgull,m_kite',raptor:'falcon,eagle,stormeagle,archaeo,m_condor',stub:'pelican,voltbat,starling,starbro0,starbro1,starbro2,starbro3,starbro4,m_puffin,m_andes,m_ifrit,m_kingf,m_bittern,m_kakapo,m_hammer',spear:'m_macaw,m_secretary',needle:'m_swift',ribbon:'m_tern'},ty0=Object.keys(TT).find(k=>TT[k].split(',').includes(id))||'fan';
+  const TT={fan:'pigeon,crow,plague,auroraowl,thunderbird,m_ibis,m_snowpet,m_ptarm,m_pitohui,m_fulmar',fork:'pirate,seagull,albatross,blizgull,m_kite',raptor:'falcon,eagle,stormeagle,archaeo,m_condor,b_stormking',stub:'pelican,voltbat,starling,starbro0,starbro1,starbro2,starbro3,starbro4,m_puffin,m_andes,m_ifrit,m_kingf,m_bittern,m_kakapo,m_hammer',spear:'m_macaw,m_secretary',needle:'m_swift',ribbon:'m_tern'},ty0=Object.keys(TT).find(k=>TT[k].split(',').includes(id))||'fan';
   const TSZ=TSZX[id]||{fan:[.38,.27],fork:[.28,.3],raptor:[.38,.3],stub:[.22,.13],spear:[.26,.9],needle:[.3,.3],ribbon:[.32,.6]}[ty0],T=WTIP[id],bc=id==='eagle'?0xf8fafc:dkn3(WINGC[id]??c,.85),bandC=id==='eagle'?null:(Array.isArray(T)?T[0]:(T??dkn3(bc,.62)));
   const ex=(h,d)=>{const q=new THREE.ExtrudeGeometry(h,{depth:d,bevelEnabled:true,bevelThickness:.01,bevelSize:.01,bevelSegments:2,curveSegments:8});q.translate(0,0,-d/2);return q};
   const shp=(k,band)=>{const h=new THREE.Shape();
@@ -2360,6 +2364,8 @@ const ART=(()=>{
    frostpeng(){[-1,0,1].forEach(i=>K(i*.05,hy,zt,.03,.14-Math.abs(i)*.03,[PI/2,0,i*.3],0x7dd3fc));sides(s=>Bx(s*.25,-.05,.55,.09,.09,.09,[.3,.4,.2],0xddd6fe));
     T(0,-.03,.6,.165,.04,O,0x7c3aed);[[.07,-.26,.42,.022],[.1,-.25,.33,.016]].forEach(([x,y,z,r])=>Su(x,y,z,r,0xa3e635,1));Bx(0,hy-.02,zt+.04,.16,.16,.07,O,0xdbeafe)},
    // 태풍 독수리: 먹구름 + 소용돌이
+   b_stormking(){S(0,hy+.11,hz-.13,.16,.11,.075,0xf1f1ee);Bx(0,.2,z0+.17,.34,.02,.3,[-.55,0,0],0xb91c1c);Bx(0,.2,z0+.31,.36,.03,.03,[-.55,0,0],0xfacc15);sides(s=>Su(s*.15,-.04,z0+.3,.035,0xfacc15));/* 흰 목도리·빨간 왕 망토(금 테·금 단추) */
+    Y(.26,-.12,z0-.02,.014,.42,UP,0xfacc15);Su(.26,-.12,z0+.22,.045,0xfde047,1);K(.26,-.12,z0+.3,.02,.08,UP,0xfde047,1);/* ⚡ 번개 지팡이 */S(0,hy-hr-.02,hz-.06,.03,.06,.03,0xe9d8c4)},
    stormeagle(){/* 🌀 v24.2 태풍 중계 기자: 노란 비옷 모자(PROP.hat)·뒤집힌 우산(PROP.umbrella, 오른 날개)은 소품 상자. 여기선 몸을 감는 바람 소용돌이 2줄 + 빗방울 (천둥새의 보라·먹구름과 헷갈리지 않게 v24.2에서 청록색으로) */
     [[.44,z0+.02,.2,1.9,0xe0f2fe],[.36,z0+.16,-.5,1.6,0xa5f3fc]].forEach(([R,z,a,arc,col])=>G.push([TOA(.03,arc),0,.02,z,R,R*1.15,R,.12,0,a,col]));
     [[.34,-.34,z0+.42],[-.4,-.12,z0+.52],[.16,.36,z0+.48],[-.24,-.46,z0+.32],[.46,.2,z0+.3]].forEach(([x,y,z])=>{S(x,y,z,.02,.02,.038,0x60a5fa);Su(x,y,z-.022,.021,0x60a5fa)})},
