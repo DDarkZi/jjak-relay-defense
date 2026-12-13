@@ -9,7 +9,8 @@ const STG_CH=[
  {n:'바닷가 항구',ic:'🏖',G:['penguin','duck','woodpecker','flamingo'],A:['seagull','pirate','swan','crow'],th:4,boss:'pelican',bn:'해적선장 펠리컨',bk:'부리 주머니에 보물(과 갈매기)을 가득 담았다!',bt:'쓰러지면 부리 주머니에서 새들이 쏟아져요. 광역 타워를 준비해요',hp0:.9,g0:800},
  {n:'폭풍 산맥',ic:'⛰',G:['rooster','woodpecker','goose','peacock'],A:['crow','falcon','albatross','eagle'],th:2,boss:'b_stormking',bn:'폭풍왕 콘도르',bk:'번개 왕관이 번쩍! 하늘이 내 편이다!',bt:'⚡ 지나가는 길 근처 타워를 마비시켜요. 대공 타워를 길에서 조금 떨어뜨려요',hp0:.62,g0:1000},
  {n:'모래 사막',ic:'🏜',G:['turkey','rooster','goose','duck','peacock'],E:'ostrich',A:['parrot','crow','falcon','eagle'],th:1,boss:'b_vulture',bn:'사막 대왕 대머리수리',bk:'선글라스 끼면 모래바람도 끄떡없지!',bt:'감속·화상이 안 통해요. 독·번개·한 방 타워로 때려요',hp0:.55,g0:1150},
- {n:'달밤 숲',ic:'🌙',night:1,G:['kiwi','chick','turkey','owl','dodo'],A:['crow','crow','pigeon','ghostcrow'],th:3,boss:'b_nightowl',bn:'밤의 여왕 수리부엉이',bk:'부엉! 까마귀들아, 숨어서 몰려가라!',bt:'7초마다 숨는 까마귀 2마리를 불러요. 🦉 부엉이 CCTV가 꼭 필요해요',hp0:.34,g0:1300}];
+ {n:'달밤 숲',ic:'🌙',night:1,G:['kiwi','chick','turkey','owl','dodo'],A:['crow','crow','pigeon','ghostcrow'],th:3,boss:'b_nightowl',bn:'밤의 여왕 수리부엉이',bk:'부엉! 까마귀들아, 숨어서 몰려가라!',bt:'7초마다 숨는 까마귀 2마리를 불러요. 🦉 부엉이 CCTV가 꼭 필요해요',hp0:.34,g0:1300},
+ {n:'얼음 빙하',ic:'❄️',snow:1,G:['chick','penguin','goose','duck','frostpeng'],A:['seagull','swan','albatross','blizgull'],th:2,boss:'b_gyr',bn:'빙하 제왕 흰매',bk:'얼음 보호막이 있는 한 난 무적이다!',bt:'얼음 보호막은 ⚡ 번개 공격에 2배로 깨져요. 감속은 안 통해요',hp0:.22,g0:1450}];
 const STG_N=5,STG_T0=170,STG_K=1.13,STG_BOSS=24,STG_BW=.78;/* STG_BW v25.3: 보스 판 일반 웨이브 체력(8판 시험에서 4~7번째 웨이브에서 많이 져서) */
 /* 새 1마리 체력 = 목표 × (그 새 체력 / 챕터 지상 새 평균)^0.3 → 튼튼한 새는 조금 더 튼튼, 챕터가 바뀌어도 난이도가 이어짐 */
 function stgHP(C,b,t){const L=C.G.map(i=>UB[i].hp),ref=Math.exp(L.reduce((a,v)=>a+Math.log(v),0)/L.length);return Math.round(t*Math.pow(b.hp/ref,.3))}
@@ -37,15 +38,15 @@ function stgMake(c,s,h){h=h?1:0;const C=STG_CH[c],gi=c*STG_N+s,boss=s===STG_N-1,
  return {c,s,h,key:stgKey(c,s,h),lb:stgLb(c,s,h),n:`${C.ic} ${C.n} ${stgLb(c,s,h)}${boss?' 👑보스':''}`,W,gold:C.g0+s*40,boss,mod:M.n||'',ms:STG_MS[(c+s*3)%STG_MS.length]}}
 /* 보스: 원래 새 디자인 그대로 크게(bs) + 왕관. 체력 = 그 새 기본 체력 × 배율 */
 function stgBoss(C,hm){const base=UB[C.boss]||UB.turkey,c=STG_CH.indexOf(C),h=Math.round(hm*STG_BOSS);/* 보스 체력 = 마지막 웨이브 목표 체력 × STG_BOSS */
- return Object.assign({},base,{n:`👑 ${C.bn}`,sn:C.bn,boss:1,bs:C.boss==='pelican'?2.1:2.3,hp:h,hp0:h,c:900,dm:30,sp:base.sp*.75,count:1,carry:C.boss==='pelican'?6:base.carry,smh:base.smn?Math.round(stgHP(C,UB[base.smn],hm/1.4)*.6):0})}
+ return Object.assign({},base,{n:`👑 ${C.bn}`,sn:C.bn,boss:1,bs:C.boss==='pelican'?2.1:2.3,hp:h,hp0:h,c:900,dm:30,sp:base.sp*.75,count:1,carry:C.boss==='pelican'?6:base.carry,smh:base.smn?Math.round(stgHP(C,UB[base.smn],hm/1.4)*.6):0,shield:base.shield?Math.round(h*.25):base.shield})}/* ❄️ 보호막 보스는 체력의 25% 보호막 */
 function stgStart(c,s,h){STG.pend=stgMake(c,s,h);if($('stgm'))ovl('stgm',0);try{start()}catch(e){console.error(e);STG.pend=null}}
 /* start() 끝에서 부름: 스테이지면 판 구성, 아니면 스테이지 표시 지우기 */
 /* 🌙 밤 챕터: 장면 조명을 푸르스름하게 낮춤(원래 값 기억했다가 되돌림) */
-function stgNight(on){try{if(typeof Sc==='undefined'||!Sc)return;Sc.children.forEach(o=>{if(!o.isLight)return;const u=o.userData;if(u.l0==null){u.l0=o.intensity;u.c0=o.color.getHex()}o.intensity=on?u.l0*(o.isAmbientLight?.55:.7):u.l0;o.color.setHex(on?(o.isAmbientLight?0x8fa3e0:0xbcd0ff):u.c0)})}catch(e){}}
+function stgNight(on){try{if(typeof Sc==='undefined'||!Sc)return;const A=o=>o.isAmbientLight;Sc.children.forEach(o=>{if(!o.isLight)return;const u=o.userData;if(u.l0==null){u.l0=o.intensity;u.c0=o.color.getHex()}o.intensity=on===2?u.l0*(A(o)?1.05:.95):on?u.l0*(A(o)?.55:.7):u.l0;o.color.setHex(on===2?(A(o)?0xe0f2fe:0xdbeafe):on?(A(o)?0x8fa3e0:0xbcd0ff):u.c0)})}catch(e){}}/* on: 1 밤 · 2 눈(차가운 빛) */
 function stgInit(){const gm=$('game');if(!STG.pend||(S&&S.sim)){if(gm)gm.classList.remove('stgm');if(S)S.stg=null;stgNight(0);return}
  const d=STG.pend;STG.pend=null;STG.cur=d;try{REC=null}catch(e){}/* 스테이지 판은 알파고 학습용 사람 기록에 넣지 않음 */
  S.stg={d,wi:-1,q:[],nt:8,wt:0,kr:.3,done:0,ui:0,calls:0};S.pl.forEach((p,i)=>{if(!i){p.gold=d.gold;p.income=36;return}p.alive=false;p.cfg=null;p.units=[];p.dieT=0});S.stg.l0=S.pl[0].life;
- S.off=STG_CH[d.c].th||0;stgNight(!!STG_CH[d.c].night);/* 바닥 테마 = (보는 판+S.off)%8%5 → 챕터 테마 */S.pl[0].name=`${d.n}`;if(gm)gm.classList.add('stgm');try{$('t1').onclick()}catch(e){}stgUI(1);
+ S.off=STG_CH[d.c].th||0;stgNight(STG_CH[d.c].night?1:STG_CH[d.c].snow?2:0);/* 바닥 테마 = (보는 판+S.off)%8%5 → 챕터 테마 */S.pl[0].name=`${d.n}`;if(gm)gm.classList.add('stgm');try{$('t1').onclick()}catch(e){}stgUI(1);
  setTimeout(()=>{try{toast(`${d.n}${d.mod&&!d.boss?` · ${d.mod}`:''} · 웨이브 ${d.W.length}개를 막으면 클리어!`)}catch(e){}},400);setTimeout(()=>{try{if(S&&S.stg&&!over)toast(`🎯 도전: ${d.ms.n}${stgMsSV()[d.key]?' ✅':` (+${STG_MSG}🪶)`}`)}catch(e){}},4200)}
 function stgWaveGo(){const st=S.stg,d=st.d;st.wi++;const w=d.W[st.wi];if(!w)return;st.wt=0;st.call=0;const C=STG_CH[d.c];
  w.g.forEach(([id,n,gap,hm,sp],gi)=>{let b=id==='@boss'?stgBoss(C,hm):UB[id];if(!b)return;if(sp&&sp!==1&&id!=='@boss'&&b.sp<2.2)b=Object.assign({},b,{sp:b.sp*sp,hp0:b.hp0??b.hp});/* 원래 빠른 새(송골매 등)는 그대로 */const h=id==='@boss'?b.hp:stgHP(C,b,hm);for(let i=0;i<n;i++)st.q.push({t:st.wt+(gi*1.2)+i*gap,b,h})});
