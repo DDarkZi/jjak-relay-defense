@@ -382,3 +382,34 @@ header button{min-width:44px;min-height:44px;font-size:18px;padding:2px 6px}
 
 .augr{margin-top:12px;margin-right:6px;background:#7c3aed;border:2px solid #000;border-radius:99px;color:#fff;padding:6px 14px;font-size:12px;font-weight:700;box-shadow:0 3px 0 #000}
 .tch.tchA{background:linear-gradient(180deg,#a855f7,#6d28d9)}
+/* 🗺️ v25.0 스테이지 모드 */
+.lstg{display:flex;align-items:center;gap:6px;width:min(230px,62vw);justify-content:center;font-family:"Black Han Sans","Jua",system-ui,sans-serif;font-size:21px;color:#fff;background:linear-gradient(#22c55e,#15803d);border:3px solid #000;border-radius:14px;padding:8px;box-shadow:inset 0 3px 0 #ffffff40,0 5px 0 #000;text-shadow:0 2px 0 #000}.lstg i{font-style:normal}.lstg:active{transform:translateY(3px);box-shadow:0 2px 0 #000}
+#game.stgm #mm,#game.stgm #lane,#game.stgm #t2{display:none!important}
+#stgI{display:none}#game.stgm #stgI{display:flex;flex-direction:column;align-items:stretch;gap:3px;min-width:74px;background:#0f172acc;border:2px solid #000;border-radius:12px;padding:5px 6px;text-align:center;font-weight:700}
+#stgI .sk{font-size:12px;color:#a7f3d0}#stgI .sw{font-size:17px;color:#fde047}#stgI .sl{font-size:13px;color:#e2e8f0}
+#stgI button{margin-top:2px;background:linear-gradient(#38bdf8,#0369a1);color:#fff;border:2px solid #000;border-radius:9px;padding:3px 4px;font-weight:800;font-size:14px;line-height:1.1}#stgI button small{display:block;font-size:11px;color:#fef08a}
+#stgB{position:absolute;left:50%;top:16%;transform:translateX(-50%);z-index:5;pointer-events:none;text-align:center;opacity:0;font-family:"Black Han Sans","Jua",system-ui,sans-serif;color:#fff;text-shadow:0 3px 0 #000,0 0 12px #000;width:94%;word-break:keep-all}
+#stgB b{display:block;font-size:clamp(20px,7.2vw,30px);font-weight:400;line-height:1.15}#stgB small{display:block;font-size:clamp(13px,4.2vw,17px);margin-top:4px;line-height:1.3;font-family:system-ui,sans-serif;font-weight:800}
+#stgB.on{animation:stgban 2.8s ease-out forwards}@keyframes stgban{0%{opacity:0;transform:translate(-50%,-10px) scale(.8)}12%{opacity:1;transform:translate(-50%,0) scale(1.06)}20%{transform:translate(-50%,0) scale(1)}80%{opacity:1}100%{opacity:0}}
+.stgbox{background:linear-gradient(#16a34a,#14532d)}.stgbox .mhd small{font-size:15px;color:#fde047;margin-left:6px}
+.stgch{background:#052e16cc;border:2px solid #000;border-radius:12px;padding:8px}.stgch.lock{opacity:.55}.stgct{font-weight:800;margin-bottom:6px}
+.stgrow{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.stgs{display:flex;flex-direction:column;align-items:center;gap:2px;background:linear-gradient(#fef3c7,#fcd34d);color:#1c1917;border:2px solid #000;border-radius:10px;padding:6px 0 4px;box-shadow:0 3px 0 #000}.stgs b{font-size:16px}.stgs i{font-style:normal;font-size:10px;letter-spacing:-1px;min-height:13px}.stgs i em{font-style:normal;opacity:.35}
+.stgs.boss{background:linear-gradient(#fca5a5,#dc2626);color:#fff}.stgs.clr{background:linear-gradient(#bbf7d0,#4ade80)}.stgs.boss.clr{background:linear-gradient(#fde68a,#f59e0b)}.stgs.lock{background:#3f3f46;color:#a1a1aa;box-shadow:none}.stgs:active{transform:translateY(2px);box-shadow:0 1px 0 #000}
+#stgBB{position:absolute;left:50%;top:6px;transform:translateX(-50%);z-index:4;width:min(300px,74%);background:#000c;border:2px solid #000;border-radius:10px;padding:3px 8px 5px;color:#fff;font-weight:800;font-size:13px;text-align:center;pointer-events:none}
+#stgBB span{display:block;color:#fde047}#stgBB i{display:block;height:9px;background:#3f3f46;border-radius:6px;overflow:hidden;margin-top:2px}#stgBB i b{display:block;height:100%;background:linear-gradient(90deg,#ef4444,#f97316);transition:width .25s}#stgBB em{position:absolute;right:8px;top:3px;font-style:normal;font-size:11px;color:#fca5a5}
+#stgP{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:#0008;padding:12px}
+.stgpc{width:min(380px,100%);background:linear-gradient(#fef9c3,#fde68a);color:#1c1917;border:3px solid #000;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px;box-shadow:0 6px 0 #000}
+.stgpt{font-family:"Black Han Sans","Jua",system-ui,sans-serif;font-size:22px}.stgps{font-weight:800}.stgps em{font-style:normal;opacity:.35}
+.stgpb{display:flex;flex-wrap:wrap;gap:6px}.stgpb span{display:flex;flex-direction:column;align-items:center;font-size:24px;background:#fff8;border:2px solid #0003;border-radius:10px;padding:4px 6px;min-width:52px}.stgpb small{font-size:10px;font-weight:700;max-width:64px;text-align:center;line-height:1.1}
+.stgpk{background:#7f1d1d;color:#fff;border-radius:10px;padding:6px 8px;font-weight:700}.stgpk small{color:#fecaca;font-weight:600}.stgpc .m{color:#44403c;margin:0}
+.stgpbtn{display:flex;gap:8px}.stgpbtn button{flex:1;border:3px solid #000;border-radius:12px;padding:9px 0;font-weight:800;font-size:17px;box-shadow:0 4px 0 #000}#stgPx{background:#e7e5e4}#stgPg{background:linear-gradient(#4ade80,#16a34a);color:#fff;text-shadow:0 2px 0 #000;font-size:20px}
+/* 🎯 v25.2 스테이지 도전 과제 */
+.stgpm{background:#ecfccb;color:#365314;border:2px solid #84cc16;border-radius:10px;padding:5px 8px;font-weight:800;font-size:13px}.stgpm small{color:#4d7c0f;font-weight:700}
+.stgs b u{text-decoration:none;font-size:10px;margin-left:1px;vertical-align:top}
+/* 🔥 v25.3 스테이지 보통/하드 탭 */
+.stgtab{display:flex;gap:6px;margin:0 0 8px}.stgtab button{flex:1;border:3px solid #14532d;border-radius:12px;background:#166534;color:#bbf7d0;font-weight:900;font-size:14px;padding:6px 0}
+.stgtab button.on{background:#fde047;color:#422006;border-color:#422006}.stgtab button:disabled{opacity:.5}
+.stgbox.hard{background:linear-gradient(#7f1d1d,#450a0a)!important}.stgbox.hard .stgch{background:rgba(0,0,0,.25)}.stgbox.hard .stgtab button{background:#991b1b;color:#fecaca;border-color:#450a0a}.stgbox.hard .stgtab button.on{background:#fb923c;color:#431407}
+#stgI .sn{font-size:11px;line-height:1.25;color:#fde68a;max-width:92px;word-break:keep-all;white-space:normal}
+.lstg small{font-family:system-ui,sans-serif;font-size:12px;font-weight:900;background:#1f2937;color:#fde047;border:2px solid #000;border-radius:9px;padding:1px 5px;text-shadow:none}
