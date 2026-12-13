@@ -407,3 +407,7 @@ header button{min-width:44px;min-height:44px;font-size:18px;padding:2px 6px}
 /* 🎯 v25.2 스테이지 도전 과제 */
 .stgpm{background:#ecfccb;color:#365314;border:2px solid #84cc16;border-radius:10px;padding:5px 8px;font-weight:800;font-size:13px}.stgpm small{color:#4d7c0f;font-weight:700}
 .stgs b u{text-decoration:none;font-size:10px;margin-left:1px;vertical-align:top}
+/* 🔥 v25.3 스테이지 보통/하드 탭 */
+.stgtab{display:flex;gap:6px;margin:0 0 8px}.stgtab button{flex:1;border:3px solid #14532d;border-radius:12px;background:#166534;color:#bbf7d0;font-weight:900;font-size:14px;padding:6px 0}
+.stgtab button.on{background:#fde047;color:#422006;border-color:#422006}.stgtab button:disabled{opacity:.5}
+.stgbox.hard{background:linear-gradient(#7f1d1d,#450a0a)!important}.stgbox.hard .stgch{background:rgba(0,0,0,.25)}.stgbox.hard .stgtab button{background:#991b1b;color:#fecaca;border-color:#450a0a}.stgbox.hard .stgtab button.on{background:#fb923c;color:#431407}
