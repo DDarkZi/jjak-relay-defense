@@ -56,6 +56,7 @@ function stgTick(dt){const st=S.stg;if(!st||st.done||S.cdn>0)return;const p=S.pl
  if(st.wi<0||(!st.q.length&&st.wi<d.W.length-1)){st.nt-=dt;if(st.wi>=0&&!p.units.length&&st.nt>4)st.nt=4;if(st.nt<=0){if(st.wi>=0){const bn=40+15*st.wi;p.gold+=bn;p.earn=(p.earn||0)+bn;if(!S.sim)toast(`💰 웨이브 보너스 +${bn}G`)}stgWaveGo();st.nt=28+st.wi*1.5}}
  st.wt+=dt;while(st.q.length&&st.q[0].t<=st.wt){const e=st.q.shift(),h=e.h;spawn(p,e.b,1,h,{mig:1,mh:h})}
  for(const u of p.units){const b=u.bp;if(!b.boss||!b.smn||u.hp<=0)continue;u.smT=(u.smT??5)-dt;if(u.smT<=0){u.smT=7;const sb=UB[b.smn],h=b.smh||200;for(let i=0;i<2;i++)spawnAt(p,sb,1,h,u.x+(i?.35:-.35),Math.max(.2,u.y-.2),{mig:1,mh:h});if(!S.sim){try{popTxt(u,'🌙 부엉! 부하 소환')}catch(e){}if(!st.smw){st.smw=1;toast(`🌙 ${b.sn||b.n}가 숨는 ${sb.n} 부하를 불렀어요! 🦉 CCTV로 찾아요`)}}}}/* 🌙 보스 부하 소환 */
+ {const B=p.units.find(u=>u.bp.boss&&u.hp>0);if(B)st.bU=B;else if(st.bU){const k=st.bU.hp<=0,C=STG_CH[d.c];st.bU=null;if(!S.sim){if(k){stgBan('🎉 보스 격파!',`👑 ${C.bn}`);try{haptic([60,40,60,40,160])}catch(e){}}else stgBan('😱 보스가 지나갔어요','목숨이 크게 줄었어요')}}}/* 🎉 v25.4 보스 격파 배너 */
  if(st.wi>=d.W.length-1&&!st.q.length&&!p.units.length&&p.alive&&!over){st.done=1;stgEnd(true)}
  if((st.ui-=dt)<=0){st.ui=.25;stgUI()}}
 /* 웨이브 일찍 부르기: 남은 시간 × 2G 보너스 */
