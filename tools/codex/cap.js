@@ -3,7 +3,8 @@ const {chromium}=require('playwright');const fs=require('fs');const OUT=process.
  const ctx=await b.newContext({serviceWorkers:'block',viewport:{width:1080,height:1400},deviceScaleFactor:2});const pg=await ctx.newPage();let ne=0;pg.on('pageerror',e=>{if(ne++<3)console.log('ERR',String(e).slice(0,200))});
  await pg.route('**/three.min.js',r=>r.fulfill({path:process.env.THREE_JS,contentType:'application/javascript'}));
  await pg.goto('http://localhost:8123/index.html?v='+Date.now());await pg.waitForTimeout(3000);
- const pngs=await pg.evaluate(()=>{dxThumbs();const o={};for(const k in DXC)if(k!=='done'&&!k.startsWith('s_'))o[k]=DXC[k];return o});
+ await pg.evaluate(()=>{dxThumbs('u');dxThumbs('t')});await pg.waitForFunction(()=>DXC.done_u&&DXC.done_t,null,{timeout:600000});/* v21.9부터 dxThumbs가 나눠 찍음 */
+ const pngs=await pg.evaluate(()=>{const o={};for(const k in DXC)if(typeof DXC[k]==='string'&&/^[ut]_/.test(k))o[k]=DXC[k];return o});
  for(const [k,v] of Object.entries(pngs))fs.writeFileSync(OUT+'png/'+k+'.png',Buffer.from(v.split(',')[1],'base64'));
  const secs=await pg.evaluate(()=>{const TN={fire:'🔥 화염',ice:'❄️ 빙결',thunder:'⚡ 뇌전',wind:'🌪️ 폭풍',dark:'☠️ 독'};const tu=new Set(Object.values(TECH).map(t=>t.u));
   const esc=s=>String(s??'').replace(/</g,'&lt;');const ucard=u=>`<div class=c><img src="${DXC['u_'+u.id]}"><b>${u.ic||''} ${esc(u.n)}</b><small>${u.c}G · 체력 ${u.hp} · 속도 ${u.sp} · ${u.t==='A'?'공중':'지상'}${u.count>1?' · '+u.count+'마리':''}</small><p>${esc(u.x)}</p></div>`;

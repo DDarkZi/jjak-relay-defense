@@ -88,7 +88,7 @@ const U=[
 {id:'auroraowl',combo:['ice','thunder'],n:'오로라 올빼미',c:850,hp:1105,sp:2,t:'A',dm:4,inc:50,imm:['stun','slow'],shield:340,ic:'🌠',col:0x93c5fd,x:'기절·감속 면역 · 보호막(독·화상 면역, ⚡번개에 약함)'},
 {id:'blizgull',combo:['ice','wind'],n:'눈보라 갈매기',c:600,hp:630,sp:2.2,t:'A',dm:3,inc:36,count:2,imm:['kb','slow'],ic:'⛄',col:0xf0fdfa,x:'2마리 · 넉백·감속 면역'},
 {id:'frostpeng',mat:'ice',combo:['ice','dark'],n:'빙독 펭귄',c:550,hp:352,sp:1.3,t:'G',dm:1,inc:33,count:4,imm:['slow','poison'],ic:'🥶',col:0x9a8fe8,x:'4마리 무리 · 감속·독 면역'},
-{id:'stormeagle',combo:['thunder','wind'],n:'폭풍 독수리',c:1000,hp:1530,sp:1.8,t:'A',dm:5,inc:62,imm:['stun','kb'],ic:'💫',col:0x6366f1,x:'기절·넉백 면역'},
+{id:'stormeagle',combo:['thunder','wind'],n:'폭풍 독수리',c:1000,hp:1530,sp:1.8,t:'A',dm:5,inc:62,imm:['stun','kb'],ic:'💫',col:0x1797a8,x:'기절·넉백 면역'},
 {id:'voltbat',mat:'elec',combo:['thunder','dark'],n:'전기 박쥐',c:750,hp:1145,sp:1.9,t:'A',dm:3,inc:45,drain:3,zap:1,ic:'🔌',col:0x5f8f1f,x:'타워 마비 · 라이프 흡수 3'},
 {id:'ghostcrow',mat:'ghost',combo:['wind','dark'],n:'유령 까마귀',c:700,hp:745,sp:2.2,t:'A',dm:3,inc:42,stealth:.7,imm:['kb'],ic:'👻',col:0x94a3b8,x:'진영 70%까지 은신 · 넉백 면역'},
 // 🥚 수상한 알 연구소: 부화 병아리(상점에 없음, hidden) + 전설의 새(누적 100알 해금, secret)
@@ -254,7 +254,7 @@ m_condor:['고무장갑 콘도르','흰 깃털 목도리에 노란 고무장갑�
 const sfx=(n,a)=>{try{if(S&&S.sim)return;if(typeof SFX!=='undefined'&&SFX.play)SFX.play(n,a||{})}catch(e){}};
 const artFx=(n,a)=>{try{if(S&&S.sim)return;if(typeof ART!=='undefined'&&ART[n]){const r=ART[n](a||{});if(n==='bird'&&a&&a.b&&a.b.stone)stoneify(a.m,a.b.stone===2);if(n==='bird'&&a&&a.b&&a.b.mat)matFx(a.m,a.b.mat,a.b);return r}}catch(e){}};
 // 🧬 타워 진화 이름: 강화 Lv.1~4마다 이름이 바뀌어요(작가팀). 없으면 Ⅱ·Ⅲ·Ⅳ
-const EVO=/*EVO*/{"wall":["월세 둥지","월세 둥지","월세 둥지","월세 둥지"],"egg":["알까기 새총","새권총","새개틀링건","알마게돈 새대포"],"air":["택배 미사일","간질간질 유도탄","깃털 다연장포","대륙간 간지럼탄"],"acorn":["다람쥐 대포","볼빵빵 곡사포","다람쥐 자주포","도토리묵 요새포"],"snack":["과자 뿌리개","과자 분사기","과자 스프링클러","무한리필 과자탑"],"pylon":["참새 전봇대","참새 변압기","참새 송전탑","만볼트 참새철탑"],"cctv":["부엉이 CCTV","4K 부엉이캠","야간투시 부엉이","부엉이 첩보위성"],"net":["잠자리채 그물포","왕잠자리채","꽁치잡이 투망포","곤충채집 끝판왕"],"ember":["화염방사 바베큐","직화 토치 바베큐","불맛 웍질 바베큐","전설의 불쇼 포장마차"],"lava":["찜질방 분화구","불가마 분화구","황토 불가마 화산","용암 찜질 궁전"],"sun":["자외선 등대","땡볕 등대","돋보기 등대","폭염 태양신전"],"ice":["반숙 실패 달걀","꽁꽁 언 달걀","냉동실 계란판","만년설 황금알"],"frost":["얼음땡 결정","얼음땡 고드름","얼음땡 술래탑","땡 없는 빙하"],"bliz":["에어컨 18도 탑","에어컨 16도 탑","냉장고 4도 탑","남극 영하40도 탑"],"static":["겨울 니트 깃털","털스웨터 깃털","수면바지 깃털","문고리 대마왕"],"thunder":["낙뢰 예보기","기상청 낙뢰 예보기","슈퍼컴퓨터 예보기","전설의 벼락 기상캐스터"],"storm":["월요병 먹구름","출근길 먹구름","야근 먹구름","월요일 무한반복"],"breeze":["미풍 선풍기","미풍 회전 선풍기","미풍이라던 선풍기","미풍 탈 쓴 태풍"],"wind":["비눗방울 막대","비눗방울 기계","비눗방울 대포","거품 목욕탕 대왕"],"twister":["회오리 감자","치즈 회오리 감자","왕꼬치 회오리","휴게소의 전설"],"bat":["박쥐 고시원","박쥐 원룸","박쥐 오피스텔","박쥐 펜트하우스"],"flu":["조류독감 AI","조류독감 AI2.0","조류독감 AI 프로","조류독감 초지능"],"acid":["초장 늪","사과초장 늪","피클 절임 늪","전설의 초절임 늪"],"steam":["불한증막 사우나","냉온탕 사우나","때밀이 사우나","목욕탕 대왕궁"],"plasma":["전자레인지 포","해동모드 레인지포","땡땡땡 레인지포","우주 전자레인지"],"firestorm":["불맛 회오리","웍질 회오리","불쇼 대회오리","중화요리 신의 웍"],"pyre":["마라탕 화로","맵기 5단계 화로","맵기 10단계 화로","맵기 측정불가"],"aurora":["냉동 전기장판","배신의 전기장판","북극 전기장판","오로라 대장판"],"whiteout":["빙수 블렌더","팥빙수 블렌더","눈꽃빙수 믹서","전설의 빙수장인"],"frostbane":["유통기한 아이스크림","세기말 아이스크림","빙하기산 아이스크림","공룡시대 아이스크림"],"tempest":["재난문자 탑","재난문자 송신탑","슈퍼태풍 경보탑","태풍의 눈 관제탑"],"venomvolt":["문어발 콘센트","대왕문어발 콘센트","멀티탭의 멀티탭","전설의 문어발왕"],"miasma":["방귀 선풍기","고구마 방귀 선풍기","청국장 방귀 선풍기","범인 없는 방귀폭풍"],"firework":["동네 폭죽 발사대","쌍쌍 폭죽 발사대","삼단 콤보 불꽃놀이","전설의 불꽃축제"],"cryo":["냉동 분사기","급속 냉동 분사기","드라이아이스 대포","전설의 냉동창고"],"tesla":["테슬라 코일","찌릿 테슬라 코일","과충전 테슬라 코일","전설의 번개 공장"],"tornado":["떠돌이 토네이도","심술 토네이도","쌍둥이 토네이도","전설의 하늘 청소기"],"skunk":["스컹크 굴","방귀 대장 스컹크 굴","고구마 먹은 스컹크 굴","전설의 방귀 대마왕"]}/*EVOEND*/;
+const EVO=/*EVO*/{"wall":["월세 둥지","월세 둥지","월세 둥지","월세 둥지"],"egg":["알까기 새총","새권총","새개틀링건","알마게돈 새대포"],"air":["택배 미사일","간질간질 유도탄","깃털 다연장포","대륙간 간지럼탄"],"acorn":["다람쥐 대포","볼빵빵 곡사포","다람쥐 자주포","도토리묵 요새포"],"snack":["과자 뿌리개","과자 분사기","과자 스프링클러","무한리필 과자탑"],"pylon":["참새 전봇대","참새 변압기","참새 송전탑","만볼트 참새철탑"],"cctv":["부엉이 CCTV","4K 부엉이캠","야간투시 부엉이","부엉이 첩보위성"],"net":["잠자리채 그물포","왕잠자리채","꽁치잡이 투망포","곤충채집 끝판왕"],"ember":["화염방사 바베큐","직화 토치 바베큐","불맛 웍질 바베큐","전설의 불쇼 포장마차"],"lava":["찜질방 분화구","불가마 분화구","황토 불가마 화산","용암 찜질 궁전"],"sun":["자외선 등대","땡볕 등대","돋보기 등대","폭염 태양신전"],"ice":["반숙 실패 달걀","꽁꽁 언 달걀","냉동실 계란판","만년설 황금알"],"frost":["얼음땡 결정","얼음땡 고드름","얼음땡 술래탑","땡 없는 빙하"],"bliz":["에어컨 18도 탑","에어컨 16도 탑","냉장고 4도 탑","남극 영하40도 탑"],"static":["겨울 니트 깃털","털스웨터 깃털","수면바지 깃털","문고리 대마왕"],"thunder":["낙뢰 예보기","기상청 낙뢰 예보기","슈퍼컴퓨터 예보기","전설의 벼락 기상캐스터"],"storm":["월요병 먹구름","출근길 먹구름","야근 먹구름","월요일 무한반복"],"breeze":["미풍 선풍기","미풍 회전 선풍기","미풍이라던 선풍기","미풍 탈 쓴 태풍"],"wind":["비눗방울 막대","비눗방울 기계","비눗방울 대포","거품 목욕탕 대왕"],"twister":["회오리 감자","치즈 회오리 감자","왕꼬치 회오리","휴게소의 전설"],"bat":["박쥐 고시원","박쥐 원룸","박쥐 오피스텔","박쥐 펜트하우스"],"flu":["조류독감 AI","조류독감 AI2.0","조류독감 AI 프로","조류독감 초지능"],"acid":["초장 늪","사과초장 늪","피클 절임 늪","전설의 초절임 늪"],"steam":["불한증막 사우나","냉온탕 사우나","때밀이 사우나","목욕탕 대왕궁"],"plasma":["전자레인지 포","해동모드 레인지포","땡땡땡 레인지포","우주 전자레인지"],"firestorm":["불맛 회오리","웍질 회오리","불쇼 대회오리","중화요리 신의 웍"],"pyre":["마라탕 화로","맵기 5단계 화로","맵기 10단계 화로","맵기 측정불가"],"aurora":["냉동 전기장판","배신의 전기장판","북극 전기장판","오로라 대장판"],"whiteout":["빙수 블렌더","팥빙수 블렌더","눈꽃빙수 믹서","전설의 빙수장인"],"frostbane":["유통기한 아이스크림","세기말 아이스크림","빙하기산 아이스크림","공룡시대 아이스크림"],"tempest":["재난문자 탑","재난문자 송신탑","슈퍼태풍 경보탑","태풍의 눈 관제탑"],"venomvolt":["문어발 콘센트","대왕문어발 콘센트","멀티탭의 멀티탭","전설의 문어발왕"],"miasma":["방귀 선풍기","고구마 방귀 선풍기","청국장 방귀 선풍기","범인 없는 방귀폭풍"],"firework":["동네 폭죽 발사대","쌍쌍 폭죽 발사대","삼단 콤보 불꽃놀이","전설의 불꽃축제"],"cryo":["냉동 분사기","급속 냉동 분사기","드라이아이스 대포","전설의 냉동창고"],"tesla":["테슬라 코일","찌릿 테슬라 코일","과충전 테슬라 코일","전설의 번개 공장"],"tornado":["떠돌이 토네이도","심술 토네이도","쌍둥이 토네이도","전설의 방랑 토네이도"],"skunk":["스컹크 굴","방귀 대장 스컹크 굴","고구마 먹은 스컹크 굴","전설의 방귀 대마왕"]}/*EVOEND*/;
 const CBM=/*CBM*/{}/*CBMEND*/;T.forEach(t=>{if(CBM[t.id])t.d=Math.round(t.d*CBM[t.id])});
 /* ⚡ 뇌전 타워(조합 포함)는 보호막에 2배 */T.forEach(t=>{if(t.tech==='thunder'||(t.combo&&t.combo.includes('thunder')))t.zap=1});
 T.forEach(t=>{t.lvn=(EVO[t.id]&&EVO[t.id].length===4)?EVO[t.id]:[t.n,t.n+' Ⅱ',t.n+' Ⅲ',t.n+' Ⅳ'];t.lvn[0]=t.n});const tName=t=>t.bp.lvn[t.lv-1]||t.bp.n;
@@ -1104,7 +1104,7 @@ function birdMesh(b,oc){const g=new THREE.Group(),air=b.t==='A';
  [-1,1].forEach(s=>{const w=M(new THREE.BoxGeometry(air?.4:.16,.22,.04),oc);w.position.set(s*(air?.36:.26),0,.02);g.add(w)});
  const bg=new THREE.Mesh(new THREE.PlaneGeometry(.6,.09),new THREE.MeshBasicMaterial({color:0}));bg.position.set(0,.45,.6);bg.name='bg';
  const f=new THREE.Mesh(new THREE.PlaneGeometry(.56,.06),new THREE.MeshBasicMaterial({color:0x22c55e}));f.position.set(0,.45,.61);f.name='f';g.add(bg,f);
- g.scale.setScalar(b.id==='crocbird'?1.2:.7+Math.min(.9,b.hp/3500));return g}
+ g.scale.setScalar(bSc(b));return g}
 const GCa={},GC=(k,f)=>{let g=GCa[k];if(!g){g=GCa[k]=f();g.userData.cached=1}return g};const PI=Math.PI,SP=(r,c,o)=>M(GC("s"+r,()=>new THREE.SphereGeometry(r,22,16)),c,o),KO=(r,h,c,o)=>M(GC("k"+r+","+h,()=>new THREE.ConeGeometry(r,h,16)),c,o),BX=(w,d,h,c,o)=>M(GC("b"+w+","+d+","+h,()=>new THREE.BoxGeometry(w,d,h)),c,o),TR=(R,r,c,o)=>M(GC("t"+R+","+r,()=>new THREE.TorusGeometry(R,r,12,28)),c,o),CY=(a,d,h,c,o)=>{const m=M(GC("c"+a+","+d+","+h,()=>new THREE.CylinderGeometry(a,d,h,18)),c,o);m.rotation.x=PI/2;return m},GL=c=>({emissive:c,emissiveIntensity:.7}),TP={transparent:true,opacity:.75};
 function towerMesh2(b){const g=new THREE.Group(),sp=[],id=b.id,cl=b.col,wd=0x713f12;g.userData.sp=sp;
  const at=(m,x,y,z,p)=>{m.position.set(x,y,z);(p||g).add(m);return m},rot=(z,v)=>{const q=new THREE.Group();q.position.z=z;q.userData.v=v;sp.push(q);g.add(q);return q};
@@ -1129,28 +1129,29 @@ const BODYS={archaeo:[.9,1.62,.86],archaeo_g:[.95,1.5,.9],eagle:[.86,1.62,.84],s
  parrot:[.92,1.2,1.1],vampire:[.84,.9,.9],voltbat:[.86,.92,.92],phoenix:[.86,1.56,.88],plasmabird:[.86,1.56,.88],comet:[.8,1.64,.8],thunderbird:[.84,1.42,.8],pelican:[1.12,1.45,1.02],
  duck:[1.12,1.45,.86],goose:[1,1.42,1.02],turkey:[1.02,1.18,1],rooster:[1,1.18,1.14],dodo:[1.28,1.22,1.18],woodpecker:[.86,1.18,1.08],kiwi:[1.16,1.14,1.12],peacock:[.96,1.3,.98],roadrunner:[.66,1.26,.64]};
 const PENG={penguin:1,frostpeng:1},CHICKY={chick:1,hatch_chick:1,hatch_fire:1,hatch_ice:1,hatch_thunder:1,hatch_wind:1,hatch_dark:1,hatch_gold:1};
-const LIFT={roadrunner:.2,crocbird:.26,egg_legs:.2,crane:.25,demcrane:.25,flamingo:.32};
+const LIFT={roadrunner:.2,crocbird:.26,egg_legs:.2,crane:.25,demcrane:.25,flamingo:.32,woodpecker:.04};
+/* 🪵 v24.2 몸 기울기(라디안, 음수=앞이 들림): 딱따구리는 나무에 붙은 것처럼 세워 앉고 꼬리로 바닥을 짚음. 몸·날개·외곽선·무늬가 같이 기울어요 */const TILT={woodpecker:-.6};
 const HEADX={roadrunner:{hz:.7,hy:-.38,hr:.16},thunderbird:{hz:.52,hy:-.3,hr:.2},demcrane:{hz:.98,hy:-.3,hr:.13},archaeo_g:{hz:.6,hy:-.34,hr:.14},dodo:{hz:.74,hy:-.36,hr:.15},crocbird:{hz:.68,hy:-.2,hr:.12},hatch_chick:{hz:.56,hy:-.15,hr:.18},hatch_fire:{hz:.56,hy:-.15,hr:.18},hatch_ice:{hz:.56,hy:-.15,hr:.18},hatch_thunder:{hz:.56,hy:-.15,hr:.18},hatch_wind:{hz:.56,hy:-.15,hr:.18},hatch_dark:{hz:.56,hy:-.15,hr:.18},hatch_gold:{hz:.56,hy:-.15,hr:.18},frostpeng:{hz:.74,hy:-.08,hr:.15},auroraowl:{hz:.46,hy:-.3,hr:.2},crane:{hz:.98,hy:-.3,hr:.13},flamingo:{hz:1.06,hy:-.3,hr:.13},chick:{hz:.56,hy:-.15,hr:.18},penguin:{hz:.74,hy:-.08,hr:.15},swan:{hz:.86,hy:-.3,hr:.13},goose:{hz:.66,hy:-.36,hr:.14}};
 // 긴 목: [시작, 조절점, 끝(y,z)], 굵기 시작→끝, 색(없으면 몸 색)
 const NECK={roadrunner:[[-.18,.5],[-.3,.56],[-.36,.64],.075,.07],demcrane:[[-.2,.64],[-.08,.84],[-.27,.9],.06,.05,0xf1f5f9],archaeo_g:[[-.18,.4],[-.3,.5],[-.33,.56],.07,.06],dodo:[[-.16,.42],[-.34,.5],[-.34,.68],.125,.085,0x7385a8],crane:[[-.2,.64],[-.08,.84],[-.27,.9],.06,.05,0x1f2937],flamingo:[[-.18,.7],[.06,.86],[-.3,.98],.065,.05,0xf9a8d4],swan:[[-.2,.4],[-.04,.62],[-.27,.78],.07,.055],goose:[[-.22,.36],[-.3,.5],[-.35,.56],.07,.06],ostrich:[[-.18,.78],[-.08,1.06],[-.27,1.2],.07,.045,0xf5b8c8]};
 // 나는 새 날개 색(없으면 몸 색을 살짝 어둡게)
-const WINGC={starling:0x2e2850,starbro0:0xe8433a,starbro1:0x3a7be8,starbro2:0xf5c431,starbro3:0x3fbf6a,starbro4:0xf27ab8,demcrane:0x1f2937,archaeo:0x8f8676,pelican:0xf1f5f9,humbee:0xca8a04,crocbird:0x64748b,pirate:0x4a3a2e,crane:0x1f2937,plague:0x3f5a1f,ghostcrow:0x64748b,voltbat:0x3f3f46,auroraowl:0x7aa2d6,plasmabird:0xf97316,stormeagle:0x4338ca,comet:0xbe123c,blizgull:0xe2e8f0,seagull:0x94a3b8,albatross:0xf1f5f9,eagle:0x5b4030,falcon:0x57534e,owl:0x6d4c33,crow:0x2e2a40,parrot:0x2e7d32,pigeon:0x7c8aa0,swan:0xffffff,phoenix:0xf97316,vampire:0x450a0a,thunderbird:0x3730a3};
+const WINGC={starling:0x2e2850,starbro0:0xe8433a,starbro1:0x3a7be8,starbro2:0xf5c431,starbro3:0x3fbf6a,starbro4:0xf27ab8,demcrane:0x1f2937,archaeo:0x8f8676,pelican:0xf1f5f9,humbee:0xca8a04,crocbird:0x64748b,pirate:0x4a3a2e,crane:0x1f2937,plague:0x3f5a1f,ghostcrow:0x64748b,voltbat:0x3f3f46,auroraowl:0x7aa2d6,plasmabird:0xf97316,stormeagle:0x13707f,comet:0xbe123c,blizgull:0xe2e8f0,seagull:0x94a3b8,albatross:0xf1f5f9,eagle:0x5b4030,falcon:0x57534e,owl:0x6d4c33,crow:0x2e2a40,parrot:0x2e7d32,pigeon:0x7c8aa0,swan:0xffffff,phoenix:0xf97316,vampire:0x450a0a,thunderbird:0x3730a3};
 const ltn3=c=>{const m=v=>Math.round(v+(255-v)*.3);return(m((c>>16)&255)<<16)|(m((c>>8)&255)<<8)|m(c&255)},dkn3=(c,f)=>((Math.round(((c>>16)&255)*f)<<16)|(Math.round(((c>>8)&255)*f)<<8)|Math.round((c&255)*f));
 const WCV={m_andes:0xc9ced6,m_macaw:0xffd21f,m_condor:0xe6f5c2,m_ifrit:0x8e44ad,m_secretary:0x2a2233},WSTR={m_fulmar:[0xf4f7f7,4]},WMUL={m_kite:1.25,m_condor:1.45,m_andes:.95,m_puffin:.78,m_ifrit:.85,m_pitohui:.85,m_tern:1.05,m_kingf:.7,m_kakapo:.45,m_rrun:.8,m_hammer:.95,m_secretary:1.1},
  MHC={m_ibis:0xff3b2f,m_cassowary:0x5b6bff,m_andes:0xff6a13,m_macaw:0xe3262e,m_puffin:0xf2fbff,m_ptarm:0xf7fbff,m_tern:0xf4f8fb,m_snowpet:0xffffff,m_hammer:0x4a3868,m_bittern:0xe8c25a,m_kingf:0x6c4bff,m_kakapo:0x6f9a2e,m_kite:0xc9d6dc,m_swift:0x23434d,m_rrun:0x5e7f86,m_fulmar:0x8fc9c8,m_ifrit:0x9ccb3b,m_pitohui:0x2b1638,m_secretary:0x8f86a8,m_condor:0xc98ba6},
- MLEG={m_cassowary:[.05,0x6b7280],m_ptarm:[.035,0xf7fbff],m_hammer:[.03,0x2a2233],m_bittern:[.028,0x7fa33a],m_kakapo:[.04,0x8a8f98],m_rrun:[.026,0x3a4448],m_secretary:[.024,0xe8a070]},
+ MLEG={woodpecker:[.035,0x6b7280],m_cassowary:[.05,0x6b7280],m_ptarm:[.035,0xf7fbff],m_hammer:[.03,0x2a2233],m_bittern:[.028,0x7fa33a],m_kakapo:[.04,0x8a8f98],m_rrun:[.026,0x3a4448],m_secretary:[.024,0xe8a070]},
  TSZX={m_ibis:[.3,.22],m_pitohui:[.3,.22],m_kite:[.36,.32],m_condor:[.38,.24],m_macaw:[.26,.92],m_secretary:[.2,.7],m_swift:[.3,.3],m_tern:[.32,.62],m_fulmar:[.36,.3],m_ptarm:[.34,.24],m_snowpet:[.34,.26]};
 function birdMesh2(b,oc){const g=new THREE.Group(),id=b.id,A=b.t==='A',c=b.col,w=[],tall=id==='ostrich',LF=LIFT[id]||0,z0=tall?.6:.26+LF;g.userData.w=w;
  const at=(m,x,y,z,s)=>{m.position.set(x,y,z);if(s)m.scale.set(s[0],s[1],s[2]);g.add(m);return m};
- if(PENG[id])at(SP(.26,c),0,0,.34,[.95,.85,1.25]);else if(CHICKY[id])at(SP(.26,c),0,.02,.3,[1,1,1.05]);else if(tall)at(SP(.26,c),0,0,z0,[1.15,1.3,.95]);else if(id==='crocbird')at(SP(.26,c),0,.02,z0+.02,[.68,.85,.68]);else at(SP(.26,c),0,0,z0,BODYS[id]||[1,1.25,.95]);
+ if(PENG[id])at(SP(.26,c),0,0,.34,[.95,.85,1.25]);else if(CHICKY[id])at(SP(.26,c),0,.02,.3,[1,1,1.05]);else if(tall)at(SP(.26,c),0,0,z0,[1.15,1.3,.95]);else if(id==='crocbird')at(SP(.26,c),0,.02,z0+.02,[.68,.85,.68]);else at(SP(.26,c),0,0,z0,BODYS[id]||[1,1.25,.95]);if(TILT[id])g.children[0].rotation.x=TILT[id];
  const hx=HEADX[id],hc=MHC[id]??({starling:0x3a3358,starbro0:0x3a3358,starbro1:0x3a3358,starbro2:0x3a3358,starbro3:0x3a3358,starbro4:0x3a3358,eagle:0xf8fafc,turkey:0x8b5a3c,phoenix:0xfde047,duck:0x166534,pigeon:0x64748b,dodo:0x7385a8,woodpecker:0xf8fafc,ostrich:0xf5b8c8,humbee:0x16a34a,pelican:0xf8fafc,crocbird:0x9ca3af}[id]||c),hz=hx?hx.hz:tall?1.3:z0+.2,hy=hx?hx.hy:tall?-.28:-.3,hr=hx?hx.hr:id==='owl'?.2:id==='chick'?.17:.15;
  if(id==='egg_legs'){[-1,1].forEach(s=>at(SP(.035,0x111111),s*.08,-.2,z0+.14));const k=KO(.05,.12,0xf59e0b);k.rotation.z=PI;at(k,0,-.3,z0+.08)}
  else{const nk=NECK[id];if(nk){const[a,m,e,r0,r1,nc]=nk,n=tall?18:12;for(let i=0;i<n;i++){const t=i/(n-1),q=1-t;at(SP(r0+(r1-r0)*t,nc||c),0,q*q*a[0]+2*q*t*m[0]+t*t*e[0],q*q*a[1]+2*q*t*m[1]+t*t*e[1])}}
   at(SP(hr,hc),0,hy,hz);const ec=id==='owl'?0xfde047:id==='vampire'?0xff2020:0x111111;
   {const ek=id==='owl'?1:hr/.15;/* 머리가 크면 눈 위치·크기도 같이 */[-1,1].forEach(s=>at(SP((id==='owl'?.065:.035)*Math.sqrt(ek),ec,id==='vampire'?GL(0xff0000):{}),s*.08*ek,hy-.09*ek,hz+.06*ek))}
-  const bk={starling:[.03,.28,0xfacc15],starbro0:[.03,.28,0xfacc15],starbro1:[.03,.28,0xfacc15],starbro2:[.03,.28,0xfacc15],starbro3:[.03,.28,0xfacc15],starbro4:[.03,.28,0xfacc15],roadrunner:[.026,.3,0x3f3f46],kiwi:[.025,.42,0xd97706],duck:[.08,.2,0xfacc15],dodo:[.004,.02,0xf4a259],swan:[.045,.14,0xf97316],penguin:[.035,.13,0x1f2937],frostpeng:[.035,.13,0x312e81],crane:[.035,.28,0xd6d3a0],blizgull:[.04,.22,0xf97316],stormeagle:[.07,.22,0xfacc15],comet:[.05,.14,0xfacc15],eagle:[.07,.22,0xfacc15],parrot:[.004,.02,0xf59e0b],owl:[.04,.1,0xca8a04],ostrich:[.06,.17,0xe0a088],humbee:[.016,.3,0x111827],pelican:[.07,.5,0xf59e0b],crocbird:[.035,.15,0x1f2937],woodpecker:[.035,.3,0x57534e],turkey:[.05,.14,0xf59e0b],pirate:[.06,.17,0x374151],flamingo:[.05,.18,0x111827]}[id]||(b.mega?[.004,.02,c]:[.055,.16,0xf59e0b]);
+  const bk={starling:[.03,.28,0xfacc15],starbro0:[.03,.28,0xfacc15],starbro1:[.03,.28,0xfacc15],starbro2:[.03,.28,0xfacc15],starbro3:[.03,.28,0xfacc15],starbro4:[.03,.28,0xfacc15],roadrunner:[.026,.3,0x3f3f46],kiwi:[.025,.42,0xd97706],duck:[.08,.2,0xfacc15],dodo:[.004,.02,0xf4a259],swan:[.045,.14,0xf97316],penguin:[.035,.13,0x1f2937],frostpeng:[.035,.13,0x312e81],crane:[.035,.28,0xd6d3a0],blizgull:[.04,.22,0xf97316],stormeagle:[.07,.22,0xfacc15],comet:[.05,.14,0xfacc15],eagle:[.07,.22,0xfacc15],parrot:[.004,.02,0xf59e0b],owl:[.04,.1,0xca8a04],ostrich:[.06,.17,0xe0a088],humbee:[.016,.3,0x111827],pelican:[.07,.5,0xf59e0b],crocbird:[.035,.15,0x1f2937],woodpecker:[.042,.32,0x3f3f46],turkey:[.05,.14,0xf59e0b],pirate:[.06,.17,0x374151],flamingo:[.05,.18,0x111827]}[id]||(b.mega?[.004,.02,c]:[.055,.16,0xf59e0b]);
   const k=KO(bk[0],bk[1],bk[2]);k.rotation.z=PI;at(k,0,hy-hr-bk[1]/2+.04,hz-.03,id==='duck'?[1.8,1,.5]:tall?[1.6,1,.55]:null)}
-const WTIP={starling:0x0f172a,starbro0:0x0f172a,starbro1:0x0f172a,starbro2:0x0f172a,starbro3:0x0f172a,starbro4:0x0f172a,seagull:0x1f2937,albatross:0x1f2937,blizgull:0x334155,pelican:0x1f2937,pigeon:0x475569,eagle:0x3b2414,stormeagle:0x312e81,falcon:0x44403c,crow:0x111827,ghostcrow:0x475569,plague:0x365314,pirate:[0x3b2a1e,0xf1f5f9,0xe5e7eb,0x4a3a2e],owl:0x5b3a1e,auroraowl:0x6366f1,thunderbird:0xfde047,parrot:[0xe53935,0x1e88e5],phoenix:[0xef4444,0xfde047],plasmabird:[0xfb923c,0x60a5fa],comet:[0xf43f5e,0xfde047],hatch_wind:0x5eead4};
+const WTIP={starling:0x0f172a,starbro0:0x0f172a,starbro1:0x0f172a,starbro2:0x0f172a,starbro3:0x0f172a,starbro4:0x0f172a,seagull:0x1f2937,albatross:0x1f2937,blizgull:0x334155,pelican:0x1f2937,pigeon:0x475569,eagle:0x3b2414,stormeagle:0x0f4c5c,falcon:0x44403c,crow:0x111827,ghostcrow:0x475569,plague:0x365314,pirate:[0x3b2a1e,0xf1f5f9,0xe5e7eb,0x4a3a2e],owl:0x5b3a1e,auroraowl:0x6366f1,thunderbird:0xfde047,parrot:[0xe53935,0x1e88e5],phoenix:[0xef4444,0xfde047],plasmabird:[0xfb923c,0x60a5fa],comet:[0xf43f5e,0xfde047],hatch_wind:0x5eead4};
 /* 💎 v22.1 8,000G 새 20종 디자인 다시(디자인팀 5팀): 체형·머리·목·날개·꼬리·다리 */
 Object.assign(BODYS,{m_ibis:[.8,1.3,.75],m_cassowary:[1.1,1.25,1.4],m_andes:[1.15,1,1.05],m_macaw:[1,1.2,1.05],m_puffin:[1.15,1.1,1],m_ptarm:[1.15,1.1,.95],m_tern:[.8,1.2,.8],m_snowpet:[.9,1.15,.85],m_hammer:[1,1.1,.9],m_bittern:[.85,.85,1.35],m_kingf:[.7,.8,.7],m_kakapo:[1.4,1.3,.95],m_kite:[.85,1.35,.85],m_swift:[.8,1.3,.75],m_rrun:[.8,1.1,.8],m_fulmar:[.9,1.15,.9],m_ifrit:[1.2,1.05,1],m_pitohui:[1.05,.95,1],m_secretary:[.85,1.1,.95],m_condor:[1.2,1.3,1]});
 Object.assign(LIFT,{m_cassowary:.3,m_ptarm:.05,m_hammer:.1,m_bittern:.12,m_kakapo:.04,m_rrun:.18,m_secretary:.36});
@@ -1158,6 +1159,12 @@ Object.assign(HEADX,{m_ibis:{hy:-.44,hz:.46,hr:.14},m_cassowary:{hy:-.34,hz:1.06
 Object.assign(NECK,{m_ibis:[[-.2,.3],[-.34,.36],[-.4,.42],.075,.06,0xff3b2f],m_cassowary:[[-.2,.76],[-.3,.9],[-.34,1],.09,.07,0x7b4dff],m_bittern:[[-.08,.62],[-.1,.74],[-.12,.82],.075,.06,0xe8c25a],m_secretary:[[-.14,.8],[-.24,.92],[-.28,1],.075,.06,0xc9c2d6],m_rrun:[[-.16,.56],[-.26,.62],[-.29,.66],.07,.06,0x5e7f86]});
 Object.assign(WINGC,{m_ibis:0xff5a4a,m_andes:0x1e1e24,m_macaw:0xe3262e,m_puffin:0x2f5d8f,m_ptarm:0xf7fbff,m_tern:0xe6eef3,m_snowpet:0xffffff,m_hammer:0x3b2c55,m_bittern:0xd2a846,m_kingf:0x6c4bff,m_kakapo:0x7fa332,m_kite:0x5e7480,m_swift:0x23434d,m_rrun:0x4d6b72,m_fulmar:0x1e2a2e,m_ifrit:0x9ccb3b,m_pitohui:0x2b1638,m_secretary:0xb8b0c8,m_condor:0x2a1f3a});
 Object.assign(WTIP,{m_ibis:0x1a1a2e,m_andes:0x1e1e24,m_macaw:0x1f6fe0,m_puffin:0x1d3d63,m_ptarm:[0x1a1a1a,0xcfe8f7],m_tern:0xbfe9ff,m_snowpet:0xdff4ff,m_hammer:0x2a1f3d,m_bittern:0x5b3a8c,m_kingf:0x3de0d0,m_kakapo:0x5d7a22,m_kite:0x3fc7c0,m_swift:0x9fe3ff,m_rrun:0x2fb7b0,m_fulmar:[0xf4f7f7,0x1e2a2e],m_ifrit:0x8e44ad,m_pitohui:[0x8fd8ff,0x1a0d22],m_secretary:0x2a2233,m_condor:0x1a1326});
+/* 🎨 v24.1 디자인 회의(12-12, 팀 4명): 새 특성에 맞는 머리·몸 비율. 몸 길이는 1.5 안팎(너무 길면 머리가 핀처럼 보임), 맹금·떼 새·통통 새는 머리를 키우고 긴 목·근육 개그 새는 작게 */
+Object.assign(BODYS,{woodpecker:[.82,1.4,.96],hatch_dino:[1.22,1.05,1.12],eagle:[1.05,1.45,.95],stormeagle:[.96,1.48,.9],archaeo:[.95,1.4,.9],albatross:[.8,1.54,.76],comet:[.78,1.56,.78],falcon:[.72,1.64,.7],crow:[.92,1.38,.88],ghostcrow:[.86,1.42,.84],plague:[1.02,1.3,.98],seagull:[.95,1.42,.88],blizgull:[1.1,1.3,1.05],humbee:[.82,.95,.84],dodo:[1.36,1.24,1.22],pelican:[1.28,1.4,1.08],eggchief:[1.28,1.2,1.15],flamingo:[.82,1.15,.88],crane:[.82,1.4,.85],demcrane:[1.05,1.4,1],swan:[1.05,1.45,.85],m_condor:[1.3,1.35,1.05],m_swift:[.74,1.38,.7],m_rrun:[.92,1.18,.9]});
+Object.assign(HEADX,{woodpecker:{hz:.63,hy:-.26,hr:.16},hatch_dino:{hz:.5,hy:-.28,hr:.2},eagle:{hz:.48,hy:-.32,hr:.17},stormeagle:{hz:.47,hy:-.32,hr:.16},archaeo:{hz:.47,hy:-.33,hr:.17},comet:{hz:.46,hy:-.31,hr:.16},crow:{hz:.46,hy:-.3,hr:.16},ghostcrow:{hz:.46,hy:-.3,hr:.17},plague:{hz:.47,hy:-.3,hr:.16},seagull:{hz:.46,hy:-.3,hr:.16},blizgull:{hz:.48,hy:-.3,hr:.17},humbee:{hz:.46,hy:-.28,hr:.18},penguin:{hz:.74,hy:-.08,hr:.16},frostpeng:{hz:.76,hy:-.08,hr:.18},parrot:{hz:.48,hy:-.3,hr:.18},voltbat:{hz:.46,hy:-.28,hr:.18},dodo:{hz:.74,hy:-.36,hr:.16},pelican:{hz:.46,hy:-.3,hr:.16},eggchief:{hz:.48,hy:-.3,hr:.16},phoenix:{hz:.46,hy:-.31,hr:.17},crocbird:{hz:.68,hy:-.2,hr:.14},
+ m_condor:{hy:-.38,hz:.46,hr:.15},m_ibis:{hy:-.44,hz:.46,hr:.15},m_tern:{hy:-.34,hz:.46,hr:.15},m_kite:{hy:-.38,hz:.44,hr:.15},m_ptarm:{hy:-.3,hz:.53,hr:.16},m_bittern:{hy:-.12,hz:.89,hr:.14}});
+/* 📏 v24.1 새 전체 크기: 체력(일반 모드 기준)의 로그 → 비싼 새끼리도 크기 차이(예전엔 체력 3150↑ 전부 1.6배) */
+function bSc(b){if(b.id==='crocbird')return 1.2;const hk=(BAL.hpK&&BAL.hpK[b.id])||1,m=((BAL.mode||{}).normal||{}).uh||1,h=(b.hp0??b.hp)*m*hk;return Math.max(.75,Math.min(1.65,.62+.4*Math.log10(Math.max(100,h)/100)))}
  if(id!=='kiwi'&&id!=='egg_legs'&&id!=='roadrunner'&&!PENG[id]&&!tall){const big=b.mega||['eagle','phoenix','owl','vampire','stormeagle','auroraowl','pelican'].includes(id),wl=b.mega?(A?.46:.36)*(WMUL[id]||1):A?(big?.46:id==='hatch_wind'?.17:.34):id==='roadrunner'?.08:.15,wc=WINGC[id]??(A?dkn3(c,.85):c);
   // 🪶 공중 새 날개: 팔 부분 + 덮깃 + 팀 색 띠 + 부채꼴 첫째날개깃(새마다 끝 색), 박쥐는 뾰족한 손가락 + 막
 
@@ -1244,7 +1251,7 @@ Object.assign(WTIP,{m_ibis:0x1a1a2e,m_andes:0x1e1e24,m_macaw:0x1f6fe0,m_puffin:0
   /* 💎 지상 새 접은 날개: 날개 한 장을 몸 옆에 세워 뒤로 붙임(카카포만 쓸데없이 파닥) */
   const foldW=(s,P)=>{const F=new THREE.Group(),BS=BODYS[id]||[1,1.25,.95];F.position.set(s*.26*BS[0]*.88,-.26*BS[1]*.2,z0+.26*BS[2]*.5);F.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(0,s,0),new THREE.Vector3(0,0,-1),new THREE.Vector3(-s,0,0)));g.remove(P);P.position.set(0,0,0);if(id==='m_kakapo'){P.scale.setScalar(.6);F.position.z=z0+.26*BS[2]*.15}F.add(P);g.add(F);if(id!=='m_kakapo'){const i=w.indexOf(P);if(i>=0)w.splice(i,1)}};
   const WTYPE={sea:['seagull','albatross','blizgull','pelican'],raptor:['eagle','pirate','crow','falcon','plague','stormeagle','archaeo','ghostcrow'],round:['pigeon','parrot','comet','auroraowl','starling','starbro0','starbro1','starbro2','starbro3','starbro4']};
-  [-1,1].forEach(s=>{if(id==='m_cassowary')return;const P=new THREE.Group();P.position.set(s*.2,0,z0+.06);g.add(P);if(b.mega){(id==='m_kingf'?boltWing:id==='m_swift'?crescentWing:['m_tern','m_snowpet'].includes(id)?seaWing:['m_ibis','m_kite','m_condor','m_secretary'].includes(id)?raptorWing:roundWing)(s,P);if(!A)foldW(s,P);return}if(id==='thunderbird'){boltWing(s,P);return}if(WTYPE.sea.includes(id)){seaWing(s,P);return}if(WTYPE.raptor.includes(id)){raptorWing(s,P);return}if(WTYPE.round.includes(id)){roundWing(s,P);return}if(id==='phoenix'||id==='plasmabird'){fireWing(s,P);return}if(id==='voltbat'){batWing(s,P);return}if(A&&id!=='swan'){featherWing(s,P);return}const W=SP(1,A?wc:(WINGC[id]??dkn3(c,.88)),id==='phoenix'?GL(0xf97316):{});if(A){W.scale.set(wl,.25,.045);W.position.set(s*wl*.95,.04,0)}else{W.scale.set(.06,.19,.12);W.position.set(s*.05,.03,-.02);W.rotation.y=s*.25}if(A)W.rotation.z=s*.2;if(id==='swan'){W.rotation.y=-s*.4;W.position.set(s*wl*.9,.04,wl*.39)}P.add(W);
+  [-1,1].forEach(s=>{if(id==='m_cassowary')return;const P=new THREE.Group();P.position.set(s*.2,0,z0+.06);g.add(P);if(TILT[id]){const t=TILT[id];P.rotation.x=t;P.position.set(s*.2,-.06*Math.sin(t),z0+.06*Math.cos(t))}if(b.mega){(id==='m_kingf'?boltWing:id==='m_swift'?crescentWing:['m_tern','m_snowpet'].includes(id)?seaWing:['m_ibis','m_kite','m_condor','m_secretary'].includes(id)?raptorWing:roundWing)(s,P);if(!A)foldW(s,P);return}if(id==='thunderbird'){boltWing(s,P);return}if(WTYPE.sea.includes(id)){seaWing(s,P);return}if(WTYPE.raptor.includes(id)){raptorWing(s,P);return}if(WTYPE.round.includes(id)){roundWing(s,P);return}if(id==='phoenix'||id==='plasmabird'){fireWing(s,P);return}if(id==='voltbat'){batWing(s,P);return}if(A&&id!=='swan'){featherWing(s,P);return}const W=SP(1,A?wc:(WINGC[id]??dkn3(c,.88)),id==='phoenix'?GL(0xf97316):{});if(A){W.scale.set(wl,.25,.045);W.position.set(s*wl*.95,.04,0)}else{W.scale.set(.06,.19,.12);W.position.set(s*.05,.03,-.02);W.rotation.y=s*.25}if(A)W.rotation.z=s*.2;if(id==='swan'){W.rotation.y=-s*.4;W.position.set(s*wl*.9,.04,wl*.39)}P.add(W);
    if(A&&id!=='vampire'){const cv=SP(1,ltn3(wc));cv.scale.set(wl*.55,.16,.05);cv.position.set(s*wl*.55,-.03,id==='swan'?wl*.22+.012:.012);if(id==='swan')cv.rotation.y=-s*.4;P.add(cv)}
    if(A){const tp=SP(1,oc);tp.userData.noStone=1;tp.scale.set(wl*.5,.15,.035);tp.rotation.z=s*.45;tp.position.set(s*wl*1.6,.16,id==='swan'?wl*.72:0);if(id==='swan')tp.rotation.y=-s*.4;P.add(tp);w.push(P)}})}
  /* 팀 색 목 고리는 디자인을 해쳐서 뺐음(2026-11-11) — 팀 표시는 나중에 다른 방식으로 */
@@ -1274,20 +1281,20 @@ Object.assign(WTIP,{m_ibis:0x1a1a2e,m_andes:0x1e1e24,m_macaw:0x1f6fe0,m_puffin:0
   if(bandC!=null&&ty0!=='stub'&&ty0!=='needle'&&ty0!=='ribbon')shp(ty0,1).forEach((h,i)=>Tg.add(M(GC('tailb_'+ty0+i,()=>ex(h,.03)),bandC,{side:THREE.DoubleSide,flatShading:false})));
   if(ty0==='raptor'&&bandC!=null){const b2=M(GC('tailb2',()=>{const h=new THREE.Shape();h.moveTo(-.29,.5);h.lineTo(-.31,.58);h.lineTo(.31,.58);h.lineTo(.29,.5);h.lineTo(-.29,.5);return ex(h,.03)}),bandC,{side:THREE.DoubleSide});Tg.add(b2)}
   at(Tg,0,.26*((BODYS[id]||[1,1.25])[1])*.8,z0+.04)}
- else if(id!=='kiwi'&&id!=='egg_legs'&&!PENG[id]&&!b.mega)tc(1,.3,[A?oc:c],0);
+ else if(id!=='kiwi'&&id!=='egg_legs'&&!PENG[id]&&!b.mega&&id!=='woodpecker')tc(1,.3,[A?oc:c],0);
  const up=(r,h,col,x,y,z,o)=>{const e=KO(r,h,col,o);e.rotation.x=PI/2;at(e,x,y,z)};
  if(id==='rooster'){[0,1,2].forEach(i=>at(SP(.05,0xef4444),0,hy-.02+i*.06,hz+.15-i*.02));at(SP(.04,0xef4444),0,hy-.15,hz-.1)}
  if(id==='owl'||id==='auroraowl')[-1,1].forEach(s=>up(.045,.15,c,s*.12,hy,hz+.22));
  /* 해적갈매기 모자는 ART accParts(D.pirate)의 삼각 모자로 옮김(2026-11-16) */
  
  if(id==='phoenix'){[-1,0,1].forEach(s=>up(.04,.2,0xfde047,s*.07,hy+.02,hz+.2,GL(0xfde047)))}
- if(id==='eagle'||id==='stormeagle')at(BX(.2,.04,.03,id==='eagle'?0x451a03:0x1e1b4b),0,hy-.08,hz+.1);
+ if(id==='eagle'||id==='stormeagle')at(BX(.2,.04,.03,id==='eagle'?0x451a03:0x0f3b47),0,hy-.08,hz+.1);
  if(id==='vampire')[-1,1].forEach(s=>{const f=KO(.02,.07,0xffffff);f.rotation.z=PI;at(f,s*.03,hy-.22,hz-.1)});
  if(id==='duck')at(TR(.14,.025,0xffffff),0,hy+.1,hz-.1);
  if(!A&&!tall&&id!=='egg_legs'&&id!=='crocbird'&&id!=='roadrunner')(id==='flamingo'?[0]:[-1,1]).forEach(s=>at(BX(MLEG[id]?MLEG[id][0]:LF?.03:.045,MLEG[id]?MLEG[id][0]:LF?.03:.045,z0,MLEG[id]?MLEG[id][1]:id==='crane'?0x57534e:id==='flamingo'?0xec4899:0xf97316),s*.1,-.02,z0/2-.04));/* 🦩 플라맹독은 외다리 */
  const bz=tall?1.7:.85+LF,bg=new THREE.Mesh(new THREE.PlaneGeometry(.6,.09),new THREE.MeshBasicMaterial({color:0}));bg.position.set(0,.45,bz);bg.name='bg';
  const f=new THREE.Mesh(new THREE.PlaneGeometry(.56,.06),new THREE.MeshBasicMaterial({color:0x22c55e}));f.position.set(0,.45,bz+.01);f.name='f';g.add(bg,f);
- g.scale.setScalar(b.id==='crocbird'?1.2:.7+Math.min(.9,b.hp/3500));return g}
+ g.scale.setScalar(bSc(b));return g}
 function rmM(m){Sc.remove(m);m.traverse(o=>{if(o.material)o.material.dispose();if(o.geometry&&!o.geometry.userData.cached)o.geometry.dispose()})}
 function skFx(s){const m=new THREE.Mesh(new THREE.PlaneGeometry(COLS+1,BH+1),new THREE.MeshBasicMaterial({color:TECH[s.c.k[0]].col,transparent:true,opacity:.5}));m.position.set((COLS+.5)/2,BH/2,.9);Sc.add(m);fx.push([m,1,1]);
  const r=new THREE.Mesh(new THREE.RingGeometry(1,1.4,32),new THREE.MeshBasicMaterial({color:TECH[s.c.k[1]].col,transparent:true,opacity:.8}));r.position.set((COLS+.5)/2,BH/2,1);Sc.add(r);fx.push([r,1,1,1])}
@@ -2213,10 +2220,15 @@ const ART=(()=>{
     [-.05,0,.05].forEach((x,i)=>{S(x,.5,z0+.17,.035,.3,.022,i===1?DB:0x5b4330,0,[.55,0,x*2.4]);S(x*1.3,.74,z0+.36,.04,.07,.024,W,0,[.55,0,0])});
         [-1,1].forEach(s=>[0,1].forEach(i=>Bx(s*(.12+i*.07),.44+i*.08,z0+.05+i*.06,.008,.16,.008,O,0xffffff,1)))},
    // 락스피릿 딱따구리: 모히칸 + 땀받이 + 박치기 선
-   woodpecker(){const R=0xdc2626,W=0xffffff;S(0,hy+.015,hz+.06,.152,.158,.1,R);K(0,hy+.1,zt+.02,.05,.17,[.82,0,0],R);K(0,hy+.16,zt-.03,.035,.12,[.6,0,0],0xb91c1c);
-    sides(s=>{Bx(s*.118,hy-.01,hz-.015,.02,.17,.034,[0,0,s*.25],0x111827);S(s*.33,.03,z0+.1,.03,.035,.012,W);S(s*.29,-.05,z0+.1,.025,.03,.012,W);Bx(s*.2,hy,hz+.1,.012,.1,.012,[0,0,s*.5],W,1)});
-    T(0,hy,hz+.025,hr+.008,.018,[.25,0,0],W);[0,.08,.16,.24].forEach(y=>S(0,y,z0+.247*Math.sqrt(Math.max(0,1-(y/.325)**2))-.012,.17,.022,.02,W));
-    K(0,.37,z0-.06,.055,.3,[-.5,0,0],0x111827);K(0,.43,z0-.1,.035,.16,[-.5,0,0],W);
+   woodpecker(){/* 🪵 v24.2 진짜 오색딱따구리: 몸을 세워(TILT) 나무에 붙은 자세 + 뻣뻣한 꼬리로 바닥을 짚음. 몸 무늬는 몸 기준 좌표(bf: 몸 가운데에서 y, z)로 적고 몸과 같이 기울임. 검은 정수리·빨간 뒷머리·검은 콧수염 줄·흰 뺨/배·흰 어깨 무늬·날개 흰 줄·빨간 엉덩이 + 락 볏 조금 */const R=0xdc2626,W=0xffffff,BK2=0x15151b,CR=0xf3ede2,th=TILT.woodpecker,cs=Math.cos(th),sn=Math.sin(th),
+     bf=(y,z)=>[y*cs-z*sn,z0+y*sn+z*cs],SB=(x,y,z,a,b2,d,col,r)=>{const[q,w]=bf(y,z);S(x,q,w,a,b2,d,col,0,[(r?r[0]:0)+th,r?r[1]:0,r?r[2]:0])},
+     BB=(x,y,z,w2,d,h,col,r)=>{const[q,w]=bf(y,z);Bx(x,q,w,w2,d,h,[(r?r[0]:0)+th,r?r[1]:0,r?r[2]:0],col)};
+    Hm(0,hy+.005,hz+.012,hr+.007,[PI/2-.38,0,0],BK2);S(0,hy+hr*.78,hz-.005,.085,.06,.075,R);K(0,hy+.07,zt-.005,.04,.13,[.75,0,0],R);K(0,hy+.12,zt-.035,.03,.1,[1.05,0,0],0xb91c1c);K(0,hy+.02,zt+.01,.03,.09,[.45,0,0],0xef4444);
+    sides(s=>{Bx(s*.118,hy+.015,hz-.06,.022,.19,.03,[-.2,0,s*.18],BK2);Bx(s*.11,hy+.13,hz-.12,.022,.05,.11,[0,0,s*.2],BK2);/* 콧수염 줄 → 목 옆으로 내려감 */
+     SB(s*.12,-.05,.2,.075,.14,.045,W,[0,s*.55,0]);/* 등의 흰 어깨 무늬(위에서 잘 보임) */
+     [-.07,-.025,.02,.065].forEach((dz,r)=>BB(s*(.258+.06*Math.sqrt(Math.max(0,1-(dz/.12)**2))+dz*.247),.04-r*.01,.04+dz,.014,.15-r*.012,.018,W,[0,s*.25,0]))});/* 날개 흰 줄 4줄(접은 날개 겉면을 따라) */
+    SB(0,-.1,-.06,.195,.27,.22,CR);SB(0,.27,-.12,.1,.1,.08,R);/* 흰 가슴·배, 빨간 엉덩이 */
+    P.push([KG(),0,.4,.08,.088,.36,.032,-.45,0,0,BK2]);sides(s=>{K(s*.035,.55,.015,.022,.09,[-.45,0,-s*.2],BK2);S(s*.06,.36,.115,.02,.035,.012,W,0,[-.45,0,0])});/* 받침 꼬리: 엉덩이에서 뒤아래로 뻗어 바닥을 짚는 납작한 쐐기 + 끝 가시 2개 + 바깥 흰 점 */
     [[.09,-.74,.04,.5],[-.08,-.7,.1,-.7],[.02,-.8,.16,1.2]].forEach(([x,y,dz,a])=>Bx(x,y,hz-.12+dz,.045,.03,.02,[a,a*.5,a],0xb45309))},
    // 똥폭격 갈매기: 조종사 고글 + 등에 업은 똥 폭탄
    seagull(){T(0,hy,hz+.06,hr+.006,.014,O,0x78350f);sides(s=>{S(s*.075,-.372,hz+.115,.05,.02,.05,0x7dd3fc);T(s*.075,-.378,hz+.115,.05,.01,[PI/2,0,0],0xfbbf24)});Bx(0,-.372,hz+.115,.04,.012,.012,O,0x78350f);
@@ -2338,7 +2350,9 @@ const ART=(()=>{
    frostpeng(){[-1,0,1].forEach(i=>K(i*.05,hy,zt,.03,.14-Math.abs(i)*.03,[PI/2,0,i*.3],0x7dd3fc));sides(s=>Bx(s*.25,-.05,.55,.09,.09,.09,[.3,.4,.2],0xddd6fe));
     T(0,-.03,.6,.165,.04,O,0x7c3aed);[[.07,-.26,.42,.022],[.1,-.25,.33,.016]].forEach(([x,y,z,r])=>Su(x,y,z,r,0xa3e635,1));Bx(0,hy-.02,zt+.04,.16,.16,.07,O,0xdbeafe)},
    // 태풍 독수리: 먹구름 + 소용돌이
-   stormeagle(){/* 먹구름 모자는 PROP.cloud(v17.5) */[[-.32,.05,z0+.1],[.3,-.05,z0+.15],[0,.35,z0+.05]].forEach(([x,y,z])=>Bx(x,y,z,.025,.02,.09,[0,x*2,0],0xfde047,1))},
+   stormeagle(){/* 🌀 v24.2 태풍 중계 기자: 노란 비옷 모자(PROP.hat)·뒤집힌 우산(PROP.umbrella, 오른 날개)은 소품 상자. 여기선 몸을 감는 바람 소용돌이 2줄 + 빗방울 (천둥새의 보라·먹구름과 헷갈리지 않게 v24.2에서 청록색으로) */
+    [[.44,z0+.02,.2,1.9,0xe0f2fe],[.36,z0+.16,-.5,1.6,0xa5f3fc]].forEach(([R,z,a,arc,col])=>G.push([TOA(.03,arc),0,.02,z,R,R*1.15,R,.12,0,a,col]));
+    [[.34,-.34,z0+.42],[-.4,-.12,z0+.52],[.16,.36,z0+.48],[-.24,-.46,z0+.32],[.46,.2,z0+.3]].forEach(([x,y,z])=>{S(x,y,z,.02,.02,.038,0x60a5fa);Su(x,y,z-.022,.021,0x60a5fa)})},
    // 보조배터리 박쥐: 뾰족 귀 + 보조배터리 + 충전선
    voltbat(){/* 박쥐 귀는 PROP.ear(v18.1) */sides(s=>{K(s*.03,hy-.2,hz-.1,.012,.05,DN,0xffffff)});/* 보조배터리는 PROP.battery(v18.1) */
     T(0,.4,z0,.07,.01,[PI/2,0,0],0x111827)},
@@ -2370,8 +2384,8 @@ const ART=(()=>{
   else if(id==='hatch_gold'){cup(0xfacc15);P.push([YG(),ox,oy,oz+.02,.1,.06,.1,PI/2,0,0,0xfacc15]);for(let i=0;i<5;i++){const a=i*PI*2/5;P.push([KG(),ox+Math.cos(a)*.085,oy+Math.sin(a)*.085,oz+.09,.025,.07,.025,PI/2,0,0,0xfacc15]);G.push([SG(),ox+Math.cos(a)*.085,oy+Math.sin(a)*.085,oz+.13,.014,.014,.014,0,0,0,i%2?0xff6b9a:0x7dd3fc])}
    [[.27,-.12,.45],[-.26,.05,.55],[.2,.15,.62],[-.15,-.25,.3]].forEach(([x,y,z],i)=>{G.push([BG(),x,y,z,.012,.012,.07,0,0,0,0xfffbeb]);G.push([BG(),x,y,z,.07,.012,.012,0,0,0,0xfffbeb])});
    [0,1,2].forEach(i=>P.push([YG(),.28,-.05,.04+i*.025,.06,.02,.06,PI/2,0,0,i%2?0xeab308:0xfacc15]))}
-  else if(id==='hatch_dino'){for(let i=0;i<5;i++){const y=-.12+i*.11,z=H.z0+.24-Math.abs(y-.05)*.25;P.push([KG(),0,y,z,.06-i*.004,.15-i*.01,.025,PI/2,0,0,i%2?0xfde68a:0x7c2d12])}
-   P.push([KG(),0,.42,.2,.11,.36,.08,-.25,0,PI,c]);[-1,1].forEach(s=>{P.push([YG(),s*.14,-.24,.24,.025,.12,.025,1.1,0,0,c]);P.push([KG(),s*.028,H.hy-H.hr-.03,H.hz-.07,.014,.035,.014,-PI/2,0,0,0xffffff])});
+  else if(id==='hatch_dino'){/* v24.1 등 가시 크게(몸이 통통해져서 위로) */for(let i=0;i<5;i++){const y=-.12+i*.11,z=H.z0+.28-Math.abs(y-.05)*.3;P.push([KG(),0,y,z,.075-i*.005,.2-i*.014,.03,PI/2,0,0,i%2?0xfde68a:0x7c2d12])}
+   P.push([KG(),0,.42,.2,.11,.36,.08,-.25,0,PI,c]);[-1,1].forEach(s=>{P.push([YG(),s*.15,-.29,.23,.03,.11,.03,1.1,0,0,c]);[-1,1].forEach(k=>P.push([KG(),s*.15+k*.012,-.35,.2,.012,.04,.012,-1.9,0,0,0xfffbeb]));/* 짧은 티라노 팔 + 발톱 */P.push([KG(),s*.028,H.hy-H.hr-.03,H.hz-.07,.014,.035,.014,-PI/2,0,0,0xffffff])});
    P.push([SG(),0,-.16,H.z0-.02,.17,.15,.16,0,0,0,0xfde68a]);/* v17.9 알껍데기 모자 대신 머리 위 뿔 판 3개(시조새 착지형과 겹치지 않게) */[-1,0,1].forEach(i=>P.push([KG(),0,H.hy+i*.07,H.hz+H.hr-.01-Math.abs(i)*.03,.045,.12-Math.abs(i)*.03,.02,PI/2-i*.25,0,0,i?0xfb923c:0x7c2d12]))}
   else if(id==='eggchief'){const BK=0x18181b,GLD=0xf5c542,hy=H.hy,hz=H.hz,zt=H.hz+H.hr;[-1,1].forEach(s=>{
     P.push([YG(),s*.11,-.02,.06,.065,.16,.065,PI/2,0,0,0xf59e0b]);P.push([SG(),s*.11,-.1,.0,.08,.11,.03,0,0,0,0xf59e0b]);// 굵은 다리
@@ -2521,9 +2535,29 @@ const ART=(()=>{
   /* 🩹 반창고: X자 살색 띠 */
   bandage(){const g=new THREE.Group(),bm=mat('prop_hat_'+0xfde7c4,()=>std(0xfde7c4,{flatShading:false,roughness:.8}));[-1,1].forEach(sd=>{const b=new THREE.Mesh(gk('prop_band',()=>new THREE.BoxGeometry(.11,.012,.035)),bm);b.rotation.y=sd*.7;g.add(b);this._ol(g,b,1.1,1.6,1.3)});return this._fin(g)},
   /* 🐑 양머리 수건: 분홍 수건 머리띠 + 양옆 돌돌 말린 뿔. 원점=머리 중심 */
-  towel(r){const g=new THREE.Group(),tm=mat('prop_hat_'+0xf9a8d4,()=>std(0xf9a8d4,{flatShading:false,roughness:.85})),dm=mat('prop_hat_'+0xf472b6,()=>std(0xf472b6,{flatShading:false,roughness:.85}));
+  towel(r,ec){const g=new THREE.Group(),tm=mat('prop_hat_'+0xf9a8d4,()=>std(0xf9a8d4,{flatShading:false,roughness:.85})),dm=mat('prop_hat_'+0xf472b6,()=>std(0xf472b6,{flatShading:false,roughness:.85}));
    const cap=new THREE.Mesh(gk('prop_tw_c',()=>{const q=new THREE.SphereGeometry(1,16,8,0,PI*2,0,PI*.42);q.rotateX(PI/2);return q}),tm);cap.scale.setScalar(r*1.08);g.add(cap);this._ol(g,cap,r*1.14,r*1.14,r*1.1);
-   [-1,1].forEach(sd=>{const roll=new THREE.Mesh(gk('prop_tw_r',()=>new THREE.TorusGeometry(.06,.032,8,14)),tm);roll.rotation.y=PI/2;roll.position.set(sd*r*.95,0,r*.35);g.add(roll);this._ol(g,roll,1.12,1.12,1.12);const c=new THREE.Mesh(gk('hlS',()=>new THREE.SphereGeometry(1,10,6)),dm);c.scale.set(.02,.04,.04);c.position.set(sd*r*.98,0,r*.35);g.add(c)});return this._fin(g)},
+   [-1,1].forEach(sd=>{const rc=ec&&ec[sd>0?1:0],roll=new THREE.Mesh(gk('prop_tw_r',()=>new THREE.TorusGeometry(.06,.032,8,14)),rc?mat('prop_hat_'+rc,()=>std(rc,{flatShading:false,roughness:.85})):tm);/* 🛁 v24.2 냉온탕 두루미: 왼쪽 귀 빨강(온탕)·오른쪽 파랑(냉탕) */roll.rotation.y=PI/2;roll.position.set(sd*r*.95,0,r*.35);g.add(roll);this._ol(g,roll,1.12,1.12,1.12);const c=new THREE.Mesh(gk('hlS',()=>new THREE.SphereGeometry(1,10,6)),dm);c.scale.set(.02,.04,.04);c.position.set(sd*r*.98,0,r*.35);g.add(c)});return this._fin(g)},
+  /* ☂️ v24.2 바람에 뒤집힌 우산: 손잡이(J) + 막대 + 위로 벌어진 빨강·흰 8조각 덮개 + 테두리. 원점=손잡이, 막대는 +z */
+  umbrella(){const g=new THREE.Group(),sm=mat('prop_um_s',()=>std(0x334155,{flatShading:false,roughness:.5}));
+   const st=new THREE.Mesh(gk('prop_um_st',()=>{const q=new THREE.CylinderGeometry(.011,.011,.42,6);q.rotateX(PI/2);q.translate(0,0,.21);return q}),sm);g.add(st);this._ol(g,st,1.7,1.7,1.02);
+   const hk=new THREE.Mesh(gk('prop_um_hk',()=>new THREE.TorusGeometry(.035,.012,6,12,PI)),sm);hk.rotation.x=-PI/2;hk.position.x=-.035;g.add(hk);this._ol(g,hk,1.1,1.1,1.25);
+   const cv=new THREE.Mesh(gk('prop_um_c',()=>{const pr=[[.008,0],[.09,.045],[.17,.12],[.23,.21]].map(([a,b])=>new THREE.Vector2(a,b)),pa=[];for(let i=0;i<8;i++){const q=new THREE.LatheGeometry(pr,1,i*PI/4,PI/4);q.rotateX(PI/2);pa.push([q,0,0,0,1,1,1,0,0,0,i%2?0xfafafa:0xef4444])}return merge(pa)}),mat('prop_um_m',()=>std(0xffffff,{vertexColors:true,roughness:.6,side:THREE.DoubleSide})));cv.position.z=.4;g.add(cv);
+   const rim=new THREE.Mesh(gk('prop_um_rim',()=>new THREE.TorusGeometry(.23,.011,6,24)),mat('prop_hat_'+0x7f1d1d,()=>std(0x7f1d1d,{flatShading:false})));rim.position.z=.61;g.add(rim);
+   for(let i=0;i<8;i++){const a=i*PI/4,t=new THREE.Mesh(gk('hlS',()=>new THREE.SphereGeometry(1,10,6)),sm);t.scale.setScalar(.016);t.position.set(Math.sin(a)*.235,Math.cos(a)*.235,.615);g.add(t)}
+   const tip=new THREE.Mesh(gk('prop_um_tip',()=>{const q=new THREE.ConeGeometry(.014,.05,6);q.rotateX(PI/2);return q}),sm);tip.position.z=.425;g.add(tip);return this._fin(g)},
+  /* 🤓 v24.2 동그란 뿔테 안경: 굵은 테 2개 + 살짝 푸른 유리 + 흰 반짝 줄 + 다리. 원점=두 눈 가운데 앞, 앞=-y */
+  glasses(w,rr){const g=new THREE.Group(),fm=mat('prop_gl_f',()=>std(0x1f2937,{flatShading:false,roughness:.35})),lm=mat('prop_gl_l',()=>std(0xe0f2fe,{flatShading:false,roughness:.1,transparent:true,opacity:.3,depthWrite:false})),wm=mat('prop_hat_'+0xffffff,()=>std(0xffffff,{flatShading:false}));
+   [-1,1].forEach(sd=>{const F=new THREE.Mesh(gk('prop_gl_r',()=>new THREE.TorusGeometry(1,.17,8,22)),fm);F.scale.setScalar(rr);F.rotation.x=PI/2;F.position.x=sd*w*.5;g.add(F);
+    const L=new THREE.Mesh(gk('prop_gl_ln',()=>new THREE.CircleGeometry(1,20)),lm);L.scale.setScalar(rr*.92);L.rotation.x=PI/2;L.position.set(sd*w*.5,-.002,0);g.add(L);
+    const hl=new THREE.Mesh(gk('prop_gl_hl',()=>new THREE.BoxGeometry(1,.004,.16)),wm);hl.scale.set(rr*.28,1,rr*6);hl.rotation.y=-.7;hl.position.set(sd*w*.5-rr*.3,-.006,rr*.25);g.add(hl);
+    const arm=new THREE.Mesh(gk('prop_gl_a',()=>new THREE.BoxGeometry(.014,.13,.014)),fm);arm.position.set(sd*(w*.5+rr*1.05),.065,.012);g.add(arm)});
+   const br=new THREE.Mesh(gk('prop_gl_b',()=>new THREE.BoxGeometry(1,.016,.016)),fm);br.scale.x=Math.max(.02,w-rr*2);br.position.z=.012;g.add(br);return this._fin(g)},
+  /* 🌟 v24.2 응원봉: 흰 손잡이 + 빛나는 민트 공 + 분홍 고리 + 금별. 원점=손잡이 끝, +z 위 */
+  lightstick(){const g=new THREE.Group(),H=new THREE.Mesh(gk('prop_ls_h',()=>{const q=new THREE.CylinderGeometry(.02,.024,.17,8);q.rotateX(PI/2);q.translate(0,0,.085);return q}),mat('prop_hat_'+0xf8fafc,()=>std(0xf8fafc,{flatShading:false,roughness:.55})));g.add(H);this._ol(g,H,1.4,1.4,1.04);
+   const B=new THREE.Mesh(gk('prop_ls_b',()=>new THREE.SphereGeometry(.065,16,12)),mat('prop_ls_g',()=>std(0x5eead4,{flatShading:false,emissive:0x2dd4bf,emissiveIntensity:.75,roughness:.3})));B.position.z=.225;g.add(B);this._ol(g,B,1.12,1.12,1.12);
+   const R=new THREE.Mesh(gk('prop_ls_r',()=>new THREE.TorusGeometry(.05,.013,6,16)),mat('prop_hat_'+0xf472b6,()=>std(0xf472b6,{flatShading:false})));R.position.z=.17;g.add(R);
+   const st=new THREE.Mesh(gk('prop_ls_s',()=>new THREE.OctahedronGeometry(.035,0)),mat('prop_gold',()=>std(0xfbbf24,{metalness:.15,roughness:.35,flatShading:false,emissive:0x92400e,emissiveIntensity:.2})));st.position.z=.3;st.scale.set(1,.5,1);g.add(st);return this._fin(g)},
   /* 🛁 나무 대야: 통 + 띠 + 물 */
   tub(){const g=new THREE.Group(),B=new THREE.Mesh(gk('prop_tub',()=>{const q=new THREE.LatheGeometry([[0,0],[.1,0],[.13,.09],[.12,.09],[.09,.012],[0,.012]].map(([a,b])=>new THREE.Vector2(a,b)),18);q.rotateX(PI/2);return q}),mat('prop_hat_'+0xa16207,()=>std(0xa16207,{flatShading:false,roughness:.8})));g.add(B);this._ol(g,B,1.1,1.1,1.1);
    const band=new THREE.Mesh(gk('prop_tub_b',()=>new THREE.TorusGeometry(.117,.008,5,20)),mat('prop_hat_'+0x4b5563,()=>std(0x4b5563,{flatShading:false})));band.position.z=.05;g.add(band);
@@ -3012,9 +3046,9 @@ let FURT=null;function furTex(){if(FURT)return FURT;const c=document.createEleme
   {const fo=add(gk('face_'+id+'_'+ek.toFixed(2)+'_'+ekey,()=>merge(faceParts(id,eyes,ek,H,b))),BMAT(),'artFace');if(st)fadeSt(fo,m)}
   // 반투명: 등 광택 + 바닥 그림자(공중 새는 땅에 그림자 → 높이감). 도감엔 그림자 없음
   const gz=((air?-1.4:-.05)+.035)/sc0;
-  const so=add(gk('soft_'+id+(dex?'_d':'_'+sc0.toFixed(2)),()=>merge([[SG(),.075,-.07,H.z0+.222,.085,.11,.025,0,0,-.5,0xffffff]].concat(dex||id==='kiwi'?[]:[[CG(),.06,-.06,gz,.27,.32,1,0,0,0,0x000000]]))),SMAT(),'artSoft');if(st)so.onBeforeRender=()=>{so.material.transparent=true;so.material.opacity=m.userData.st?.12:.36};if(id==='kiwi'&&!dex)add(gk('shd_'+id+'_'+sc0.toFixed(2),()=>merge([[CG(),.06,-.06,gz,.27,.32,1,0,0,0,0x000000]])),SMAT(),'shd2');/* v21.39 키위 그림자는 몸과 따로(구를 때 검은 줄 방지) */
+  const TL=TILT[id]||0,so=add(gk('soft_'+id+(dex?'_d':'_'+sc0.toFixed(2)),()=>merge([[SG(),.075,-.07*Math.cos(TL)-.222*Math.sin(TL),H.z0-.07*Math.sin(TL)+.222*Math.cos(TL),.085,.11,.025,TL,0,-.5,0xffffff]].concat(dex||id==='kiwi'?[]:[[CG(),.06,-.06,gz,.27,.32,1,0,0,0,0x000000]]))),SMAT(),'artSoft');if(st)so.onBeforeRender=()=>{so.material.transparent=true;so.material.opacity=m.userData.st?.12:.36};if(id==='kiwi'&&!dex)add(gk('shd_'+id+'_'+sc0.toFixed(2),()=>merge([[CG(),.06,-.06,gz,.27,.32,1,0,0,0,0x000000]])),SMAT(),'shd2');/* v21.39 키위 그림자는 몸과 따로(구를 때 검은 줄 방지) */
   if(!H.egg&&OUTL[id]!==0){const b0=m.children[0],r0=(b0&&b0.geometry&&b0.geometry.parameters&&b0.geometry.parameters.radius)||.26,bp=b0?b0.position:V3(0,0,H.z0),bs=b0?b0.scale:V3(1,1,1),e=.016;
-   const og=gk('outl2_'+id,()=>merge([[new THREE.SphereGeometry(1,16,12),bp.x,bp.y,bp.z,r0*bs.x+e*2.2,r0*bs.y+e*2.2,r0*bs.z+e*2.2,0,0,0,0x141420],[new THREE.SphereGeometry(1,14,10),0,H.hy,H.hz,H.hr+e*1.6,H.hr+e*1.6,H.hr+e*1.6,0,0,0,0x141420]]));
+   const og=gk('outl2_'+id,()=>merge([[new THREE.SphereGeometry(1,16,12),bp.x,bp.y,bp.z,r0*bs.x+e*2.2,r0*bs.y+e*2.2,r0*bs.z+e*2.2,b0?b0.rotation.x:0,0,0,0x141420],[new THREE.SphereGeometry(1,14,10),0,H.hy,H.hz,H.hr+e*1.6,H.hr+e*1.6,H.hr+e*1.6,0,0,0,0x141420]]));
    const oo=add(og,mat('outl',()=>basic(0xffffff,{vertexColors:true,side:THREE.BackSide})),'artOutl');if(st)fadeSt(oo,m)}
   animAdd(m,b,H,st,cl);
   {const ag=accGeo(b,H);if(ag.p){const o=add(ag.p,AMAT(),'artAcc');if(st)fadeSt(o,m)}if(ag.g){const o=add(ag.g,GMAT(),'artAccG');if(st)fadeSt(o,m)}}
@@ -3028,7 +3062,8 @@ let FURT=null;function furTex(){if(FURT)return FURT;const c=document.createEleme
    const EY=eyes.length?eyes.reduce((a,e)=>[a[0]+e[1]/eyes.length,a[1]+e[2]/eyes.length],[0,0]):[H.hy-.09,H.hz+.06],EW=eyes.length>1?Math.abs(eyes[0][0]-eyes[1][0]):.16;
    if(id==='egg_legs'){put(PROP.shades(Math.max(.17,EW)),'propShades',0,EY[0]-.035,EY[1],1.3);put(PROP.mustache(),'propMus',0,EY[0]-.02,EY[1]-.11,1.15);const b0=m.children[0],r0=(b0&&b0.geometry&&b0.geometry.parameters&&b0.geometry.parameters.radius)||.26;put(PROP.coat(r0*(b0?b0.scale.x:1),b0?b0.scale.y/b0.scale.x:1.25,b0?b0.scale.z/b0.scale.x:.95),'propCoat',0,b0?b0.position.y:0,b0?b0.position.z:.46)}
    if(id==='goose'){put(PROP.shades(Math.max(.15,EW)),'propShades',0,EY[0]-.03,EY[1]+.005,1.05);put(PROP.chain(.15),'propChain',0,H.hy+.08,H.hz-.17,1);put(PROP.bandage(),'propBand',.1,H.hy+.02,H.hz+H.hr*.75,1,[.3,0,.4])}
-   if(id==='crane'){put(PROP.towel(H.hr),'propTowel',0,H.hy,H.hz+.01,1);put(PROP.tub(),'propTub',.3,-.05,z0-.05,1.2,[0,-.25,0])}
+   if(id==='auroraowl'){const er=eyes.length?eyes[0][3]*ek:.045;put(PROP.glasses(EW,er*1.35),'propGlasses',0,EY[0]-er-.008,EY[1],1);const tp=wingTip(m,1);if(tp){const q=PROP.lightstick();q.name='propLs';q.scale.setScalar(1.25);q.position.set(tp.x,-.02,.03);q.rotation.set(-.25,0,-.35);tp.P.add(q)}}/* 🤓 v24.2 오로라 덕후: 동그란 뿔테 안경 + 오른 날개에 응원봉 */
+   if(id==='crane'){put(PROP.towel(H.hr,[0xef4444,0x3b82f6]),'propTowel',0,H.hy,H.hz+.01,1);put(PROP.tub(),'propTub',.3,-.05,z0-.05,1.2,[0,-.25,0])}
    if(id==='chick'){const q=put(PROP.heart(),'propHeart',0,H.hy+.04,H.hz+H.hr+.16,1.3);q.userData.bob=1}
    if(id==='roadrunner'){put(PROP.helmet(H.hr),'propHelmet',0,H.hy+.07,H.hz+H.hr*.45,1.05,[.75,0,0]);const pp=put(PROP.pomp(0x7a4a2a),'propPomp',0,H.hy+.12,H.hz+H.hr*1.05,.78,[.25,0,0]);pp.scale.x=.45;
     put(PROP.goggles(H.hr*1.2),'propGog',0,H.hy-.06,H.hz+H.hr*1.25,1,[-1.1,0,0]);put(PROP.shield(Math.max(.15,EW)),'propShade',0,EY[0]-.02,EY[1]+.01,1);
@@ -3057,10 +3092,12 @@ let FURT=null;function furTex(){if(FURT)return FURT;const c=document.createEleme
    if(id==='ghostcrow')hat({o:{crown:'cone',r:.13,h:.32,br:.2,col:0x6d28d9,brimCol:0x5b21b6,band:0xfbbf24,star:1},dz:-.03,rz:.18});
    if(id==='albatross'||id==='comet'){const q=PROP.cap(id==='comet'?0x2563eb:0xdc2626,H.hr+.014);q.name='propCap';q.rotation.z=PI;q.position.set(0,H.hy,H.hz+.005);m.add(q)/* 거꾸로 쓴 모자: 얼굴이 보이게 */}}
   /* ☁️🔌 v17.5 소품 상자: 먹구름 모자(머리 꼭대기 소켓)·플러그 꼬리(꼬리 뿌리 소켓) */
-  if(id==='thunderbird'||id==='stormeagle'){const c=id==='stormeagle'?PROP.cloud(0x94a3b8,0x334155):PROP.cloud();c.name='propCloud';c.position.set(0,H.hy+.01,H.hz+H.hr-.02);m.add(c)}
+  if(id==='thunderbird'){const c=PROP.cloud();c.name='propCloud';c.position.set(0,H.hy+.01,H.hz+H.hr-.02);m.add(c)}
+  /* 🌀 v24.2 태풍 독수리: 노란 비옷 모자(뒤 챙이 내려감) + 오른 날개에 바람에 뒤집힌 우산 */
+  if(id==='stormeagle'){const q=PROP.hat({crown:'dome',r:.155,h:.12,br:.235,col:0xfacc15,brimCol:0xeab308});q.name='propHat';q.position.set(0,H.hy+.02,H.hz+H.hr-.045);q.rotation.x=-.32;m.add(q);const tp=wingTip(m,1);if(tp){const u=PROP.umbrella();u.name='propUmb';u.scale.setScalar(1.05);u.position.set(tp.x,-.02,.03);u.rotation.set(-.55,.25,0);tp.P.add(u)}}
   if(id==='thunderbird'||id==='plasmabird'){const q=PROP.plug(id==='plasmabird'?0x1f2937:0x374151);q.name='propPlug';q.scale.setScalar(1.55);q.rotation.x=.35;q.position.set(0,.4,H.z0+.12);m.add(q)}
   if(id==='pirate'){const tp=wingTip(m,1);if(tp){const sw=PROP.sword();sw.name='propSword';sw.scale.setScalar(1.15);sw.position.set(tp.x,-.03,.04);sw.rotation.set(-.38,.28,0);tp.P.add(sw)}}/* 🗡 오른 날개 끝에 칼 */
-  if(dex&&!air&&!H.egg&&!b.mega&&id!=='eggchief'&&id!=='crocbird'&&id!=='ostrich'&&id!=='roadrunner'){const ft=mat('foot',()=>std(0xf59e0b,{flatShading:false,roughness:.6}));[-1,1].forEach(s=>{const o=new THREE.Mesh(gk('hlS',()=>new THREE.SphereGeometry(1,10,6)),ft);o.position.set(s*.1,-.08,-.02);o.scale.set(.06,.085,.03);m.add(o)})}};
+  if(dex&&!air&&!H.egg&&!b.mega&&id!=='eggchief'&&id!=='crocbird'&&id!=='ostrich'&&id!=='roadrunner'){const ft=id==='woodpecker'?mat('foot_g',()=>std(0x6b7280,{flatShading:false,roughness:.6})):mat('foot',()=>std(0xf59e0b,{flatShading:false,roughness:.6}));/* 🪵 딱따구리 발은 회색 */[-1,1].forEach(s=>{const o=new THREE.Mesh(gk('hlS',()=>new THREE.SphereGeometry(1,10,6)),ft);o.position.set(s*.1,-.08,-.02);o.scale.set(.06,.085,.03);m.add(o)})}};
 
  // ---------- 🏗️ 타워 모델: 이름 맞춤 디자인 + 강화 Lv.1~4 진화 ----------
  // (종류,레벨)마다 부품을 재질 종류별 지오메트리 1개로 합쳐 캐시 → 타워 하나당 메시 3~12개(드로우콜 최소).
@@ -3329,85 +3366,104 @@ let FURT=null;function furTex(){if(FURT)return FURT;const c=document.createEleme
    [[-.1,.05,0xf2c14a],[.08,-.06,0x3fa34d],[.02,.1,0xe5483f],[-.04,-.1,0xfff1d0]].forEach(([x,y,col],i)=>c.s('B',x,y,.6,.06,.05,.04,col,i*.5,0,i));
    const f=c.spin(0,0,.66,1.8);[0,2.1,4.2].forEach(a=>f.g('F0',Math.cos(a)*.12,Math.sin(a)*.12,.15,.05,.05,.24,0xff7a1a));f.g('F0',0,0,.2,.08,.08,.34,0xffd166);
    gasTank(c,-.3,.22,.1,.9);c.seg('s',-.3,.22,.45,-.18,-.2,.3,.016,0x2b2b2b);torch(c,-.18,-.24,.28,.2,.16,.9);return}
-  /* Lv.4 불쇼 포장마차: 주황 천막 + 카운터 + 지붕 위 회전 불쇼 노즐 */
-  [-1,1].forEach(k=>[-1,1].forEach(j=>c.s('C',k*.3,j*.2,.38,.02,.02,.6,WD2)));c.s('W',0,0,.66,.72,.52,.24,0xf97316);c.s('W',0,0,.665,.5,.53,.2,0xfdba74);
-  c.s('B',0,.06,.22,.5,.24,.22,0xf3e2c4);c.s('B',0,.06,.34,.56,.3,.03,WD);for(let i=-2;i<=2;i++)c.s('B',i*.1,-.08,.36,.05,.06,.012,i%2?0x3fa34d:0xf2c14a);
-  nestBBQ(c,.1,.37,3);gasTank(c,.32,.2,.1,.7);c.g('B',0,-.07,.2,.3,.01,.06,0xffd98a);
-  const s=c.spin(0,0,.98,2.6);[0,2.094,4.189].forEach(a=>{const q=s.sub(Math.cos(a)*.06,Math.sin(a)*.06,0,0,0,a-PI/2);q.s('C',0,-.07,0,.025,.025,.14,MT,PI/2);q.g('F0',0,-.24,0,.05,.05,.22,0xffb02e,PI/2);q.g('F0',0,-.21,0,.03,.03,.13,0xfff3b0,PI/2)});
-  s.s('S',0,0,0,.06,.06,.06,DKC);return [0,0,1.08,.06]};
+  /* Lv.4 불쇼 포장마차(v24.1 디자인 회의: Lv3 웍 화덕을 그대로 키워 앞에 두고, 줄무늬 천막은 뒤쪽 반만 — 불이 가려지지 않게) */
+  [-1,1].forEach(k=>c.s('C',k*.36,.3,.5,.024,.024,.84,WD2));for(let i=-2;i<=2;i++)c.s('B',i*.16,.2,.95,.16,.42,.035,i%2?0xfdba74:0xf97316,-.38);for(let i=-2;i<=2;i++)c.s('S',i*.16,.02,.87,.08,.035,.06,i%2?0xf97316:0xfdba74);
+  c.s('B',0,.27,.2,.6,.14,.22,0xf3e2c4);c.s('B',0,.27,.32,.64,.18,.03,WD);for(let i=-2;i<=2;i++)c.s('B',i*.1,.22,.355,.05,.06,.012,i%2?0x3fa34d:0xf2c14a);gasTank(c,.36,.12,.1,.72);gasTank(c,-.36,.12,.1,.72);
+  const w=c.sub(0,-.1,0,0,0,0,1.12);w.s('C',0,0,.2,.2,.2,.24,DKC);w.s('T.2',0,0,.32,.2,.2,.2,MT);flames(w,.34,.12,6,.26);
+  w.s('H',0,0,.62,.3,.3,.2,0x2f2f36,PI);w.s('T.12',0,0,.62,.3,.3,.3,GD);w.s('C',.42,0,.6,.025,.025,.22,WD2,0,PI/2);
+  [[-.1,.05,0xf2c14a],[.08,-.06,0x3fa34d],[.02,.1,0xe5483f],[-.04,-.1,0xfff1d0]].forEach(([x,y,col],i)=>w.s('B',x,y,.6,.06,.05,.04,col,i*.5,0,i));
+  const f=w.spin(0,0,.66,1.8);[0,2.1,4.2].forEach(a=>f.g('F0',Math.cos(a)*.13,Math.sin(a)*.13,.17,.06,.06,.3,0xff7a1a));f.g('F0',0,0,.24,.1,.1,.42,0xffd166);
+  const s=c.spin(0,-.1,1.24,2.6);[0,2.094,4.189].forEach(a=>{const q=s.sub(Math.cos(a)*.06,Math.sin(a)*.06,0,0,0,a-PI/2);q.s('C',0,-.07,0,.025,.025,.14,MT,PI/2);q.g('F0',0,-.24,0,.05,.05,.22,0xffb02e,PI/2);q.g('F0',0,-.21,0,.03,.03,.13,0xfff3b0,PI/2)});
+  s.s('S',0,0,0,.06,.06,.06,DKC);return [0,.36,1.06,.06]};
  // 🎆 동네 폭죽 발사대 → 쌍쌍 폭죽 발사대 → 삼단 콤보 불꽃놀이 → 전설의 불꽃축제
  const fwTube=(c,x,y,z,h,r,col,tx,ty)=>{const q=c.sub(x,y,z,tx||0,ty||0,0);q.s('C',0,0,h/2,r,r,h,col);q.s('T.25',0,0,h*.35,r,r,r,WHC);q.s('T.25',0,0,h*.7,r,r,r,0xfde047);q.s('C',0,0,h+.005,r*.8,r*.8,.01,0x2b2b2b);
   q.s('F0',0,0,h+.07,r*.7,r*.7,.12,ltn(col,.4));q.g('s',0,0,h+.15,.025,.025,.025,0xfff3b0);return q};
  const crate=(c,w,d,h,col)=>{c.s('B',0,0,.08+h/2,w,d,h,col||WD);[-1,1].forEach(k=>{c.s('B',0,k*d/2,.08+h/2,w+.01,.02,.04,WD2);c.s('B',k*w/2,0,.08+h/2,.02,d+.01,.04,WD2)})};
  const fuse=(c,x,y,z)=>{c.seg('s',x,y,z,x+.06,y-.08,z-.06,.008,0x3b2a1a);c.g('O',x+.07,y-.09,z-.07,.025,.025,.04,0xfde047);c.g('s',x+.07,y-.09,z-.07,.04,.04,.04,0xff7a1a)};
- TD.firework=(c,lv)=>{base(c,lv,0x5a4636);
-  if(lv===1){crate(c,.42,.34,.16);fwTube(c,0,0,.24,.46,.08,0xec4899,.15);fuse(c,.06,-.1,.3);c.s('S',-.13,-.12,.3,.03,.03,.03,0xfde047);return}
-  if(lv===2){crate(c,.5,.38,.18);fwTube(c,-.1,0,.26,.5,.08,0xec4899,.2,-.15);fwTube(c,.11,0,.26,.44,.08,0x60a5fa,.15,.18);fuse(c,.02,-.12,.33);return}
-  if(lv===3){c.s('B',0,0,.24,.56,.44,.3,0xdc2626);c.s('B',0,0,.4,.58,.46,.03,0xfde047);[-1,1].forEach(k=>c.s('B',k*.29,0,.24,.01,.3,.12,WHC));
+ TD.firework=(c,lv)=>{base(c,lv,0x5a4636);const RB=0xd93a2b;/* v24.1: 빨간 폭죽 상자는 Lv1부터 Lv4까지(택배 미사일 나무 상자와 구분) */
+  const rbox=(w,d,h)=>{c.s('B',0,0,.08+h/2,w,d,h,RB);c.s('B',0,0,.08+h*.72,w+.012,d+.012,.035,0xfde047);[-1,1].forEach(k=>c.s('B',k*w/2,0,.08+h*.42,.012,d*.6,h*.36,WHC))};
+  if(lv===1){rbox(.42,.34,.16);fwTube(c,0,0,.24,.46,.08,0xec4899,.15);fuse(c,.06,-.1,.3);c.s('S',-.13,-.12,.3,.03,.03,.03,0xfde047);return}
+  if(lv===2){rbox(.5,.38,.18);fwTube(c,-.1,0,.26,.5,.08,0xec4899,.2,-.15);fwTube(c,.11,0,.26,.44,.08,0x60a5fa,.15,.18);fuse(c,.02,-.12,.33);return}
+  if(lv===3){c.s('B',0,0,.24,.56,.44,.3,RB);c.s('B',0,0,.4,.58,.46,.03,0xfde047);[-1,1].forEach(k=>c.s('B',k*.29,0,.24,.01,.3,.12,WHC));
    [[-.15,-.08,0xec4899],[.15,-.08,0x60a5fa],[0,.1,0x4ade80]].forEach(([x,y,col],i)=>fwTube(c,x,y,.4,.34+i*.06,.075,col,.1*Math.sign(-y),.12*Math.sign(x)));
    const s=c.spin(0,0,1.02,1.5);for(let i=0;i<6;i++){const a=i*PI/3;s.g('O',Math.cos(a)*.14,Math.sin(a)*.14,0,.03,.03,.06,[0xf472b6,0xfde047,0x60a5fa][i%3])}return}
-  /* Lv.4: 회전 발사대(4연장) + 머리 위 불꽃 */c.s('C',0,0,.16,.3,.3,.14,DKC);c.s('C',0,0,.26,.08,.08,.1,MT);
-  const r=c.spin(0,0,.3,.7);r.s('B',0,0,.06,.5,.5,.08,0xb91c1c);r.s('T.15',0,0,.11,.25,.25,.25,GD);[[-1,-1,0xec4899],[1,-1,0x60a5fa],[-1,1,0x4ade80],[1,1,0xfde047]].forEach(([k,j,col])=>fwTube(r,k*.13,j*.13,.1,.44,.07,col,j*.22,-k*.22));
-  const s=c.spin(0,0,1.05,-1.2);for(let i=0;i<10;i++){const a=i*PI/5;s.g('B',Math.cos(a)*.1,Math.sin(a)*.1,0,.16,.018,.018,[0xf472b6,0xfde047,0x60a5fa,0x4ade80,0xffffff][i%5],0,0,a)}s.g('S',0,0,0,.05,.05,.05,0xffffff);return [0,0,1.13,.06]};
+  /* Lv.4 전설의 불꽃축제: Lv3 빨간 상자를 키우고 + 로켓 5개 부채꼴 + 도화선 2개 + 머리 위 불꽃 고리 */
+  c.s('B',0,0,.27,.64,.5,.38,RB);c.s('B',0,0,.46,.66,.52,.035,GD);[-1,1].forEach(k=>c.s('B',k*.33,0,.27,.012,.32,.14,WHC));
+  [[-.22,-.08,0xec4899,.42,-.32],[-.11,.1,0x60a5fa,.5,-.16],[0,-.06,0x4ade80,.6,0],[.11,.1,0xfde047,.5,.16],[.22,-.08,0xff8a3d,.42,.32]].forEach(([x,y,col,h,ty])=>fwTube(c,x,y,.46,h,.075,col,.1,ty));
+  fuse(c,.2,-.2,.5);fuse(c,-.24,-.2,.5);
+  const s=c.spin(0,0,1.24,-1.2);for(let i=0;i<10;i++){const a=i*PI/5;s.g('B',Math.cos(a)*.12,Math.sin(a)*.12,0,.18,.02,.02,[0xf472b6,0xfde047,0x60a5fa,0x4ade80,0xffffff][i%5],0,0,a)}s.g('S',0,0,0,.05,.05,.05,0xffffff);return [0,-.2,.5,.06]};
  // 🧊 냉동 분사기 → 급속 냉동 분사기 → 드라이아이스 대포 → 전설의 냉동창고
  const flake=(c,x,y,z,r,col)=>{for(let i=0;i<3;i++)c.g('B',x,y,z,r*2,.012,.02,col||0xe0f7ff,0,0,i*PI/3)};
- const canister=(c,x,y,z,s,col)=>{const q=c.sub(x,y,z,0,0,0,s);q.s('C',0,0,.2,.13,.13,.36,col||0xe8f4fb);q.s('H',0,0,.38,.13,.13,.08,col||0xe8f4fb);q.s('T.25',0,0,.08,.135,.135,.135,0x7dd3fc);q.s('T.25',0,0,.3,.135,.135,.135,0x7dd3fc);
+ const canister=(c,x,y,z,s,col)=>{const q=c.sub(x,y,z,0,0,0,s);q.s('C',0,0,.2,.13,.13,.36,col||0x4fb3e8);q.s('H',0,0,.38,.13,.13,.08,col||0x4fb3e8);q.s('T.25',0,0,.08,.135,.135,.135,0xe0f7ff);q.s('T.25',0,0,.3,.135,.135,.135,0xe0f7ff);
   q.s('C',0,0,.47,.035,.035,.06,MT);q.s('C',0,-.13,.2,.06,.06,.01,0x0ea5e9,PI/2);flake(q,0,-.14,.2,.04,0xffffff);q.t('S',.04,.04,.45,.05,.05,.03,0xffffff);return q};
  TD.cryo=(c,lv)=>{base(c,lv,0x5d7389);
   if(lv===1){canister(c,.06,.1,.08,1);torch(c,-.08,-.14,.32,.25,.18,1,1);c.seg('s',.06,.1,.5,-.06,-.12,.36,.016,0x334155);return}
-  if(lv===2){canister(c,.12,.12,.08,1.08);canister(c,-.16,.16,.08,.8,0xdbeafe);[-1,1].forEach(k=>torch(c,k*.1,-.16,.32,.3,.2,1,1));c.seg('s',.12,.12,.55,0,-.12,.38,.018,0x334155);
+  if(lv===2){canister(c,.12,.12,.08,1.08);canister(c,-.16,.16,.08,.8,0x7dd3fc);[-1,1].forEach(k=>torch(c,k*.1,-.16,.32,.3,.2,1,1));c.seg('s',.12,.12,.55,0,-.12,.38,.018,0x334155);
    c.s('C',.24,-.04,.38,.05,.05,.015,WHC,PI/2,0,.6);c.s('B',.24,-.06,.39,.005,.035,.004,RDC,0,0,.5);return}
-  if(lv===3){c.s('C',0,0,.17,.24,.24,.16,0x475569);c.s('S',0,.02,.36,.2,.2,.18,0xe2e8f0);const q=c.sub(0,-.05,.42,fwd(.35));q.s('C',0,0,.2,.1,.1,.42,0xcbd5e1);q.s('T.3',0,0,.08,.105,.105,.105,0x0ea5e9);q.s('T.3',0,0,.32,.11,.11,.11,0x0ea5e9);q.s('C',0,0,.42,.12,.12,.04,0x64748b);q.w('S',0,0,.52,.13,.13,.1,0xffffff);
-   [[.24,.1],[-.24,.12],[.18,-.2]].forEach(([x,y],i)=>c.t('B',x,y,.2,.08,.08,.08,0xbae6fd,.3,.2,i));puff(c,'w',.15,.2,.55,.07,0xf8fafc);puff(c,'w',-.2,.15,.5,.06,0xf8fafc);return}
-  /* Lv.4 냉동창고: 은색 창고 + 고드름 지붕 + 회전 눈꽃 */c.s('B',0,.04,.3,.62,.5,.44,0xcbd5e1);for(let i=-2;i<=2;i++)c.s('B',i*.12,-.215,.3,.012,.01,.42,0x94a3b8);c.s('B',0,-.215,.24,.22,.02,.3,0x64748b);c.s('B',.08,-.23,.25,.02,.02,.08,MT);
-  c.s('B',0,.04,.54,.68,.56,.05,0xf1f5f9);for(let i=0;i<6;i++)c.t('F0',-.28+i*.112,-.24,.47,.022,.022,.08,0xbae6fd,PI);torch(c,0,-.26,.62,.15,.12,.9,1);
-  const s=c.spin(0,.04,.82,1.3);flake(s,0,0,0,.14,0xe0f7ff);s.g('S',0,0,0,.04,.04,.04,0xffffff);s.t('O',0,0,0,.07,.07,.07,0x7dd3fc);return [0,.04,.95,.06]};
+  if(lv===3){c.s('C',0,0,.17,.24,.24,.16,0x475569);c.s('S',0,.02,.36,.2,.2,.18,0xbae6fd);canister(c,0,.24,.08,.72);const q=c.sub(0,-.05,.42,fwd(.35));q.s('C',0,0,.2,.1,.1,.42,0x4fb3e8);q.s('T.3',0,0,.08,.105,.105,.105,0xe0f7ff);q.s('T.3',0,0,.32,.11,.11,.11,0xe0f7ff);q.s('C',0,0,.42,.12,.12,.04,0x64748b);q.w('S',0,0,.52,.13,.13,.1,0xffffff);
+   [[.24,.1],[-.24,.12],[.18,-.2]].forEach(([x,y],i)=>c.t('B',x,y,.2,.08,.08,.08,0xbae6fd,.3,.2,i));puff(c,'w',.15,.2,.62,.07,0xf8fafc);puff(c,'w',-.2,.15,.55,.06,0xf8fafc);return}
+  /* Lv.4 냉동창고(v24.1): 파란 냉동창고 + 서리 지붕·고드름 + 지붕 위에 Lv3 드라이아이스 대포를 크게 + 회전 눈꽃 */
+  c.s('B',0,.1,.27,.6,.42,.38,0x4fb3e8);c.s('B',0,.1,.475,.64,.46,.045,0xe0f7ff);for(let i=-2;i<=2;i++)c.s('B',i*.12,-.112,.27,.012,.01,.34,0x2f8fc4);
+  c.s('B',-.12,-.118,.24,.2,.02,.3,0xe0f7ff);c.s('B',-.05,-.132,.25,.02,.03,.09,MT);for(let i=0;i<6;i++)c.t('F0',-.27+i*.108,-.12,.43,.022,.022,.09,0xbae6fd,PI);
+  const q=c.sub(.1,.12,.5,0,0,.75).sub(0,0,0,fwd(.32),0,0,1.12);q.s('C',0,0,.06,.11,.11,.1,0x475569);q.s('C',0,0,.24,.1,.1,.42,0x4fb3e8);q.s('T.3',0,0,.12,.105,.105,.105,0xe0f7ff);q.s('T.3',0,0,.36,.11,.11,.11,0xe0f7ff);q.s('C',0,0,.46,.12,.12,.04,GD);q.w('S',0,0,.56,.13,.13,.1,0xffffff);
+  [[.32,-.2],[-.32,-.18],[.3,.3]].forEach(([x,y],i)=>c.t('B',x,y,.2,.09,.09,.09,0xbae6fd,.3,.2,i));
+  const s=c.spin(-.18,.14,.88,1.3);flake(s,0,0,0,.12,0xe0f7ff);s.g('S',0,0,0,.035,.035,.035,0xffffff);s.t('O',0,0,0,.06,.06,.06,0x7dd3fc);return [-.18,.14,1.0,.055]};
  // ⚡ 낙뢰 예보기 → 기상청 낙뢰 예보기 → 슈퍼컴퓨터 예보기 → 전설의 벼락 기상캐스터
  const bolt3=(c,x,y,z,s,col)=>{const q=c.sub(x,y,z,0,0,0,s);q.g('B',0,0,.12,.03,.05,.12,col,0,.6);q.g('B',0,0,.02,.03,.05,.12,col,0,-.6);q.g('B',0,0,-.08,.03,.04,.12,col,0,.6);return q};
  const anemo=(c,x,y,z,v)=>{const s=c.spin(x,y,z,v||3);for(let i=0;i<3;i++){const a=i*2.094;s.s('C',Math.cos(a)*.08,Math.sin(a)*.08,0,.008,.008,.16,MT,0,PI/2,a);s.s('H',Math.cos(a)*.16,Math.sin(a)*.16,0,.04,.04,.04,WHC,PI/2,0,a)}s.s('S',0,0,0,.025,.025,.025,DKC);return s};
  const dish=(c,x,y,z,r,v)=>{const s=v?c.spin(x,y,z,v):c.sub(x,y,z);const q=s.sub(0,0,0,fwd(.7));q.s('H',0,0,0,r,r,r*.35,WHC,PI);q.s('C',0,0,r*.4,.012,.012,r*.8,MT);q.g('s',0,0,r*.8,.025,.025,.025,0xfde047);return s};
- TD.thunder=(c,lv,b)=>{base(c,lv,0x55606e);
-  if(lv===1){c.s('C',0,0,.5,.035,.035,.8,MT);anemo(c,0,0,.92,3);dish(c,0,-.06,.6,.12);c.s('B',.14,-.03,.3,.26,.02,.22,0xfde047);c.s('B',.14,-.025,.3,.28,.015,.24,BLK);bolt3(c,.14,-.05,.3,.7,0x1c1c22);c.s('C',.14,.0,.17,.015,.015,.2,MT);c.s('C',0,0,.13,.12,.12,.06,DKC);return}
-  if(lv===2){c.s('B',.08,.06,.24,.34,.3,.3,WHC);c.s('W',.08,.06,.39,.38,.34,.12,0x2563eb);c.s('B',.08,-.095,.22,.1,.01,.16,0x60a5fa);c.g('B',.08,-.1,.25,.07,.01,.07,0xbfdbfe);
-   c.s('C',-.2,.12,.5,.03,.03,.8,MT);anemo(c,-.2,.12,.92,3.5);dish(c,.08,.06,.5,.15,1.2);bolt3(c,-.2,-.05,.55,.5,0xfde047);return}
-  if(lv===3){c.s('B',0,.08,.3,.46,.34,.46,0x1f2937);for(let i=0;i<4;i++)for(let j=0;j<3;j++)c.g('B',-.15+j*.15,-.095,.15+i*.1,.07,.01,.02,(i+j)%3?0x22d3ee:0x4ade80);
-   dish(c,0,.08,.6,.16,1.5);c.s('C',.26,.1,.5,.025,.025,.7,MT);anemo(c,.26,.1,.88,4);puff(c,'s',-.08,.02,.98,.11,0x5b5675);bolt3(c,-.08,-.02,.82,.6,0xfde047);return}
-  /* Lv.4 벼락 기상캐스터: 지시봉 든 새 + 먹구름 + 회전 번개 */c.s('B',.12,.12,.22,.3,.24,.26,0x1f2937);c.g('B',.12,-.005,.25,.22,.01,.14,0x38bdf8);c.s('C',-.2,.15,.5,.03,.03,.8,MT);
-  const k=bird(c,-.12,-.08,.08,.36,0xfacc15,-.3);k.s('C',.42,-.25,.75,.02,.02,.5,DKC,0,.8);k.s('B',0,-.1,.5,.3,.05,.18,0x1e3a8a);
-  puff(c,'s',-.2,.15,.98,.13,0x4c4669);puff(c,'s',-.05,.18,1.02,.1,0x5b5675);bolts(c,.78,.34,3.4,0xfef08a);bolt3(c,-.12,.12,.8,.6,0xfde047);return [-.12,.15,1.14,.06]};
+ const wxBox=(c,x,y,z,s)=>{/* 백엽상: 흰 비늘창 상자 + 다리 */const q=c.sub(x,y,z,0,0,0,s);[-1,1].forEach(k=>[-1,1].forEach(j=>q.s('C',k*.09,j*.07,.07,.014,.014,.14,WHC)));q.s('B',0,0,.24,.24,.2,.2,WHC);for(let i=0;i<4;i++)q.s('B',0,-.103,.17+i*.045,.2,.01,.014,0xcbd5e1);q.s('B',0,0,.355,.28,.24,.035,0xe2e8f0);return q};
+ const wbolt=(c,x,y,z,s)=>{const q=c.sub(x,y,z,0,0,0,s);[[.035,.07,.17],[-.03,-.065,.17]].forEach(([x,z,h])=>q.s('B',x,0,z,.055,.012,h,BLK,0,.5,0));q.s('B',0,0,0,.1,.012,.04,BLK);q.s('F0',-.075,0,-.17,.04,.012,.09,BLK,0,PI+.5,0);return q};
+ const wsign=(c,x,y,z,s)=>{/* 노란 번개 경고판(크게, 48px에서도 보이게) */const q=c.sub(x,y,z,0,0,0,s);q.s('C',0,.02,-.2,.016,.016,.4,MT);q.s('B',0,.006,0,.33,.016,.33,BLK,0,PI/4,0);q.s('B',0,0,0,.29,.02,.29,0xfde047,0,PI/4,0);[[.035,.07,.17],[-.03,-.065,.17]].forEach(([x,z,h])=>q.s('B',x,-.02,z,.055,.012,h,BLK,0,.5,0));q.s('B',0,-.02,0,.1,.012,.04,BLK);q.s('F0',-.075,-.02,-.17,.04,.012,.09,BLK,0,PI+.5,0);return q};
+ TD.thunder=(c,lv,b)=>{base(c,lv,0x55606e);/* v24.1 디자인 회의: 긴 장대(참새 전봇대)·먹구름(월요병 먹구름)과 헷갈려서 '기상 관측소 + 노란 번개 경고판'으로 통일 */
+  if(lv===1){wxBox(c,-.12,.08,.1,1);c.s('C',-.12,.08,.56,.02,.02,.26,MT);anemo(c,-.12,.08,.7,3);wsign(c,.17,-.08,.42,1);return}
+  if(lv===2){c.s('B',-.02,.1,.24,.42,.32,.3,WHC);c.s('W',-.02,.1,.43,.46,.36,.12,0x2563eb);c.s('B',-.12,-.065,.2,.1,.01,.16,0x60a5fa);c.g('B',-.12,-.07,.23,.07,.01,.07,0xbfdbfe);
+   c.s('C',-.16,.16,.6,.02,.02,.2,MT);anemo(c,-.16,.16,.72,3.5);dish(c,.06,.16,.52,.12,1.2);wsign(c,.18,-.12,.4,1.05);return}
+  if(lv===3){c.s('B',0,.08,.3,.46,.34,.46,0x1f2937);for(let i=0;i<4;i++)for(let j=0;j<3;j++)c.g('B',-.15+j*.15,-.095,.15+i*.1,.07,.01,.02,(i+j)%3?0xfacc15:0x22d3ee);
+   dish(c,-.12,.1,.6,.14,1.5);c.s('C',.17,.14,.64,.02,.02,.16,MT);anemo(c,.17,.14,.74,4);[-1,1].forEach(k=>c.s('C',k*.12,-.06,.6,.014,.014,.1,MT));c.s('B',0,-.06,.75,.32,.025,.2,0x111827);c.g('B',0,-.076,.75,.28,.01,.16,0xfde047);wbolt(c,0,-.09,.75,.75);return}
+  /* Lv.4 벼락 기상캐스터: Lv3 슈퍼컴퓨터를 한 층 높이고 + 지붕 위 큰 번개 전광판 + 지시봉 든 캐스터 새 */
+  c.s('B',.06,.14,.38,.46,.32,.62,0x1f2937);for(let i=0;i<5;i++)for(let j=0;j<3;j++)c.g('B',-.09+j*.15,-.025,.14+i*.11,.07,.01,.02,(i+j)%3?0xfacc15:0x22d3ee);c.s('B',.06,.14,.7,.5,.36,.03,GD);
+  dish(c,-.08,.2,.78,.14,1.5);c.s('C',.24,.22,.8,.02,.02,.18,MT);anemo(c,.24,.22,.92,4);
+  [-1,1].forEach(k=>c.s('C',.06+k*.16,.0,.78,.016,.016,.14,MT));c.s('B',.06,0,.95,.44,.03,.26,0x111827);c.g('B',.06,-.018,.95,.4,.01,.22,0xfde047);wbolt(c,.06,-.03,.95,.95);
+  const k=bird(c,-.22,-.18,.08,.3,0xfacc15,-.3);k.s('C',.42,-.25,.75,.02,.02,.5,DKC,0,.8);k.s('B',0,-.1,.5,.3,.05,.18,0x1e3a8a);
+  bolts(c,1.18,.3,3.4,0xfef08a);return [.06,0,1.12,.06]};
  // 🔌 테슬라 코일 → 찌릿 테슬라 코일 → 과충전 테슬라 코일 → 전설의 번개 공장
  const coil=(c,x,y,z,h,r,n,top)=>{const q=c.sub(x,y,z);q.s('C',0,0,h/2,r*.6,r*.6,h,0x1f2937);for(let i=0;i<n;i++)q.s('T.35',0,0,h*.1+i*h*.8/n,r,r,r,0xc2742f);q.s('T.4',0,0,h+.03,top,top,top*.8,0xd1d5db);q.s('S',0,0,h+.03,top*.55,top*.55,top*.35,0x9ca3af);q.g('S',0,0,h+.1,.045,.045,.045,0xbfdbfe);return q};
- const arcs=(c,x,y,z,r,n,col)=>{for(let i=0;i<n;i++){const a=i*PI*2/n+.3,x1=x+Math.cos(a)*r*.4,y1=y+Math.sin(a)*r*.4,x2=x+Math.cos(a+.4)*r*.75,y2=y+Math.sin(a+.4)*r*.75,x3=x+Math.cos(a+.1)*r,y3=y+Math.sin(a+.1)*r;c.seg('g',x1,y1,z,x2,y2,z-.06,.008,col,'B');c.seg('g',x2,y2,z-.06,x3,y3,z-.14,.008,col,'B')}};
+ const arcs=(c,x,y,z,r,n,col)=>{for(let i=0;i<n;i++){const a=i*PI*2/n+.3,x1=x+Math.cos(a)*r*.4,y1=y+Math.sin(a)*r*.4,x2=x+Math.cos(a+.4)*r*.75,y2=y+Math.sin(a+.4)*r*.75,x3=x+Math.cos(a+.1)*r,y3=y+Math.sin(a+.1)*r;c.seg('g',x1,y1,z,x2,y2,z-.06,.014,col,'B');c.seg('g',x2,y2,z-.06,x3,y3,z-.14,.014,col,'B')}};
  TD.tesla=(c,lv)=>{base(c,lv,0x374151);
   if(lv===1){c.s('C',0,0,.14,.18,.18,.1,DKC);coil(c,0,0,.18,.5,.07,6,.16);sparks(c,.82,.24,6,3.5);return}
-  if(lv===2){c.s('C',0,0,.14,.2,.2,.1,DKC);coil(c,0,0,.18,.6,.08,7,.18);[-1,1].forEach(k=>{c.s('C',k*.28,.05,.3,.02,.02,.42,MT);c.s('S',k*.28,.05,.52,.035,.035,.035,0xd1d5db)});arcs(c,0,0,.9,.32,3,0x93c5fd);sparks(c,.92,.26,6,3.8);return}
-  if(lv===3){c.s('C',0,0,.15,.26,.26,.12,DKC);c.s('T.2',0,0,.2,.26,.26,.26,0xfacc15);coil(c,0,0,.2,.66,.09,8,.22);[0,2.094,4.189].forEach(a=>{c.s('C',Math.cos(a)*.3,Math.sin(a)*.3,.32,.02,.02,.44,MT);c.g('S',Math.cos(a)*.3,Math.sin(a)*.3,.55,.04,.04,.04,0x93c5fd)});
+  if(lv===2){c.s('C',0,0,.14,.2,.2,.1,DKC);coil(c,0,0,.18,.6,.08,7,.18);[-1,1].forEach(k=>coil(c,k*.28,.05,.12,.3,.04,3,.08));/* v24.1 옆 작은 코일 2개 */arcs(c,0,0,.9,.32,3,0x93c5fd);sparks(c,.92,.26,6,3.8);return}
+  if(lv===3){c.s('C',0,0,.15,.26,.26,.12,DKC);c.s('T.2',0,0,.2,.26,.26,.26,0xfacc15);coil(c,0,0,.2,.66,.09,8,.22);[0,2.094,4.189].forEach(a=>coil(c,Math.cos(a)*.3,Math.sin(a)*.3,.12,.38,.045,4,.09));/* v24.1 작은 코일 3개 */
    arcs(c,0,0,.98,.4,5,0x93c5fd);sparks(c,1.02,.3,8,4);return}
   /* Lv.4 번개 공장: 공장 건물 + 굴뚝 코일 2개 + 가운데 큰 코일 */c.s('B',0,.12,.2,.66,.36,.3,0x4b5563);c.s('W',0,.12,.35,.68,.38,.1,0x6b7280);for(let i=-2;i<=2;i++)c.g('B',i*.12,-.065,.22,.06,.01,.08,0xfde047);
   [-1,1].forEach(k=>coil(c,k*.26,.16,.38,.34,.055,4,.1));coil(c,0,-.05,.12,.74,.09,8,.23);arcs(c,0,-.05,1,.42,6,0xc4b5fd);sparks(c,1.05,.32,8,4.5);return [0,-.05,1.12,.06]};
  // 🌪 떠돌이 토네이도 → 심술 토네이도 → 쌍둥이 토네이도 → 전설의 하늘 청소기
- const funnel=(c,x,y,z,s,v,mood)=>{const f=c.spin(x,y,z,v||5);for(let i=0;i<6;i++){const r=(.05+.033*i)*s;f.t('T.3',0,0,i*.085*s,r,r,r*.9,i%2?0xe2e8f0:0xcbd5e1,0,0,i)}
+ const funnel=(c,x,y,z,s,v,mood)=>{const f=c.spin(x,y,z,v||5);for(let i=0;i<6;i++){const r=(.05+.033*i)*s;f.t('T.3',0,0,i*.085*s,r,r,r*.9,i%2?0xe2e8f0:0x99f6e4,0,0,i)}
   [[.2,.08,.3],[-.17,.1,.38],[.05,-.2,.24]].forEach(([a,b,h],i)=>f.s('S',a*s,b*s,h*s,.025*s,.015*s,.035*s,i%2?0x65a30d:0xa3e635,i,i,0));
   const fy=y-.2*s,fz=z+.28*s;eyes(c,x,fy,fz,.042*s,.06*s);if(mood)[-1,1].forEach(k=>c.s('B',x+k*.055*s,fy-.02*s,fz+.06*s,.06*s,.012*s,.014*s,BLK,0,k*-.45,0));c.s('T.3',x,fy+.01*s,fz-.075*s,.025*s,.025*s,.012*s,0x475569,PI/2);return f};
  TD.tornado=(c,lv)=>{base(c,lv,0x64748b);
-  if(lv===1){c.s('C',0,0,.13,.3,.3,.06,0x475569);for(let i=0;i<3;i++)c.s('B',0,0,.165,.5,.03,.01,DKC,0,0,i*PI/3);funnel(c,0,0,.2,1.15,5);return}
+  if(lv===1){c.s('C',0,0,.13,.3,.3,.06,0x475569);for(let i=0;i<3;i++)c.s('B',0,0,.165,.5,.03,.01,DKC,0,0,i*PI/3);funnel(c,0,0,.2,1.3,5);return}
   if(lv===2){c.s('C',0,0,.13,.32,.32,.06,0x475569);for(let i=0;i<3;i++)c.s('B',0,0,.165,.54,.03,.01,DKC,0,0,i*PI/3);funnel(c,0,0,.2,1.45,6,1);return}
   if(lv===3){c.s('C',0,0,.13,.36,.36,.06,0x475569);[-1,1].forEach(k=>funnel(c,k*.17,0,.18,1.1,k>0?6:-6,k>0));return}
-  /* Lv.4 하늘 청소기: 청소기 몸통 + 호스 + 큰 토네이도 */c.s('S',.12,.12,.26,.26,.22,.2,0xef4444);c.s('C',.12,.12,.26,.27,.23,.04,DKC);[-1,1].forEach(k=>c.s('C',.12+k*.2,.12,.12,.06,.06,.04,BLK,0,PI/2));c.g('S',.12,-.08,.3,.04,.02,.04,0x4ade80);
-  c.seg('s',.12,.12,.42,-.1,.02,.62,.03,0x94a3b8);c.seg('s',-.1,.02,.62,-.12,-.02,.78,.03,0x94a3b8);funnel(c,-.12,-.02,.62,1.35,7,1);return [-.12,-.02,1.14,.06]};
+  /* Lv.4 방랑 토네이도(v24.1 디자인 회의: 청소기 대신 '떠돌이'답게) — 큰 심술 토네이도 + 밀짚모자 + 막대 보따리 + 휩쓸린 양동이·신문지 + 꼬마 회오리 2개 */
+  c.s('C',0,0,.13,.38,.38,.06,0x475569);for(let i=0;i<3;i++)c.s('B',0,0,.165,.6,.03,.01,DKC,0,0,i*PI/3);[-1,1].forEach(k=>funnel(c,k*.34,.24,.16,.5,k*8));
+  funnel(c,0,0,.18,1.65,6,1);const hz=.18+5*.085*1.65+.07;c.s('C',0,.02,hz,.3,.3,.022,0xe9c46a,.12);c.s('C',0,.03,hz+.07,.14,.14,.12,0xe9c46a,.12);c.s('C',0,.03,hz+.04,.145,.145,.03,0xdc2626,.12);
+  c.seg('s',.32,.02,.62,.5,.1,1.02,.014,WD2);c.s('S',.53,.11,.98,.13,.12,.11,0xe11d48);[-1,1].forEach(k=>c.s('F0',.53+k*.04,.11,1.1,.035,.03,.07,0xe11d48,0,k*.6,0));[[.45,.0,1.0],[.6,.02,.95],[.55,.0,1.05],[.5,.01,.9]].forEach(([x,y,z])=>c.s('s',x,y,z,.02,.02,.02,WHC));
+  const d=c.spin(0,0,.5,2.2);d.s('C',.5,0,0,.06,.06,.08,0x60a5fa,.5,.3);d.s('T.2',.5,0,.04,.06,.06,.06,0x94a3b8,.5,.3);d.s('B',-.48,.1,.14,.13,.01,.1,WHC,.4,.2,.6);d.s('B',-.48,.093,.16,.1,.005,.012,0x64748b,.4,.2,.6);d.s('S',.1,-.48,.3,.045,.02,.015,0x65a30d,0,0,.5);
+  return [0,.03,hz+.14,.06]};
  // 🦨 스컹크 굴 → 방귀 대장 스컹크 굴 → 고구마 먹은 스컹크 굴 → 전설의 방귀 대마왕
  const skunkB=(c,x,y,z,s,full,rz)=>{const q=c.sub(x,y,z,0,0,rz||0,s),K=0x1f1f24,W=0xf5f5f0;
   if(full){q.s('S',0,.05,.16,.16,.2,.15,K);q.s('S',0,.05,.3,.06,.18,.04,W);[-1,1].forEach(k=>{q.s('S',k*.1,-.08,.04,.04,.05,.04,K);q.s('S',k*.1,.16,.04,.04,.05,.04,K)})}
   q.s('S',0,-.16,.32,.13,.12,.12,K);q.s('S',0,-.2,.43,.035,.08,.03,W);q.s('F0',0,-.29,.29,.045,.04,.08,K,PI/2);q.s('S',0,-.34,.29,.022,.02,.02,PNK);
   eyes(q,0,-.25,.36,.03,.05);[-1,1].forEach(k=>{q.s('S',k*.09,-.12,.44,.035,.02,.04,K);q.s('S',k*.06,-.27,.3,.025,.012,.018,0xff9fb0)});
-  if(full){const T=[[0,.22,.2,.09],[0,.33,.33,.11],[0,.34,.5,.12],[0,.24,.62,.1]];T.forEach(([a,b,h,r],i)=>{q.s('S',a,b,h,r,r,r,K);q.s('S',a,b-r*.45,h+r*.45,r*.5,r*.6,r*.6,W)})}return q};
+  if(full){/* v24.1 복슬 꼬리: 크게 겹친 털뭉치 + 바깥쪽 흰 줄 */const T0=[[.2,.18,.1],[.28,.27,.13],[.33,.38,.15],[.32,.5,.15],[.26,.6,.13],[.17,.66,.1]],T=[];for(let i=0;i<T0.length-1;i++)for(let t=0;t<2;t++){const a=T0[i],b2=T0[i+1],f=t/2;T.push([a[0]+(b2[0]-a[0])*f,a[1]+(b2[1]-a[1])*f,a[2]+(b2[2]-a[2])*f])}T.forEach(([b,h,r])=>q.s('S',0,b,h,r,r*.95,r,K));T.slice(2).forEach(([b,h,r])=>[-1,1].forEach(k=>q.s('S',k*r*.62,b,h,r*.38,r*.5,r*.5,W)));q.s('S',0,.13,.7,.075,.075,.07,W)}return q};
  TD.skunk=(c,lv)=>{base(c,lv,0x5c4a32);const DIRT=0x7c5a3a;
-  if(lv===1){c.s('H',0,.05,.1,.36,.34,.2,DIRT);c.s('C',0,-.12,.24,.12,.12,.04,0x2b1d12,fwd(.6));skunkB(c,0,-.04,.06,1,0);puff(c,'w',.18,.1,.5,.07,0x9acd32);return}
-  if(lv===2){c.s('H',0,.05,.1,.4,.38,.22,DIRT);skunkB(c,0,0,.1,1.1,1);puff(c,'w',.2,.25,.75,.08,0x9acd32);puff(c,'w',-.15,.3,.85,.07,0xbef264);return}
-  if(lv===3){c.s('H',0,.05,.1,.42,.4,.22,DIRT);skunkB(c,0,0,.12,1.15,1);c.s('S',.19,-.25,.42,.05,.1,.05,0x9d4b8c,0,0,.6);c.s('S',.19,-.33,.45,.04,.03,.04,0xfde68a,0,0,.6);c.s('B',.19,-.19,.4,.02,.03,.015,0x3f6212,0,0,.6);
+  if(lv===1){c.s('H',0,.05,.1,.36,.34,.2,DIRT);c.s('C',0,-.12,.24,.12,.12,.04,0x2b1d12,fwd(.6));skunkB(c,0,-.05,.06,1.25,0);puff(c,'w',.18,.1,.5,.07,0x9acd32);return}
+  if(lv===2){c.s('H',0,.05,.1,.4,.38,.22,DIRT);skunkB(c,0,-.02,.1,1.22,1);puff(c,'w',.2,.25,.75,.08,0x9acd32);puff(c,'w',-.15,.3,.85,.07,0xbef264);return}
+  if(lv===3){c.s('H',0,.05,.1,.42,.4,.22,DIRT);skunkB(c,0,-.02,.12,1.28,1);c.s('S',.19,-.25,.42,.05,.1,.05,0x9d4b8c,0,0,.6);c.s('S',.19,-.33,.45,.04,.03,.04,0xfde68a,0,0,.6);c.s('B',.19,-.19,.4,.02,.03,.015,0x3f6212,0,0,.6);
    fart(c,4,.3,0x9acd32);return}
   /* Lv.4 방귀 대마왕: 망토 + 왕좌 굴 + 방귀 고리 */c.s('H',0,.05,.1,.44,.42,.22,DIRT);c.s('B',0,.2,.38,.3,.06,.4,0x7c3aed);c.s('S',0,.2,.6,.06,.06,.06,GD);
-  const q=skunkB(c,0,0,.14,1.15,1);q.s('S',0,.02,.2,.2,.24,.08,0xb91c1c);fart(c,5,.3,0x9acd32);fart(c,4,.6,0xbef264);return [0,-.18,.72,.07]};
+  const q=skunkB(c,0,-.02,.14,1.32,1);q.s('S',0,.02,.2,.2,.24,.08,0x6d28d9);fart(c,6,.3,0x9acd32);fart(c,5,.62,0xbef264);return [0,-.24,.78,.07]};
  // 🌩️ 월요병 먹구름 → 출근길 먹구름 → 야근 먹구름 → 월요일 무한반복
  const cloud=(c,z,s,col)=>{[[0,0,0,.22],[.18,0,-.04,.16],[-.18,.02,-.04,.16],[.04,.1,.1,.17],[.1,-.06,.1,.13],[-.11,.06,.08,.14]].forEach(([x,y,dz,r])=>c.s('S',x*s,y*s,z+dz*s,r*s,r*s,r*s*.9,col));
   const f=c.sub(0,-.2*s,z+.0,-.35,0,0,s);[-1,1].forEach(k=>{f.s('S',k*.07,0,.01,.035,.02,.025,0xffffff);f.s('s',k*.07,-.012,.0,.018,.012,.018,BLK);f.s('B',k*.07,-.01,.05,.06,.01,.012,BLK,0,k*-.4)});f.s('A.12,3.14',0,-.01,-.07,.04,.04,.04,BLK,PI/2);return f};
