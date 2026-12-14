@@ -41,7 +41,7 @@ function stgMake(c,s,h){h=h?1:0;const C=STG_CH[c],gi=c*STG_N+s,boss=s===STG_N-1,
 /* 보스: 원래 새 디자인 그대로 크게(bs) + 왕관. 체력 = 그 새 기본 체력 × 배율 */
 function stgBoss(C,hm){const base=UB[C.boss]||UB.turkey,c=STG_CH.indexOf(C),h=Math.round(hm*STG_BOSS*(base.t==='A'?STG_BWK:1));/* v25.8 날던 보스는 미로를 걸어오며 더 오래 맞으니 체력 STG_BWK배 *//* 보스 체력 = 마지막 웨이브 목표 체력 × STG_BOSS */
  return Object.assign({},base,{n:C.bn,sn:C.bn,boss:1,bs:C.boss==='pelican'?2.1:2.3,hp:h,hp0:h,c:900,dm:30,sp:base.sp*(base.t==='A'?.6:.75),count:1,t:'G',over:0,tr:C.tr,trh:Math.round(stgHP(C,UB.duck,hm/1.4)*.6),carry:C.boss==='pelican'?6:base.carry,smh:base.smn?Math.round(stgHP(C,UB[base.smn],hm/1.4)*.6):0,shield:base.shield?Math.round(h*.25):base.shield})}/* ❄️ 보호막 보스는 체력의 25% 보호막 */
-function stgStart(c,s,h){STG.pend=stgMake(c,s,h);if($('stgm'))ovl('stgm',0);try{start()}catch(e){console.error(e);STG.pend=null}}
+function stgStart(c,s,h){STG.anim=null;STG.pend=stgMake(c,s,h);if($('stgm'))ovl('stgm',0);try{start()}catch(e){console.error(e);STG.pend=null}}
 /* start() 끝에서 부름: 스테이지면 판 구성, 아니면 스테이지 표시 지우기 */
 /* 🌙 밤 챕터: 장면 조명을 푸르스름하게 낮춤(원래 값 기억했다가 되돌림) */
 function stgNight(on){try{if(typeof Sc==='undefined'||!Sc)return;const A=o=>o.isAmbientLight;Sc.children.forEach(o=>{if(!o.isLight)return;const u=o.userData;if(u.l0==null){u.l0=o.intensity;u.c0=o.color.getHex()}o.intensity=on===2?u.l0*(A(o)?1.05:.95):on?u.l0*(A(o)?.55:.7):u.l0;o.color.setHex(on===2?(A(o)?0xe0f2fe:0xdbeafe):on?(A(o)?0x8fa3e0:0xbcd0ff):u.c0)})}catch(e){}}/* on: 1 밤 · 2 눈(차가운 빛) */
@@ -78,28 +78,65 @@ function stgUI(force){const e=$('stgI');if(!e||!S||!S.stg)return;const st=S.stg,
 function stgStars(life,l0){const r=life/(l0||100);return r>=.8?3:r>=.4?2:1}/* 처음 목숨의 80%↑ 별 3 · 40%↑ 별 2 */
 function stgEnd(win){if(over)return;over=true;try{const ae=$('aug');if(ae&&ae.querySelector('.stgcd')){ae.style.display='none';ae.classList.remove('stgdim')}}catch(e){}const st=S.stg,d=st.d,me=S.pl[0];sfx(win?'win':'lose');sfx('bgm_stop');
  const sv=stgSV(),old=sv[d.key]||0,star=win?stgStars(me.life,st.l0):0;let gain=0;
- let chB=0,mok=win&&stgMsOK(d,st,me),msB=0,bh=null;if(win){if(d.boss&&!d.h){const x=BOSSH[d.c];SV.stgB=SV.stgB||{};if(x&&!SV.stgB[x.id]){SV.stgB[x.id]=1;bh=x}}/* 👑 v25.7 보스를 깨면 그 보스가 내 영웅으로 */if(!old)gain+=(d.boss?STG_F.boss:STG_F.clr)*(d.h?2:1);if(mok&&!stgMsSV()[d.key]){SV.stgM[d.key]=1;msB=STG_MSG;gain+=msB}gain+=Math.max(0,star-old)*STG_F.star;if(star>old)sv[d.key]=star;SV.stgC=SV.stgC||{};let all=1;for(let i=0;i<STG_N;i++)if(!sv[stgKey(d.c,i,d.h)])all=0;const ck=d.h?'H'+d.c:d.c;if(all&&!SV.stgC[ck]){SV.stgC[ck]=1;chB=STG_F.ch*(d.h?2:1);gain+=chB}SV.coins+=gain;svSave();stgBtn()}/* 🏅 챕터 5스테이지를 다 깨면 한 번 +20 */
+ let chB=0,mok=win&&stgMsOK(d,st,me),msB=0,bh=null;if(win){if(d.boss&&!d.h){const x=BOSSH[d.c];SV.stgB=SV.stgB||{};if(x&&!SV.stgB[x.id]){SV.stgB[x.id]=1;bh=x}}/* 👑 v25.7 보스를 깨면 그 보스가 내 영웅으로 */if(!old)gain+=(d.boss?STG_F.boss:STG_F.clr)*(d.h?2:1);if(mok&&!stgMsSV()[d.key]){SV.stgM[d.key]=1;msB=STG_MSG;gain+=msB}gain+=Math.max(0,star-old)*STG_F.star;if(!old){const nx2=d.s<STG_N-1?[d.c,d.s+1]:d.c<STG_CH.length-1?[d.c+1,0]:null;if(nx2)STG.anim={f:[d.c,d.s],t:nx2,h:d.h?1:0}}if(star>old)sv[d.key]=star;SV.stgC=SV.stgC||{};let all=1;for(let i=0;i<STG_N;i++)if(!sv[stgKey(d.c,i,d.h)])all=0;const ck=d.h?'H'+d.c:d.c;if(all&&!SV.stgC[ck]){SV.stgC[ck]=1;chB=STG_F.ch*(d.h?2:1);gain+=chB}SV.coins+=gain;svSave();stgBtn()}/* 🏅 챕터 5스테이지를 다 깨면 한 번 +20 */
  $('eT').innerHTML=win?siStars(star,'sib'):si('dead','sib');$('eH').textContent=win?`${d.lb} 클리어!`:`${d.lb} 실패…`;
  $('eP').textContent=`${d.n} · 웨이브 ${Math.min(st.wi+1,d.W.length)}/${d.W.length} · 남은 목숨 ${me.life} · 처치 ${S.kills} · ${fmt(S.t)}`;
  $('eres').innerHTML=(win?`<p class="m">${si('star')} 목숨 ${Math.ceil(st.l0*.8)} 이상 별 3개 · ${Math.ceil(st.l0*.4)} 이상 별 2개</p>`:`<p class="m">${si('tip')} ${stgHint(d)}</p>`)+(st.cards.length?`<div class="stgec">${st.cards.map(k=>{const c=STG_CD.find(x=>x.k===k);return`<span style="--c:${STG_CC[c.r]}">${si(c.i)}${c.n}</span>`}).join('')}</div>`:'')+`<p class="m">${si('goal')} 도전: ${si(d.ms.i)}${d.ms.n} ${mok?si('win')+' 성공':win?si('fail'):'—'}${msB?` +${msB}${si('feather')}`:''}</p>`;
  $('ew').innerHTML=(win?`<div class="rw">${si('feather')} 깃털 +${gain} <small>(${old?`최고 별 ${Math.max(old,star)}개`:'첫 클리어'}${chB?` · ${si('medal')} 챕터 ${d.c+1}${d.h?' 하드':''} 완주 +${chB}`:''} · 보유 ${SV.coins})</small></div>`:'')+(bh?`<div class="rw stgun">${si('unlock','sib')}<div><b>${bh.n}</b> 해금!<small>8인 대전 정찰새로 쓸 수 있어요</small><button id="stgHB">정찰새로 하기</button></div></div>`:'');
  if(bh){const hb=$('stgHB');if(hb)hb.onclick=()=>{SV.hero.id=bh.id;svSave();try{lobUI()}catch(e){}hb.textContent='내 정찰새가 됐어요!';hb.disabled=true}}
  ['spec','revive'].forEach(i=>{const b=$(i);if(b)b.style.display='none'});
- let nb=$('stgN');if(!nb){nb=document.createElement('button');nb.id='stgN';nb.className=$('again').className;$('again').parentNode.insertBefore(nb,$('again'));nb.onclick=()=>{const x=nb._nx;if(x)stgStart(x[0],x[1],x[2])}}
+ let nb=$('stgN');if(!nb){nb=document.createElement('button');nb.id='stgN';nb.className=$('again').className;$('again').parentNode.insertBefore(nb,$('again'));nb.onclick=()=>{const x=nb._nx;if(!x)return;/* 🗺️ v26.1 다음 스테이지: 지도에서 정찰새가 폴짝 뛰어간 뒤 정보 창 */const c=STG.cur;STG.anim={f:[c.c,c.s],t:[x[0],x[1]],h:x[2]?1:0,go:1};STG.h=x[2]?1:0;$('end').style.display='none';try{$('home').onclick()}catch(e){stgMenu()}}}
  let nx=d.s<STG_N-1?[d.c,d.s+1,d.h]:d.c<STG_CH.length-1?[d.c+1,0,d.h]:null;if(nx&&!stgOpen(nx[0],nx[1],nx[2]))nx=null;nb._nx=win&&nx?nx:null;nb.textContent=nx?`다음 스테이지 ${stgLb(nx[0],nx[1],nx[2])} ▶`:'';nb.style.display=win&&nx?'':'none';
  $('end').style.display='flex';try{endBtnDelay()}catch(e){}}
 function stgHint(d){const C=STG_CH[d.c];return d.boss?`보스: ${C.bt||'체력이 아주 많아요'}. 표시된 칸을 보고 벽·타워로 길을 다시 짜요`:C.A.length&&d.s>=1?'공중 새는 알 새총·깃털 대공·그물포로 막아요':'벽 둥지로 길을 길게 만들면 타워가 더 오래 때려요'}
 /* 로비 버튼에 모은 별 수 표시 */
 function stgBtn(){const b=$('stgb');if(!b)return;const n=Object.entries(stgSV()).reduce((a,[k,v])=>a+(k[0]==='H'?0:v),0);b.innerHTML=`<i>${si('map')}</i><span>스테이지</span>${n?`<small>${si('star')}${n}</small>`:'<small>NEW</small>'}`}
-/* 🗺️ 스테이지 고르기 창 */
+/* 🗺️ v26.1 스테이지 지도(사용자 12-14 '땅에서 나무를 올라가거나 하늘로 올라가게'): 아래 풀밭에서 출발해 꼬불꼬불 길을 따라 위로 올라가 하늘 위 빙하 꼭대기까지.
+   챕터마다 높이(고도)·배경·장식이 다름. 깬 길은 금색, 지금 할 스테이지엔 내 정찰새가 서 있음. 깨고 돌아오면 정찰새가 다음 칸으로 폴짝 뛰어감(STG.anim). */
+const STG_MOV=70,STG_MB=530,STG_M0=110,STG_MTOP=230,STG_MX=[50,74,52,27,50],STG_ALT=['0m','120m','1,800m','2,600m','3,900m','5,500m'];
+const STG_MBG=[['#3f6212','#65a30d','#a3e635'],['#0e7490','#22d3ee','#fde68a'],['#44403c','#78716c','#a8a29e'],['#b45309','#f59e0b','#fde68a'],['#1e1b4b','#312e81','#4c1d95'],['#7dd3fc','#bae6fd','#f0f9ff']];
+function stgMPos(c,s){const y=STG_M0+c*STG_MB+118+s*86,x=(c%2?100-STG_MX[s]:STG_MX[s]);return{x,y}}
+function stgDeco(c,w){/* 챕터 배경 장식(그림 SVG, 위치 고정) */const R=(i,a)=>((i*9301+c*49297+a*233)%1000)/1000;let g='';
+ const at=(x,y,s,svg,o)=>`<svg class="stgdc" style="left:${x}%;bottom:${y}px;width:${s}px;opacity:${o||.9}" viewBox="0 0 40 40">${svg}</svg>`;
+ for(let i=0;i<7;i++){const x=(i%2?R(i,1)*22:78+R(i,1)*18),y=c*STG_MB+STG_M0+30+i*60+R(i,2)*30,s=34+R(i,3)*26;
+  g+=at(x,y,s,[
+   '<rect x="17" y="22" width="6" height="16" rx="2" fill="#78350f"/><circle cx="20" cy="17" r="13" fill="#16a34a"/><circle cx="14" cy="13" r="6" fill="#22c55e"/>',
+   '<path d="M2 26q6-6 12 0t12 0 12 0" stroke="#e0f2fe" stroke-width="3" fill="none"/><path d="M2 33q6-6 12 0t12 0 12 0" stroke="#bae6fd" stroke-width="3" fill="none"/>',
+   '<path d="M2 38L16 8l8 12 5-6 9 24z" fill="#57534e"/><path d="M16 8l-4 9 4-2 3 3z" fill="#f5f5f4"/>',
+   '<path d="M0 38q10-14 20-6t20-4v10z" fill="#d97706"/><rect x="26" y="12" width="4" height="18" rx="2" fill="#15803d"/><rect x="22" y="17" width="3" height="7" rx="1.5" fill="#15803d"/>',
+   i%3?'<circle cx="20" cy="20" r="2" fill="#fef9c3"/><circle cx="8" cy="10" r="1.3" fill="#fff"/><circle cx="32" cy="28" r="1.5" fill="#fff"/>':'<path d="M28 6a14 14 0 1 0 6 26a11 11 0 1 1-6-26z" fill="#fef08a"/>',
+   '<path d="M20 4v32M6 12l28 16M6 28l28-16" stroke="#fff" stroke-width="3" stroke-linecap="round"/>'][c],c===4?.95:.8)}
+ if(c===0)g+=`<div class="stgtree" style="bottom:${STG_M0-14}px;height:${STG_MB-60}px"></div>`;/* 출발: 큰 나무 줄기를 타고 올라감 */
+ return g}
+function stgCur(H){for(let c=0;c<STG_CH.length;c++)for(let s=0;s<STG_N;s++)if(stgOpen(c,s,H)&&!stgSV()[stgKey(c,s,H)])return[c,s];return[STG_CH.length-1,STG_N-1]}
 function stgMenu(){let m=$('stgm');if(!m){m=document.createElement('div');m.id='stgm';m.className='ovl';document.body.append(m)}
  const sv=stgSV(),hOK=!!(SV.stgC&&SV.stgC[0]);if(!hOK)STG.h=0;const H=STG.h?1:0,tot=Object.entries(sv).reduce((a,[k,v])=>a+((k[0]==='H')===!!H?v:0),0);
- let h=`<div class="mbox stgbox${H?' hard':''}"><div class="mhd">${si('map')} 스테이지 <small>${si('star')} ${tot}/${STG_CH.length*STG_N*3}</small></div><div class="stgtab"><button data-h="0" class="${H?'':'on'}">${si('map')} 보통</button><button data-h="1" class="${H?'on':''}"${hOK?'':' disabled'}>${si('hard')} 하드${hOK?'':' '+si('lock')}</button></div>`;
- STG_CH.forEach((C,c)=>{const op=stgOpen(c,0,H);const bx=BOSSH[c],bo=bx&&SV.stgB&&SV.stgB[bx.id];h+=`<div class="stgch${op?'':' lock'}"><div class="stgct">${si(C.ic)} 챕터 ${c+1} · ${C.n}${op?'':' '+si('lock')}${SV.stgC&&SV.stgC[H?'H'+c:c]?' '+si('medal'):''}${bo&&!H?`<span class="stgbh">${si('unlock')}보스 정찰새</span>`:''}</div><div class="stgrow">`;
-  for(let s=0;s<STG_N;s++){const k=stgKey(c,s,H),o=stgOpen(c,s,H),n=sv[k]||0,bs=s===STG_N-1;h+=`<button class="stgs${o?'':' lock'}${bs?' boss':''}${n?' clr':''}" data-c="${c}" data-s="${s}"${o?'':' disabled'}><b>${bs?si('boss'):stgKey(c,s)}${stgMsSV()[k]?`<u>${si('goal')}</u>`:''}</b><i>${o?siStars(n):si('lock')}</i></button>`}
-  h+=`</div></div>`});
- h+=`<p class="m">${H?`${si('hard')} 하드: 새 체력 ${STG_HARD}배 · 첫 클리어·챕터 완주 깃털 2배. 보통 챕터를 다 깨면 그 챕터 하드가 열려요.`:`혼자 하는 모드예요. 정해진 새 웨이브를 막으면 클리어! 별과 ${si('goal')} 도전 과제를 모으면 ${si('feather')} 깃털을 받아요. 웨이브를 막을 때마다 ${si('star')} 카드 3장 중 1장을 골라 판마다 다르게 강해져요. 보스는 미로를 걸어오며 기술로 길을 바꿔요. 챕터 보스를 깨면 ${si('unlock')} 그 보스가 8인 대전 정찰새로 열려요.${hOK?'':` 챕터 1을 다 깨면 ${si('hard')} 하드가 열려요.`}`}</p><button class="lplay mok" id="stgx">닫기</button></div>`;
- m.innerHTML=h;m.querySelectorAll('.stgs').forEach(b=>b.onclick=()=>{if(b.disabled)return;stgInfo(+b.dataset.c,+b.dataset.s,H)});m.querySelectorAll('.stgtab button').forEach(b=>b.onclick=()=>{if(b.disabled)return;STG.h=+b.dataset.h;stgMenu()});$('stgx').onclick=()=>ovl('stgm',0);ovl('stgm',1)}
+ const NC=STG_CH.length,HT=STG_M0+NC*STG_MB+STG_MTOP,Y=y=>HT-y;
+ let pts=[],done=[];for(let c=0;c<NC;c++)for(let s=0;s<STG_N;s++){const p=stgMPos(c,s);pts.push(p);done.push(!!sv[stgKey(c,s,H)])}
+ const seg=(a,b)=>{const my=(Y(a.y)+Y(b.y))/2;return`M${a.x} ${Y(a.y)}C${a.x} ${my} ${b.x} ${my} ${b.x} ${Y(b.y)}`};
+ let pa='',pd='';for(let i=1;i<pts.length;i++){const d=seg(pts[i-1],pts[i]);pa+=d;if(done[i-1])pd+=d}
+ const st0={x:50,y:STG_M0-50};pa=seg(st0,pts[0])+pa;pd=seg(st0,pts[0])+pd;
+ let w=`<div class="stgw" style="height:${HT}px">`;
+ /* v26.2 챕터 배경 그림(제미나이 앱으로 그린 assets/stage/mapN.webp), 위 챕터가 아래 챕터 위로 70px 겹치며 스르륵 이어짐. 그림이 없으면 예전 색 그라데이션 */
+ STG_CH.forEach((C,c)=>{const b=STG_MBG[c],ov=c?STG_MOV:0,bot=c?STG_M0+c*STG_MB-ov:0,top=(c===NC-1?STG_MB+STG_MTOP:STG_MB)+ov+(c?0:STG_M0);w+=`<div class="stgband stgimg${c?' fade':''}" style="bottom:${bot}px;height:${top}px;background-color:${b[1]};background-image:url(assets/stage/map${c+1}.webp),linear-gradient(0deg,${b[0]},${b[1]} 55%,${b[2]})"></div>`});
+ w+=`<svg class="stgpath" viewBox="0 0 100 ${HT}" preserveAspectRatio="none"><path d="${pa}" class="pa"/><path d="${pd}" class="pd"/></svg>`;
+ STG_CH.forEach((C,c)=>{const op=stgOpen(c,0,H),bx=BOSSH[c],bo=bx&&SV.stgB&&SV.stgB[bx.id],med=SV.stgC&&SV.stgC[H?'H'+c:c];
+  w+=`<div class="stgcl${op?'':' lock'}" style="bottom:${STG_M0+c*STG_MB+8}px"><b>${si(C.ic)} 챕터 ${c+1} · ${C.n}</b><small>${si('goal')} 고도 ${STG_ALT[c]}${med?' · '+si('medal')+'완주':''}${bo&&!H?' · '+si('unlock')+'보스 정찰새':''}${op?'':' · '+si('lock')}</small></div>`;
+  for(let s=0;s<STG_N;s++){const p=stgMPos(c,s),k=stgKey(c,s,H),o=stgOpen(c,s,H),n=sv[k]||0,bs=s===STG_N-1;
+   w+=`<button class="stgn${o?'':' lock'}${bs?' boss':''}${n?' clr':''}" style="left:${p.x}%;bottom:${p.y}px" data-c="${c}" data-s="${s}"${o?'':' disabled'}>${bs?`<span class="bimg">${o?stgBI(C.boss):si('boss')}</span>`:`<b>${c+1}-${s+1}</b>`}${stgMsSV()[k]?`<u>${si('goal')}</u>`:''}<i>${o?siStars(n):si('lock')}</i></button>`}});
+ w+=`<div class="stgstart" style="bottom:${STG_M0-82}px">${si('nest')} 출발</div><div class="stgtop" style="top:24px">${si('ch6')} 하늘 꼭대기</div>`;
+ const cur=stgCur(H),cp=stgMPos(cur[0],cur[1]);let mk=STG.anim&&STG.anim.h===H?STG.anim:null;STG.anim=null;const fp=mk?stgMPos(mk.f[0],mk.f[1]):cp;
+ w+=`<div class="stgme" id="stgme" style="left:${fp.x}%;bottom:${fp.y+34}px">${stgBI((SV.hero&&SV.hero.id)||'chick')}</div></div>`;
+ m.innerHTML=`<div class="mbox stgbox stgmap${H?' hard':''}"><div class="stghd"><div class="mhd">${si('map')} 스테이지 <small>${si('star')} ${tot}/${NC*STG_N*3}</small></div><button id="stgx" aria-label="닫기">✕</button></div><div class="stgtab"><button data-h="0" class="${H?'':'on'}">${si('map')} 보통</button><button data-h="1" class="${H?'on':''}"${hOK?'':' disabled'}>${si('hard')} 하드${hOK?'':' '+si('lock')}</button><button data-q="1" class="stgq">?</button></div><div class="stgsc" id="stgsc">${w}</div></div>`;
+ m.querySelectorAll('.stgn').forEach(b=>b.onclick=()=>{if(b.disabled)return;stgInfo(+b.dataset.c,+b.dataset.s,H)});
+ m.querySelectorAll('.stgtab button[data-h]').forEach(b=>b.onclick=()=>{if(b.disabled)return;STG.h=+b.dataset.h;stgMenu()});
+ m.querySelector('.stgq').onclick=()=>{try{stT(H?`${si('hard')} 하드: 새 체력 ${STG_HARD}배 · 첫 클리어·챕터 완주 깃털 2배`:`혼자 하는 모드! 웨이브를 막으면 클리어, 막을 때마다 ${si('star')} 카드 3장 중 1장. 보스를 깨면 ${si('unlock')} 8인 대전 정찰새로 열려요${hOK?'':` · 챕터 1을 다 깨면 ${si('hard')} 하드`}`)}catch(e){}};
+ $('stgx').onclick=()=>ovl('stgm',0);ovl('stgm',1);
+ const sc=$('stgsc'),me=$('stgme'),toY=p=>Math.max(0,HT-p.y-sc.clientHeight*.55);sc.scrollTop=toY(fp);
+ if(mk){const tp=stgMPos(mk.t[0],mk.t[1]),up=mk.t[0]!==mk.f[0];setTimeout(()=>{me.classList.add('hop');me.style.left=tp.x+'%';me.style.bottom=(tp.y+34)+'px';sc.scrollTo({top:toY(tp),behavior:'smooth'});if(up)stgUpBan(mk.t[0]);try{sfx('upgrade',{lv:up?3:1})}catch(e){}},450);
+  setTimeout(()=>{me.classList.remove('hop');if(mk.go)stgInfo(mk.t[0],mk.t[1],H)},up?2300:1500)}}
+/* 챕터가 바뀔 때: 위로 올라가는 큰 글씨 */
+function stgUpBan(c){const e=document.createElement('div');e.className='stgup';e.innerHTML=`<small>${si('send')} 더 높이!</small><b>${si(STG_CH[c].ic)} 챕터 ${c+1} · ${STG_CH[c].n}</b><small>고도 ${STG_ALT[c]}</small>`;const m=$('stgm');if(m){m.append(e);setTimeout(()=>e.remove(),2200)}}
 /* 스테이지 미리보기: 나오는 새·웨이브 수·보스·별 기록 → ▶ 시작 */
 function stgInfo(c,s,h){const d=stgMake(c,s,h),C=STG_CH[c],n=stgSV()[d.key]||0,ids=[...new Set(d.W.flatMap(w=>w.g.map(g=>g[0])).filter(i=>i!=='@boss'))];
  const air=ids.some(i=>UB[i].t==='A'),stl=ids.some(i=>UB[i].stealth);let e=$('stgP');if(!e){e=document.createElement('div');e.id='stgP';$('stgm').append(e)}
