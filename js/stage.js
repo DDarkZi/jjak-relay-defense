@@ -93,7 +93,7 @@ function stgHint(d){const C=STG_CH[d.c];return d.boss?`보스: ${C.bt||'체력�
 function stgBtn(){const b=$('stgb');if(!b)return;const n=Object.entries(stgSV()).reduce((a,[k,v])=>a+(k[0]==='H'?0:v),0);b.innerHTML=`<i>${si('map')}</i><span>스테이지</span>${n?`<small>${si('star')}${n}</small>`:'<small>NEW</small>'}`}
 /* 🗺️ v26.1 스테이지 지도(사용자 12-14 '땅에서 나무를 올라가거나 하늘로 올라가게'): 아래 풀밭에서 출발해 꼬불꼬불 길을 따라 위로 올라가 하늘 위 빙하 꼭대기까지.
    챕터마다 높이(고도)·배경·장식이 다름. 깬 길은 금색, 지금 할 스테이지엔 내 정찰새가 서 있음. 깨고 돌아오면 정찰새가 다음 칸으로 폴짝 뛰어감(STG.anim). */
-const STG_MB=530,STG_M0=110,STG_MTOP=230,STG_MX=[50,74,52,27,50],STG_ALT=['0m','120m','1,800m','2,600m','3,900m','5,500m'];
+const STG_MOV=70,STG_MB=530,STG_M0=110,STG_MTOP=230,STG_MX=[50,74,52,27,50],STG_ALT=['0m','120m','1,800m','2,600m','3,900m','5,500m'];
 const STG_MBG=[['#3f6212','#65a30d','#a3e635'],['#0e7490','#22d3ee','#fde68a'],['#44403c','#78716c','#a8a29e'],['#b45309','#f59e0b','#fde68a'],['#1e1b4b','#312e81','#4c1d95'],['#7dd3fc','#bae6fd','#f0f9ff']];
 function stgMPos(c,s){const y=STG_M0+c*STG_MB+118+s*86,x=(c%2?100-STG_MX[s]:STG_MX[s]);return{x,y}}
 function stgDeco(c,w){/* 챕터 배경 장식(그림 SVG, 위치 고정) */const R=(i,a)=>((i*9301+c*49297+a*233)%1000)/1000;let g='';
@@ -117,9 +117,8 @@ function stgMenu(){let m=$('stgm');if(!m){m=document.createElement('div');m.id='
  let pa='',pd='';for(let i=1;i<pts.length;i++){const d=seg(pts[i-1],pts[i]);pa+=d;if(done[i-1])pd+=d}
  const st0={x:50,y:STG_M0-50};pa=seg(st0,pts[0])+pa;pd=seg(st0,pts[0])+pd;
  let w=`<div class="stgw" style="height:${HT}px">`;
- STG_CH.forEach((C,c)=>{const b=STG_MBG[c],top=c===NC-1?STG_MB+STG_MTOP:STG_MB;w+=`<div class="stgband" style="bottom:${STG_M0+c*STG_MB}px;height:${top}px;background:linear-gradient(0deg,${b[0]},${b[1]} 55%,${b[2]})"></div>`});
- w+=`<div class="stgband stgground" style="bottom:0;height:${STG_M0}px"></div><div class="stgsky" style="height:${STG_MTOP}px"></div>`;
- for(let c=0;c<NC;c++)w+=stgDeco(c);
+ /* v26.2 챕터 배경 그림(제미나이 앱으로 그린 assets/stage/mapN.webp), 위 챕터가 아래 챕터 위로 70px 겹치며 스르륵 이어짐. 그림이 없으면 예전 색 그라데이션 */
+ STG_CH.forEach((C,c)=>{const b=STG_MBG[c],ov=c?STG_MOV:0,bot=c?STG_M0+c*STG_MB-ov:0,top=(c===NC-1?STG_MB+STG_MTOP:STG_MB)+ov+(c?0:STG_M0);w+=`<div class="stgband stgimg${c?' fade':''}" style="bottom:${bot}px;height:${top}px;background-color:${b[1]};background-image:url(assets/stage/map${c+1}.webp),linear-gradient(0deg,${b[0]},${b[1]} 55%,${b[2]})"></div>`});
  w+=`<svg class="stgpath" viewBox="0 0 100 ${HT}" preserveAspectRatio="none"><path d="${pa}" class="pa"/><path d="${pd}" class="pd"/></svg>`;
  STG_CH.forEach((C,c)=>{const op=stgOpen(c,0,H),bx=BOSSH[c],bo=bx&&SV.stgB&&SV.stgB[bx.id],med=SV.stgC&&SV.stgC[H?'H'+c:c];
   w+=`<div class="stgcl${op?'':' lock'}" style="bottom:${STG_M0+c*STG_MB+8}px"><b>${si(C.ic)} 챕터 ${c+1} · ${C.n}</b><small>${si('goal')} 고도 ${STG_ALT[c]}${med?' · '+si('medal')+'완주':''}${bo&&!H?' · '+si('unlock')+'보스 정찰새':''}${op?'':' · '+si('lock')}</small></div>`;

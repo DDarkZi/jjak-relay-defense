@@ -477,3 +477,9 @@ header button{min-width:44px;min-height:44px;font-size:18px;padding:2px 6px}
 .stgbox.hard .stgsc{filter:hue-rotate(-25deg) saturate(1.2)}.stgbox.hard .stgband{opacity:.85}
 
 #stgm #stgP{z-index:30}.stgup b{font-size:21px;white-space:nowrap}
+
+/* 🖼 v26.2 챕터 배경 그림: 위아래 그림이 겹쳐 부드럽게 이어짐 */
+.stgimg{background-size:cover;background-position:center;background-repeat:no-repeat}
+.stgimg.fade{-webkit-mask-image:linear-gradient(0deg,transparent,#000 70px);mask-image:linear-gradient(0deg,transparent,#000 70px)}
+.stgmap .stgpath .pa{stroke:#fff;stroke-width:5;stroke-dasharray:2 12;opacity:.9;filter:drop-shadow(0 1px 1px #000)}
+.stgmap .stgpath .pd{stroke-width:8}
