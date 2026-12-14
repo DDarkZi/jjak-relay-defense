@@ -331,3 +331,4 @@
 - 2026-12-14 v26.2: 스테이지 지도 배경을 사용자가 제미나이 앱으로 그린 그림 6장으로(assets/stage/map1~6.webp, 540×960 약 380KB). 위 챕터가 70px 겹치며 mask로 페이드(STG_MOV), 길은 흰 점선·깬 길 금색. 그림 없으면 예전 그라데이션.
 - 2026-12-14 타워 성장 아이디어 모음(docs/tower_growth_ideas.md): 연구소(공통·속성·타워 3갈래)+숙련도(갈림길 특성·마스터)+지휘관 재능 나무+콤보 연구, 사용자 확정 대기.
 - 2026-12-14 v26.3 🔬 연구소 1단계(stage.js 끝 RLAB/labMenu, SV.lab·SV.labD): 공통 연구 6종×5단계(가격 LAB_C 20~160), 단계 상한 labCap=1+완주 챕터, 무료 초기화, 다시 깨기 깃털 1+별(+보스3)·하루 첫 승리 +20. ⚠️ game.js에 `LAB`(실험실 난이도) 전역이 있어 이름은 RLAB. 제미나이 회의록 docs/meetings/2026-12-14-제미나이회의_타워성장.md.
+- 2026-12-14 v26.4(시안, 게임 미반영): 12챕터 보스 새 2종 b_astro 무중력 펭귄 선장(look:penguin + 유리 헬멧·안테나·제트팩·배지)·b_sunking 태양왕 불사조(look:phoenix + 태양 후광·메달). `look` 보스: 몸은 그 새 그대로(stage.js 대리 객체로 birdMesh3·ART.bird 호출) + BOSSX 소품. ⚠️ stage.js 왕관 IIFE는 여러 줄이라 중간에 끼워 넣지 말 것. 그림 docs/design/boss_draft_v26.4.png.

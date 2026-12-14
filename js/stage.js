@@ -153,6 +153,24 @@ function stgInfo(c,s,h){const d=stgMake(c,s,h),C=STG_CH[c],n=stgSV()[d.key]||0,i
   const band=new THREE.Mesh(new THREE.CylinderGeometry(.09,.08,.05,12,1,true),G);band.material.side=THREE.DoubleSide;band.rotation.x=Math.PI/2;cr.add(band);
   for(let i=0;i<5;i++){const a=i/5*Math.PI*2,k=new THREE.Mesh(new THREE.ConeGeometry(.026,.07,6),G);k.rotation.x=Math.PI/2;k.position.set(Math.cos(a)*.085,Math.sin(a)*.085,.055);cr.add(k);const j=new THREE.Mesh(new THREE.SphereGeometry(.016,8,6),R);j.position.set(Math.cos(a)*.088,Math.sin(a)*.088,.0);cr.add(j)}
   let top=hz+hr;try{g.updateMatrixWorld(true);const bx=new THREE.Box3(),k=g.scale.z||1;g.traverse(o=>{if(o.isMesh&&o.visible&&o.geometry&&o.geometry.type!=='PlaneGeometry'&&!/^(artOutl|hp)/.test(o.name||'')){if(!o.geometry.boundingBox)o.geometry.computeBoundingBox();bx.union(o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld))}});if(!bx.isEmpty())top=Math.max(top,(bx.max.z-g.position.z)/k)}catch(e){}/* v25.7 체력바 판 등은 빼고 높이 잼 *//* 모자·꼬리 위로 떠 있는 왕관 */cr.scale.setScalar(1.35);cr.position.set(0,hy+.02,top+.05);cr.rotation.x=-.15;cr.userData.noStone=1;g.add(cr)}catch(e){}}return g}})();
+/* 🚀 v26.4 look 보스: 몸은 b.look 새 그대로 그리고(id만 바꾼 대리 객체) 위에 BOSSX 소품을 얹음. 새 좌표: -y가 앞, z가 위 */
+const BOSSX={
+ b_astro(g,H){const M=(c,o)=>new THREE.MeshLambertMaterial(Object.assign({color:c},o||{})),add=(geo,m,x,y,z,r)=>{const o=new THREE.Mesh(geo,m);o.position.set(x,y,z);if(r)o.rotation.set(r[0],r[1],r[2]);g.add(o);return o};
+  const R=H.hr*1.75;add(new THREE.SphereGeometry(R,20,14),M(0xbfe9ff,{transparent:true,opacity:.28,depthWrite:false,emissive:0x0b3a5a}),0,H.hy,H.hz);/* 유리 헬멧 */
+  add(new THREE.SphereGeometry(R*.13,8,6),M(0xffffff,{emissive:0x888888}),-R*.42,H.hy-R*.72,H.hz+R*.42);/* 반짝 */
+  add(new THREE.TorusGeometry(R*.82,.035,8,20),M(0xe5e7eb),0,H.hy+.02,H.hz-R*.62);/* 목 테 */
+  add(new THREE.CylinderGeometry(.012,.012,.2,6),M(0x9ca3af),R*.5,H.hy+.05,H.hz+R*.9,[PI/2,0,0]);add(new THREE.SphereGeometry(.035,8,6),M(0xef4444,{emissive:0xaa0000}),R*.5,H.hy+.05,H.hz+R*.9+.12);/* 안테나 */
+  [-1,1].forEach(s=>{add(new THREE.CylinderGeometry(.07,.07,.34,12),M(0xf8fafc),s*.09,.22,H.z0+.26,[PI/2,0,0]);add(new THREE.SphereGeometry(.07,10,8),M(0xf8fafc),s*.09,.22,H.z0+.43);add(new THREE.ConeGeometry(.06,.24,10),M(0xfb923c,{emissive:0xc2410c}),s*.09,.22,H.z0-.03,[-PI/2,0,0]);add(new THREE.ConeGeometry(.035,.16,8),M(0xfde047,{emissive:0xca8a04}),s*.09,.22,H.z0,[-PI/2,0,0])});/* 제트팩 + 불꽃 */
+  add(new THREE.BoxGeometry(.26,.05,.2),M(0x64748b),0,.18,H.z0+.27);
+  add(new THREE.CylinderGeometry(.06,.06,.02,14),M(0x2563eb),0,-.27,H.z0+.24,[PI/2,0,0]);add(new THREE.SphereGeometry(.025,6,4),M(0xfde047,{emissive:0x806000}),0,-.285,H.z0+.24)},/* 가슴 배지 */
+ b_sunking(g,H){const M=(c,o)=>new THREE.MeshLambertMaterial(Object.assign({color:c},o||{})),add=(geo,m,x,y,z,r)=>{const o=new THREE.Mesh(geo,m);o.position.set(x,y,z);if(r)o.rotation.set(r[0],r[1],r[2]);g.add(o);return o};
+  const cy=.2,cz=H.hz+.12,hl=new THREE.Group();hl.position.set(0,cy,cz);g.add(hl);/* ☀️ 등 뒤 태양 후광(앞에서 보이게 x-z 평면) */
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(.36,.045,8,28),M(0xfacc15,{emissive:0xb45309}));ring.rotation.x=PI/2;hl.add(ring);
+  for(let i=0;i<12;i++){const a=i/12*PI*2,r=new THREE.Mesh(new THREE.ConeGeometry(.055,i%2?.16:.24,8),M(i%2?0xfb923c:0xfde047,{emissive:i%2?0xc2410c:0xca8a04}));r.position.set(Math.cos(a)*.47,0,Math.sin(a)*.47);r.rotation.y=0;r.rotation.z=0;r.lookAt(Math.cos(a)*2,0,Math.sin(a)*2);r.rotateX(PI/2);hl.add(r)}
+  const disc=new THREE.Mesh(new THREE.CircleGeometry(.34,24),M(0xfde68a,{emissive:0xf59e0b,transparent:true,opacity:.3,side:THREE.DoubleSide,depthWrite:false}));disc.rotation.x=PI/2;disc.position.y=.02;hl.add(disc);
+  add(new THREE.CylinderGeometry(.09,.09,.03,16),M(0xfacc15,{emissive:0x8a5a00}),0,-.27,H.z0+.22,[PI/2,0,0]);add(new THREE.SphereGeometry(.035,8,6),M(0xef4444,{emissive:0x800000}),0,-.29,H.z0+.22)}};/* 태양 메달 */
+(function(){const _b=birdMesh3,px=b=>Object.assign(Object.create(b),{id:b.look,col:UB[b.look].col});birdMesh3=function(b,oc){if(!b||!b.look||!UB[b.look])return _b(b,oc);const g=_b(px(b),oc);try{const f=BOSSX[b.id];if(f){let H;try{H=headOf(b.look)}catch(e){}const hx=HEADX[b.look],z0=.26+(LIFT[b.look]||0);H=H||{hz:hx?hx.hz:z0+.2,hy:hx?hx.hy:-.3,hr:hx?hx.hr:.15};H.z0=z0;const x=new THREE.Group();x.name='bossx';f(x,H);g.add(x)}}catch(e){console.error(e)}return g};
+ try{const _a=ART.bird;if(_a)ART.bird=a=>_a(a&&a.b&&a.b.look&&UB[a.b.look]?Object.assign({},a,{b:px(a.b)}):a)}catch(e){}})();
 /* v25.8 역습(적 둥지)은 뺌(사용자 12-14 'C'): 스테이지엔 받을 사람이 없으니 새 보내기는 막음 */
 (function(){const _s=actSend;actSend=function(pid,...a){if(S&&S.stg)return;return _s(pid,...a)}})();
 /* 🧩 v25.8 보스 미로 기술(사용자 12-14 'C: 보스전을 미로 퍼즐로'): 스테이지 보스는 미로를 걸어오고(t:'G'), 10초마다 기술로 길을 바꿈.
