@@ -414,6 +414,7 @@ header button{min-width:44px;min-height:44px;font-size:18px;padding:2px 6px}
 .stgpc{width:min(380px,100%);background:linear-gradient(#fef9c3,#fde68a);color:#1c1917;border:3px solid #000;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px;box-shadow:0 6px 0 #000}
 .stgpt{font-family:"Black Han Sans","Jua",system-ui,sans-serif;font-size:22px}.stgps{font-weight:800}.stgps em{font-style:normal;opacity:.35}
 .stgpb{display:flex;flex-wrap:wrap;gap:6px}.stgpb span{display:flex;flex-direction:column;align-items:center;font-size:24px;background:#fff8;border:2px solid #0003;border-radius:10px;padding:4px 6px;min-width:52px}.stgpb small{font-size:10px;font-weight:700;max-width:64px;text-align:center;line-height:1.1}
+.sbrs{display:flex;flex-wrap:wrap;justify-content:center;gap:1px;font-style:normal;max-width:70px;margin-top:1px}.sbrs i{font-style:normal;font-size:9px;font-weight:800;border-radius:5px;padding:0 3px;line-height:1.4}.sbrs i.r{background:#bbf7d0;color:#14532d}.sbrs i.w{background:#fecaca;color:#7f1d1d}
 .stgpk{background:#7f1d1d;color:#fff;border-radius:10px;padding:6px 8px;font-weight:700}.stgpk small{color:#fecaca;font-weight:600}.stgpc .m{color:#44403c;margin:0}
 .stgpbtn{display:flex;gap:8px}.stgpbtn button{flex:1;border:3px solid #000;border-radius:12px;padding:9px 0;font-weight:800;font-size:17px;box-shadow:0 4px 0 #000}#stgPx{background:#e7e5e4}#stgPg{background:linear-gradient(#4ade80,#16a34a);color:#fff;text-shadow:0 2px 0 #000;font-size:20px}
 /* 🎯 v25.2 스테이지 도전 과제 */
