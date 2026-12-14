@@ -4448,6 +4448,8 @@ function newsUpd(dt){if(!NEWS)return;const N=NEWS;N.t+=dt;const k=N.t/N.dur;if(k
  const bx=x-4.2,bz=z+.1;N.bn.position.set(bx,y+Math.sin(N.t*2.4)*.12,bz);const pa=N.rope.geometry.attributes.position;pa.setXYZ(0,x-1.1,y,z);pa.setXYZ(1,bx+2.55,N.bn.position.y,bz);pa.needsUpdate=true}
 
 applyModeBal('normal');/* 도감도 실제 게임 체력·공격력으로 */
+/* ✕ v26.8 창 오른쪽 위 닫기 버튼(사용자 12-14 '닫기 버튼이 없어 불편'): 원래 닫기·저장 버튼을 대신 눌러 줌(저장 등 하던 일 그대로) */
+(function(){const M={modem:'modex',herom:'herox',shopm:'shopx',netm:'nx'};Object.entries(M).forEach(([o,b])=>{const box=document.querySelector('#'+o+' .mbox');if(!box||box.querySelector('.mx'))return;const x=document.createElement('button');x.className='mx';x.textContent='✕';x.setAttribute('aria-label','닫기');x.onclick=e=>{e.stopPropagation();const t=$(b);if(t&&t.onclick)t.click();else ovl(o,0)};box.prepend(x)})})();
 renderTitle();
 
 

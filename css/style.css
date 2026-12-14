@@ -520,3 +520,7 @@ header button{min-width:44px;min-height:44px;font-size:18px;padding:2px 6px}
 #msAW button:disabled{background:#3f3f46;color:#d4d4d8;box-shadow:0 3px 0 #000;animation:none}
 @keyframes msGl{50%{box-shadow:0 3px 0 #000,0 0 24px #fde047}}
 .msrw{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;justify-content:center}.msrw b .si{width:18px;height:18px;vertical-align:-3px}.msrw span{font-size:13px}.msrw em{font-style:normal;color:#4ade80;font-weight:900}.msrw small{flex-basis:100%;text-align:center;color:#fde047}
+
+/* ✕ v26.8 창 닫기 버튼(스크롤해도 오른쪽 위에 붙어 있음) */
+.mbox>.mx{position:sticky;top:0;align-self:flex-end;margin-bottom:-52px;z-index:5;flex:none;width:42px;height:42px;padding:0;border:3px solid #000;border-radius:12px;background:#fde047;color:#422006;font-size:22px;font-weight:900;box-shadow:0 3px 0 #000;line-height:1}
+.mbox>.mx:active{transform:translateY(2px);box-shadow:0 1px 0 #000}
