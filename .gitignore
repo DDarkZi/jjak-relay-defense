@@ -2,3 +2,5 @@ tools/sim/*.json
 node_modules/
 .DS_Store
 tools/sim/ratchet/*.ledger.json
+tools/qa/out/
+tools/qa/.cache/
