@@ -277,15 +277,15 @@ function labCap(){let n=0;for(let c=0;c<STG_CH.length;c++)if(SV.stgC&&SV.stgC[c]
 function labSpent(){return RLAB.reduce((a,L)=>{let s=0;for(let i=0;i<labLv(L.k);i++)s+=LAB_C[i];return a+s},0)}
 function labBuy(k){const lv=labLv(k),c=LAB_C[lv];if(lv>=labCap()||SV.coins<c)return 0;SV.coins-=c;labSV()[k]=lv+1;svSave();return 1}
 function labReset(){const s=labSpent();if(!s)return;SV.coins+=s;SV.lab={};svSave()}
-function labMenu(fx){let m=$('labm');if(!m){m=document.createElement('div');m.id='labm';m.className='ovl';document.body.append(m)}
+function labMenu(fx,tab){if(tab)STG.labT=tab;const MT=STG.labT==='ms'&&typeof msTab==='function';let m=$('labm');if(!m){m=document.createElement('div');m.id='labm';m.className='ovl';document.body.append(m)}
  const cap=labCap(),sp=labSpent();
  const card=L=>{const lv=labLv(L.k),c=LAB_C[lv],mx=lv>=LAB_MX,lk=!mx&&lv>=cap,poor=!mx&&!lk&&SV.coins<c;
   return `<div class="labc${mx?' mx':''}${lk?' lk':''}${fx===L.k?' up':''}"><i>${si(L.i)}</i><div class="labt"><b>${L.n}</b><span class="labp">${[...Array(LAB_MX)].map((_,j)=>`<u class="${j<lv?'on':j<cap?'':'cl'}"></u>`).join('')}</span><small>${lv?L.f(lv*L.p):'아직 연구 안 함'}${mx?'':` <em>→ ${L.f((lv+1)*L.p)}</em>`}</small></div>${mx?`<button disabled>최고</button>`:lk?`<button disabled>${si('lock')}<small>챕터 ${cap} 완주</small></button>`:`<button data-k="${L.k}"${poor?' class="poor"':''}>${si('feather')}${c}</button>`}</div>`};
  m.innerHTML=`<div class="mbox labbox"><div class="stghd"><div class="mhd">${si('lab')} 연구소</div><button id="labx" aria-label="닫기">✕</button></div>
  <div class="labf">${si('feather')} <b>${SV.coins}</b><small>깃털</small><button id="labr"${sp?'':' disabled'}>무료 초기화</button></div>
- <div class="stgtab labtab"><button class="on">공통 연구</button><button disabled>타워 연구 ${si('lock')}</button><button disabled>숙련도 ${si('lock')}</button></div>
- <div class="labl">${RLAB.map(card).join('')}</div>
- <p class="labn">${si('tip')} 스테이지에서만 효과가 있어요. 챕터를 완주할수록 더 높은 단계가 열려요(지금 최대 ${cap}단계). 이미 깬 스테이지도 다시 이기면 깃털을 받고, 하루 첫 승리는 +${LAB_DAY}!</p></div>`;
+ <div class="stgtab labtab"><button data-t="c" class="${MT?'':'on'}">공통 연구</button><button data-t="ms" class="${MT?'on':''}">숙련도</button><button disabled>타워 연구 ${si('lock')}</button></div>
+ <div class="labl">${MT?'':RLAB.map(card).join('')}</div>
+ <p class="labn"${MT?' style="display:none"':''}>${si('tip')} 스테이지에서만 효과가 있어요. 챕터를 완주할수록 더 높은 단계가 열려요(지금 최대 ${cap}단계). 이미 깬 스테이지도 다시 이기면 깃털을 받고, 하루 첫 승리는 +${LAB_DAY}!</p></div>`;
  m.querySelectorAll('.labc button[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(labBuy(k)){try{sfx('buy')}catch(e){}labMenu(k)}else{try{stT(`${si('feather')} 깃털이 모자라요`)}catch(e){}}});
- $('labr').onclick=()=>{if(!confirm('연구를 모두 되돌리고 깃털을 전부 돌려받을까요?'))return;labReset();labMenu()};
+ m.querySelectorAll('.labtab button[data-t]').forEach(b=>b.onclick=()=>labMenu(null,b.dataset.t));if(MT)msTab(m.querySelector('.labl'));$('labr').onclick=()=>{if(!confirm('연구를 모두 되돌리고 깃털을 전부 돌려받을까요?'))return;labReset();labMenu()};
  $('labx').onclick=()=>{ovl('labm',0);if($('stgm')&&$('stgm').style.display==='flex')stgMenu()};ovl('labm',1)}

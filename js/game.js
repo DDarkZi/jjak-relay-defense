@@ -1037,7 +1037,7 @@ function step(dt){const D=DIFF[diff];S.t+=dt;S.inc+=dt;recTick();if(S.stg&&typeo
    if(b.glob){spGlob(p,t,b,cx,cy,vis);continue}
    let tg=null,my=-1;for(const u of p.units){if(vis(u)&&Math.hypot(u.x-cx,u.y-cy)<=trng(t)&&u.y>my){my=u.y;tg=u}}
    if(!tg){if(t.heat)t.heat=Math.max(0,t.heat-dt*.6);continue}
-   if(b.nox){spTower(p,t,b,cx,cy,vis,tg);continue}
+   if(b.nox){spTower(p,t,b,cx,cy,vis,tg);if(S.stg&&!p.id&&typeof msHit==='function')msHit(p,t,b,tg,[tg],cx,cy);continue}
    let crit=t.acid>S.t?.7:1;/* 🦩 산성 침 맞은 타워 공격력 -30% */if(b.rapid)t.heat=Math.min(1,(t.heat||0)+BAL.rh);if(b.heavy){t.hc=(t.hc||0)+1;if(t.hc%3===0)crit*=BAL.hcr}
    t.cd=b.cd*(p.boost>0?.5:1)/(b.rapid?1+BAL.rs*t.heat:1)*(t.poop>S.t?1.6:1)*(S.t<(t.tsU||0)?1/(1-t.tsP):1);
    if(b.trap){// 🪴 파리지옥: 머리 수(Lv1~3, 최대 3)만큼 지상 새를 물어 묶고 독. 덩치 큰 새(체력 2000+)는 절반만. Lv.4는 체력 12% 이하면 꿀꺽
@@ -1061,6 +1061,7 @@ function step(dt){const D=DIFF[diff];S.t+=dt;S.inc+=dt;recTick();if(S.stg&&typeo
     if(b.slow&&!im(h,'slow'))h.slow=Math.max(h.slow,2.2);
     if(b.amp)h.amp=4;
     if(b.kb)kbU(h,1)});
+   if(S.stg&&!p.id&&typeof msHit==='function')msHit(p,t,b,tg,hits,cx,cy);/* 🌟 v26.5 숙련도(스테이지 전용) */
    if(b.stun&&!im(tg,'stun'))tg.stun=Math.max(tg.stun,b.stun);
    if(b.bubble&&!im(tg,'kb')&&!(tg.fl>0)&&!(tg.bbt>0)&&tg.hp>0){tg.fl=b.bubble;tg.bbt=b.bubble+2;tg.fpop=t.d*2*crit;tg.fsrc=b.id}
    if(b.freeze&&!im(tg,'stun')&&!im(tg,'slow')&&Math.random()<b.freeze){tg.stun=Math.max(tg.stun,1.2);if(p.id===view&&!S.sim&&S.t-(S.pxIce||-9)>.15){S.pxIce=S.t;PXS.play('ice/ice-shatter',tg.x,BH-tg.y,tg.bp.t==='A'?1:0,{sc:.75,delay:.9})}}}});
@@ -1914,7 +1915,9 @@ return {
  // 테스트용: OfflineAudioContext에 그래프를 붙여 렌더링(null이면 원상복구)
  _attach(ctx){bgmStop(true);last={};wins={};if(!ctx){ac=null;offline=false;return}offline=true;build(ctx)},
  _bgm(sec,mul){bgmStart();BG.mul=mul||1;bgmFill(sec)},
- _mel:MEL
+ _mel:MEL,
+ /* 🌟 v26.5 다른 파일에서 합성 효과음 추가: SFX.add('이름',(H,t,a)=>{H.tone(t,{...})}) */
+ add(n,f){FX[n]=(t,a)=>f({tone,noise,arp,bubbles,crackles,mtof,rnd},t,a||{})}
 };
 })();
 
