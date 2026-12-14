@@ -10,7 +10,14 @@ const STG_CH=[
  {n:'폭풍 산맥',ic:'ch3',G:['rooster','woodpecker','goose','peacock'],A:['crow','falcon','albatross','eagle'],th:2,boss:'b_stormking',bn:'폭풍왕 콘도르',bk:'번개 왕관이 번쩍! 하늘이 내 편이다!',tr:'jump',bt:'번개처럼 길을 건너뛰어(노란 표시) 앞으로 순간이동해요. 근처 타워도 마비시켜요. 출구 가까이에도 타워를 둬요',hp0:.62,g0:1000},
  {n:'모래 사막',ic:'ch4',G:['turkey','rooster','goose','duck','peacock'],E:'ostrich',A:['parrot','crow','falcon','eagle'],th:1,boss:'b_vulture',bn:'사막 대왕 대머리수리',bk:'선글라스 끼면 모래바람도 끄떡없지!',tr:'dune',bt:'앞길에 모래 언덕(갈색 표시)을 쌓아 길을 바꿔요. 바뀐 길에 타워가 없으면 위험해요. 감속·화상은 안 통해요',hp0:.55,g0:1150},
  {n:'달밤 숲',ic:'ch5',night:1,G:['kiwi','chick','turkey','owl','dodo'],A:['crow','crow','pigeon','ghostcrow'],th:3,boss:'b_nightowl',bn:'밤의 여왕 수리부엉이',bk:'부엉! 까마귀들아, 숨어서 몰려가라!',tr:'move',bt:'내 벽 하나를 다른 칸으로 옮겨요(보라 표시). 숨는 까마귀도 불러요. 부엉이 CCTV와 여유 벽을 준비해요',hp0:.34,g0:1300},
- {n:'얼음 빙하',ic:'ch6',snow:1,G:['chick','penguin','goose','duck','frostpeng'],A:['seagull','swan','albatross','blizgull'],th:2,boss:'b_gyr',bn:'빙하 제왕 흰매',bk:'얼음 보호막이 있는 한 난 무적이다!',tr:'ice',bt:'타워를 얼려 지나갈 수 있는 얼음 다리로 만들어요(하늘 표시, 9초). 감속은 안 통하고 얼음 보호막은 번개에 2배로 깨져요',hp0:.22,g0:1450}];
+ {n:'얼음 빙하',ic:'ch6',snow:1,G:['chick','penguin','goose','duck','frostpeng'],A:['seagull','swan','albatross','blizgull'],th:2,boss:'b_gyr',bn:'빙하 제왕 흰매',bk:'얼음 보호막이 있는 한 난 무적이다!',tr:'ice',bt:'타워를 얼려 지나갈 수 있는 얼음 다리로 만들어요(하늘 표시, 9초). 감속은 안 통하고 얼음 보호막은 번개에 2배로 깨져요',hp0:.22,g0:1450},
+ /* 🚀 v26.6 챕터 7~12(사용자 12-14 '챕터 계획 좋아', 배경은 사용자가 Gemini로 그림): 하늘섬 → 무지개 → 오로라 → 달 → 은하 → 태양 신전. 새 체력은 챕터마다 약 1.2배(hp0로 맞춤) */
+ {n:'구름 위 하늘섬',ic:'ch7',G:['rooster','goose','peacock','dodo','owl'],A:['pigeon','parrot','falcon','eagle'],th:0,boss:'eagle',bn:'제왕독수리 대장',bk:'구름 위는 내 영역이다! 먹구름아, 타워를 덮어라!',tr:'cloud',bt:'먹구름(회색 표시)이 내려앉은 곳의 타워가 4초 동안 멈춰요. 타워를 한곳에 몰지 말고 길을 따라 나눠 둬요',hp0:.143,g0:1600},
+ {n:'무지개 바람길',ic:'ch8',G:['flamingo','peacock','crane','woodpecker'],A:['parrot','swan','albatross','thunderbird'],th:4,boss:'albatross',bn:'대왕 알바트로스',bk:'날개 한 번에 난기류! 네 타워는 바람에 날아간다~',tr:'gust',bt:'난기류로 타워 하나를 옆 칸으로 밀어내요(초록 표시). 밀려난 타워도 그대로 쏘지만 길이 바뀌어요. 여유 벽을 준비해요',hp0:.093,g0:1750},
+ {n:'오로라 하늘',ic:'ch9',night:1,G:['owl','penguin','frostpeng','crane'],A:['auroraowl','blizgull','voltbat','ghostcrow'],th:2,boss:'auroraowl',bn:'오로라 올빼미 여왕',bk:'오로라 커튼 뒤로 사라져 볼까? 호호!',tr:'veil',bt:'오로라 커튼(분홍 표시)으로 5초 동안 투명해져 타워가 못 때려요. 부엉이 CCTV 근처에선 보여요. 보호막은 번개에 2배로 깨져요',hp0:.061,g0:1900},
+ {n:'달',ic:'ch10',night:1,G:['penguin','frostpeng','dodo','starling'],A:['falcon','voltbat','comet','plasmabird'],th:2,boss:'b_astro',bn:'무중력 펭귄 선장',bk:'무중력이면 펭귄도 난다! 제트팩 점화!',tr:'fly',bt:'제트팩으로 벽을 넘어 3~4칸 앞으로 곧장 날아가요(하늘 표시). 출구 가까이에도 타워를 둬요. 넉백·감속은 안 통해요',hp0:.045,g0:2050},
+ {n:'별똥별 은하',ic:'ch11',night:1,G:['owl','dodo','crane','eggchief'],A:['comet','plasmabird','stormeagle','ghostcrow'],th:3,boss:'comet',bn:'별똥별 혜성 매',bk:'소원을 빌어 봐! 별똥별이 네 타워로 떨어질 테니까!',tr:'meteor',bt:'운석(주황 표시)이 비싼 타워 3개에 떨어져 6초 동안 멈춰요. 한 타워에만 돈을 몰지 말고 고르게 키워요',hp0:.04,g0:2200,bhp:1.3},
+ {n:'태양 신전',ic:'ch12',G:['flamingo','ostrich','crocbird','eggchief'],A:['phoenix','plasmabird','stormeagle','eagle'],th:1,boss:'b_sunking',bn:'태양왕 불사조',bk:'모든 보스의 힘이 내 안에! 쓰러져도 태양은 다시 뜬다!',tr:'sun',bt:'마지막 보스! 먹구름·난기류·오로라·무중력·운석을 돌아가며 써요. 한 번 쓰러지면 체력 절반으로 되살아나요. 화상은 안 통해요',hp0:.04,g0:2400,bhp:1.8}];
 const STG_N=5,STG_T0=170,STG_K=1.13,STG_BOSS=24,STG_BW=.78;/* STG_BW v25.3: 보스 판 일반 웨이브 체력(8판 시험에서 4~7번째 웨이브에서 많이 져서) */
 /* 새 1마리 체력 = 목표 × (그 새 체력 / 챕터 지상 새 평균)^0.3 → 튼튼한 새는 조금 더 튼튼, 챕터가 바뀌어도 난이도가 이어짐 */
 function stgHP(C,b,t){const L=C.G.map(i=>UB[i].hp),ref=Math.exp(L.reduce((a,v)=>a+Math.log(v),0)/L.length);return Math.round(t*Math.pow(b.hp/ref,.3))}
@@ -39,7 +46,7 @@ function stgMake(c,s,h){h=h?1:0;const C=STG_CH[c],gi=c*STG_N+s,boss=s===STG_N-1,
  if(boss){const bw=W[nW-1];bw.boss=1;bw.g.unshift(['@boss',1,0,hp*1.4])}
  return {c,s,h,key:stgKey(c,s,h),lb:stgLb(c,s,h),n:`${C.n} ${stgLb(c,s,h)}${boss?' 보스':''}`,W,gold:C.g0+s*40,boss,mod:M.n||'',mi:M.i||'',ms:STG_MS[(c+s*3)%STG_MS.length]}}
 /* 보스: 원래 새 디자인 그대로 크게(bs) + 왕관. 체력 = 그 새 기본 체력 × 배율 */
-function stgBoss(C,hm){const base=UB[C.boss]||UB.turkey,c=STG_CH.indexOf(C),h=Math.round(hm*STG_BOSS*(base.t==='A'?STG_BWK:1));/* v25.8 날던 보스는 미로를 걸어오며 더 오래 맞으니 체력 STG_BWK배 *//* 보스 체력 = 마지막 웨이브 목표 체력 × STG_BOSS */
+function stgBoss(C,hm){const base=UB[C.boss]||UB.turkey,c=STG_CH.indexOf(C),h=Math.round(hm*STG_BOSS*(base.t==='A'?STG_BWK:1)*(C.bhp||1));/* v26.6 C.bhp: 뒤 챕터 보스 체력 배율 *//* v25.8 날던 보스는 미로를 걸어오며 더 오래 맞으니 체력 STG_BWK배 *//* 보스 체력 = 마지막 웨이브 목표 체력 × STG_BOSS */
  return Object.assign({},base,{n:C.bn,sn:C.bn,boss:1,bs:C.boss==='pelican'?2.1:2.3,hp:h,hp0:h,c:900,dm:30,sp:base.sp*(base.t==='A'?.6:.75),count:1,t:'G',over:0,tr:C.tr,trh:Math.round(stgHP(C,UB.duck,hm/1.4)*.6),carry:C.boss==='pelican'?6:base.carry,smh:base.smn?Math.round(stgHP(C,UB[base.smn],hm/1.4)*.6):0,shield:base.shield?Math.round(h*.25):base.shield})}/* ❄️ 보호막 보스는 체력의 25% 보호막 */
 function stgStart(c,s,h){STG.anim=null;STG.pend=stgMake(c,s,h);if($('stgm'))ovl('stgm',0);try{start()}catch(e){console.error(e);STG.pend=null}}
 /* start() 끝에서 부름: 스테이지면 판 구성, 아니면 스테이지 표시 지우기 */
@@ -93,8 +100,8 @@ function stgHint(d){const C=STG_CH[d.c];return d.boss?`보스: ${C.bt||'체력�
 function stgBtn(){const b=$('stgb');if(!b)return;const n=Object.entries(stgSV()).reduce((a,[k,v])=>a+(k[0]==='H'?0:v),0);b.innerHTML=`<i>${si('map')}</i><span>스테이지</span>${n?`<small>${si('star')}${n}</small>`:'<small>NEW</small>'}`}
 /* 🗺️ v26.1 스테이지 지도(사용자 12-14 '땅에서 나무를 올라가거나 하늘로 올라가게'): 아래 풀밭에서 출발해 꼬불꼬불 길을 따라 위로 올라가 하늘 위 빙하 꼭대기까지.
    챕터마다 높이(고도)·배경·장식이 다름. 깬 길은 금색, 지금 할 스테이지엔 내 정찰새가 서 있음. 깨고 돌아오면 정찰새가 다음 칸으로 폴짝 뛰어감(STG.anim). */
-const STG_MOV=70,STG_MB=530,STG_M0=110,STG_MTOP=230,STG_MX=[50,74,52,27,50],STG_ALT=['0m','120m','1,800m','2,600m','3,900m','5,500m'];
-const STG_MBG=[['#3f6212','#65a30d','#a3e635'],['#0e7490','#22d3ee','#fde68a'],['#44403c','#78716c','#a8a29e'],['#b45309','#f59e0b','#fde68a'],['#1e1b4b','#312e81','#4c1d95'],['#7dd3fc','#bae6fd','#f0f9ff']];
+const STG_MOV=70,STG_MB=530,STG_M0=110,STG_MTOP=230,STG_MX=[50,74,52,27,50],STG_ALT=['0m','120m','1,800m','2,600m','3,900m','5,500m','7,000m','8,800m','100km','38만km','1억km','1.5억km'];
+const STG_MBG=[['#3f6212','#65a30d','#a3e635'],['#0e7490','#22d3ee','#fde68a'],['#44403c','#78716c','#a8a29e'],['#b45309','#f59e0b','#fde68a'],['#1e1b4b','#312e81','#4c1d95'],['#7dd3fc','#bae6fd','#f0f9ff'],['#38bdf8','#7dd3fc','#e0f2fe'],['#f9a8d4','#fbcfe8','#fde68a'],['#1e1b4b','#3730a3','#22c55e'],['#475569','#94a3b8','#e2e8f0'],['#1e1b4b','#4c1d95','#7c3aed'],['#7c2d12','#f59e0b','#fde68a']];
 function stgMPos(c,s){const y=STG_M0+c*STG_MB+118+s*86,x=(c%2?100-STG_MX[s]:STG_MX[s]);return{x,y}}
 function stgDeco(c,w){/* 챕터 배경 장식(그림 SVG, 위치 고정) */const R=(i,a)=>((i*9301+c*49297+a*233)%1000)/1000;let g='';
  const at=(x,y,s,svg,o)=>`<svg class="stgdc" style="left:${x}%;bottom:${y}px;width:${s}px;opacity:${o||.9}" viewBox="0 0 40 40">${svg}</svg>`;
@@ -105,7 +112,13 @@ function stgDeco(c,w){/* 챕터 배경 장식(그림 SVG, 위치 고정) */const
    '<path d="M2 38L16 8l8 12 5-6 9 24z" fill="#57534e"/><path d="M16 8l-4 9 4-2 3 3z" fill="#f5f5f4"/>',
    '<path d="M0 38q10-14 20-6t20-4v10z" fill="#d97706"/><rect x="26" y="12" width="4" height="18" rx="2" fill="#15803d"/><rect x="22" y="17" width="3" height="7" rx="1.5" fill="#15803d"/>',
    i%3?'<circle cx="20" cy="20" r="2" fill="#fef9c3"/><circle cx="8" cy="10" r="1.3" fill="#fff"/><circle cx="32" cy="28" r="1.5" fill="#fff"/>':'<path d="M28 6a14 14 0 1 0 6 26a11 11 0 1 1-6-26z" fill="#fef08a"/>',
-   '<path d="M20 4v32M6 12l28 16M6 28l28-16" stroke="#fff" stroke-width="3" stroke-linecap="round"/>'][c],c===4?.95:.8)}
+   '<path d="M20 4v32M6 12l28 16M6 28l28-16" stroke="#fff" stroke-width="3" stroke-linecap="round"/>',
+   '<path d="M6 26a6 6 0 0 1 8-6 8 8 0 0 1 15 2 5 5 0 0 1 1 10H8a5 5 0 0 1-2-6z" fill="#fff"/>',
+   '<path d="M20 6l10 10-10 10-10-10z" fill="#f472b6"/><path d="M20 26q-4 6 2 12" stroke="#a78bfa" stroke-width="2" fill="none"/>',
+   '<path d="M20 4l3 13 13 3-13 3-3 13-3-13-13-3 13-3z" fill="#bbf7d0"/>',
+   '<circle cx="20" cy="20" r="14" fill="#e5e7eb"/><circle cx="14" cy="15" r="4" fill="#cbd5e1"/><circle cx="25" cy="25" r="5" fill="#cbd5e1"/>',
+   '<path d="M4 4l22 22" stroke="#fde68a" stroke-width="4" stroke-linecap="round"/><circle cx="28" cy="28" r="6" fill="#fef08a"/>',
+   '<circle cx="20" cy="20" r="9" fill="#fde047"/><path d="M20 2v7M20 31v7M2 20h7M31 20h7M7 7l5 5M28 28l5 5M33 7l-5 5M12 28l-5 5" stroke="#fb923c" stroke-width="3" stroke-linecap="round"/>'][c],c===4?.95:.8)}
  if(c===0)g+=`<div class="stgtree" style="bottom:${STG_M0-14}px;height:${STG_MB-60}px"></div>`;/* 출발: 큰 나무 줄기를 타고 올라감 */
  return g}
 function stgCur(H){for(let c=0;c<STG_CH.length;c++)for(let s=0;s<STG_N;s++)if(stgOpen(c,s,H)&&!stgSV()[stgKey(c,s,H)])return[c,s];return[STG_CH.length-1,STG_N-1]}
@@ -124,7 +137,7 @@ function stgMenu(){let m=$('stgm');if(!m){m=document.createElement('div');m.id='
   w+=`<div class="stgcl${op?'':' lock'}" style="bottom:${STG_M0+c*STG_MB+8}px"><b>${si(C.ic)} 챕터 ${c+1} · ${C.n}</b><small>${si('goal')} 고도 ${STG_ALT[c]}${med?' · '+si('medal')+'완주':''}${bo&&!H?' · '+si('unlock')+'보스 정찰새':''}${op?'':' · '+si('lock')}</small></div>`;
   for(let s=0;s<STG_N;s++){const p=stgMPos(c,s),k=stgKey(c,s,H),o=stgOpen(c,s,H),n=sv[k]||0,bs=s===STG_N-1;
    w+=`<button class="stgn${o?'':' lock'}${bs?' boss':''}${n?' clr':''}" style="left:${p.x}%;bottom:${p.y}px" data-c="${c}" data-s="${s}"${o?'':' disabled'}>${bs?`<span class="bimg">${o?stgBI(C.boss):si('boss')}</span>`:`<b>${c+1}-${s+1}</b>`}${stgMsSV()[k]?`<u>${si('goal')}</u>`:''}<i>${o?siStars(n):si('lock')}</i></button>`}});
- w+=`<div class="stgstart" style="bottom:${STG_M0-82}px">${si('nest')} 출발</div><div class="stgtop" style="top:24px">${si('ch6')} 하늘 꼭대기</div>`;
+ w+=`<div class="stgstart" style="bottom:${STG_M0-82}px">${si('nest')} 출발</div><div class="stgtop" style="top:24px">${si('ch12')} 태양 신전</div>`;
  const cur=stgCur(H),cp=stgMPos(cur[0],cur[1]);let mk=STG.anim&&STG.anim.h===H?STG.anim:null;STG.anim=null;const fp=mk?stgMPos(mk.f[0],mk.f[1]):cp;
  w+=`<div class="stgme" id="stgme" style="left:${fp.x}%;bottom:${fp.y+34}px">${stgBI((SV.hero&&SV.hero.id)||'chick')}</div></div>`;
  m.innerHTML=`<div class="mbox stgbox stgmap${H?' hard':''}"><div class="stghd"><div class="mhd">${si('map')} 스테이지 <small>${si('star')} ${tot}/${NC*STG_N*3}</small></div><button id="stgx" aria-label="닫기">✕</button></div><div class="stgtab"><button data-h="0" class="${H?'':'on'}">${si('map')} 보통</button><button data-h="1" class="${H?'on':''}"${hOK?'':' disabled'}>${si('hard')} 하드${hOK?'':' '+si('lock')}</button><button data-l="1" class="stglab">${si('lab')}연구소</button><button data-q="1" class="stgq">?</button></div><div class="stgsc" id="stgsc">${w}</div></div>`;
@@ -176,8 +189,10 @@ const BOSSX={
 /* 🧩 v25.8 보스 미로 기술(사용자 12-14 'C: 보스전을 미로 퍼즐로'): 스테이지 보스는 미로를 걸어오고(t:'G'), 10초마다 기술로 길을 바꿈.
    2.5초 전에 칸에 색 표시(예고) → 그동안 벽·타워로 대응. peck 둥지 쪼아 부수기 · drop 오리 부대 미로 한가운데 낙하 · jump 앞으로 순간이동
    · dune 모래 언덕(18초 뒤 사라짐) · move 내 벽 옮기기 · ice 타워를 얼음 다리로(9초). 길이 완전히 막히는 수는 쓰지 않음(allOK) */
-const STG_BWK=1.5,STG_TRT=10,STG_TRW=2.5,STG_TRC={peck:0xef4444,drop:0xef4444,jump:0xfacc15,dune:0xb45309,move:0xa855f7,ice:0x38bdf8};
-const STG_TRN={peck:'둥지 쪼아 부수기',drop:'오리 부대 낙하',jump:'번개 점프',dune:'모래 언덕',move:'벽 옮기기',ice:'얼음 다리'};
+const STG_BWK=1.5,STG_TRT=10,STG_TRW=2.5,STG_TRC={peck:0xef4444,drop:0xef4444,jump:0xfacc15,dune:0xb45309,move:0xa855f7,ice:0x38bdf8,cloud:0x64748b,gust:0x4ade80,veil:0xf472b6,fly:0x7dd3fc,meteor:0xfb923c};
+const STG_TRN={peck:'둥지 쪼아 부수기',drop:'오리 부대 낙하',jump:'번개 점프',dune:'모래 언덕',move:'벽 옮기기',ice:'얼음 다리',cloud:'먹구름',gust:'난기류',veil:'오로라 커튼',fly:'무중력 비행',meteor:'유성우'};
+/* 🚀 v26.6 7~12챕터 기술: cloud 먹구름(한 곳 근처 타워 최대 3개 4초 멈춤) · gust 난기류(타워 1개를 옆 칸으로 밀기) · veil 오로라 커튼(5초 투명, CCTV엔 보임 u.vl) · fly 무중력(벽을 넘어 3~4줄 앞으로) · meteor 유성우(비싼 타워 3개 6초 멈춤) · sun 최종 보스는 다섯 가지를 돌아가며(u.trK) */
+const STG_SUN=['cloud','gust','veil','fly','meteor'],stgTr=u=>u.trK||u.bp.tr;
 function stgMark(x,y,col,dur,big){if(S.sim||typeof Sc==='undefined'||!Sc)return null;try{const g=new THREE.Group(),m=new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.85,depthTest:false,side:THREE.DoubleSide});
  const ring=new THREE.Mesh(new THREE.RingGeometry(.3,.47,6,1),m);ring.rotation.z=Math.PI/6;g.add(ring);const dot=new THREE.Mesh(new THREE.CircleGeometry(.3,6),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.45,depthTest:false}));dot.rotation.z=Math.PI/6;g.add(dot);
  g.position.set(cellX(x,y),BH-cellY(y),.12);g.renderOrder=40;g.traverse(o=>o.renderOrder=40);if(big)g.scale.setScalar(1.25);Sc.add(g);const k={g,t0:S.t,end:S.t+dur};S.stg.mk.push(k);return k}catch(e){return null}}
@@ -187,7 +202,7 @@ const stgCell=u=>nearCell(u.x,u.y);
 function stgOK(g){try{return !!allOK(g)}catch(e){return false}}
 /* 보스의 남은 길에서 k칸 앞 */
 function stgAhead(u,k){if(!u.path||!u.path.length)return null;return u.path[Math.min(u.path.length-1,Math.max(0,u.pi)+k)]}
-function stgPick(st,p,u){const tr=u.bp.tr,G=p.grid,c=stgCell(u),L0=(bfs(G,c.x,c.y)||[]).length;
+function stgPick(st,p,u){const tr=stgTr(u),G=p.grid,c=stgCell(u),L0=(bfs(G,c.x,c.y)||[]).length;
  if(tr==='peck'||tr==='ice'){/* 치우면 보스 길이 가장 많이 줄어드는 타워(보스 근처 4줄 안) */let best=null,bv=1;for(let y=Math.max(0,c.y-1);y<=Math.min(ROWS-1,c.y+4);y++)for(let x=0;x<COLS;x++){const t=G[y][x];if(!t||!t.bp||t.dune||t.ice||t.carrier)continue;G[y][x]=null;const L=(bfs(G,c.x,c.y)||[]).length;G[y][x]=t;const v=L0-L-Math.hypot(x-c.x,y-c.y)*.3;if(L&&v>bv){bv=v;best={x,y}}}
   if(!best){let nd=2.2;for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){const t=G[y][x];if(!t||!t.bp||t.dune||t.ice||t.carrier)continue;const d=Math.hypot(cellX(x,y)-u.x,cellY(y)-u.y);if(d<nd){nd=d;best={x,y}}}}return best}
  if(tr==='drop'){const pa=bfs(G,COLS>>1,0)||[],m=pa.filter(q=>q.y>=5&&q.y<=ROWS-4&&q.y>c.y+1);if(!m.length)return null;const q=m[Math.floor(m.length*(.35+Math.random()*.3))];return {x:q.x,y:q.y}}
@@ -195,20 +210,30 @@ function stgPick(st,p,u){const tr=u.bp.tr,G=p.grid,c=stgCell(u),L0=(bfs(G,c.x,c.
  if(tr==='dune'){const out=[];for(let k=2;k<=7&&out.length<2;k++){const q=stgAhead(u,k);if(!q||q.y>=ROWS-1||q.y<1||G[q.y][q.x])continue;G[q.y][q.x]={dune:1};const ok=stgOK(G)&&bfs(G,c.x,c.y);G[q.y][q.x]=null;if(ok&&!out.some(o=>o.x===q.x&&o.y===q.y)){out.push({x:q.x,y:q.y});G[q.y][q.x]={dune:1}}}out.forEach(o=>G[o.y][o.x]=null);return out.length?{x:out[0].x,y:out[0].y,more:out.slice(1)}:null}
  if(tr==='move'){const W=[];for(let y=1;y<ROWS-1;y++)for(let x=0;x<COLS;x++){const t=G[y][x];if(t&&t.bp&&t.bp.id==='wall'&&!t.dune&&!t.carrier)W.push({x,y,d:Math.abs(y-c.y)})}if(!W.length)return null;W.sort((a,b)=>a.d-b.d);
   for(const w of W.slice(0,6)){const t=G[w.y][w.x];G[w.y][w.x]=null;const L1=(bfs(G,c.x,c.y)||[]).length;const E=[];for(let y=1;y<ROWS-1;y++)for(let x=0;x<COLS;x++){if(G[y][x]||(x===w.x&&y===w.y))continue;G[y][x]=t;if(stgOK(G))E.push({x,y});G[y][x]=null}G[w.y][w.x]=t;if(E.length&&L1<L0+1){const to=E[Math.floor(Math.random()*E.length)];return {x:w.x,y:w.y,to}}}return null}
+ const TW=(f)=>{const o=[];for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){const t=G[y][x];if(t&&t.bp&&!t.dune&&!t.ice&&!t.carrier&&t.bp.id!=='wall'&&(!f||f(t,x,y)))o.push({x,y,t})}return o};
+ if(tr==='cloud'){const q=stgAhead(u,3)||c,L=TW().map(o=>Object.assign(o,{d:Math.hypot(cellX(o.x,o.y)-cellX(q.x,q.y),cellY(o.y)-cellY(q.y))})).filter(o=>o.d<2.3&&!(o.t.dis>0)).sort((a,b)=>a.d-b.d).slice(0,3);if(!L.length)return null;return {x:L[0].x,y:L[0].y,more:L.slice(1).map(o=>({x:o.x,y:o.y}))}}
+ if(tr==='meteor'){const L=TW(t=>!(t.dis>0)).sort((a,b)=>(b.t.inv||0)-(a.t.inv||0)).slice(0,3);if(!L.length)return null;return {x:L[0].x,y:L[0].y,more:L.slice(1).map(o=>({x:o.x,y:o.y}))}}
+ if(tr==='gust'){const L=TW((t,x,y)=>y>=Math.max(1,c.y-1)&&y<=Math.min(ROWS-2,c.y+5)).sort(()=>Math.random()-.5);for(const o of L){const N=NBR[o.y&1].map(([dx,dy])=>({x:o.x+dx,y:o.y+dy})).filter(n=>n.x>=0&&n.x<COLS&&n.y>=1&&n.y<ROWS-1&&!G[n.y][n.x]).sort(()=>Math.random()-.5);for(const n of N){G[o.y][o.x]=null;G[n.y][n.x]=o.t;const ok=stgOK(G);G[n.y][n.x]=null;G[o.y][o.x]=o.t;if(ok)return {x:o.x,y:o.y,to:n}}}return null}
+ if(tr==='veil')return {x:c.x,y:c.y,self:1};
+ if(tr==='fly'){let best=null,bd=1e9;for(let y=c.y+3;y<=Math.min(ROWS-2,c.y+4);y++)for(let x=0;x<COLS;x++){if(G[y][x])continue;const d=Math.abs(x-c.x)+(y===c.y+4?0:.5);if(d<bd&&bfs(G,x,y)){bd=d;best={x,y}}}return best}
  return null}
-function stgDo(st,p,u,P){const tr=u.bp.tr,G=p.grid,C=STG_CH[st.d.c],say=t=>{if(!S.sim)try{popTxt(u,t)}catch(e){}};
+function stgDo(st,p,u,P){const tr=stgTr(u),G=p.grid,C=STG_CH[st.d.c],say=t=>{if(!S.sim)try{popTxt(u,t)}catch(e){}};
  if(tr==='peck'||tr==='ice'){const t=G[P.y][P.x];if(!t||!t.bp)return;if(tr==='peck'){p.gold+=Math.floor((t.inv||0)*.5);G[P.y][P.x]=null;refreshPaths(p);say('콰직!');stgFx(P.x,P.y,0xfacc15);if(!S.sim)stT(`${si('boss')} ${C.bn}가 ${t.bp.n||'둥지'}를 쪼아 부쉈어요! (절반 환불)`)}
   else{t.ice=1;t.iceT=9;t.dis=Math.max(t.dis||0,9);refreshPaths(p);say('얼음 다리!');stgFx(P.x,P.y,0xbae6fd);stgMark(P.x,P.y,0x7dd3fc,9);if(!S.sim)stT(`${si('ch6')} 타워가 9초 동안 얼음 다리가 됐어요! 새들이 그 칸을 지나가요`)}return}
  if(tr==='drop'){const b=UB.duck,h=u.bp.trh||200;for(let i=0;i<3;i++)spawnAt(p,b,1,h,cellX(P.x,P.y)+(i-1)*.28,cellY(P.y),{mig:1,mh:h});say('오리 부대, 상륙!');stgFx(P.x,P.y,0x60a5fa);return}
  if(tr==='jump'){const np=bfs(G,P.x,P.y);if(!np)return;u.x=cellX(P.x,P.y);u.y=cellY(P.y);u.path=np;u.pi=0;say('번쩍!');stgFx(P.x,P.y,0xfacc15);return}
  if(tr==='dune'){const L=[P].concat(P.more||[]);let n=0;for(const q of L){if(G[q.y][q.x])continue;const t=mk(TB.wall);t.dune=1;t.dt=18;t.inv=0;G[q.y][q.x]=t;if(!stgOK(G)){G[q.y][q.x]=null;continue}n++;stgFx(q.x,q.y,0xd97706)}if(n){refreshPaths(p);say('모래바람!');if(!S.sim)stT(`${si('ch4')} 모래 언덕 ${n}개! 18초 동안 길이 바뀌어요`)}return}
+ if(tr==='cloud'||tr==='meteor'){const L=[P].concat(P.more||[]),dur=tr==='cloud'?4:6;let n=0;for(const q of L){const t=G[q.y][q.x];if(!t||!t.bp)continue;t.dis=Math.max(t.dis||0,dur);n++;stgFx(q.x,q.y,tr==='cloud'?0x475569:0xf97316);stgMark(q.x,q.y,tr==='cloud'?0x64748b:0xfb923c,dur)}if(n){say(tr==='cloud'?'먹구름!':'별똥별 쾅!');if(!S.sim){try{msSfx(tr==='cloud'?'ms_zap':'ms_boom')}catch(e){}stT(`${si(tr==='cloud'?'ch7':'ch11')} 타워 ${n}개가 ${dur}초 동안 멈췄어요!`)}}return}
+ if(tr==='gust'){const t=G[P.y][P.x],to=P.to;if(!t||!t.bp||!to||G[to.y][to.x])return;G[P.y][P.x]=null;G[to.y][to.x]=t;if(!stgOK(G)){G[to.y][to.x]=null;G[P.y][P.x]=t;return}refreshPaths(p);say('휘이잉~ 난기류!');stgFx(P.x,P.y,0x4ade80);stgFx(to.x,to.y,0x4ade80);if(!S.sim)stT(`${si('ch8')} ${t.bp.n||'타워'}가 바람에 옆 칸으로 밀려났어요!`);return}
+ if(tr==='veil'){u.vl=5;say('오로라 커튼~');stgFx(stgCell(u).x,stgCell(u).y,0xf472b6);if(!S.sim)stT(`${si('ch9')} 보스가 5초 동안 투명해졌어요! 부엉이 CCTV 근처에선 보여요`);return}
+ if(tr==='fly'){if(G[P.y][P.x])return;const np=bfs(G,P.x,P.y);if(!np)return;u.x=cellX(P.x,P.y);u.y=cellY(P.y);u.path=np;u.pi=0;say('제트팩 점화!');stgFx(P.x,P.y,0x7dd3fc);return}
  if(tr==='move'){const t=G[P.y][P.x],to=P.to;if(!t||!to||G[to.y][to.x])return;G[P.y][P.x]=null;G[to.y][to.x]=t;if(!stgOK(G)){G[to.y][to.x]=null;G[P.y][P.x]=t;return}refreshPaths(p);say('부엉~ 벽 이사!');stgFx(P.x,P.y,0xa855f7);stgFx(to.x,to.y,0xa855f7);if(!S.sim)stT(`${si('ch5')} 벽 하나가 다른 칸으로 옮겨졌어요!`)}}
 function stgTrick(st,p,dt){stgMarkTick(st);const G=p.grid;
  for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){const t=G[y][x];if(!t)continue;if(t.dune&&(t.dt-=dt)<=0){G[y][x]=null;refreshPaths(p);stgFx(x,y,0xd97706)}else if(t.ice&&(t.iceT-=dt)<=0){t.ice=0;refreshPaths(p)}}/* 모래 언덕·얼음 다리 시간 끝 */
- for(const u of p.units){const b=u.bp;if(!b.boss||!b.tr||u.hp<=0)continue;
+ for(const u of p.units){const b=u.bp;if(u.vl>0)u.vl=Math.max(0,u.vl-dt);if(!b.boss||!b.tr||u.hp<=0)continue;
   if(u.trP){u.trP.t-=dt;if(u.trP.t<=0){const P=u.trP;u.trP=null;(P.mk||[]).forEach(k=>k&&(k.kill=1));try{stgDo(st,p,u,P)}catch(e){console.log(e)}}continue}
-  u.trT=(u.trT??5)-dt;if(u.trT>0)continue;u.trT=STG_TRT;const P=stgPick(st,p,u);if(!P)continue;P.t=STG_TRW;const col=STG_TRC[b.tr];P.mk=[stgMark(P.x,P.y,col,STG_TRW+.2,1)];(P.more||[]).forEach(q=>P.mk.push(stgMark(q.x,q.y,col,STG_TRW+.2,1)));if(P.to)P.mk.push(stgMark(P.to.x,P.to.y,0xd8b4fe,STG_TRW+.2));u.trP=P;
-  if(!S.sim){try{popTxt(u,STG_TRN[b.tr]+'!')}catch(e){}if(!st.trw){st.trw=1;stgBan(`${si('warn')} ${STG_TRN[b.tr]}!`,`${STG_CH[st.d.c].bn}가 ${STG_TRW}초 뒤에 표시된 칸의 길을 바꿔요`)}}}}
+  u.trT=(u.trT??5)-dt;if(u.trT>0)continue;u.trT=STG_TRT;if(b.tr==='sun')u.trK=STG_SUN[(u.trn=(u.trn||0)+1)%STG_SUN.length];const P=stgPick(st,p,u);if(!P)continue;P.t=STG_TRW;const col=STG_TRC[stgTr(u)];P.mk=[stgMark(P.x,P.y,col,STG_TRW+.2,1)];(P.more||[]).forEach(q=>P.mk.push(stgMark(q.x,q.y,col,STG_TRW+.2,1)));if(P.to)P.mk.push(stgMark(P.to.x,P.to.y,0xd8b4fe,STG_TRW+.2));u.trP=P;
+  if(!S.sim){try{popTxt(u,STG_TRN[stgTr(u)]+'!')}catch(e){}if(!st.trw){st.trw=1;stgBan(`${si('warn')} ${STG_TRN[stgTr(u)]}!`,`${STG_CH[st.d.c].bn}가 ${STG_TRW}초 뒤에 표시된 칸의 길을 바꿔요`)}}}}
 /* 모래 언덕은 내 타워가 아니라 팔거나 업그레이드할 수 없음 */
 (function(){const _d=actDem;actDem=function(pid,x,y,...a){try{const t=S&&S.stg&&S.pl[pid].grid[y][x];if(t&&t.dune)return}catch(e){}let ex=0;try{const t=S&&S.stg&&!pid&&S.pl[0].grid[y][x];if(t&&t.inv)ex=Math.floor(t.inv*labV('dem'))}catch(e){}const r=_d(pid,x,y,...a);if(ex)S.pl[0].gold+=ex;return r};const _u=actUpg;actUpg=function(pid,x,y,...a){try{const t=S&&S.stg&&S.pl[pid].grid[y][x];if(t&&t.dune)return}catch(e){}return _u(pid,x,y,...a)}})();
 /* 🃏 v25.9 웨이브 카드(사용자 12-14 '판마다 운과 선택이 달라지는 방식', 제미나이 회의 1순위): 웨이브를 다 막으면 무작위 카드 3장 중 1장.

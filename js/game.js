@@ -1009,14 +1009,14 @@ function step(dt){const D=DIFF[diff];S.t+=dt;S.inc+=dt;recTick();if(S.stg&&typeo
    if(p.id===view&&!S.sim){toast('🚌 펠리컨 격추! 승객 새들이 우르르 쏟아져요');artFx('hatch',{u:drop[0]})}}
   lay.forEach(u=>{if(dead)return;/* 🎩 v21.15 탈락한 사람의 판에서는 회장닭이 알을 낳지 않음 */const eu=spawnAt(p,UB.egg_legs,u.owner,undefined,u.x,u.y,{hatch:eggHasP(S.pl[u.owner],'hatch')?1:0});{/* 🥚 v21.11 회장닭이 낳는 알도 그 판의 알 체력 증가(보낸 알 1개마다 +1)를 받음 */const ow=S.pl[u.owner],eb=ow?Math.min(BAL.eggCap,((ow.id===0&&!ow.ai)?EGG.n:(ow.egg||0))*BAL.eggHp):0;if(eu&&eb){eu.hp+=eb;eu.mh=eu.hp;eu.eb=eb}}if(p.id===view){sfx('lay');artFx('lay',{u})}});
   if(dead)return;/* 💀 탈락한 판: 타워·CCTV·과자·독구름·전깃줄 모두 멈춤 */
-  {const cc=[];p.grid.forEach((row,y)=>row.forEach((t,x)=>{if(t&&t.bp&&t.bp.cctv&&!(t.dis>0))cc.push([cellX(x,y),cellY(y),t.r])}));p.units.forEach(u=>{u.seen=u.bp.stealth&&cc.some(c=>Math.hypot(u.x-c[0],u.y-c[1])<=c[2]);if(u.bp.dodge){u.cam=cc.some(c=>Math.hypot(u.x-c[0],u.y-c[1])<=c[2]);if(u.cam&&!u.fined){u.fined=1;p.gold+=15;p.earn=(p.earn||0)+15;/* 📸 과속 단속 */if(p.id===view&&!S.sim)popTxt(u,'📸 과속 단속! +15G')}}})}
+  {const cc=[];p.grid.forEach((row,y)=>row.forEach((t,x)=>{if(t&&t.bp&&t.bp.cctv&&!(t.dis>0))cc.push([cellX(x,y),cellY(y),t.r])}));p.units.forEach(u=>{u.seen=(u.bp.stealth||u.vl>0)&&cc.some(c=>Math.hypot(u.x-c[0],u.y-c[1])<=c[2]);if(u.bp.dodge){u.cam=cc.some(c=>Math.hypot(u.x-c[0],u.y-c[1])<=c[2]);if(u.cam&&!u.fined){u.fined=1;p.gold+=15;p.earn=(p.earn||0)+15;/* 📸 과속 단속 */if(p.id===view&&!S.sim)popTxt(u,'📸 과속 단속! +15G')}}})}
   if(p.snacks&&p.snacks.length)p.snacks=p.snacks.filter(s=>!s.e&&(s.life-=dt)>0);
   if(p.clouds&&p.clouds.length){p.clouds=p.clouds.filter(c=>(c.life-=dt)>0);for(const c of p.clouds){c.tk-=dt;if(c.tk>0)continue;c.tk=.5;for(const u of p.units)if(!im(u,'poison')&&Math.hypot(u.x-c.x,u.y-c.y)<=c.r)addPois(u,c.pv,c.src)}}
   tornTick(p,dt);
   p.pyT=(p.pyT||0)+dt;if(p.pyT>=.25){const dtp=p.pyT;p.pyT=0;const W=pyWires(p);let zapped=0,mx=1;
    p.grid.forEach(r=>r.forEach(t=>{if(t&&t.bp&&t.bp.pylon&&t.dis>0)t.dis-=dtp}));
    /* 🔗 v21.30 전깃줄 공유: 이어진 전봇대 중 하나가 제어(쪼기·정전·삐짐 등)를 받으면 같은 덩어리 전부가 남은 시간만큼 같이 멈춤(들려 올라간 99는 제외) */{const c=p.pyc,mx={};p.grid.forEach((r,y)=>r.forEach((t,x)=>{if(t&&t.bp&&t.bp.pylon&&t.dis>0&&t.dis<50){const k=c.id[x+','+y];if(k!==undefined)mx[k]=Math.max(mx[k]||0,t.dis)}}));if(Object.keys(mx).length)p.grid.forEach((r,y)=>r.forEach((t,x)=>{if(t&&t.bp&&t.bp.pylon&&!(t.dis>=50)){const k=c.id[x+','+y];if(k!==undefined&&mx[k]>(t.dis||0))t.dis=mx[k]}}))}
-   const hid=u=>u.bp.stealth&&u.y<BH*u.bp.stealth&&!(p.reveal>0)&&!u.seen,air=u=>(u.bp.t==='A'||u.fl>0)&&!(u.gr>0),PY=BAL.py;
+   const hid=u=>(u.vl>0||u.bp.stealth&&u.y<BH*u.bp.stealth)&&!(p.reveal>0)&&!u.seen,air=u=>(u.bp.t==='A'||u.fl>0)&&!(u.gr>0),PY=BAL.py;
    /* 🔗 v21.36 줄 중복 상한: 한 새가 한꺼번에 맞는 전깃줄은 가장 센 BAL.py.wc개까지만(기본 99=끔) */const WA=W.filter(w=>!(w.a.dis>0||w.b.dis>0)).map((w,i)=>({w,i,dps:(w.a.d+w.b.d)/2*w.m}));
    for(const u of p.units){if(hid(u)||(u.bp.tiny&&Math.random()<u.bp.tiny))continue;const A=air(u),R=A?PY.ar:PY.gr;let hit=[];for(const o of WA){if(segD(u.x,u.y,o.w)<R)hit.push(o)}if(hit.length>PY.wc)hit=hit.sort((a,b)=>b.dps-a.dps||a.i-b.i).slice(0,PY.wc);
     for(const o of hit){const ef=dmgU(u,o.dps*(A?PY.am:PY.gm)*dtp*(u.bp.robo?1.3:1),1,'py');if(S.st)S.st.td.pylon=(S.st.td.pylon||0)+ef;zapped++;mx=Math.max(mx,o.w.m)}}
@@ -1474,7 +1474,7 @@ let talkN=0;function sync3(dt){try{prevUpd()}catch(e){}try{guideUpd()}catch(e){}
    const i=u.tkI||0,on=u.tkT>S.t;
    if(!sp&&on){sp=m.userData.talk=new THREE.Sprite(new THREE.SpriteMaterial({map:talkTex(u.bp,i),depthTest:false,transparent:true}));sp.geometry.userData.cached=1;sp.renderOrder=30;sp.position.set(0,-.2,1.35);m.add(sp)}
    if(on)talkN++;if(sp){sp.visible=on;if(on){const tx=talkTex(u.bp,i);if(sp.material.map!==tx){sp.material.map=tx;sp.material.needsUpdate=true}const k=1/m.scale.y;sp.scale.set(2.5*k,.86*k,1)}}}
-  if(u.bp.stealth){const st=u.y<BH*u.bp.stealth&&!u.seen;if(m.userData.st!==st){m.userData.st=st;m.traverse(o=>{if(o.material&&o.name!=='f'&&!(o.name||'').startsWith('art')){if(o.userData.op0===undefined)o.userData.op0=o.material.opacity;o.material.transparent=true;o.material.opacity=st?.3*o.userData.op0:o.userData.op0}})}}
+  if(u.bp.stealth||u.vl!==undefined){const st=(u.vl>0||u.bp.stealth&&u.y<BH*u.bp.stealth)&&!u.seen;if(m.userData.st!==st){m.userData.st=st;m.traverse(o=>{if(o.material&&o.name!=='f'&&!(o.name||'').startsWith('art')){if(o.userData.op0===undefined)o.userData.op0=o.material.opacity;o.material.transparent=true;o.material.opacity=st?.3*o.userData.op0:o.userData.op0}})}}
   const sh=m.getObjectByName('shd');if(sh)sh.visible=u.sh>0;if(u.shb){u.shb=0;if(p.id===view&&!S.sim){PXS.play('ice/ice-shatter',u.x,BH-u.y,u.bp.t==='A'?1:0,{fit:1.2,add:true});artFx('crit',{u})}}
   if(u.bp.id==='kiwi'){/* 🥝 v21.24 키위처럼 굴러가기: 간 거리만큼 앞으로 데굴데굴(체력바는 안 돌게 보정) */const ud=m.userData,sc=m.scale.y,hh=.26*sc;if(ud.lx===undefined){ud.lx=u.x;ud.ly=u.y;ud.rl=0}ud.rl+=Math.hypot(u.x-ud.lx,u.y-ud.ly);ud.lx=u.x;ud.ly=u.y;const th=ud.rl/(.3*sc),cs=Math.cos(th),sn=Math.sin(th);
    m.rotation.x=th;m.position.y+=hh*sn;m.position.z+=hh*(1-cs);
@@ -4041,7 +4041,7 @@ const CHB=Object.fromEntries(CHERO.map(c=>[c.id,c]));
 const chOn=c=>!c.until||Date.now()<new Date(c.until+'T23:59:59+09:00').getTime();
 /* 영웅 정보: 새 종류(UB) 또는 제작 영웅 */
 /* 👑 v25.7 보스 영웅(사용자 12-13 '깨면 새가 내 편'): 스테이지 챕터 보스를 깨면(SV.stgB[id]) 왕관 쓴 그 보스가 영웅으로 열림. HERO_ALL_OPEN과 상관없이 깨야 열림. 왕관은 stage.js birdMesh3 감싸기(b.boss) */
-const BOSSH=[{id:'b_turkey',b:'turkey',n:'대왕 칠면조',c:0},{id:'b_pelican',b:'pelican',n:'해적선장 펠리컨',c:1},{id:'b_stormking',b:'b_stormking',n:'폭풍왕 콘도르',c:2},{id:'b_vulture',b:'b_vulture',n:'사막 대왕 대머리수리',c:3},{id:'b_nightowl',b:'b_nightowl',n:'밤의 여왕 수리부엉이',c:4},{id:'b_gyr',b:'b_gyr',n:'빙하 제왕 흰매',c:5}];
+const BOSSH=[{id:'b_turkey',b:'turkey',n:'대왕 칠면조',c:0},{id:'b_pelican',b:'pelican',n:'해적선장 펠리컨',c:1},{id:'b_stormking',b:'b_stormking',n:'폭풍왕 콘도르',c:2},{id:'b_vulture',b:'b_vulture',n:'사막 대왕 대머리수리',c:3},{id:'b_nightowl',b:'b_nightowl',n:'밤의 여왕 수리부엉이',c:4},{id:'b_gyr',b:'b_gyr',n:'빙하 제왕 흰매',c:5},{id:'b_eagle',b:'eagle',n:'제왕독수리 대장',c:6},{id:'b_albatross',b:'albatross',n:'대왕 알바트로스',c:7},{id:'b_aurora',b:'auroraowl',n:'오로라 올빼미 여왕',c:8},{id:'b_astro',b:'b_astro',n:'무중력 펭귄 선장',c:9},{id:'b_comet',b:'comet',n:'별똥별 혜성 매',c:10},{id:'b_sunking',b:'b_sunking',n:'태양왕 불사조',c:11}];
 const BHB=Object.fromEntries(BOSSH.map(x=>[x.id,x]));
 function hInfo(id){const c=CHB[id];if(c)return{id,n:c.n,ic:c.ic,custom:1,c};const x=BHB[id];if(x){const u=UB[x.b];return{id,n:x.n,ic:u.ic,u,boss:x}}const u=UB[id]||UB.chick;return{id:u.id,n:u.sn||u.n,ic:u.ic,u}}
 const heroValid=id=>!!(CHB[id]||BHB[id]||(UB[id]&&heroPool().some(u=>u.id===id)));

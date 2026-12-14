@@ -9,13 +9,19 @@ const SI_CALL='<path d="M2.5 5.5l8.5 6.5-8.5 6.5z" fill="#FFD23F"/><path d="M11.
 const SI_CROWN=(t)=>`<g${t?` transform="${t}"`:''}><path d="M3.2 17.5L2.3 7.8l5 4 4.7-6.6 4.7 6.6 5-4-.9 9.7z" fill="#FFD23F"/><path d="M3.2 17.5h17.6v3H3.2z" fill="#F59E0B"/><circle cx="12" cy="14.2" r="1.7" fill="#EF4444"/>${SI_HL(7,11,1)}</g>`;
 const SI_BADGE=(n)=>`<circle cx="18" cy="17.5" r="4.6" fill="#FFD23F"/><text x="18" y="20.1" font-size="7.2" font-weight="900" text-anchor="middle" fill="#1f2937" stroke="none" font-family="sans-serif">${n}</text>`;
 const SI={
- /* 챕터 6개 */
+ /* 챕터 12개 */
  ch1:`<path d="M1.8 20.5a10.2 8.2 0 0 1 20.4 0z" fill="#4ADE80"/><path d="M12 14.5V9.6" fill="none"/><path d="M12 10c-3.2 0-4.6-2-4.6-4.5 3.2 0 4.6 2 4.6 4.5z" fill="#22C55E"/><path d="M12 10c3.2 0 4.6-2 4.6-4.5-3.2 0-4.6 2-4.6 4.5z" fill="#22C55E"/>${SI_HL(6.5,16.5,1.2)}`,
  ch2:`<path d="M6.5 12.5a5.5 5.5 0 0 1 11 0z" fill="#FFD23F"/><path d="M1.8 14.8q2.55-2.6 5.1 0t5.1 0 5.1 0 5.1 0V21.5H1.8z" fill="#60A5FA"/><path d="M4 18.5q2-1.6 4 0m4 0q2-1.6 4 0" fill="none" stroke="#fff" stroke-width="1.4"/>`,
  ch3:`<path d="M1.8 20.5L9.5 6.5l4.2 6.6 2.4-3.6 6.1 11z" fill="#94A3B8"/><path d="M9.5 6.5L7.2 10.7l1.5 1 .8-1.2 1.1 1.1 1.3-1.3z" fill="#fff"/><path d="M18.4 1.8L15.6 7h2.2l-2.1 4.4 4.6-6h-2.3z" fill="#FFD23F"/>`,
  ch4:`<path d="M3.5 17.5q5-6.5 11.5-.5z" fill="#F59E0B"/><path d="M1.5 21.5v-2q6-5 11.5-1t9.5-1.5v4.5z" fill="#FCD34D"/><path d="M16 17V7.8a1.6 1.6 0 0 1 3.2 0V17z" fill="#4ADE80"/><path d="M16 12.5h-1.6a1.2 1.2 0 0 1-1.2-1.2V9.8m6 1.2h1.4a1.2 1.2 0 0 0 1.2-1.2V8.4" fill="none"/>`,
  ch5:`<path d="M2.5 21.5l5.5-12 5.5 12z" fill="#1E3A8A" stroke="#fff" stroke-width="2.6"/><path d="M2.5 21.5l5.5-12 5.5 12z" fill="#1E3A8A"/><path d="M17.2 2.6a6.4 6.4 0 1 0 4.6 10.6 5.2 5.2 0 0 1-4.6-10.6z" fill="#FFD23F"/>${SI_HL(14.6,6.4,1)}`,
  ch6:`<path d="M12 2v20M3.3 7l17.4 10M3.3 17l17.4-10" fill="none" stroke-width="4.4"/><path d="M12 2v20M3.3 7l17.4 10M3.3 17l17.4-10" fill="none" stroke="#BAE6FD" stroke-width="2.1"/><circle cx="12" cy="12" r="2.6" fill="#E0F2FE"/>`,
+ ch7:`<path d="M3 13.5h18l-3 4.5-3.5 1.5-3-2-3 2L5.5 18z" fill="#A16207"/><path d="M3 13.5q2-3 5-2.2 1.6-3.5 5-2.6 3-1.8 5.4.6 1.8.6 2.6 4.2z" fill="#4ADE80"/><path d="M1.5 9.5a3 3 0 0 1 4-2.6 3.4 3.4 0 0 1 6 .8h-10z" fill="#fff"/>${SI_HL(9,11,1)}`,
+ ch8:`<path d="M2 19a10 10 0 0 1 20 0" fill="none" stroke="#EF4444" stroke-width="3"/><path d="M5 19a7 7 0 0 1 14 0" fill="none" stroke="#FFD23F" stroke-width="3" /><path d="M8 19a4 4 0 0 1 8 0" fill="none" stroke="#60A5FA" stroke-width="3"/><path d="M1.5 19.5h5M17.5 19.5h5" stroke="#fff" stroke-width="3"/>`,
+ ch9:`<path d="M2 21.5V5q3 3 5 0t5 2 5-2 5 2v14.5z" fill="#1E1B4B" stroke="#fff" stroke-width="2.4"/><path d="M2 21.5V5q3 3 5 0t5 2 5-2 5 2v14.5z" fill="#1E1B4B"/><path d="M5 19V9q2 2 3.5 0M11 19V10q2 2 3 0M16.5 19V9.5q2 2 3 0" fill="none" stroke="#4ADE80" stroke-width="2"/><path d="M8 19v-6M14 19v-5" fill="none" stroke="#A78BFA" stroke-width="2"/>`,
+ ch10:`<circle cx="12" cy="12" r="9.6" fill="#E5E7EB"/><circle cx="8.5" cy="9" r="2.4" fill="#C4C9D2"/><circle cx="15" cy="14.5" r="3" fill="#C4C9D2"/><circle cx="9" cy="16" r="1.3" fill="#C4C9D2"/>${SI_HL(7,6,1.2)}`,
+ ch11:`<path d="M2.5 3.5l11 9" fill="none" stroke="#A78BFA" stroke-width="3.4"/><path d="M5 2.5l9.5 10" fill="none" stroke="#FFD23F" stroke-width="1.6"/><circle cx="16" cy="15" r="6" fill="#94A3B8"/><circle cx="14" cy="13.5" r="1.5" fill="#64748B"/><circle cx="18" cy="17" r="1.2" fill="#64748B"/>${SI_HL(14,12,1)}`,
+ ch12:`<path d="M12 1.5l2 3.6 3.8-1.6-.4 4.1 4.1.6-2.6 3.2 2.6 3.2-4.1.6.4 4.1-3.8-1.6-2 3.6-2-3.6-3.8 1.6.4-4.1-4.1-.6 2.6-3.2-2.6-3.2 4.1-.6-.4-4.1 3.8 1.6z" fill="#FF8A3D"/><circle cx="12" cy="12" r="5.2" fill="#FFD23F"/>${SI_HL(10,10,1.2)}`,
  /* 게임 정보 */
  wave:`<path d="M2 7.5Q4.5 4.5 7 7.5T12 7.5T17 7.5T22 7.5V11.9Q19.5 14.9 17 11.9T12 11.9T7 11.9T2 11.9Z" fill="#93C5FD"/><path d="M2 14Q4.5 11 7 14T12 14T17 14T22 14V18.4Q19.5 21.4 17 18.4T12 18.4T7 18.4T2 18.4Z" fill="#3B82F6"/>`,
  left:SI_BIRD,
