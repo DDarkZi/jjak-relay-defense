@@ -47,7 +47,7 @@ function stgStart(c,s,h){STG.anim=null;STG.pend=stgMake(c,s,h);if($('stgm'))ovl(
 function stgNight(on){try{if(typeof Sc==='undefined'||!Sc)return;const A=o=>o.isAmbientLight;Sc.children.forEach(o=>{if(!o.isLight)return;const u=o.userData;if(u.l0==null){u.l0=o.intensity;u.c0=o.color.getHex()}o.intensity=on===2?u.l0*(A(o)?1.05:.95):on?u.l0*(A(o)?.55:.7):u.l0;o.color.setHex(on===2?(A(o)?0xe0f2fe:0xdbeafe):on?(A(o)?0x8fa3e0:0xbcd0ff):u.c0)})}catch(e){}}/* on: 1 밤 · 2 눈(차가운 빛) */
 function stgInit(){const gm=$('game');try{const k=$('stgK');if(k){k._n=-1;k.innerHTML='';k.style.display='none'}}catch(e){}if(!STG.pend||(S&&S.sim)){if(gm)gm.classList.remove('stgm');if(S)S.stg=null;stgNight(0);return}
  const d=STG.pend;STG.pend=null;STG.cur=d;try{REC=null}catch(e){}/* 스테이지 판은 알파고 학습용 사람 기록에 넣지 않음 */
- S.stg={d,wi:-1,q:[],nt:8,wt:0,kr:.3,done:0,ui:0,calls:0,mk:[],cards:[],bf:{dm:0,da:0,dg:0,db:0,ii:0,fr:0}};try{const ae=$('aug');if(ae){ae.classList.remove('stgdim');if(ae.querySelector('.stgcd'))ae.style.display='none'}}catch(e){}S.pl.forEach((p,i)=>{if(!i){p.gold=d.gold;p.income=36;return}p.alive=false;p.cfg=null;p.units=[];p.dieT=0});S.pl[0].life=STG.life;S.stg.l0=S.pl[0].life;
+ S.stg={d,wi:-1,q:[],nt:8,wt:0,kr:.3,done:0,ui:0,calls:0,mk:[],cards:[],bf:{dm:0,da:0,dg:0,db:0,ii:0,fr:0}};try{const ae=$('aug');if(ae){ae.classList.remove('stgdim');if(ae.querySelector('.stgcd'))ae.style.display='none'}}catch(e){}S.pl.forEach((p,i)=>{if(!i){p.gold=d.gold;p.income=36;return}p.alive=false;p.cfg=null;p.units=[];p.dieT=0});S.pl[0].life=STG.life+labV('life');S.pl[0].gold+=labV('gold');S.stg.bf.dm+=labV('atk');S.stg.l0=S.pl[0].life;/* 🔬 v26.3 연구소 */
  S.off=STG_CH[d.c].th||0;stgNight(STG_CH[d.c].night?1:STG_CH[d.c].snow?2:0);/* 바닥 테마 = (보는 판+S.off)%8%5 → 챕터 테마 */S.pl[0].name=`${d.n}`;if(gm)gm.classList.add('stgm');try{$('t1').onclick()}catch(e){}stgUI(1);
  setTimeout(()=>{try{stT(`${stgTt(d)}${d.mod&&!d.boss?` · ${si(d.mi)}${d.mod}`:''} · 웨이브 ${d.W.length}개를 막으면 클리어!`)}catch(e){}},400);setTimeout(()=>{try{if(S&&S.stg&&!over)stT(`${si('goal')} 도전: ${si(d.ms.i)}${d.ms.n}${stgMsSV()[d.key]?' '+si('win'):` (+${STG_MSG}${si('feather')})`}`)}catch(e){}},4200);}
 function stgWaveGo(){const st=S.stg,d=st.d;st.wi++;const w=d.W[st.wi];if(!w)return;st.wt=0;st.call=0;const C=STG_CH[d.c];
@@ -78,11 +78,11 @@ function stgUI(force){const e=$('stgI');if(!e||!S||!S.stg)return;const st=S.stg,
 function stgStars(life,l0){const r=life/(l0||100);return r>=.8?3:r>=.4?2:1}/* 처음 목숨의 80%↑ 별 3 · 40%↑ 별 2 */
 function stgEnd(win){if(over)return;over=true;try{const ae=$('aug');if(ae&&ae.querySelector('.stgcd')){ae.style.display='none';ae.classList.remove('stgdim')}}catch(e){}const st=S.stg,d=st.d,me=S.pl[0];sfx(win?'win':'lose');sfx('bgm_stop');
  const sv=stgSV(),old=sv[d.key]||0,star=win?stgStars(me.life,st.l0):0;let gain=0;
- let chB=0,mok=win&&stgMsOK(d,st,me),msB=0,bh=null;if(win){if(d.boss&&!d.h){const x=BOSSH[d.c];SV.stgB=SV.stgB||{};if(x&&!SV.stgB[x.id]){SV.stgB[x.id]=1;bh=x}}/* 👑 v25.7 보스를 깨면 그 보스가 내 영웅으로 */if(!old)gain+=(d.boss?STG_F.boss:STG_F.clr)*(d.h?2:1);if(mok&&!stgMsSV()[d.key]){SV.stgM[d.key]=1;msB=STG_MSG;gain+=msB}gain+=Math.max(0,star-old)*STG_F.star;if(!old){const nx2=d.s<STG_N-1?[d.c,d.s+1]:d.c<STG_CH.length-1?[d.c+1,0]:null;if(nx2)STG.anim={f:[d.c,d.s],t:nx2,h:d.h?1:0}}if(star>old)sv[d.key]=star;SV.stgC=SV.stgC||{};let all=1;for(let i=0;i<STG_N;i++)if(!sv[stgKey(d.c,i,d.h)])all=0;const ck=d.h?'H'+d.c:d.c;if(all&&!SV.stgC[ck]){SV.stgC[ck]=1;chB=STG_F.ch*(d.h?2:1);gain+=chB}SV.coins+=gain;svSave();stgBtn()}/* 🏅 챕터 5스테이지를 다 깨면 한 번 +20 */
+ let rpB=0,dyB=0,chB=0,mok=win&&stgMsOK(d,st,me),msB=0,bh=null;if(win){if(d.boss&&!d.h){const x=BOSSH[d.c];SV.stgB=SV.stgB||{};if(x&&!SV.stgB[x.id]){SV.stgB[x.id]=1;bh=x}}/* 👑 v25.7 보스를 깨면 그 보스가 내 영웅으로 */if(!old)gain+=(d.boss?STG_F.boss:STG_F.clr)*(d.h?2:1);if(mok&&!stgMsSV()[d.key]){SV.stgM[d.key]=1;msB=STG_MSG;gain+=msB}gain+=Math.max(0,star-old)*STG_F.star;if(!old){const nx2=d.s<STG_N-1?[d.c,d.s+1]:d.c<STG_CH.length-1?[d.c+1,0]:null;if(nx2)STG.anim={f:[d.c,d.s],t:nx2,h:d.h?1:0}}if(star>old)sv[d.key]=star;SV.stgC=SV.stgC||{};let all=1;for(let i=0;i<STG_N;i++)if(!sv[stgKey(d.c,i,d.h)])all=0;const ck=d.h?'H'+d.c:d.c;if(all&&!SV.stgC[ck]){SV.stgC[ck]=1;chB=STG_F.ch*(d.h?2:1);gain+=chB}if(old){rpB=1+star+(d.boss?3:0);gain+=rpB}const td=new Date().toDateString();if(SV.labD!==td){SV.labD=td;dyB=LAB_DAY;gain+=dyB}if(labV('fth'))gain=Math.ceil(gain*(1+labV('fth')));SV.coins+=gain;/* 🔬 v26.3 다시 깨기 1+별(+보스 3) · 하루 첫 승리 +20 · 깃털 주머니 */svSave();stgBtn()}/* 🏅 챕터 5스테이지를 다 깨면 한 번 +20 */
  $('eT').innerHTML=win?siStars(star,'sib'):si('dead','sib');$('eH').textContent=win?`${d.lb} 클리어!`:`${d.lb} 실패…`;
  $('eP').textContent=`${d.n} · 웨이브 ${Math.min(st.wi+1,d.W.length)}/${d.W.length} · 남은 목숨 ${me.life} · 처치 ${S.kills} · ${fmt(S.t)}`;
  $('eres').innerHTML=(win?`<p class="m">${si('star')} 목숨 ${Math.ceil(st.l0*.8)} 이상 별 3개 · ${Math.ceil(st.l0*.4)} 이상 별 2개</p>`:`<p class="m">${si('tip')} ${stgHint(d)}</p>`)+(st.cards.length?`<div class="stgec">${st.cards.map(k=>{const c=STG_CD.find(x=>x.k===k);return`<span style="--c:${STG_CC[c.r]}">${si(c.i)}${c.n}</span>`}).join('')}</div>`:'')+`<p class="m">${si('goal')} 도전: ${si(d.ms.i)}${d.ms.n} ${mok?si('win')+' 성공':win?si('fail'):'—'}${msB?` +${msB}${si('feather')}`:''}</p>`;
- $('ew').innerHTML=(win?`<div class="rw">${si('feather')} 깃털 +${gain} <small>(${old?`최고 별 ${Math.max(old,star)}개`:'첫 클리어'}${chB?` · ${si('medal')} 챕터 ${d.c+1}${d.h?' 하드':''} 완주 +${chB}`:''} · 보유 ${SV.coins})</small></div>`:'')+(bh?`<div class="rw stgun">${si('unlock','sib')}<div><b>${bh.n}</b> 해금!<small>8인 대전 정찰새로 쓸 수 있어요</small><button id="stgHB">정찰새로 하기</button></div></div>`:'');
+ $('ew').innerHTML=(win?`<div class="rw">${si('feather')} 깃털 +${gain} <small>(${old?`다시 깨기 +${rpB}`:'첫 클리어'}${dyB?` · 오늘 첫 승리 +${dyB}`:''}${labV('fth')?` · 주머니 +${Math.round(labV('fth')*100)}%`:''}${chB?` · ${si('medal')} 챕터 ${d.c+1}${d.h?' 하드':''} 완주 +${chB}`:''} · 보유 ${SV.coins})</small></div>`:'')+(bh?`<div class="rw stgun">${si('unlock','sib')}<div><b>${bh.n}</b> 해금!<small>8인 대전 정찰새로 쓸 수 있어요</small><button id="stgHB">정찰새로 하기</button></div></div>`:'');
  if(bh){const hb=$('stgHB');if(hb)hb.onclick=()=>{SV.hero.id=bh.id;svSave();try{lobUI()}catch(e){}hb.textContent='내 정찰새가 됐어요!';hb.disabled=true}}
  ['spec','revive'].forEach(i=>{const b=$(i);if(b)b.style.display='none'});
  let nb=$('stgN');if(!nb){nb=document.createElement('button');nb.id='stgN';nb.className=$('again').className;$('again').parentNode.insertBefore(nb,$('again'));nb.onclick=()=>{const x=nb._nx;if(!x)return;/* 🗺️ v26.1 다음 스테이지: 지도에서 정찰새가 폴짝 뛰어간 뒤 정보 창 */const c=STG.cur;STG.anim={f:[c.c,c.s],t:[x[0],x[1]],h:x[2]?1:0,go:1};STG.h=x[2]?1:0;$('end').style.display='none';try{$('home').onclick()}catch(e){stgMenu()}}}
@@ -127,10 +127,10 @@ function stgMenu(){let m=$('stgm');if(!m){m=document.createElement('div');m.id='
  w+=`<div class="stgstart" style="bottom:${STG_M0-82}px">${si('nest')} 출발</div><div class="stgtop" style="top:24px">${si('ch6')} 하늘 꼭대기</div>`;
  const cur=stgCur(H),cp=stgMPos(cur[0],cur[1]);let mk=STG.anim&&STG.anim.h===H?STG.anim:null;STG.anim=null;const fp=mk?stgMPos(mk.f[0],mk.f[1]):cp;
  w+=`<div class="stgme" id="stgme" style="left:${fp.x}%;bottom:${fp.y+34}px">${stgBI((SV.hero&&SV.hero.id)||'chick')}</div></div>`;
- m.innerHTML=`<div class="mbox stgbox stgmap${H?' hard':''}"><div class="stghd"><div class="mhd">${si('map')} 스테이지 <small>${si('star')} ${tot}/${NC*STG_N*3}</small></div><button id="stgx" aria-label="닫기">✕</button></div><div class="stgtab"><button data-h="0" class="${H?'':'on'}">${si('map')} 보통</button><button data-h="1" class="${H?'on':''}"${hOK?'':' disabled'}>${si('hard')} 하드${hOK?'':' '+si('lock')}</button><button data-q="1" class="stgq">?</button></div><div class="stgsc" id="stgsc">${w}</div></div>`;
+ m.innerHTML=`<div class="mbox stgbox stgmap${H?' hard':''}"><div class="stghd"><div class="mhd">${si('map')} 스테이지 <small>${si('star')} ${tot}/${NC*STG_N*3}</small></div><button id="stgx" aria-label="닫기">✕</button></div><div class="stgtab"><button data-h="0" class="${H?'':'on'}">${si('map')} 보통</button><button data-h="1" class="${H?'on':''}"${hOK?'':' disabled'}>${si('hard')} 하드${hOK?'':' '+si('lock')}</button><button data-l="1" class="stglab">${si('lab')}연구소</button><button data-q="1" class="stgq">?</button></div><div class="stgsc" id="stgsc">${w}</div></div>`;
  m.querySelectorAll('.stgn').forEach(b=>b.onclick=()=>{if(b.disabled)return;stgInfo(+b.dataset.c,+b.dataset.s,H)});
  m.querySelectorAll('.stgtab button[data-h]').forEach(b=>b.onclick=()=>{if(b.disabled)return;STG.h=+b.dataset.h;stgMenu()});
- m.querySelector('.stgq').onclick=()=>{try{stT(H?`${si('hard')} 하드: 새 체력 ${STG_HARD}배 · 첫 클리어·챕터 완주 깃털 2배`:`혼자 하는 모드! 웨이브를 막으면 클리어, 막을 때마다 ${si('star')} 카드 3장 중 1장. 보스를 깨면 ${si('unlock')} 8인 대전 정찰새로 열려요${hOK?'':` · 챕터 1을 다 깨면 ${si('hard')} 하드`}`)}catch(e){}};
+ m.querySelector('.stglab').onclick=()=>labMenu();m.querySelector('.stgq').onclick=()=>{try{stT(H?`${si('hard')} 하드: 새 체력 ${STG_HARD}배 · 첫 클리어·챕터 완주 깃털 2배`:`혼자 하는 모드! 웨이브를 막으면 클리어, 막을 때마다 ${si('star')} 카드 3장 중 1장. 보스를 깨면 ${si('unlock')} 8인 대전 정찰새로 열려요${hOK?'':` · 챕터 1을 다 깨면 ${si('hard')} 하드`}`)}catch(e){}};
  $('stgx').onclick=()=>ovl('stgm',0);ovl('stgm',1);
  const sc=$('stgsc'),me=$('stgme'),toY=p=>Math.max(0,HT-p.y-sc.clientHeight*.55);sc.scrollTop=toY(fp);
  if(mk){const tp=stgMPos(mk.t[0],mk.t[1]),up=mk.t[0]!==mk.f[0];setTimeout(()=>{me.classList.add('hop');me.style.left=tp.x+'%';me.style.bottom=(tp.y+34)+'px';sc.scrollTo({top:toY(tp),behavior:'smooth'});if(up)stgUpBan(mk.t[0]);try{sfx('upgrade',{lv:up?3:1})}catch(e){}},450);
@@ -192,7 +192,7 @@ function stgTrick(st,p,dt){stgMarkTick(st);const G=p.grid;
   u.trT=(u.trT??5)-dt;if(u.trT>0)continue;u.trT=STG_TRT;const P=stgPick(st,p,u);if(!P)continue;P.t=STG_TRW;const col=STG_TRC[b.tr];P.mk=[stgMark(P.x,P.y,col,STG_TRW+.2,1)];(P.more||[]).forEach(q=>P.mk.push(stgMark(q.x,q.y,col,STG_TRW+.2,1)));if(P.to)P.mk.push(stgMark(P.to.x,P.to.y,0xd8b4fe,STG_TRW+.2));u.trP=P;
   if(!S.sim){try{popTxt(u,STG_TRN[b.tr]+'!')}catch(e){}if(!st.trw){st.trw=1;stgBan(`${si('warn')} ${STG_TRN[b.tr]}!`,`${STG_CH[st.d.c].bn}가 ${STG_TRW}초 뒤에 표시된 칸의 길을 바꿔요`)}}}}
 /* 모래 언덕은 내 타워가 아니라 팔거나 업그레이드할 수 없음 */
-(function(){const _d=actDem;actDem=function(pid,x,y,...a){try{const t=S&&S.stg&&S.pl[pid].grid[y][x];if(t&&t.dune)return}catch(e){}return _d(pid,x,y,...a)};const _u=actUpg;actUpg=function(pid,x,y,...a){try{const t=S&&S.stg&&S.pl[pid].grid[y][x];if(t&&t.dune)return}catch(e){}return _u(pid,x,y,...a)}})();
+(function(){const _d=actDem;actDem=function(pid,x,y,...a){try{const t=S&&S.stg&&S.pl[pid].grid[y][x];if(t&&t.dune)return}catch(e){}let ex=0;try{const t=S&&S.stg&&!pid&&S.pl[0].grid[y][x];if(t&&t.inv)ex=Math.floor(t.inv*labV('dem'))}catch(e){}const r=_d(pid,x,y,...a);if(ex)S.pl[0].gold+=ex;return r};const _u=actUpg;actUpg=function(pid,x,y,...a){try{const t=S&&S.stg&&S.pl[pid].grid[y][x];if(t&&t.dune)return}catch(e){}return _u(pid,x,y,...a)}})();
 /* 🃏 v25.9 웨이브 카드(사용자 12-14 '판마다 운과 선택이 달라지는 방식', 제미나이 회의 1순위): 웨이브를 다 막으면 무작위 카드 3장 중 1장.
    고르는 동안 다음 웨이브 시간이 멈춤. 판마다 1번 무료 다시 뽑기. 등급 r 1 보통(흰)·2 희귀(파랑)·3 전설(보라), w = 뽑힐 무게.
    효과는 S.stg.bf에 쌓임: dm 모든 공격 · da 공중 새 · dg 지상 새 · db 보스·정예 배율(dmgU 감쌈) · ii 이자 · fr 공짜 타워 수 */
@@ -211,7 +211,7 @@ const STG_CD=[
  {k:'inc2',r:3,n:'황금 둥지',i:'gold',d:()=>'인컴 +18 (4초마다)',f:(st,p)=>{p.income+=18}},
  {k:'luck',r:3,n:'행운의 알',i:'feather',d:()=>'반반 확률: +700G 또는 +150G',f:(st,p)=>{const g=Math.random()<.5?700:150;p.gold+=g;if(!S.sim)stT(`${si('feather')} 행운의 알: +${g}G${g>500?' 대박!':''}`)}}];
 const STG_CW={1:10,2:5,3:2},STG_CC={1:'#94a3b8',2:'#38bdf8',3:'#facc15'},STG_CN={1:'보통',2:'희귀',3:'전설'};
-function stgRoll(st,p){const pool=STG_CD.filter(c=>!c.ok||c.ok(st,p)),out=[];while(out.length<3&&pool.length){let s=pool.reduce((a,c)=>a+STG_CW[c.r],0),r=Math.random()*s,i=0;for(;i<pool.length-1;i++){r-=STG_CW[pool[i].r];if(r<=0)break}out.push(pool.splice(i,1)[0].k)}st.off=out}
+function stgRoll(st,p){const pool=STG_CD.filter(c=>!c.ok||c.ok(st,p)),out=[];while(out.length<3&&pool.length){const W=c=>STG_CW[c.r]*(c.r>1?1+labV('luck'):1);let s=pool.reduce((a,c)=>a+W(c),0),r=Math.random()*s,i=0;for(;i<pool.length-1;i++){r-=W(pool[i]);if(r<=0)break}out.push(pool.splice(i,1)[0].k)}st.off=out}
 function stgCardOpen(){const st=S.stg,p=S.pl[0];if(!st.off)stgRoll(st,p);st.cOpen=1;
  if(STG.auto||p.cfg){stgCardPick(st.off[Math.floor(Math.random()*st.off.length)]);return}/* 시험용 AI 판은 무작위로 바로 고름 */
  const e=$('aug');if(!e){stgCardPick(st.off[0]);return}const w=st.wi+1;
@@ -241,3 +241,33 @@ function stT(h){try{toast(' ');const e=$('toast');if(e)e.innerHTML=h}catch(e){}}
  const hm=$('home');if(hm){const o=hm.onclick;hm.onclick=(...a)=>{const was=!!(S&&S.stg&&STG.cur),r=o&&o(...a);try{$('game').classList.remove('stgm')}catch(e){}stgNight(0);if(was)setTimeout(()=>{try{stgMenu()}catch(e){}},80);return r}}
  const mn=document.querySelector('#game main');if(mn&&!$('stgB')){const e=document.createElement('div');e.id='stgB';mn.append(e);const f=document.createElement('div');f.id='stgBB';f.style.display='none';mn.append(f)}
  const sd=document.querySelector('#game .side');if(sd&&!$('stgI')){const e=document.createElement('div');e.id='stgI';sd.prepend(e)}})();
+/* 🔬 v26.3 연구소 1단계(사용자 12-14 '연구소+숙련도 둘 다', 제미나이 회의 docs/meetings/2026-12-14-제미나이회의_타워성장.md): 깃털로 스테이지 전용 영구 강화.
+   공통 연구 6종 × 5단계. 단계 상한 = 1 + 완주한 챕터 수(깃털만으로 끝까지 못 감). 언제든 무료 초기화. 저장 SV.lab{k:lv}, 하루 첫 승리 SV.labD.
+   타워 연구·숙련도 탭은 자리만(다음 단계). 설계 전체 docs/tower_growth_ideas.md */
+const RLAB=[
+ {k:'atk',n:'날카로운 부리',i:'goal',p:.02,f:v=>`모든 공격 +${Math.round(v*100)}%`},
+ {k:'gold',n:'비상금 둥지',i:'gold',p:40,f:v=>`시작 골드 +${v}G`},
+ {k:'life',n:'튼튼한 둥지',i:'heart',p:2,f:v=>`시작 목숨 +${v}`},
+ {k:'dem',n:'알뜰 철거',i:'nestx',p:.03,f:v=>`철거 환급 ${70+Math.round(v*100)}%`},
+ {k:'luck',n:'행운 카드',i:'star',p:.15,f:v=>`희귀·전설 카드 확률 +${Math.round(v*100)}%`},
+ {k:'fth',n:'깃털 주머니',i:'feather',p:.05,f:v=>`얻는 깃털 +${Math.round(v*100)}%`}];
+const LAB_C=[20,35,60,100,160],LAB_MX=5,LAB_DAY=20;
+function labSV(){SV.lab=SV.lab||{};return SV.lab}
+function labLv(k){return labSV()[k]||0}
+function labV(k){const L=RLAB.find(x=>x.k===k);return L?labLv(k)*L.p:0}
+function labCap(){let n=0;for(let c=0;c<STG_CH.length;c++)if(SV.stgC&&SV.stgC[c])n++;return Math.min(LAB_MX,1+n)}
+function labSpent(){return RLAB.reduce((a,L)=>{let s=0;for(let i=0;i<labLv(L.k);i++)s+=LAB_C[i];return a+s},0)}
+function labBuy(k){const lv=labLv(k),c=LAB_C[lv];if(lv>=labCap()||SV.coins<c)return 0;SV.coins-=c;labSV()[k]=lv+1;svSave();return 1}
+function labReset(){const s=labSpent();if(!s)return;SV.coins+=s;SV.lab={};svSave()}
+function labMenu(fx){let m=$('labm');if(!m){m=document.createElement('div');m.id='labm';m.className='ovl';document.body.append(m)}
+ const cap=labCap(),sp=labSpent();
+ const card=L=>{const lv=labLv(L.k),c=LAB_C[lv],mx=lv>=LAB_MX,lk=!mx&&lv>=cap,poor=!mx&&!lk&&SV.coins<c;
+  return `<div class="labc${mx?' mx':''}${lk?' lk':''}${fx===L.k?' up':''}"><i>${si(L.i)}</i><div class="labt"><b>${L.n}</b><span class="labp">${[...Array(LAB_MX)].map((_,j)=>`<u class="${j<lv?'on':j<cap?'':'cl'}"></u>`).join('')}</span><small>${lv?L.f(lv*L.p):'아직 연구 안 함'}${mx?'':` <em>→ ${L.f((lv+1)*L.p)}</em>`}</small></div>${mx?`<button disabled>최고</button>`:lk?`<button disabled>${si('lock')}<small>챕터 ${cap} 완주</small></button>`:`<button data-k="${L.k}"${poor?' class="poor"':''}>${si('feather')}${c}</button>`}</div>`};
+ m.innerHTML=`<div class="mbox labbox"><div class="stghd"><div class="mhd">${si('lab')} 연구소</div><button id="labx" aria-label="닫기">✕</button></div>
+ <div class="labf">${si('feather')} <b>${SV.coins}</b><small>깃털</small><button id="labr"${sp?'':' disabled'}>무료 초기화</button></div>
+ <div class="stgtab labtab"><button class="on">공통 연구</button><button disabled>타워 연구 ${si('lock')}</button><button disabled>숙련도 ${si('lock')}</button></div>
+ <div class="labl">${RLAB.map(card).join('')}</div>
+ <p class="labn">${si('tip')} 스테이지에서만 효과가 있어요. 챕터를 완주할수록 더 높은 단계가 열려요(지금 최대 ${cap}단계). 이미 깬 스테이지도 다시 이기면 깃털을 받고, 하루 첫 승리는 +${LAB_DAY}!</p></div>`;
+ m.querySelectorAll('.labc button[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(labBuy(k)){try{sfx('buy')}catch(e){}labMenu(k)}else{try{stT(`${si('feather')} 깃털이 모자라요`)}catch(e){}}});
+ $('labr').onclick=()=>{if(!confirm('연구를 모두 되돌리고 깃털을 전부 돌려받을까요?'))return;labReset();labMenu()};
+ $('labx').onclick=()=>{ovl('labm',0);if($('stgm')&&$('stgm').style.display==='flex')stgMenu()};ovl('labm',1)}

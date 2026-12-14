@@ -483,3 +483,22 @@ header button{min-width:44px;min-height:44px;font-size:18px;padding:2px 6px}
 .stgimg.fade{-webkit-mask-image:linear-gradient(0deg,transparent,#000 70px);mask-image:linear-gradient(0deg,transparent,#000 70px)}
 .stgmap .stgpath .pa{stroke:#fff;stroke-width:5;stroke-dasharray:2 12;opacity:.9;filter:drop-shadow(0 1px 1px #000)}
 .stgmap .stgpath .pd{stroke-width:8}
+/* 🔬 v26.3 연구소 */
+.stgmap .stglab{flex:0 0 auto!important;padding:6px 8px!important;display:flex;align-items:center;gap:2px;background:#7c3aed!important;color:#fff!important;border-color:#2e1065!important}.stglab .si{width:20px;height:20px}
+#labm{z-index:9}.labbox{max-height:94vh;gap:8px}
+#labx{flex:none;width:42px;height:42px;border:3px solid #000;border-radius:12px;background:#fde047;color:#422006;font-size:22px;font-weight:900;box-shadow:0 3px 0 #000;line-height:1}
+.labbox .stghd{display:flex;align-items:center;justify-content:space-between}.labbox .stghd .mhd{margin:0}
+.labf{display:flex;align-items:center;gap:6px;background:#0b0a24;border:3px solid #000;border-radius:14px;padding:6px 10px}.labf .si{width:26px;height:26px}.labf b{font-size:22px;color:#fde047}.labf small{color:#e9d5ff;flex:1}
+#labr{border:2px solid #000;border-radius:10px;background:#334155;color:#e2e8f0;font-weight:800;font-size:12px;padding:6px 8px}#labr:disabled{opacity:.4}
+.labtab button{font-size:13px}.labtab .si{width:14px;height:14px;vertical-align:-2px}
+.labl{display:flex;flex-direction:column;gap:7px;overflow-y:auto;min-height:0}
+.labc{display:flex;align-items:center;gap:8px;background:#1e1b4b;border:3px solid #000;border-radius:14px;padding:7px 8px;min-height:64px}
+.labc>i .si{width:36px;height:36px;display:block}.labt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.labt b{font-size:15px}
+.labt small{font-size:12px;color:#c4b5fd}.labt em{font-style:normal;color:#4ade80;font-weight:800}
+.labp{display:flex!important;flex-direction:row!important;gap:3px}.labp u{width:18px;height:7px;border-radius:4px;background:#4c1d95;border:1px solid #000}.labp u.on{background:#fde047;box-shadow:0 0 5px #facc15}.labp u.cl{background:#27272a;opacity:.6}
+.labc button{flex:none;min-width:70px;min-height:46px;border:3px solid #000;border-radius:12px;background:#4ade80;color:#052e16;font-weight:900;font-size:16px;box-shadow:0 3px 0 #000;display:flex;align-items:center;justify-content:center;gap:2px;flex-direction:row}
+.labc button .si{width:20px;height:20px}.labc button.poor{background:#64748b;color:#e2e8f0}
+.labc button:disabled{background:#3f3f46;color:#a1a1aa;box-shadow:none;flex-direction:column;font-size:12px}.labc button:disabled small{font-size:10px}
+.labc.mx{border-color:#facc15}.labc.lk{opacity:.85}
+.labc.up{animation:labUp .5s ease}@keyframes labUp{30%{transform:scale(1.04);background:#4c1d95;box-shadow:0 0 18px #fde047}}
+.labn{font-size:12px;color:#e9d5ff;margin:0}.labn .si{width:14px;height:14px;vertical-align:-2px}
