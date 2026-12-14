@@ -4139,7 +4139,7 @@ function heroOpt(){const h=SV.hero,o=$('hopt');
   const btn=u=>{const own=heroOwn(u.id),c=CHB[u.id];return `<button data-v="${u.id}" class="${h.id===u.id?'on':''}${own?'':' hlk'}${c?' hcus':''}"><i>${u.ic}</i>${c?c.n:u.sn||u.n}${own?'':c&&!chOn(c)?'<small>판매 종료</small>':`<small>🔒🪶${c?c.p:heroPrice(u)}</small>`}</button>`};
   const bbtn=x=>{const own=heroOwn(x.id);return `<button data-v="${x.id}" class="hboss${h.id===x.id?' on':''}${own?'':' hlk'}"><i>${UB[x.b].ic}</i>${x.n}${own?'':`<small>챕터 ${x.c+1} 보스</small>`}</button>`};
   o.innerHTML=(lk&&cu.boss?`<div class="hbuy">🔒 <b>${cu.n}</b> 구경 중 · 스테이지 챕터 ${cu.boss.c+1} 보스를 깨면 정찰새로 열려요</div>`:lk?`<div class="hbuy">🔒 <b>${cu.n}</b> 구경 중 · ${sold?'판매가 끝났어요':`🪶${pr}로 해금 <button id="hbuyb">🔓 해금</button>`}</div>`:HERO_ALL_OPEN&&!cu.custom?'<div class="hnote">🧪 테스트 기간: 기본 정찰새는 모두 열려 있어요</div>':'')+
-   `<div class="hsec">🐣 제작 영웅 <small>신작은 한 달 한정 판매</small></div>`+CHERO.map(c=>btn({id:c.id,ic:c.ic})).join('')+
+   `<div class="hsec">🐣 제작 정찰새 <small>신작은 한 달 한정 판매</small></div>`+CHERO.map(c=>btn({id:c.id,ic:c.ic})).join('')+
    (cu.custom?`<div class="hcred">🎨 제작: ${cu.c.by} · ${cu.c.d}${cu.c.until?` · ${chOn(cu.c)?`${cu.c.until.slice(5).replace('-','/')}까지 판매`:'판매 종료'}`:''}</div>`:'')+
    `<div class="hsec">👑 보스 정찰새 <small>스테이지 보스를 깨면 열려요</small></div>`+BOSSH.map(bbtn).join('')+
    `<div class="hsec">🐦 기본 정찰새</div>`+heroPool().map(btn).join('');
@@ -4306,7 +4306,7 @@ function heroBoard(dt){if(!S||!Sc||!S.pl)return;if(S.stg){HB.forEach(e=>{if(e.m)
   const dx=tx-e.x,dy=ty-e.y,d=Math.hypot(dx,dy),walk=d>.04;if(walk){const k=Math.min(1,dt*3.2/d);e.x+=dx*k;e.y+=dy*k;e.m.rotation.z=Math.atan2(dx,-dy)}else e.m.rotation.z+=(0-e.m.rotation.z)*Math.min(1,dt*6);
   e.m.position.set(e.x,e.y,walk?Math.abs(Math.sin(S.t*12+i))*.05:0);e.m.scale.setScalar(home?1.3:1.05);e.m.visible=true;birdAnim(e.h,S.t+i,walk);
   if(!home){const an=i?aiTag(S.pl[i]):'',lbl=i===0?'나':`${(i+S.off)%8+1}번`,TW=160;if(!e.tag||e.tagTxt!==lbl){if(e.tag)Sc.remove(e.tag);e.tag=new THREE.Sprite(new THREE.SpriteMaterial({map:tagTex(lbl,TW),transparent:true,depthTest:false}));e.tag.scale.set(1.6*TW/160,.44,1);e.tag.renderOrder=46;e.tagTxt=lbl;Sc.add(e.tag)}
-   e.tag.visible=true;e.tag.position.set(e.x,e.y+.1,1.35);e.tag.scale.set(1.15/(Sc.scale.x||1),.32,1)}else if(e.tag)e.tag.visible=false;
+   e.tag.visible=true;e.tag.position.set(e.x,e.y+.1,1.35);e.tag.scale.set(.85/(Sc.scale.x||1),.3,1)}else if(e.tag)e.tag.visible=false;
   e.shown=1;seen.add(i)}
  HB.forEach((e,i)=>{if(!seen.has(i)){if(e.m)e.m.visible=false;if(e.tag)e.tag.visible=false;e.shown=0}})}
 if(/[?&]reset=1/.test(location.search)){try{localStorage.removeItem(SAVE_KEY)}catch(e){}location.replace(location.pathname)}
