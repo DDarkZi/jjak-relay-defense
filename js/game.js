@@ -4456,7 +4456,7 @@ renderTitle();
 let last=performance.now(),acc=0,pfT=0,pfN=0,pfS=0;function perfAdapt(dt){if(!R||pfS>1)return;pfT+=dt;pfN++;if(pfT>=3){const avg=pfT/pfN;pfT=0;pfN=0;if(avg>.024){pfS++;R.setPixelRatio(pfS===1?1.25:1);resize()}}}
 function frame(now){requestAnimationFrame(frame);const dt=Math.min((now-last)/1000,.1);last=now;if(!S||!R)return;
  perfAdapt(dt);if(S.net==='guest'){NET.gtick(dt);if(S.cdn>0||S.cdl>0)cdnUI();acc+=dt;if(acc>.25){acc=0;ui()}}
- else if(S.cdn>0){if(!paused&&!(augOn&&!S.net)){S.cdn-=dt;if(S.cdn<=0)S.cdn=0}cdnUI()}else if(!paused&&!over){const d=dt*spd;for(let i=0;i<spd;i++)step(dt);acc+=d;if(acc>.25){acc=0;ui()}}
+ else if(S.cdn>0){if(augOn){const e=$('aug');if(!e||e.style.display==='none'||!e.querySelector('.augw:not(.stgcd)'))augOn=false}/* 🐛 v27.1 속성 창이 다른 길로 닫혀도 멈춤 풀기 */if(!paused&&!(augOn&&!S.net)){S.cdn-=dt;if(S.cdn<=0)S.cdn=0}cdnUI()}else if(!paused&&!over){const d=dt*spd;for(let i=0;i<spd;i++)step(dt);acc+=d;if(acc>.25){acc=0;ui()}}
  if(S.net==='host')NET.htick(dt);
  hud();sync3(dt);minimap();if(!S.sim&&(!SHQd||SHQ.length))shopThumbTick()}
 requestAnimationFrame(frame);
