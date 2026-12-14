@@ -4092,7 +4092,7 @@ function lobbyFrame(t){lobbyScene();const k=JSON.stringify(SV.hero);if(k!==LHK){
  const cz=hero?.55:.85;LC.position.set(0,hero?-4.2:-6.4,hero?1.6:2.3);LC.lookAt(0,0,cz);lobFit(LC);try{aiLobby(t,hero)}catch(e){}LR.render(LS,LC)}
 // 광장(지금은 AI 친구들 · 온라인 연결은 이 구조에 그대로 붙일 예정)
 let PZ=null;const EMO=['😀','😂','😍','🥳','😡','😭','👍','❤️','💤','❓'];
-const PZL=['안녕하세요~','8인전 같이 하실 분!','펭귄 삼형제 너무 귀여워요','공작 부채 예쁘다…','과자 타워 어디 있어요?','ㅋㅋㅋㅋ','도도는 왜 안 죽어요?','갈매기 똥 조심!','릴레이 가즈아!','오늘 3연승 했어요','다들 영웅 뭐 쓰세요?'];
+const PZL=['안녕하세요~','8인전 같이 하실 분!','펭귄 삼형제 너무 귀여워요','공작 부채 예쁘다…','과자 타워 어디 있어요?','ㅋㅋㅋㅋ','도도는 왜 안 죽어요?','갈매기 똥 조심!','릴레이 가즈아!','오늘 3연승 했어요','다들 정찰새 뭐 쓰세요?'];
 function pzBird(cfg,name,me){const m=heroMesh(cfg);m.scale.setScalar(.8);PZ.sc.add(m);const el=document.createElement('div');el.className='pb';el.innerHTML=`<div class="bb" style="display:none"></div><div class="pn${me?' me':''}"></div>`;el.lastChild.textContent=name;$('plo').append(el);
  const a=Math.random()*PI*2,r=me?0:2+Math.random()*4;return{m,el,bb:el.firstChild,name,me,air:(UB[cfg.id]||{}).t==='A',x:Math.cos(a)*r,y:Math.sin(a)*r-(me?2.6:0),tx:0,ty:0,wait:Math.random()*3,say:0,ph:Math.random()*9}}
 function pzBuild(){const sc=new THREE.Scene();lobLights(sc);PZ={sc,b:[],t:0,nt:2,log:[]};
@@ -4138,11 +4138,11 @@ function heroOpt(){const h=SV.hero,o=$('hopt');
  {const cu=hInfo(h.id),lk=!heroOwn(h.id),pr=cu.custom?cu.c.p:heroPrice(cu.u),sold=cu.custom&&!chOn(cu.c);
   const btn=u=>{const own=heroOwn(u.id),c=CHB[u.id];return `<button data-v="${u.id}" class="${h.id===u.id?'on':''}${own?'':' hlk'}${c?' hcus':''}"><i>${u.ic}</i>${c?c.n:u.sn||u.n}${own?'':c&&!chOn(c)?'<small>판매 종료</small>':`<small>🔒🪶${c?c.p:heroPrice(u)}</small>`}</button>`};
   const bbtn=x=>{const own=heroOwn(x.id);return `<button data-v="${x.id}" class="hboss${h.id===x.id?' on':''}${own?'':' hlk'}"><i>${UB[x.b].ic}</i>${x.n}${own?'':`<small>챕터 ${x.c+1} 보스</small>`}</button>`};
-  o.innerHTML=(lk&&cu.boss?`<div class="hbuy">🔒 <b>${cu.n}</b> 구경 중 · 스테이지 챕터 ${cu.boss.c+1} 보스를 깨면 내 영웅이 돼요</div>`:lk?`<div class="hbuy">🔒 <b>${cu.n}</b> 구경 중 · ${sold?'판매가 끝났어요':`🪶${pr}로 해금 <button id="hbuyb">🔓 해금</button>`}</div>`:HERO_ALL_OPEN&&!cu.custom?'<div class="hnote">🧪 테스트 기간: 기본 영웅은 모두 열려 있어요</div>':'')+
+  o.innerHTML=(lk&&cu.boss?`<div class="hbuy">🔒 <b>${cu.n}</b> 구경 중 · 스테이지 챕터 ${cu.boss.c+1} 보스를 깨면 정찰새로 열려요</div>`:lk?`<div class="hbuy">🔒 <b>${cu.n}</b> 구경 중 · ${sold?'판매가 끝났어요':`🪶${pr}로 해금 <button id="hbuyb">🔓 해금</button>`}</div>`:HERO_ALL_OPEN&&!cu.custom?'<div class="hnote">🧪 테스트 기간: 기본 정찰새는 모두 열려 있어요</div>':'')+
    `<div class="hsec">🐣 제작 영웅 <small>신작은 한 달 한정 판매</small></div>`+CHERO.map(c=>btn({id:c.id,ic:c.ic})).join('')+
    (cu.custom?`<div class="hcred">🎨 제작: ${cu.c.by} · ${cu.c.d}${cu.c.until?` · ${chOn(cu.c)?`${cu.c.until.slice(5).replace('-','/')}까지 판매`:'판매 종료'}`:''}</div>`:'')+
-   `<div class="hsec">👑 보스 영웅 <small>스테이지 보스를 깨면 열려요</small></div>`+BOSSH.map(bbtn).join('')+
-   `<div class="hsec">🐦 기본 영웅</div>`+heroPool().map(btn).join('');
+   `<div class="hsec">👑 보스 정찰새 <small>스테이지 보스를 깨면 열려요</small></div>`+BOSSH.map(bbtn).join('')+
+   `<div class="hsec">🐦 기본 정찰새</div>`+heroPool().map(btn).join('');
   const bb=$('hbuyb');if(bb)bb.onclick=e=>{e.stopPropagation();if(SV.coins<pr){$('hbuyb').textContent=`🪶 ${SV.coins}/${pr} 부족`;return}SV.coins-=pr;(SV.heroes=SV.heroes||[]).push(h.id);hOwned=h.id;svSave();sfx('unlock',{k:'hero'});heroOpt();lobUI();renderTitle()}}}
 function openHero(){hOwned=heroOwn(SV.hero.id)?SV.hero.id:HERO_FREE[0];lobMode='hero';ovl('herom',1);lobAttach($('hpv'));$('hname').value=SV.hero.name;heroOpt()}
 function closeHero(){const n=$('hname').value.trim();if(n)SV.hero.name=n.slice(0,10);if(!heroOwn(SV.hero.id))SV.hero.id=hOwned&&heroOwn(hOwned)?hOwned:HERO_FREE[0];svSave();ovl('herom',0);lobMode='lobby';lobAttach($('lstage'));lobUI()}
@@ -4254,7 +4254,7 @@ function tutOpen(){if(!S||S.net||S.sim||$('tut'))return;const pv=paused;paused=t
 // ---------- 📢 마스코트 AI(Avian Influencer) 출연: 로비 · 튜토리얼 · 게임 속보 · 광장 · 결과 화면 ----------
 const AIL={
  intro:['안녕! 난 AI야 📢','인공지능 아니고 Avian Influencer, 조류 인플루언서의 줄임말!','짹튜브 「짹짹 뉴스」 구독자 800만 새! 나를 누르면 또 말해 줄게 🚨'],
- lobby:['📢 속보: 도도새 또 살아 돌아옴. 아무도 안 놀람','꿀팁! 새를 막으면 그 새 값의 20%가 내 돈이야 💰','프로펠러가 4개인데 날개는 왜 있냐고? …패션이야','7분이 되면 피해 2배! 그 전에 수비를 튼튼히 🛡','옆 사람이 무너지면 그 새들이 나한테 와. 릴레이니까!','타조 발레 공연, 이번 주도 매진이래 🩰','영웅을 눌러서 다른 새로 바꿔 봐 🐦','구독·좋아요·알림 설정! …여긴 버튼이 없구나','광장에 자주 놀러 가. 거기서도 생방송 중이야 🎥','미로를 길게 만들수록 새가 오래 맞아. 이건 과학이야','속성 2개를 고르면 조합 스킬이 열려! 해금하면 내가 특종 낼게','오늘의 운세: 일진 거위 조심 🦢'],
+ lobby:['📢 속보: 도도새 또 살아 돌아옴. 아무도 안 놀람','꿀팁! 새를 막으면 그 새 값의 20%가 내 돈이야 💰','프로펠러가 4개인데 날개는 왜 있냐고? …패션이야','7분이 되면 피해 2배! 그 전에 수비를 튼튼히 🛡','옆 사람이 무너지면 그 새들이 나한테 와. 릴레이니까!','타조 발레 공연, 이번 주도 매진이래 🩰','정찰새를 눌러서 다른 새로 바꿔 봐 🐦','구독·좋아요·알림 설정! …여긴 버튼이 없구나','광장에 자주 놀러 가. 거기서도 생방송 중이야 🎥','미로를 길게 만들수록 새가 오래 맞아. 이건 과학이야','속성 2개를 고르면 조합 스킬이 열려! 해금하면 내가 특종 낼게','오늘의 운세: 일진 거위 조심 🦢'],
  plaza:['📢 광장 생중계 중! 다들 손 흔들어 👋','방금 들어온 제보: 펭귄 삼형제 또 줄 서서 다님','누가 내 사진 찍었어? 초상권 있다!','오늘의 인기 검색어 1위: 「도도새 안 죽는 법」','짹짹 뉴스 AI였습니다~ 다음 소식!','여기 분수대 물 마시지 마세요. 갈매기가 씻었어요','8인 온라인 대전이 열리면 제일 먼저 중계할게!'],
  chat:['불렀어? 📢 조류 인플루언서 AI 등장!','구독자 800만 새, 오늘도 생방송 중이야','AI는 인공지능 아니고 Avian Influencer라니까~','제보는 언제나 환영! 특종이면 1면에 실어 줄게'],
  win:['🎉 특종! {n} 우승! 내일 아침 1면이야','구독자 800만 새가 박수 치는 중 👏👏','오늘의 MVP 인터뷰 잡아 놨어. 한마디 해 줘!'],
@@ -4291,22 +4291,22 @@ function heroReset(){HB.forEach(e=>{if(e.m&&e.m.parent)e.m.parent.remove(e.m);if
 function visitorsOf(v){if(!S)return[];if(S.net==='guest')return(S.vz||[]).filter(i=>i!==v);const L=[];
  if(view===v&&v!==0)L.push(0);
  if(S.net==='host'&&typeof NET!=='undefined'){const st=NET._st;Object.keys(st.slot2cid||{}).forEach(k=>{const i=+k;if(i!==v&&st.gview[i]===v&&!L.includes(i))L.push(i)})}
- S.pl.forEach((p,i)=>{if(p.ai&&p.alive&&p.visit&&p.visit.b===v&&S.t<p.visit.t&&i!==v&&!L.includes(i))L.push(i)});return L.slice(0,4)}
+ S.pl.forEach((p,i)=>{if(p.ai&&p.alive&&p.visit&&p.visit.b===v&&S.t<p.visit.t&&i!==v&&!L.includes(i))L.push(i)});const no=i=>(i+(S.off||0))%8;return L.sort((a,b)=>no(a)-no(b)).slice(0,7)}/* 🔭 v26.0 정찰새: 번호 순서대로 최대 7마리 */
 function tagTex(txt,W){W=W||160;const c=document.createElement('canvas'),g=c.getContext('2d');c.width=W;c.height=44;g.font='bold 26px "Jua",sans-serif';const w=Math.min(W-4,g.measureText(txt).width+18);
  g.fillStyle='#1a0f33dd';g.beginPath();g.roundRect?g.roundRect((W-w)/2,4,w,36,12):g.rect((W-w)/2,4,w,36);g.fill();g.fillStyle='#fde047';g.textAlign='center';g.textBaseline='middle';g.fillText(txt,W/2,23);
  const t=new THREE.CanvasTexture(c);return t}
-function heroBoard(dt){if(!S||!Sc||!S.pl)return;
+function heroBoard(dt){if(!S||!Sc||!S.pl)return;if(S.stg){HB.forEach(e=>{if(e.m)e.m.visible=false;if(e.tag)e.tag.visible=false;e.shown=0});return}/* 🗺️ v26.0 스테이지엔 정찰새 없음(8인 대전 전용) */
  /* AI는 30~90초마다 아무 판에나 5초 놀러 가요(방장·혼자 할 때만 계산, 손님은 방장이 보내 준 걸 그려요) */
  if(S.net!=='guest'&&S.cdn<=0)S.pl.forEach((p,i)=>{if(!p.ai||!p.alive)return;p.vt=(p.vt??30)-dt;if(p.vt<=0){p.vt=30+Math.random()*60;const o=S.pl.filter(q=>q.alive&&q.id!==i);if(o.length)p.visit={b:o[Math.floor(Math.random()*o.length)].id,t:S.t+5}}});
  const v=view,want=[[v,1]].concat(visitorsOf(v).map(i=>[i,0])),seen=new Set(),HX=.5;let vk=0;
  for(const[i,home]of want){const p=S.pl[i];if(!p||!p.hero||(home&&!p.alive))continue;const hid=p.hero.id;if(HGLB[hid])hglbGet(hid);/* 3D 영웅은 불러오기가 끝나면 다시 만들어 진짜 모델로 */const key=JSON.stringify(p.hero)+(HG[hid]&&HG[hid].st==='ok'?'g':'');let e=HB.get(i);
   if(!e||e.key!==key){if(e&&e.m)Sc.remove(e.m);const h=heroMesh(p.hero);h.rotation.x=-.75;/* 위에서 보는 카메라 쪽으로 기울여 얼굴이 보이게 */const m=new THREE.Group();m.add(h);m.scale.setScalar(1.3);m.traverse(o=>{o.renderOrder=30});Sc.add(m);e={m,h,key,tag:e&&e.tag,shown:0};HB.set(i,e)}
-  const tx=HX+(home?0:vk%2*.0),ty=home?BH-cellY(ROWS-2)+.1:BH-cellY(1.4)-vk*1.5;if(!home)vk++;
-  if(!e.shown||e.home!==home||e.v!==v){e.x=tx;e.y=home?ty:BH+1.2;e.home=home;e.v=v}
+  /* 🔭 v26.0 정찰 온 새는 그 판 출구(아래) 쪽에 번호 순서대로 한 줄로 서요(사용자 12-14) */const tx=home?HX:1.2+vk*.98,ty=home?BH-cellY(ROWS-2)+.1:BH-cellY(ROWS-1)-.3;if(!home)vk++;
+  if(!e.shown||e.home!==home||e.v!==v){e.x=tx;e.y=home?ty:ty-1.6;e.home=home;e.v=v}
   const dx=tx-e.x,dy=ty-e.y,d=Math.hypot(dx,dy),walk=d>.04;if(walk){const k=Math.min(1,dt*3.2/d);e.x+=dx*k;e.y+=dy*k;e.m.rotation.z=Math.atan2(dx,-dy)}else e.m.rotation.z+=(0-e.m.rotation.z)*Math.min(1,dt*6);
-  e.m.position.set(e.x,e.y,walk?Math.abs(Math.sin(S.t*12+i))*.05:0);e.m.visible=true;birdAnim(e.h,S.t+i,walk);
-  if(!home){const an=i?aiTag(S.pl[i]):'',lbl=i===0?'👀 나':`👀 ${(i+S.off)%8+1}번${an?' '+an:''}`,TW=an?420:160;if(!e.tag||e.tagTxt!==lbl){if(e.tag)Sc.remove(e.tag);e.tag=new THREE.Sprite(new THREE.SpriteMaterial({map:tagTex(lbl,TW),transparent:true,depthTest:false}));e.tag.scale.set(1.6*TW/160,.44,1);e.tag.renderOrder=46;e.tagTxt=lbl;Sc.add(e.tag)}
-   e.tag.visible=true;e.tag.position.set(e.x,e.y+.1,1.55);e.tag.scale.x=1.6/(Sc.scale.x||1)}else if(e.tag)e.tag.visible=false;
+  e.m.position.set(e.x,e.y,walk?Math.abs(Math.sin(S.t*12+i))*.05:0);e.m.scale.setScalar(home?1.3:1.05);e.m.visible=true;birdAnim(e.h,S.t+i,walk);
+  if(!home){const an=i?aiTag(S.pl[i]):'',lbl=i===0?'나':`${(i+S.off)%8+1}번`,TW=160;if(!e.tag||e.tagTxt!==lbl){if(e.tag)Sc.remove(e.tag);e.tag=new THREE.Sprite(new THREE.SpriteMaterial({map:tagTex(lbl,TW),transparent:true,depthTest:false}));e.tag.scale.set(1.6*TW/160,.44,1);e.tag.renderOrder=46;e.tagTxt=lbl;Sc.add(e.tag)}
+   e.tag.visible=true;e.tag.position.set(e.x,e.y+.1,1.35);e.tag.scale.set(1.15/(Sc.scale.x||1),.32,1)}else if(e.tag)e.tag.visible=false;
   e.shown=1;seen.add(i)}
  HB.forEach((e,i)=>{if(!seen.has(i)){if(e.m)e.m.visible=false;if(e.tag)e.tag.visible=false;e.shown=0}})}
 if(/[?&]reset=1/.test(location.search)){try{localStorage.removeItem(SAVE_KEY)}catch(e){}location.replace(location.pathname)}
