@@ -1,9 +1,9 @@
 /* 🗺️ v25.0 스테이지 모드(사용자 12-13 "땡땡마법사·탕탕특공대처럼 스테이지형"): 혼자 하는 챕터·스테이지 진행.
    - 다른 7명 판 없음(미니맵·유닛 전송 숨김). 새는 정해진 웨이브로 내 판에 들어오고, 마지막 웨이브를 다 막으면 클리어.
-   - 별: 목숨 80↑ ⭐⭐⭐ · 40↑ ⭐⭐ · 그 밖 ⭐. 처음 깨면 깃털, 별을 더 따면 그만큼 더.
+   - 별: 처음 목숨(STG.life)의 80%↑ ⭐⭐⭐ · 40%↑ ⭐⭐ · 그 밖 ⭐. 처음 깨면 깃털, 별을 더 따면 그만큼 더.
    - 저장 SV.stg = {'1-1':3,...}. 한 챕터 5스테이지, 5번째는 보스.
    - game.js 훅: start() 끝의 stgInit() · step() 처음 stgTick() · 승패 판정 stgEnd() · lateMul·처치 보상(체력×kr) · bSc의 b.bs(보스 크기) */
-const STG={pend:null};
+const STG={pend:null,life:60,hk:1.05};/* ⚖️ v25.9 카드로 강해진 만큼(사용자 12-14 '1 2'): 시작 목숨 life(원래 100) · 새 체력 hk배 */
 const STG_CH=[
  {n:'풀밭 마을',ic:'ch1',G:['chick','kiwi','turkey','rooster','goose','duck'],A:['pigeon','parrot'],th:0,boss:'turkey',bn:'대왕 칠면조',bk:'꼬르륵… 추수감사절은 취소다!',tr:'peck',bt:'길을 막는 둥지를 쪼아 부숴요(빨간 표시). 표시된 둥지 대신 옆에 벽을 하나 더 두면 길이 다시 길어져요',hp0:1,g0:650},
  {n:'바닷가 항구',ic:'ch2',G:['penguin','duck','woodpecker','flamingo'],A:['seagull','pirate','swan','crow'],th:4,boss:'pelican',bn:'해적선장 펠리컨',bk:'부리 주머니에 보물(과 갈매기)을 가득 담았다!',tr:'drop',bt:'부리 주머니에서 오리 부대를 미로 한가운데(빨간 표시)에 떨어뜨려요. 미로 가운데에도 타워를 둬요. 쓰러지면 새들이 쏟아져요',hp0:.9,g0:800},
@@ -28,7 +28,7 @@ const STG_MOD=[null,{k:'air',n:'공중 새 주의',i:'air'},{k:'fast',n:'빠른 
 const STG_MS=[{k:'perfect',n:'목숨을 하나도 잃지 않기',i:'m_life'},{k:'nowall',n:'벽 둥지 없이 깨기',i:'m_wall'},{k:'tw8',n:'타워 8개 이하로 깨기',i:'m_tow'},{k:'call',n:'웨이브 일찍 부르기 3번 이상',i:'m_call'}],STG_MSG=2;
 function stgMsOK(d,st,me){const k=d.ms.k,tw=me.grid.flat().filter(t=>t&&t.bp);return k==='perfect'?me.life>=st.l0:k==='nowall'?!tw.some(t=>t.bp.id==='wall'&&!t.dune):k==='tw8'?tw.filter(t=>t.bp.id!=='wall').length<=8:k==='call'?(st.calls||0)>=3:false}
 function stgMsSV(){SV.stgM=SV.stgM||{};return SV.stgM}
-function stgMake(c,s,h){h=h?1:0;const C=STG_CH[c],gi=c*STG_N+s,boss=s===STG_N-1,nW=6+s+(boss?1:0),M=STG_MOD[s]||{},hp=STG_T0*Math.pow(STG_K,gi)*(C.hp0||1)*(M.k==='fast'?.78:M.k==='swarm'?.85:1)*(h?STG_HARD:1),sp=M.k==='fast'?1.15:1,W=[];/* hp = 이 스테이지 새 1마리 목표 체력(종류별 차이는 stgHP에서 줄여서) */
+function stgMake(c,s,h){h=h?1:0;const C=STG_CH[c],gi=c*STG_N+s,boss=s===STG_N-1,nW=6+s+(boss?1:0),M=STG_MOD[s]||{},hp=STG_T0*Math.pow(STG_K,gi)*(C.hp0||1)*(M.k==='fast'?.78:M.k==='swarm'?.85:1)*(h?STG_HARD:1)*STG.hk,sp=M.k==='fast'?1.15:1,W=[];/* hp = 이 스테이지 새 1마리 목표 체력(종류별 차이는 stgHP에서 줄여서) */
  let seed=gi*977+13;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
  for(let w=0;w<nW;w++){const k=w/Math.max(1,nW-1),g=[],tier=Math.min(C.G.length-1,Math.floor(k*(C.G.length-1)+rnd()*1.2+s*.35)),hm=hp*(.65+.75*k)*(boss?STG_BW:1);/* 첫 웨이브는 약하게, 마지막은 1.4배. 보스 판의 일반 웨이브는 STG_BW배(보스 체력은 그대로) */
   const gb=C.G[tier],ng=Math.round(4+w*.9+s*.6+c*.5);g.push([gb,ng,Math.max(.4,.85-.03*w),hm,sp]);
@@ -47,7 +47,7 @@ function stgStart(c,s,h){STG.pend=stgMake(c,s,h);if($('stgm'))ovl('stgm',0);try{
 function stgNight(on){try{if(typeof Sc==='undefined'||!Sc)return;const A=o=>o.isAmbientLight;Sc.children.forEach(o=>{if(!o.isLight)return;const u=o.userData;if(u.l0==null){u.l0=o.intensity;u.c0=o.color.getHex()}o.intensity=on===2?u.l0*(A(o)?1.05:.95):on?u.l0*(A(o)?.55:.7):u.l0;o.color.setHex(on===2?(A(o)?0xe0f2fe:0xdbeafe):on?(A(o)?0x8fa3e0:0xbcd0ff):u.c0)})}catch(e){}}/* on: 1 밤 · 2 눈(차가운 빛) */
 function stgInit(){const gm=$('game');if(!STG.pend||(S&&S.sim)){if(gm)gm.classList.remove('stgm');if(S)S.stg=null;stgNight(0);return}
  const d=STG.pend;STG.pend=null;STG.cur=d;try{REC=null}catch(e){}/* 스테이지 판은 알파고 학습용 사람 기록에 넣지 않음 */
- S.stg={d,wi:-1,q:[],nt:8,wt:0,kr:.3,done:0,ui:0,calls:0,mk:[],cards:[],bf:{dm:0,da:0,dg:0,db:0,ii:0,fr:0}};try{const ae=$('aug');if(ae&&ae.querySelector('.stgcd'))ae.style.display='none'}catch(e){}S.pl.forEach((p,i)=>{if(!i){p.gold=d.gold;p.income=36;return}p.alive=false;p.cfg=null;p.units=[];p.dieT=0});S.stg.l0=S.pl[0].life;
+ S.stg={d,wi:-1,q:[],nt:8,wt:0,kr:.3,done:0,ui:0,calls:0,mk:[],cards:[],bf:{dm:0,da:0,dg:0,db:0,ii:0,fr:0}};try{const ae=$('aug');if(ae&&ae.querySelector('.stgcd'))ae.style.display='none'}catch(e){}S.pl.forEach((p,i)=>{if(!i){p.gold=d.gold;p.income=36;return}p.alive=false;p.cfg=null;p.units=[];p.dieT=0});S.pl[0].life=STG.life;S.stg.l0=S.pl[0].life;
  S.off=STG_CH[d.c].th||0;stgNight(STG_CH[d.c].night?1:STG_CH[d.c].snow?2:0);/* 바닥 테마 = (보는 판+S.off)%8%5 → 챕터 테마 */S.pl[0].name=`${d.n}`;if(gm)gm.classList.add('stgm');try{$('t1').onclick()}catch(e){}stgUI(1);
  setTimeout(()=>{try{stT(`${stgTt(d)}${d.mod&&!d.boss?` · ${si(d.mi)}${d.mod}`:''} · 웨이브 ${d.W.length}개를 막으면 클리어!`)}catch(e){}},400);setTimeout(()=>{try{if(S&&S.stg&&!over)stT(`${si('goal')} 도전: ${si(d.ms.i)}${d.ms.n}${stgMsSV()[d.key]?' '+si('win'):` (+${STG_MSG}${si('feather')})`}`)}catch(e){}},4200);}
 function stgWaveGo(){const st=S.stg,d=st.d;st.wi++;const w=d.W[st.wi];if(!w)return;st.wt=0;st.call=0;const C=STG_CH[d.c];
@@ -75,13 +75,13 @@ function stgUI(force){const e=$('stgI');if(!e||!S||!S.stg)return;const st=S.stg,
  const b=q[4];b.style.display=canCall?'':'none';if(canCall){T(b.children[1],`${sec}s`);T(b.children[2],`+${Math.round(Math.max(0,st.nt)*2)}G`)}
  {const cd=q[5],n=st.cards.length;if(cd&&cd._n!==n){cd._n=n;const m={};st.cards.forEach(k=>m[k]=(m[k]||0)+1);cd.innerHTML=Object.entries(m).map(([k,v])=>{const c=STG_CD.find(x=>x.k===k);return`<span style="--c:${STG_CC[c.r]}" title="${c.n}">${si(c.i)}${v>1?v:''}</span>`}).join('');cd.style.display=n?'':'none'}}/* 🃏 고른 카드 */
  const bb=$('stgBB');if(bb){const B=S.pl[0].units.find(u=>u.bp.boss&&u.hp>0);if(B){const r=Math.max(0,Math.min(1,B.hp/(B.mh||B.bp.hp)));bb.style.display='block';bb.innerHTML=`<span>${si('boss')}${B.bp.n}</span><i><b style="width:${(r*100).toFixed(1)}%"></b></i><em>${Math.ceil(r*100)}%</em>`}else if(bb.style.display!=='none')bb.style.display='none'}}
-function stgStars(life){return life>=80?3:life>=40?2:1}
+function stgStars(life,l0){const r=life/(l0||100);return r>=.8?3:r>=.4?2:1}/* 처음 목숨의 80%↑ 별 3 · 40%↑ 별 2 */
 function stgEnd(win){if(over)return;over=true;try{const ae=$('aug');if(ae&&ae.querySelector('.stgcd'))ae.style.display='none'}catch(e){}const st=S.stg,d=st.d,me=S.pl[0];sfx(win?'win':'lose');sfx('bgm_stop');
- const sv=stgSV(),old=sv[d.key]||0,star=win?stgStars(me.life):0;let gain=0;
+ const sv=stgSV(),old=sv[d.key]||0,star=win?stgStars(me.life,st.l0):0;let gain=0;
  let chB=0,mok=win&&stgMsOK(d,st,me),msB=0,bh=null;if(win){if(d.boss&&!d.h){const x=BOSSH[d.c];SV.stgB=SV.stgB||{};if(x&&!SV.stgB[x.id]){SV.stgB[x.id]=1;bh=x}}/* 👑 v25.7 보스를 깨면 그 보스가 내 영웅으로 */if(!old)gain+=(d.boss?STG_F.boss:STG_F.clr)*(d.h?2:1);if(mok&&!stgMsSV()[d.key]){SV.stgM[d.key]=1;msB=STG_MSG;gain+=msB}gain+=Math.max(0,star-old)*STG_F.star;if(star>old)sv[d.key]=star;SV.stgC=SV.stgC||{};let all=1;for(let i=0;i<STG_N;i++)if(!sv[stgKey(d.c,i,d.h)])all=0;const ck=d.h?'H'+d.c:d.c;if(all&&!SV.stgC[ck]){SV.stgC[ck]=1;chB=STG_F.ch*(d.h?2:1);gain+=chB}SV.coins+=gain;svSave();stgBtn()}/* 🏅 챕터 5스테이지를 다 깨면 한 번 +20 */
  $('eT').innerHTML=win?siStars(star,'sib'):si('dead','sib');$('eH').textContent=win?`${d.lb} 클리어!`:`${d.lb} 실패…`;
  $('eP').textContent=`${d.n} · 웨이브 ${Math.min(st.wi+1,d.W.length)}/${d.W.length} · 남은 목숨 ${me.life} · 처치 ${S.kills} · ${fmt(S.t)}`;
- $('eres').innerHTML=(win?`<p class="m">${si('star')} 목숨 80 이상 별 3개 · 40 이상 별 2개</p>`:`<p class="m">${si('tip')} ${stgHint(d)}</p>`)+(st.cards.length?`<p class="m">${si('star')} 고른 카드: ${st.cards.map(k=>STG_CD.find(x=>x.k===k).n).join(' · ')}</p>`:'')+`<p class="m">${si('goal')} 도전: ${si(d.ms.i)}${d.ms.n} ${mok?si('win')+' 성공':win?si('fail'):'—'}${msB?` +${msB}${si('feather')}`:''}</p>`;
+ $('eres').innerHTML=(win?`<p class="m">${si('star')} 목숨 ${Math.ceil(st.l0*.8)} 이상 별 3개 · ${Math.ceil(st.l0*.4)} 이상 별 2개</p>`:`<p class="m">${si('tip')} ${stgHint(d)}</p>`)+(st.cards.length?`<p class="m">${si('star')} 고른 카드: ${st.cards.map(k=>STG_CD.find(x=>x.k===k).n).join(' · ')}</p>`:'')+`<p class="m">${si('goal')} 도전: ${si(d.ms.i)}${d.ms.n} ${mok?si('win')+' 성공':win?si('fail'):'—'}${msB?` +${msB}${si('feather')}`:''}</p>`;
  $('ew').innerHTML=(win?`<div class="rw">${si('feather')} 깃털 +${gain} <small>(${old?`최고 별 ${Math.max(old,star)}개`:'첫 클리어'}${chB?` · ${si('medal')} 챕터 ${d.c+1}${d.h?' 하드':''} 완주 +${chB}`:''} · 보유 ${SV.coins})</small></div>`:'')+(bh?`<div class="rw stgun">${si('unlock','sib')}<div><b>${bh.n}</b> 해금!<small>이제 내 영웅으로 쓸 수 있어요</small><button id="stgHB">영웅으로 하기</button></div></div>`:'');
  if(bh){const hb=$('stgHB');if(hb)hb.onclick=()=>{SV.hero.id=bh.id;svSave();try{lobUI()}catch(e){}hb.textContent='내 영웅이 됐어요!';hb.disabled=true}}
  ['spec','revive'].forEach(i=>{const b=$(i);if(b)b.style.display='none'});
@@ -165,7 +165,7 @@ const STG_CD=[
  {k:'dmg',r:1,n:'날카로운 부리',i:'goal',d:()=>'모든 공격 +10%',f:st=>{st.bf.dm+=.1}},
  {k:'air',r:1,n:'대공 그물',i:'air',d:()=>'공중 새에게 공격 +25%',f:st=>{st.bf.da+=.25}},
  {k:'grd',r:1,n:'발목 덫',i:'left',d:()=>'지상 새에게 공격 +15%',f:st=>{st.bf.dg+=.15}},
- {k:'heal',r:1,n:'붕대',i:'heart',d:()=>'목숨 +12 (처음 목숨까지)',f:(st,p)=>{p.life=Math.min(st.l0,p.life+12)},ok:(st,p)=>p.life<st.l0},
+ {k:'heal',r:1,n:'붕대',i:'heart',d:()=>`목숨 +${Math.round(STG.life*.12)} (처음 목숨까지)`,f:(st,p)=>{p.life=Math.min(st.l0,p.life+Math.round(st.l0*.12))},ok:(st,p)=>p.life<st.l0},
  {k:'kill',r:1,n:'사냥 보상',i:'bdown',d:()=>'처치 보상 +40%',f:st=>{st.kr*=1.4}},
  {k:'boss',r:2,n:'왕관 사냥꾼',i:'boss',d:()=>'보스·정예 새에게 공격 +40%',f:st=>{st.bf.db+=.4},ok:st=>st.d.boss||!!STG_CH[st.d.c].E},
  {k:'free',r:2,n:'공짜 둥지',i:'nest',d:()=>'다음에 짓는 타워 1개(벽 빼고) 값을 돌려받음',f:st=>{st.bf.fr++}},
