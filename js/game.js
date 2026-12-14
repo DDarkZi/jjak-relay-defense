@@ -126,6 +126,7 @@ U.push(
 U.sort((a,b)=>a.c-b.c);
 /* 🗺️ v25 스테이지 보스는 정렬 뒤 맨 끝에 붙임 → 온라인이 주고받는 새 번호(U 순서)가 v24.4와 같게 */
 U.push({id:'b_stormking',hidden:1,n:'폭풍왕 콘도르',c:900,hp:3200,sp:1.2,t:'A',dm:30,inc:0,imm:['stun','kb'],zap:1,ic:'⛈️',col:0x2a2a31,x:'🗺️ 스테이지 3챕터 보스 · 기절·넉백 면역 · 번개 지팡이로 근처 타워 마비'},{id:'b_vulture',hidden:1,n:'모래폭풍 이집트대머리수리',sn:'사막 대왕 대머리수리',c:900,hp:3600,sp:1.1,t:'A',dm:30,inc:0,imm:['slow','burn'],ic:'🏜️',col:0xf1ece2,x:'🗺️ 스테이지 4챕터 보스 · 감속·화상 면역 · 노란 얼굴에 선글라스, 모래 스카프'},{id:'b_nightowl',hidden:1,n:'밤의 여왕 수리부엉이',c:900,hp:3400,sp:1,t:'A',dm:30,inc:0,imm:['poison','stun'],smn:'crow',ic:'🌙',col:0xb27a43,x:'🗺️ 스테이지 5챕터 보스 · 독·기절 면역 · 부엉! 울면 숨는 까마귀 부하 2마리를 불러요'},{id:'b_gyr',hidden:1,n:'빙하 제왕 흰매',c:900,hp:3200,sp:1.5,t:'A',dm:30,inc:0,imm:['slow'],shield:400,ic:'❄️',col:0xf1f5f9,x:'🗺️ 스테이지 6챕터 보스 · 감속 면역 · 얼음 보호막(⚡ 번개에 약함)'});
+/* 🚀 v26.4 12챕터 시안 보스(look: 몸은 그 새 그대로 + 소품은 stage.js BOSSX). 맨 끝에 붙여 온라인 새 번호 유지 */U.push({id:'b_astro',hidden:1,look:'penguin',n:'무중력 펭귄 선장',c:900,hp:3400,sp:1.2,t:'G',dm:30,inc:0,imm:['kb','slow'],ic:'🚀',col:0x2b303b,x:'🗺️ 스테이지 10챕터(달) 보스 · 넉백·감속 면역 · 제트팩으로 미로를 무시하고 날아와요'},{id:'b_sunking',hidden:1,look:'phoenix',mat:'fire',n:'태양왕 불사조',c:900,hp:4200,sp:1.2,t:'A',dm:40,inc:0,revive:1,imm:['burn'],ic:'☀️',col:0xf97316,x:'🗺️ 스테이지 12챕터 최종 보스 · 화상 면역 · 쓰러지면 한 번 불꽃으로 되살아나요'});
 const TECH={fire:{n:'화염',ic:'🔥',col:0xf97316,t:['ember','lava','sun','firework'],u:'phoenix',d:'화상 지속 피해'},ice:{n:'빙결',ic:'❄️',col:0x67e8f9,t:['ice','frost','bliz','cryo'],u:'penguin',d:'감속·빙결'},
  thunder:{n:'뇌전',ic:'⚡',col:0xfacc15,t:['static','thunder','storm','tesla'],u:'thunderbird',d:'연쇄 번개·기절'},wind:{n:'폭풍',ic:'🌪️',col:0x2dd4bf,t:['breeze','wind','twister','tornado'],u:'albatross',d:'넉백·방울·대공'},
  dark:{n:'독',ic:'☠️',col:0x84cc16,t:['flu','acid','flytrap','skunk'],u:'flamingo',d:'독·약화·산성'}},TK=Object.keys(TECH),TECH2C=1000;
@@ -243,7 +244,7 @@ m_bittern:['갈대아저씨 해오라기','갈대 묶음을 등에 지고 하늘
 m_kingf:['초특급 물총새','고속열차 부리에 물총을 든 꼬마 새. 너무 작아서 전깃줄 사이를 쏙쏙 빠져나가고, 물대포에 타워가 흠뻑 흔들려요.','초특급 물총새'],
 b_vulture:['모래폭풍 이집트대머리수리','스테이지 사막의 왕. 노란 맨 얼굴에 선글라스를 끼고 모래 스카프를 휘날려요. 사막 햇볕(화상)도, 모래바람(감속)도 안 통해요!','사막 대왕 대머리수리'],
 b_stormking:['폭풍왕 콘도르','스테이지 폭풍 산맥의 왕. 빨간 망토를 휘날리며 번개 지팡이로 근처 타워를 찌릿 마비시켜요. 기절도 넉백도 안 통해요!','폭풍왕 콘도르'],
-b_gyr:['빙하 제왕 흰매','스테이지 얼음 빙하의 제왕. 눈처럼 흰 깃에 검은 점무늬, 어깨엔 얼음 견장. 두꺼운 얼음 보호막이 있지만 ⚡ 번개에 약해요!','빙하 제왕 흰매'],
+b_astro:['무중력 펭귄 선장','스테이지 달의 주인. 땅에선 못 날던 황제펭귄이 우주복 헬멧과 제트팩으로 드디어 날았어요! 무중력이라 미로도 휙 건너뛰어요.','무중력 펭귄 선장'],b_sunking:['태양왕 불사조','스테이지 태양 신전의 최종 보스. 등 뒤에 이글거리는 태양 후광을 두르고, 쓰러져도 한 번 불꽃 속에서 되살아나요.','태양왕 불사조'],b_gyr:['빙하 제왕 흰매','스테이지 얼음 빙하의 제왕. 눈처럼 흰 깃에 검은 점무늬, 어깨엔 얼음 견장. 두꺼운 얼음 보호막이 있지만 ⚡ 번개에 약해요!','빙하 제왕 흰매'],
 b_nightowl:['밤의 여왕 수리부엉이','스테이지 달밤 숲의 여왕. 주황 눈을 부릅뜨고 별 망토를 두른 채 "부엉!" 울면 숨는 까마귀 부하들이 날아와요. 독도 기절도 안 통해요!','밤의 여왕 수리부엉이'],
 m_kakapo:['부우웅 카카포','날지 못하는 뚱보 앵무. 목풍선으로 부우웅 울고, 걸어온 자리에 냄새 장판이 깔려 타워가 코를 막고 느려져요.','부우웅 카카포'],
 m_kite:['불쏘시개 솔개','불붙은 나뭇가지를 들고 다니는 방화범. 빙글빙글 날며 연기를 뿜어 타워 눈을 따갑게 해요.','불쏘시개 솔개'],
@@ -1008,14 +1009,14 @@ function step(dt){const D=DIFF[diff];S.t+=dt;S.inc+=dt;recTick();if(S.stg&&typeo
    if(p.id===view&&!S.sim){toast('🚌 펠리컨 격추! 승객 새들이 우르르 쏟아져요');artFx('hatch',{u:drop[0]})}}
   lay.forEach(u=>{if(dead)return;/* 🎩 v21.15 탈락한 사람의 판에서는 회장닭이 알을 낳지 않음 */const eu=spawnAt(p,UB.egg_legs,u.owner,undefined,u.x,u.y,{hatch:eggHasP(S.pl[u.owner],'hatch')?1:0});{/* 🥚 v21.11 회장닭이 낳는 알도 그 판의 알 체력 증가(보낸 알 1개마다 +1)를 받음 */const ow=S.pl[u.owner],eb=ow?Math.min(BAL.eggCap,((ow.id===0&&!ow.ai)?EGG.n:(ow.egg||0))*BAL.eggHp):0;if(eu&&eb){eu.hp+=eb;eu.mh=eu.hp;eu.eb=eb}}if(p.id===view){sfx('lay');artFx('lay',{u})}});
   if(dead)return;/* 💀 탈락한 판: 타워·CCTV·과자·독구름·전깃줄 모두 멈춤 */
-  {const cc=[];p.grid.forEach((row,y)=>row.forEach((t,x)=>{if(t&&t.bp&&t.bp.cctv&&!(t.dis>0))cc.push([cellX(x,y),cellY(y),t.r])}));p.units.forEach(u=>{u.seen=u.bp.stealth&&cc.some(c=>Math.hypot(u.x-c[0],u.y-c[1])<=c[2]);if(u.bp.dodge){u.cam=cc.some(c=>Math.hypot(u.x-c[0],u.y-c[1])<=c[2]);if(u.cam&&!u.fined){u.fined=1;p.gold+=15;p.earn=(p.earn||0)+15;/* 📸 과속 단속 */if(p.id===view&&!S.sim)popTxt(u,'📸 과속 단속! +15G')}}})}
+  {const cc=[];p.grid.forEach((row,y)=>row.forEach((t,x)=>{if(t&&t.bp&&t.bp.cctv&&!(t.dis>0))cc.push([cellX(x,y),cellY(y),t.r])}));p.units.forEach(u=>{u.seen=(u.bp.stealth||u.vl>0)&&cc.some(c=>Math.hypot(u.x-c[0],u.y-c[1])<=c[2]);if(u.bp.dodge){u.cam=cc.some(c=>Math.hypot(u.x-c[0],u.y-c[1])<=c[2]);if(u.cam&&!u.fined){u.fined=1;p.gold+=15;p.earn=(p.earn||0)+15;/* 📸 과속 단속 */if(p.id===view&&!S.sim)popTxt(u,'📸 과속 단속! +15G')}}})}
   if(p.snacks&&p.snacks.length)p.snacks=p.snacks.filter(s=>!s.e&&(s.life-=dt)>0);
   if(p.clouds&&p.clouds.length){p.clouds=p.clouds.filter(c=>(c.life-=dt)>0);for(const c of p.clouds){c.tk-=dt;if(c.tk>0)continue;c.tk=.5;for(const u of p.units)if(!im(u,'poison')&&Math.hypot(u.x-c.x,u.y-c.y)<=c.r)addPois(u,c.pv,c.src)}}
   tornTick(p,dt);
   p.pyT=(p.pyT||0)+dt;if(p.pyT>=.25){const dtp=p.pyT;p.pyT=0;const W=pyWires(p);let zapped=0,mx=1;
    p.grid.forEach(r=>r.forEach(t=>{if(t&&t.bp&&t.bp.pylon&&t.dis>0)t.dis-=dtp}));
    /* 🔗 v21.30 전깃줄 공유: 이어진 전봇대 중 하나가 제어(쪼기·정전·삐짐 등)를 받으면 같은 덩어리 전부가 남은 시간만큼 같이 멈춤(들려 올라간 99는 제외) */{const c=p.pyc,mx={};p.grid.forEach((r,y)=>r.forEach((t,x)=>{if(t&&t.bp&&t.bp.pylon&&t.dis>0&&t.dis<50){const k=c.id[x+','+y];if(k!==undefined)mx[k]=Math.max(mx[k]||0,t.dis)}}));if(Object.keys(mx).length)p.grid.forEach((r,y)=>r.forEach((t,x)=>{if(t&&t.bp&&t.bp.pylon&&!(t.dis>=50)){const k=c.id[x+','+y];if(k!==undefined&&mx[k]>(t.dis||0))t.dis=mx[k]}}))}
-   const hid=u=>u.bp.stealth&&u.y<BH*u.bp.stealth&&!(p.reveal>0)&&!u.seen,air=u=>(u.bp.t==='A'||u.fl>0)&&!(u.gr>0),PY=BAL.py;
+   const hid=u=>(u.vl>0||u.bp.stealth&&u.y<BH*u.bp.stealth)&&!(p.reveal>0)&&!u.seen,air=u=>(u.bp.t==='A'||u.fl>0)&&!(u.gr>0),PY=BAL.py;
    /* 🔗 v21.36 줄 중복 상한: 한 새가 한꺼번에 맞는 전깃줄은 가장 센 BAL.py.wc개까지만(기본 99=끔) */const WA=W.filter(w=>!(w.a.dis>0||w.b.dis>0)).map((w,i)=>({w,i,dps:(w.a.d+w.b.d)/2*w.m}));
    for(const u of p.units){if(hid(u)||(u.bp.tiny&&Math.random()<u.bp.tiny))continue;const A=air(u),R=A?PY.ar:PY.gr;let hit=[];for(const o of WA){if(segD(u.x,u.y,o.w)<R)hit.push(o)}if(hit.length>PY.wc)hit=hit.sort((a,b)=>b.dps-a.dps||a.i-b.i).slice(0,PY.wc);
     for(const o of hit){const ef=dmgU(u,o.dps*(A?PY.am:PY.gm)*dtp*(u.bp.robo?1.3:1),1,'py');if(S.st)S.st.td.pylon=(S.st.td.pylon||0)+ef;zapped++;mx=Math.max(mx,o.w.m)}}
@@ -1036,7 +1037,7 @@ function step(dt){const D=DIFF[diff];S.t+=dt;S.inc+=dt;recTick();if(S.stg&&typeo
    if(b.glob){spGlob(p,t,b,cx,cy,vis);continue}
    let tg=null,my=-1;for(const u of p.units){if(vis(u)&&Math.hypot(u.x-cx,u.y-cy)<=trng(t)&&u.y>my){my=u.y;tg=u}}
    if(!tg){if(t.heat)t.heat=Math.max(0,t.heat-dt*.6);continue}
-   if(b.nox){spTower(p,t,b,cx,cy,vis,tg);continue}
+   if(b.nox){spTower(p,t,b,cx,cy,vis,tg);if(S.stg&&!p.id&&typeof msHit==='function')msHit(p,t,b,tg,[tg],cx,cy);continue}
    let crit=t.acid>S.t?.7:1;/* 🦩 산성 침 맞은 타워 공격력 -30% */if(b.rapid)t.heat=Math.min(1,(t.heat||0)+BAL.rh);if(b.heavy){t.hc=(t.hc||0)+1;if(t.hc%3===0)crit*=BAL.hcr}
    t.cd=b.cd*(p.boost>0?.5:1)/(b.rapid?1+BAL.rs*t.heat:1)*(t.poop>S.t?1.6:1)*(S.t<(t.tsU||0)?1/(1-t.tsP):1);
    if(b.trap){// 🪴 파리지옥: 머리 수(Lv1~3, 최대 3)만큼 지상 새를 물어 묶고 독. 덩치 큰 새(체력 2000+)는 절반만. Lv.4는 체력 12% 이하면 꿀꺽
@@ -1060,6 +1061,7 @@ function step(dt){const D=DIFF[diff];S.t+=dt;S.inc+=dt;recTick();if(S.stg&&typeo
     if(b.slow&&!im(h,'slow'))h.slow=Math.max(h.slow,2.2);
     if(b.amp)h.amp=4;
     if(b.kb)kbU(h,1)});
+   if(S.stg&&!p.id&&typeof msHit==='function')msHit(p,t,b,tg,hits,cx,cy);/* 🌟 v26.5 숙련도(스테이지 전용) */
    if(b.stun&&!im(tg,'stun'))tg.stun=Math.max(tg.stun,b.stun);
    if(b.bubble&&!im(tg,'kb')&&!(tg.fl>0)&&!(tg.bbt>0)&&tg.hp>0){tg.fl=b.bubble;tg.bbt=b.bubble+2;tg.fpop=t.d*2*crit;tg.fsrc=b.id}
    if(b.freeze&&!im(tg,'stun')&&!im(tg,'slow')&&Math.random()<b.freeze){tg.stun=Math.max(tg.stun,1.2);if(p.id===view&&!S.sim&&S.t-(S.pxIce||-9)>.15){S.pxIce=S.t;PXS.play('ice/ice-shatter',tg.x,BH-tg.y,tg.bp.t==='A'?1:0,{sc:.75,delay:.9})}}}});
@@ -1472,7 +1474,7 @@ let talkN=0;function sync3(dt){try{prevUpd()}catch(e){}try{guideUpd()}catch(e){}
    const i=u.tkI||0,on=u.tkT>S.t;
    if(!sp&&on){sp=m.userData.talk=new THREE.Sprite(new THREE.SpriteMaterial({map:talkTex(u.bp,i),depthTest:false,transparent:true}));sp.geometry.userData.cached=1;sp.renderOrder=30;sp.position.set(0,-.2,1.35);m.add(sp)}
    if(on)talkN++;if(sp){sp.visible=on;if(on){const tx=talkTex(u.bp,i);if(sp.material.map!==tx){sp.material.map=tx;sp.material.needsUpdate=true}const k=1/m.scale.y;sp.scale.set(2.5*k,.86*k,1)}}}
-  if(u.bp.stealth){const st=u.y<BH*u.bp.stealth&&!u.seen;if(m.userData.st!==st){m.userData.st=st;m.traverse(o=>{if(o.material&&o.name!=='f'&&!(o.name||'').startsWith('art')){if(o.userData.op0===undefined)o.userData.op0=o.material.opacity;o.material.transparent=true;o.material.opacity=st?.3*o.userData.op0:o.userData.op0}})}}
+  if(u.bp.stealth||u.vl!==undefined){const st=(u.vl>0||u.bp.stealth&&u.y<BH*u.bp.stealth)&&!u.seen;if(m.userData.st!==st){m.userData.st=st;m.traverse(o=>{if(o.material&&o.name!=='f'&&!(o.name||'').startsWith('art')){if(o.userData.op0===undefined)o.userData.op0=o.material.opacity;o.material.transparent=true;o.material.opacity=st?.3*o.userData.op0:o.userData.op0}})}}
   const sh=m.getObjectByName('shd');if(sh)sh.visible=u.sh>0;if(u.shb){u.shb=0;if(p.id===view&&!S.sim){PXS.play('ice/ice-shatter',u.x,BH-u.y,u.bp.t==='A'?1:0,{fit:1.2,add:true});artFx('crit',{u})}}
   if(u.bp.id==='kiwi'){/* 🥝 v21.24 키위처럼 굴러가기: 간 거리만큼 앞으로 데굴데굴(체력바는 안 돌게 보정) */const ud=m.userData,sc=m.scale.y,hh=.26*sc;if(ud.lx===undefined){ud.lx=u.x;ud.ly=u.y;ud.rl=0}ud.rl+=Math.hypot(u.x-ud.lx,u.y-ud.ly);ud.lx=u.x;ud.ly=u.y;const th=ud.rl/(.3*sc),cs=Math.cos(th),sn=Math.sin(th);
    m.rotation.x=th;m.position.y+=hh*sn;m.position.z+=hh*(1-cs);
@@ -1913,7 +1915,9 @@ return {
  // 테스트용: OfflineAudioContext에 그래프를 붙여 렌더링(null이면 원상복구)
  _attach(ctx){bgmStop(true);last={};wins={};if(!ctx){ac=null;offline=false;return}offline=true;build(ctx)},
  _bgm(sec,mul){bgmStart();BG.mul=mul||1;bgmFill(sec)},
- _mel:MEL
+ _mel:MEL,
+ /* 🌟 v26.5 다른 파일에서 합성 효과음 추가: SFX.add('이름',(H,t,a)=>{H.tone(t,{...})}) */
+ add(n,f){FX[n]=(t,a)=>f({tone,noise,arp,bubbles,crackles,mtof,rnd},t,a||{})}
 };
 })();
 
@@ -4037,7 +4041,7 @@ const CHB=Object.fromEntries(CHERO.map(c=>[c.id,c]));
 const chOn=c=>!c.until||Date.now()<new Date(c.until+'T23:59:59+09:00').getTime();
 /* 영웅 정보: 새 종류(UB) 또는 제작 영웅 */
 /* 👑 v25.7 보스 영웅(사용자 12-13 '깨면 새가 내 편'): 스테이지 챕터 보스를 깨면(SV.stgB[id]) 왕관 쓴 그 보스가 영웅으로 열림. HERO_ALL_OPEN과 상관없이 깨야 열림. 왕관은 stage.js birdMesh3 감싸기(b.boss) */
-const BOSSH=[{id:'b_turkey',b:'turkey',n:'대왕 칠면조',c:0},{id:'b_pelican',b:'pelican',n:'해적선장 펠리컨',c:1},{id:'b_stormking',b:'b_stormking',n:'폭풍왕 콘도르',c:2},{id:'b_vulture',b:'b_vulture',n:'사막 대왕 대머리수리',c:3},{id:'b_nightowl',b:'b_nightowl',n:'밤의 여왕 수리부엉이',c:4},{id:'b_gyr',b:'b_gyr',n:'빙하 제왕 흰매',c:5}];
+const BOSSH=[{id:'b_turkey',b:'turkey',n:'대왕 칠면조',c:0},{id:'b_pelican',b:'pelican',n:'해적선장 펠리컨',c:1},{id:'b_stormking',b:'b_stormking',n:'폭풍왕 콘도르',c:2},{id:'b_vulture',b:'b_vulture',n:'사막 대왕 대머리수리',c:3},{id:'b_nightowl',b:'b_nightowl',n:'밤의 여왕 수리부엉이',c:4},{id:'b_gyr',b:'b_gyr',n:'빙하 제왕 흰매',c:5},{id:'b_eagle',b:'eagle',n:'제왕독수리 대장',c:6},{id:'b_albatross',b:'albatross',n:'대왕 알바트로스',c:7},{id:'b_aurora',b:'auroraowl',n:'오로라 올빼미 여왕',c:8},{id:'b_astro',b:'b_astro',n:'무중력 펭귄 선장',c:9},{id:'b_comet',b:'comet',n:'별똥별 혜성 매',c:10},{id:'b_sunking',b:'b_sunking',n:'태양왕 불사조',c:11}];
 const BHB=Object.fromEntries(BOSSH.map(x=>[x.id,x]));
 function hInfo(id){const c=CHB[id];if(c)return{id,n:c.n,ic:c.ic,custom:1,c};const x=BHB[id];if(x){const u=UB[x.b];return{id,n:x.n,ic:u.ic,u,boss:x}}const u=UB[id]||UB.chick;return{id:u.id,n:u.sn||u.n,ic:u.ic,u}}
 const heroValid=id=>!!(CHB[id]||BHB[id]||(UB[id]&&heroPool().some(u=>u.id===id)));
