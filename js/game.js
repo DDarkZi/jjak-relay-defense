@@ -376,7 +376,7 @@ function bfs(g,sx,sy){const q=[[sx,sy]],par={},seen=new Set([sx+','+sy]),NB=Math
  for(let i=0;i<q.length;i++){const[x,y]=q[i];
   if(y===ROWS-1){const p=[];let c=[x,y];while(c){p.unshift({x:c[0],y:c[1]});c=par[c[0]+','+c[1]]}return p}
   for(const[dx,dy]of NB[y&1]){const nx=x+dx,ny=y+dy,k=nx+','+ny;
-   if(nx<0||nx>=COLS||ny<0||ny>=ROWS||seen.has(k)||(g[ny][nx]&&!g[ny][nx].carrier))continue;/* 두루미가 들고 간 타워 자리는 지나갈 수 있음 */seen.add(k);par[k]=[x,y];q.push([nx,ny])}}
+   if(nx<0||nx>=COLS||ny<0||ny>=ROWS||seen.has(k)||(g[ny][nx]&&!g[ny][nx].carrier&&!g[ny][nx].ice))continue;/* ❄️ v25.8 스테이지 흰매 '얼음 다리': 얼린 타워 칸은 잠깐 길 *//* 두루미가 들고 간 타워 자리는 지나갈 수 있음 */seen.add(k);par[k]=[x,y];q.push([nx,ny])}}
  return null}
 const allOK=g=>{let s=0;for(let x=0;x<COLS;x++){const p=bfs(g,x,0);if(!p)return 0;s+=p.length}return s};
 const mk=b=>({bp:b,lv:1,d:b.d,r:b.r,inv:b.c,cd:0,dis:0});

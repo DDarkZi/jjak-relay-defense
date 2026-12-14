@@ -5,12 +5,12 @@
    - game.js 훅: start() 끝의 stgInit() · step() 처음 stgTick() · 승패 판정 stgEnd() · lateMul·처치 보상(체력×kr) · bSc의 b.bs(보스 크기) */
 const STG={pend:null};
 const STG_CH=[
- {n:'풀밭 마을',ic:'ch1',G:['chick','kiwi','turkey','rooster','goose','duck'],A:['pigeon','parrot'],th:0,boss:'turkey',bn:'대왕 칠면조',bk:'꼬르륵… 추수감사절은 취소다!',bt:'체력만 아주 많아요. 벽으로 길을 늘려요',hp0:1,g0:650},
- {n:'바닷가 항구',ic:'ch2',G:['penguin','duck','woodpecker','flamingo'],A:['seagull','pirate','swan','crow'],th:4,boss:'pelican',bn:'해적선장 펠리컨',bk:'부리 주머니에 보물(과 갈매기)을 가득 담았다!',bt:'쓰러지면 부리 주머니에서 새들이 쏟아져요. 광역 타워를 준비해요',hp0:.9,g0:800},
- {n:'폭풍 산맥',ic:'ch3',G:['rooster','woodpecker','goose','peacock'],A:['crow','falcon','albatross','eagle'],th:2,boss:'b_stormking',bn:'폭풍왕 콘도르',bk:'번개 왕관이 번쩍! 하늘이 내 편이다!',bt:'지나가는 길 근처 타워를 마비시켜요. 대공 타워를 길에서 조금 떨어뜨려요',hp0:.62,g0:1000},
- {n:'모래 사막',ic:'ch4',G:['turkey','rooster','goose','duck','peacock'],E:'ostrich',A:['parrot','crow','falcon','eagle'],th:1,boss:'b_vulture',bn:'사막 대왕 대머리수리',bk:'선글라스 끼면 모래바람도 끄떡없지!',bt:'감속·화상이 안 통해요. 독·번개·한 방 타워로 때려요',hp0:.55,g0:1150},
- {n:'달밤 숲',ic:'ch5',night:1,G:['kiwi','chick','turkey','owl','dodo'],A:['crow','crow','pigeon','ghostcrow'],th:3,boss:'b_nightowl',bn:'밤의 여왕 수리부엉이',bk:'부엉! 까마귀들아, 숨어서 몰려가라!',bt:'7초마다 숨는 까마귀 2마리를 불러요. 부엉이 CCTV가 꼭 필요해요',hp0:.34,g0:1300},
- {n:'얼음 빙하',ic:'ch6',snow:1,G:['chick','penguin','goose','duck','frostpeng'],A:['seagull','swan','albatross','blizgull'],th:2,boss:'b_gyr',bn:'빙하 제왕 흰매',bk:'얼음 보호막이 있는 한 난 무적이다!',bt:'얼음 보호막은 번개 공격에 2배로 깨져요. 감속은 안 통해요',hp0:.22,g0:1450}];
+ {n:'풀밭 마을',ic:'ch1',G:['chick','kiwi','turkey','rooster','goose','duck'],A:['pigeon','parrot'],th:0,boss:'turkey',bn:'대왕 칠면조',bk:'꼬르륵… 추수감사절은 취소다!',tr:'peck',bt:'길을 막는 둥지를 쪼아 부숴요(빨간 표시). 표시된 둥지 대신 옆에 벽을 하나 더 두면 길이 다시 길어져요',hp0:1,g0:650},
+ {n:'바닷가 항구',ic:'ch2',G:['penguin','duck','woodpecker','flamingo'],A:['seagull','pirate','swan','crow'],th:4,boss:'pelican',bn:'해적선장 펠리컨',bk:'부리 주머니에 보물(과 갈매기)을 가득 담았다!',tr:'drop',bt:'부리 주머니에서 오리 부대를 미로 한가운데(빨간 표시)에 떨어뜨려요. 미로 가운데에도 타워를 둬요. 쓰러지면 새들이 쏟아져요',hp0:.9,g0:800},
+ {n:'폭풍 산맥',ic:'ch3',G:['rooster','woodpecker','goose','peacock'],A:['crow','falcon','albatross','eagle'],th:2,boss:'b_stormking',bn:'폭풍왕 콘도르',bk:'번개 왕관이 번쩍! 하늘이 내 편이다!',tr:'jump',bt:'번개처럼 길을 건너뛰어(노란 표시) 앞으로 순간이동해요. 근처 타워도 마비시켜요. 출구 가까이에도 타워를 둬요',hp0:.62,g0:1000},
+ {n:'모래 사막',ic:'ch4',G:['turkey','rooster','goose','duck','peacock'],E:'ostrich',A:['parrot','crow','falcon','eagle'],th:1,boss:'b_vulture',bn:'사막 대왕 대머리수리',bk:'선글라스 끼면 모래바람도 끄떡없지!',tr:'dune',bt:'앞길에 모래 언덕(갈색 표시)을 쌓아 길을 바꿔요. 바뀐 길에 타워가 없으면 위험해요. 감속·화상은 안 통해요',hp0:.55,g0:1150},
+ {n:'달밤 숲',ic:'ch5',night:1,G:['kiwi','chick','turkey','owl','dodo'],A:['crow','crow','pigeon','ghostcrow'],th:3,boss:'b_nightowl',bn:'밤의 여왕 수리부엉이',bk:'부엉! 까마귀들아, 숨어서 몰려가라!',tr:'move',bt:'내 벽 하나를 다른 칸으로 옮겨요(보라 표시). 숨는 까마귀도 불러요. 부엉이 CCTV와 여유 벽을 준비해요',hp0:.34,g0:1300},
+ {n:'얼음 빙하',ic:'ch6',snow:1,G:['chick','penguin','goose','duck','frostpeng'],A:['seagull','swan','albatross','blizgull'],th:2,boss:'b_gyr',bn:'빙하 제왕 흰매',bk:'얼음 보호막이 있는 한 난 무적이다!',tr:'ice',bt:'타워를 얼려 지나갈 수 있는 얼음 다리로 만들어요(하늘 표시, 9초). 감속은 안 통하고 얼음 보호막은 번개에 2배로 깨져요',hp0:.22,g0:1450}];
 const STG_N=5,STG_T0=170,STG_K=1.13,STG_BOSS=24,STG_BW=.78;/* STG_BW v25.3: 보스 판 일반 웨이브 체력(8판 시험에서 4~7번째 웨이브에서 많이 져서) */
 /* 새 1마리 체력 = 목표 × (그 새 체력 / 챕터 지상 새 평균)^0.3 → 튼튼한 새는 조금 더 튼튼, 챕터가 바뀌어도 난이도가 이어짐 */
 function stgHP(C,b,t){const L=C.G.map(i=>UB[i].hp),ref=Math.exp(L.reduce((a,v)=>a+Math.log(v),0)/L.length);return Math.round(t*Math.pow(b.hp/ref,.3))}
@@ -26,7 +26,7 @@ function stgOpen(c,s,h){if(h)return s>0?!!stgSV()[stgKey(c,s-1,1)]:!!(SV.stgC&&S
 const STG_MOD=[null,{k:'air',n:'공중 새 주의',i:'air'},{k:'fast',n:'빠른 새',i:'fast'},{k:'swarm',n:'떼 공격',i:'swarm'},{k:'boss',n:'보스',i:'boss'}];
 /* 🎯 v25.2 도전 과제: 스테이지마다 1개(골라진 규칙대로), 클리어하면서 해내면 처음 한 번 깃털 +3. 저장 SV.stgM */
 const STG_MS=[{k:'perfect',n:'목숨을 하나도 잃지 않기',i:'m_life'},{k:'nowall',n:'벽 둥지 없이 깨기',i:'m_wall'},{k:'tw8',n:'타워 8개 이하로 깨기',i:'m_tow'},{k:'call',n:'웨이브 일찍 부르기 3번 이상',i:'m_call'}],STG_MSG=2;
-function stgMsOK(d,st,me){const k=d.ms.k,tw=me.grid.flat().filter(t=>t&&t.bp);return k==='perfect'?me.life>=st.l0:k==='nowall'?!tw.some(t=>t.bp.id==='wall'):k==='tw8'?tw.filter(t=>t.bp.id!=='wall').length<=8:k==='call'?(st.calls||0)>=3:false}
+function stgMsOK(d,st,me){const k=d.ms.k,tw=me.grid.flat().filter(t=>t&&t.bp);return k==='perfect'?me.life>=st.l0:k==='nowall'?!tw.some(t=>t.bp.id==='wall'&&!t.dune):k==='tw8'?tw.filter(t=>t.bp.id!=='wall').length<=8:k==='call'?(st.calls||0)>=3:false}
 function stgMsSV(){SV.stgM=SV.stgM||{};return SV.stgM}
 function stgMake(c,s,h){h=h?1:0;const C=STG_CH[c],gi=c*STG_N+s,boss=s===STG_N-1,nW=6+s+(boss?1:0),M=STG_MOD[s]||{},hp=STG_T0*Math.pow(STG_K,gi)*(C.hp0||1)*(M.k==='fast'?.78:M.k==='swarm'?.85:1)*(h?STG_HARD:1),sp=M.k==='fast'?1.15:1,W=[];/* hp = 이 스테이지 새 1마리 목표 체력(종류별 차이는 stgHP에서 줄여서) */
  let seed=gi*977+13;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
@@ -39,18 +39,17 @@ function stgMake(c,s,h){h=h?1:0;const C=STG_CH[c],gi=c*STG_N+s,boss=s===STG_N-1,
  if(boss){const bw=W[nW-1];bw.boss=1;bw.g.unshift(['@boss',1,0,hp*1.4])}
  return {c,s,h,key:stgKey(c,s,h),lb:stgLb(c,s,h),n:`${C.n} ${stgLb(c,s,h)}${boss?' 보스':''}`,W,gold:C.g0+s*40,boss,mod:M.n||'',mi:M.i||'',ms:STG_MS[(c+s*3)%STG_MS.length]}}
 /* 보스: 원래 새 디자인 그대로 크게(bs) + 왕관. 체력 = 그 새 기본 체력 × 배율 */
-function stgBoss(C,hm){const base=UB[C.boss]||UB.turkey,c=STG_CH.indexOf(C),h=Math.round(hm*STG_BOSS);/* 보스 체력 = 마지막 웨이브 목표 체력 × STG_BOSS */
- return Object.assign({},base,{n:C.bn,sn:C.bn,boss:1,bs:C.boss==='pelican'?2.1:2.3,hp:h,hp0:h,c:900,dm:30,sp:base.sp*.75,count:1,carry:C.boss==='pelican'?6:base.carry,smh:base.smn?Math.round(stgHP(C,UB[base.smn],hm/1.4)*.6):0,shield:base.shield?Math.round(h*.25):base.shield})}/* ❄️ 보호막 보스는 체력의 25% 보호막 */
+function stgBoss(C,hm){const base=UB[C.boss]||UB.turkey,c=STG_CH.indexOf(C),h=Math.round(hm*STG_BOSS*(base.t==='A'?STG_BWK:1));/* v25.8 날던 보스는 미로를 걸어오며 더 오래 맞으니 체력 STG_BWK배 *//* 보스 체력 = 마지막 웨이브 목표 체력 × STG_BOSS */
+ return Object.assign({},base,{n:C.bn,sn:C.bn,boss:1,bs:C.boss==='pelican'?2.1:2.3,hp:h,hp0:h,c:900,dm:30,sp:base.sp*(base.t==='A'?.6:.75),count:1,t:'G',over:0,tr:C.tr,trh:Math.round(stgHP(C,UB.duck,hm/1.4)*.6),carry:C.boss==='pelican'?6:base.carry,smh:base.smn?Math.round(stgHP(C,UB[base.smn],hm/1.4)*.6):0,shield:base.shield?Math.round(h*.25):base.shield})}/* ❄️ 보호막 보스는 체력의 25% 보호막 */
 function stgStart(c,s,h){STG.pend=stgMake(c,s,h);if($('stgm'))ovl('stgm',0);try{start()}catch(e){console.error(e);STG.pend=null}}
 /* start() 끝에서 부름: 스테이지면 판 구성, 아니면 스테이지 표시 지우기 */
 /* 🌙 밤 챕터: 장면 조명을 푸르스름하게 낮춤(원래 값 기억했다가 되돌림) */
 function stgNight(on){try{if(typeof Sc==='undefined'||!Sc)return;const A=o=>o.isAmbientLight;Sc.children.forEach(o=>{if(!o.isLight)return;const u=o.userData;if(u.l0==null){u.l0=o.intensity;u.c0=o.color.getHex()}o.intensity=on===2?u.l0*(A(o)?1.05:.95):on?u.l0*(A(o)?.55:.7):u.l0;o.color.setHex(on===2?(A(o)?0xe0f2fe:0xdbeafe):on?(A(o)?0x8fa3e0:0xbcd0ff):u.c0)})}catch(e){}}/* on: 1 밤 · 2 눈(차가운 빛) */
 function stgInit(){const gm=$('game');if(!STG.pend||(S&&S.sim)){if(gm)gm.classList.remove('stgm');if(S)S.stg=null;stgNight(0);return}
  const d=STG.pend;STG.pend=null;STG.cur=d;try{REC=null}catch(e){}/* 스테이지 판은 알파고 학습용 사람 기록에 넣지 않음 */
- S.stg={d,wi:-1,q:[],nt:8,wt:0,kr:.3,done:0,ui:0,calls:0,nh:stgNestHP(d),sent:0};S.stg.nm=S.stg.nh;S.pl.forEach((p,i)=>{if(!i){p.gold=d.gold;p.income=36;return}p.alive=false;p.cfg=null;p.units=[];p.dieT=0});S.stg.l0=S.pl[0].life;
+ S.stg={d,wi:-1,q:[],nt:8,wt:0,kr:.3,done:0,ui:0,calls:0,mk:[]};S.pl.forEach((p,i)=>{if(!i){p.gold=d.gold;p.income=36;return}p.alive=false;p.cfg=null;p.units=[];p.dieT=0});S.stg.l0=S.pl[0].life;
  S.off=STG_CH[d.c].th||0;stgNight(STG_CH[d.c].night?1:STG_CH[d.c].snow?2:0);/* 바닥 테마 = (보는 판+S.off)%8%5 → 챕터 테마 */S.pl[0].name=`${d.n}`;if(gm)gm.classList.add('stgm');try{$('t1').onclick()}catch(e){}stgUI(1);
- setTimeout(()=>{try{stT(`${stgTt(d)}${d.mod&&!d.boss?` · ${si(d.mi)}${d.mod}`:''} · 웨이브 ${d.W.length}개를 막으면 클리어!`)}catch(e){}},400);setTimeout(()=>{try{if(S&&S.stg&&!over)stT(`${si('goal')} 도전: ${si(d.ms.i)}${d.ms.n}${stgMsSV()[d.key]?' '+si('win'):` (+${STG_MSG}${si('feather')})`}`)}catch(e){}},4200);
- setTimeout(()=>{try{if(S&&S.stg&&!over)stT(`${si('nest')} 역습! 새를 보내면 적 둥지가 부서지고 새·보스가 약해져요`)}catch(e){}},8200)}
+ setTimeout(()=>{try{stT(`${stgTt(d)}${d.mod&&!d.boss?` · ${si(d.mi)}${d.mod}`:''} · 웨이브 ${d.W.length}개를 막으면 클리어!`)}catch(e){}},400);setTimeout(()=>{try{if(S&&S.stg&&!over)stT(`${si('goal')} 도전: ${si(d.ms.i)}${d.ms.n}${stgMsSV()[d.key]?' '+si('win'):` (+${STG_MSG}${si('feather')})`}`)}catch(e){}},4200);}
 function stgWaveGo(){const st=S.stg,d=st.d;st.wi++;const w=d.W[st.wi];if(!w)return;st.wt=0;st.call=0;const C=STG_CH[d.c];
  w.g.forEach(([id,n,gap,hm,sp],gi)=>{let b=id==='@boss'?stgBoss(C,hm):UB[id];if(!b)return;if(sp&&sp!==1&&id!=='@boss'&&b.sp<2.2)b=Object.assign({},b,{sp:b.sp*sp,hp0:b.hp0??b.hp});/* 원래 빠른 새(송골매 등)는 그대로 */const h=id==='@boss'?b.hp:stgHP(C,b,hm);for(let i=0;i<n;i++)st.q.push({t:st.wt+(gi*1.2)+i*gap,b,h})});
  st.q.sort((a,b)=>a.t-b.t);if(!S.sim){sfx('alarm',{mul:1});if(w.boss){stgBan(`${si('warn')} 보스 등장! ${si('boss')}${C.bn}`,`${C.bk}${C.bt?`<br>${si('tip')} ${C.bt}`:''}`);haptic([120,80,120])}else stgBan(`${si('wave')} 웨이브 ${st.wi+1} / ${d.W.length}`,stgPeek(w))}}
@@ -58,7 +57,8 @@ function stgPeek(w){return w.g.map(([id,n])=>id==='@boss'?si('boss'):`<span clas
 function stgBan(a,b){const e=$('stgB');if(!e)return;e.innerHTML=`<b>${a}</b>${b?`<small>${b}</small>`:''}`;e.classList.remove('on');void e.offsetWidth;e.classList.add('on')}
 function stgTick(dt){const st=S.stg;if(!st||st.done||S.cdn>0)return;const p=S.pl[0],d=st.d;
  if(st.wi<0||(!st.q.length&&st.wi<d.W.length-1)){st.nt-=dt;if(st.wi>=0&&!p.units.length&&st.nt>4)st.nt=4;if(st.nt<=0){if(st.wi>=0){const bn=40+15*st.wi;p.gold+=bn;p.earn=(p.earn||0)+bn;if(!S.sim)stT(`${si('gold')} 웨이브 보너스 +${bn}G`)}stgWaveGo();st.nt=28+st.wi*1.5}}
- st.wt+=dt;while(st.q.length&&st.q[0].t<=st.wt){const e=st.q.shift(),h=Math.max(1,Math.round(e.h*stgNF(st,e.b)));spawn(p,e.b,1,h,{mig:1,mh:h})}/* 💥 v25.7 역습: 둥지가 부서진 만큼 새 체력 줄임 */
+ st.wt+=dt;while(st.q.length&&st.q[0].t<=st.wt){const e=st.q.shift(),h=e.h;spawn(p,e.b,1,h,{mig:1,mh:h})}
+ stgTrick(st,p,dt);
  for(const u of p.units){const b=u.bp;if(!b.boss||!b.smn||u.hp<=0)continue;u.smT=(u.smT??5)-dt;if(u.smT<=0){u.smT=7;const sb=UB[b.smn],h=b.smh||200;for(let i=0;i<2;i++)spawnAt(p,sb,1,h,u.x+(i?.35:-.35),Math.max(.2,u.y-.2),{mig:1,mh:h});if(!S.sim){try{popTxt(u,'부엉! 부하 소환')}catch(e){}if(!st.smw){st.smw=1;stT(`${si('ch5')} ${b.sn||b.n}가 숨는 ${sb.n} 부하를 불렀어요! 부엉이 CCTV로 찾아요`)}}}}/* 🌙 보스 부하 소환 */
  {const B=p.units.find(u=>u.bp.boss&&u.hp>0);if(B)st.bU=B;else if(st.bU){const k=st.bU.hp<=0,C=STG_CH[d.c];st.bU=null;if(!S.sim){if(k){stgBan(`${si('bdown')} 보스 격파!`,`${si('boss')} ${C.bn}`);try{haptic([60,40,60,40,160])}catch(e){}}else stgBan(`${si('warn')} 보스가 지나갔어요`,'목숨이 크게 줄었어요')}}}/* 🎉 v25.4 보스 격파 배너 */
  if(st.wi>=d.W.length-1&&!st.q.length&&!p.units.length&&p.alive&&!over){st.done=1;stgEnd(true)}
@@ -67,11 +67,10 @@ function stgTick(dt){const st=S.stg;if(!st||st.done||S.cdn>0)return;const p=S.pl
 function stgCall(){const st=S&&S.stg;if(!st||st.q.length||st.wi>=st.d.W.length-1||S.cdn>0)return;const g=Math.max(0,Math.round(st.nt*2));S.pl[0].gold+=g;st.nt=0;st.calls=(st.calls||0)+1;if(g)stT(`${si('call')} 일찍 부르기 +${g}G`);stgUI()}
 function stgUI(force){const e=$('stgI');if(!e||!S||!S.stg)return;const st=S.stg,d=st.d,n=d.W.length,wi=Math.max(0,st.wi+1),left=st.q.length+S.pl[0].units.length;
  const canCall=!st.q.length&&st.wi<n-1&&S.cdn<=0;/* 📱 v25.3 버튼을 매초 새로 만들면 폰에서 누름이 씹힘 → 한 번 만들고 글자만 바꿈 */
- if(!e._b){e._b=1;e.innerHTML=`<div class="sk"></div><div class="sw">${si('wave')}<span></span></div><div class="sl">${si('left')}<span></span></div><div class="sn"></div><div class="snest">${si('nest')}<i><b></b></i></div><button id="stgC">${si('call')}<span></span><small></small></button>`;$('stgC').onclick=stgCall}
+ if(!e._b){e._b=1;e.innerHTML=`<div class="sk"></div><div class="sw">${si('wave')}<span></span></div><div class="sl">${si('left')}<span></span></div><div class="sn"></div><button id="stgC">${si('call')}<span></span><small></small></button>`;$('stgC').onclick=stgCall}
  const q=e.children,T=(el,t)=>{if(el.textContent!==t)el.textContent=t},sec=Math.ceil(Math.max(0,st.nt));T(q[0],d.lb);T(q[1].lastChild,`${Math.min(wi,n)}/${n}`);T(q[2].lastChild,`${left}`);
  const nw=canCall&&d.W[st.wi+1],nk=nw?st.wi+1:-1;if(q[3]._k!==nk){q[3]._k=nk;q[3].innerHTML=nw?`다음 ${stgPeek(nw)}`:''}q[3].style.display=nw?'':'none';/* 👀 v25.4 다음 웨이브 미리보기(v25.7 새 사진) */
- {const r=st.nm?Math.max(0,st.nh)/st.nm:0,nb=q[4].lastChild.firstChild,wd=(r*100).toFixed(1)+'%';if(nb.style.width!==wd)nb.style.width=wd;q[4].classList.toggle('x',st.nh<=0)}/* 💥 v25.7 적 둥지 체력 */
- const b=q[5];b.style.display=canCall?'':'none';if(canCall){T(b.children[1],`${sec}s`);T(b.children[2],`+${Math.round(Math.max(0,st.nt)*2)}G`)}
+ const b=q[4];b.style.display=canCall?'':'none';if(canCall){T(b.children[1],`${sec}s`);T(b.children[2],`+${Math.round(Math.max(0,st.nt)*2)}G`)}
  const bb=$('stgBB');if(bb){const B=S.pl[0].units.find(u=>u.bp.boss&&u.hp>0);if(B){const r=Math.max(0,Math.min(1,B.hp/(B.mh||B.bp.hp)));bb.style.display='block';bb.innerHTML=`<span>${si('boss')}${B.bp.n}</span><i><b style="width:${(r*100).toFixed(1)}%"></b></i><em>${Math.ceil(r*100)}%</em>`}else if(bb.style.display!=='none')bb.style.display='none'}}
 function stgStars(life){return life>=80?3:life>=40?2:1}
 function stgEnd(win){if(over)return;over=true;const st=S.stg,d=st.d,me=S.pl[0];sfx(win?'win':'lose');sfx('bgm_stop');
@@ -79,14 +78,14 @@ function stgEnd(win){if(over)return;over=true;const st=S.stg,d=st.d,me=S.pl[0];s
  let chB=0,mok=win&&stgMsOK(d,st,me),msB=0,bh=null;if(win){if(d.boss&&!d.h){const x=BOSSH[d.c];SV.stgB=SV.stgB||{};if(x&&!SV.stgB[x.id]){SV.stgB[x.id]=1;bh=x}}/* 👑 v25.7 보스를 깨면 그 보스가 내 영웅으로 */if(!old)gain+=(d.boss?STG_F.boss:STG_F.clr)*(d.h?2:1);if(mok&&!stgMsSV()[d.key]){SV.stgM[d.key]=1;msB=STG_MSG;gain+=msB}gain+=Math.max(0,star-old)*STG_F.star;if(star>old)sv[d.key]=star;SV.stgC=SV.stgC||{};let all=1;for(let i=0;i<STG_N;i++)if(!sv[stgKey(d.c,i,d.h)])all=0;const ck=d.h?'H'+d.c:d.c;if(all&&!SV.stgC[ck]){SV.stgC[ck]=1;chB=STG_F.ch*(d.h?2:1);gain+=chB}SV.coins+=gain;svSave();stgBtn()}/* 🏅 챕터 5스테이지를 다 깨면 한 번 +20 */
  $('eT').innerHTML=win?siStars(star,'sib'):si('dead','sib');$('eH').textContent=win?`${d.lb} 클리어!`:`${d.lb} 실패…`;
  $('eP').textContent=`${d.n} · 웨이브 ${Math.min(st.wi+1,d.W.length)}/${d.W.length} · 남은 목숨 ${me.life} · 처치 ${S.kills} · ${fmt(S.t)}`;
- $('eres').innerHTML=(win?`<p class="m">${si('star')} 목숨 80 이상 별 3개 · 40 이상 별 2개</p>`:`<p class="m">${si('tip')} ${stgHint(d)}</p>`)+`<p class="m">${si('goal')} 도전: ${si(d.ms.i)}${d.ms.n} ${mok?si('win')+' 성공':win?si('fail'):'—'}${msB?` +${msB}${si('feather')}`:''}</p>`+(st.sent?`<p class="m">${si(st.nh<=0?'nestx':'nest')} 역습: 새 ${st.sent}G 보냄 · 둥지 ${st.nh<=0?'함락!':`${Math.round((1-Math.max(0,st.nh)/st.nm)*100)}% 부숨`}</p>`:'');
+ $('eres').innerHTML=(win?`<p class="m">${si('star')} 목숨 80 이상 별 3개 · 40 이상 별 2개</p>`:`<p class="m">${si('tip')} ${stgHint(d)}</p>`)+`<p class="m">${si('goal')} 도전: ${si(d.ms.i)}${d.ms.n} ${mok?si('win')+' 성공':win?si('fail'):'—'}${msB?` +${msB}${si('feather')}`:''}</p>`;
  $('ew').innerHTML=(win?`<div class="rw">${si('feather')} 깃털 +${gain} <small>(${old?`최고 별 ${Math.max(old,star)}개`:'첫 클리어'}${chB?` · ${si('medal')} 챕터 ${d.c+1}${d.h?' 하드':''} 완주 +${chB}`:''} · 보유 ${SV.coins})</small></div>`:'')+(bh?`<div class="rw stgun">${si('unlock','sib')}<div><b>${bh.n}</b> 해금!<small>이제 내 영웅으로 쓸 수 있어요</small><button id="stgHB">영웅으로 하기</button></div></div>`:'');
  if(bh){const hb=$('stgHB');if(hb)hb.onclick=()=>{SV.hero.id=bh.id;svSave();try{lobUI()}catch(e){}hb.textContent='내 영웅이 됐어요!';hb.disabled=true}}
  ['spec','revive'].forEach(i=>{const b=$(i);if(b)b.style.display='none'});
  let nb=$('stgN');if(!nb){nb=document.createElement('button');nb.id='stgN';nb.className=$('again').className;$('again').parentNode.insertBefore(nb,$('again'));nb.onclick=()=>{const x=nb._nx;if(x)stgStart(x[0],x[1],x[2])}}
  let nx=d.s<STG_N-1?[d.c,d.s+1,d.h]:d.c<STG_CH.length-1?[d.c+1,0,d.h]:null;if(nx&&!stgOpen(nx[0],nx[1],nx[2]))nx=null;nb._nx=win&&nx?nx:null;nb.textContent=nx?`다음 스테이지 ${stgLb(nx[0],nx[1],nx[2])} ▶`:'';nb.style.display=win&&nx?'':'none';
  $('end').style.display='flex';try{endBtnDelay()}catch(e){}}
-function stgHint(d){const C=STG_CH[d.c];return d.boss?`보스: ${C.bt||'체력이 아주 많아요'}. 길을 벽으로 늘리고, 새를 보내 둥지를 부수면 보스가 약해져요`:C.A.length&&d.s>=1?'공중 새는 알 새총·깃털 대공·그물포로 막아요':'벽 둥지로 길을 길게 만들면 타워가 더 오래 때려요'}
+function stgHint(d){const C=STG_CH[d.c];return d.boss?`보스: ${C.bt||'체력이 아주 많아요'}. 표시된 칸을 보고 벽·타워로 길을 다시 짜요`:C.A.length&&d.s>=1?'공중 새는 알 새총·깃털 대공·그물포로 막아요':'벽 둥지로 길을 길게 만들면 타워가 더 오래 때려요'}
 /* 로비 버튼에 모은 별 수 표시 */
 function stgBtn(){const b=$('stgb');if(!b)return;const n=Object.entries(stgSV()).reduce((a,[k,v])=>a+(k[0]==='H'?0:v),0);b.innerHTML=`<i>${si('map')}</i><span>스테이지</span>${n?`<small>${si('star')}${n}</small>`:'<small>NEW</small>'}`}
 /* 🗺️ 스테이지 고르기 창 */
@@ -96,7 +95,7 @@ function stgMenu(){let m=$('stgm');if(!m){m=document.createElement('div');m.id='
  STG_CH.forEach((C,c)=>{const op=stgOpen(c,0,H);const bx=BOSSH[c],bo=bx&&SV.stgB&&SV.stgB[bx.id];h+=`<div class="stgch${op?'':' lock'}"><div class="stgct">${si(C.ic)} 챕터 ${c+1} · ${C.n}${op?'':' '+si('lock')}${SV.stgC&&SV.stgC[H?'H'+c:c]?' '+si('medal'):''}${bo&&!H?`<span class="stgbh">${si('unlock')}보스 영웅</span>`:''}</div><div class="stgrow">`;
   for(let s=0;s<STG_N;s++){const k=stgKey(c,s,H),o=stgOpen(c,s,H),n=sv[k]||0,bs=s===STG_N-1;h+=`<button class="stgs${o?'':' lock'}${bs?' boss':''}${n?' clr':''}" data-c="${c}" data-s="${s}"${o?'':' disabled'}><b>${bs?si('boss'):stgKey(c,s)}${stgMsSV()[k]?`<u>${si('goal')}</u>`:''}</b><i>${o?siStars(n):si('lock')}</i></button>`}
   h+=`</div></div>`});
- h+=`<p class="m">${H?`${si('hard')} 하드: 새 체력 ${STG_HARD}배 · 첫 클리어·챕터 완주 깃털 2배. 보통 챕터를 다 깨면 그 챕터 하드가 열려요.`:`혼자 하는 모드예요. 정해진 새 웨이브를 막으면 클리어! 별과 ${si('goal')} 도전 과제를 모으면 ${si('feather')} 깃털을 받아요. 새를 보내면 ${si('nest')} 적 둥지를 부숴 새가 약해져요. 챕터 보스를 깨면 ${si('unlock')} 그 보스가 내 영웅이 돼요.${hOK?'':` 챕터 1을 다 깨면 ${si('hard')} 하드가 열려요.`}`}</p><button class="lplay mok" id="stgx">닫기</button></div>`;
+ h+=`<p class="m">${H?`${si('hard')} 하드: 새 체력 ${STG_HARD}배 · 첫 클리어·챕터 완주 깃털 2배. 보통 챕터를 다 깨면 그 챕터 하드가 열려요.`:`혼자 하는 모드예요. 정해진 새 웨이브를 막으면 클리어! 별과 ${si('goal')} 도전 과제를 모으면 ${si('feather')} 깃털을 받아요. 보스는 미로를 걸어오며 기술로 길을 바꿔요. 챕터 보스를 깨면 ${si('unlock')} 그 보스가 내 영웅이 돼요.${hOK?'':` 챕터 1을 다 깨면 ${si('hard')} 하드가 열려요.`}`}</p><button class="lplay mok" id="stgx">닫기</button></div>`;
  m.innerHTML=h;m.querySelectorAll('.stgs').forEach(b=>b.onclick=()=>{if(b.disabled)return;stgInfo(+b.dataset.c,+b.dataset.s,H)});m.querySelectorAll('.stgtab button').forEach(b=>b.onclick=()=>{if(b.disabled)return;STG.h=+b.dataset.h;stgMenu()});$('stgx').onclick=()=>ovl('stgm',0);ovl('stgm',1)}
 /* 스테이지 미리보기: 나오는 새·웨이브 수·보스·별 기록 → ▶ 시작 */
 function stgInfo(c,s,h){const d=stgMake(c,s,h),C=STG_CH[c],n=stgSV()[d.key]||0,ids=[...new Set(d.W.flatMap(w=>w.g.map(g=>g[0])).filter(i=>i!=='@boss'))];
@@ -114,19 +113,46 @@ function stgInfo(c,s,h){const d=stgMake(c,s,h),C=STG_CH[c],n=stgSV()[d.key]||0,i
   const band=new THREE.Mesh(new THREE.CylinderGeometry(.09,.08,.05,12,1,true),G);band.material.side=THREE.DoubleSide;band.rotation.x=Math.PI/2;cr.add(band);
   for(let i=0;i<5;i++){const a=i/5*Math.PI*2,k=new THREE.Mesh(new THREE.ConeGeometry(.026,.07,6),G);k.rotation.x=Math.PI/2;k.position.set(Math.cos(a)*.085,Math.sin(a)*.085,.055);cr.add(k);const j=new THREE.Mesh(new THREE.SphereGeometry(.016,8,6),R);j.position.set(Math.cos(a)*.088,Math.sin(a)*.088,.0);cr.add(j)}
   let top=hz+hr;try{g.updateMatrixWorld(true);const bx=new THREE.Box3(),k=g.scale.z||1;g.traverse(o=>{if(o.isMesh&&o.visible&&o.geometry&&o.geometry.type!=='PlaneGeometry'&&!/^(artOutl|hp)/.test(o.name||'')){if(!o.geometry.boundingBox)o.geometry.computeBoundingBox();bx.union(o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld))}});if(!bx.isEmpty())top=Math.max(top,(bx.max.z-g.position.z)/k)}catch(e){}/* v25.7 체력바 판 등은 빼고 높이 잼 *//* 모자·꼬리 위로 떠 있는 왕관 */cr.scale.setScalar(1.35);cr.position.set(0,hy+.02,top+.05);cr.rotation.x=-.15;cr.userData.noStone=1;g.add(cr)}catch(e){}}return g}})();
-/* 💥 v25.7 역습(사용자 12-13): 스테이지에서 새를 보내면 받을 사람 대신 '적 둥지'를 때림. 보낸 값(G)만큼 둥지 체력이 깎이고,
-   둥지가 부서진 비율만큼 이후 나오는 새·보스 체력이 최대 STG_NR(40%) 줄어듦. 둥지를 다 부수면(함락) 보스 체력 추가 STG_NX배.
-   인컴은 보통 판의 STG_SI(절반)만 오름(보내기만으로 돈을 불리는 구멍 방지). 알(egg_legs)은 못 보냄 */
-let STG_NR=.4,STG_NX=.75,STG_SI=.5,STG_NK=.75;/* v25.7 시험(보통 AI가 골드 30%씩 보냄, 3스테이지×6판): .3·1 → 6/18승, .4·.75 → 7/18승, 안 보냄 10/18 → 오차 안이라 보내기가 함정이 안 되게 센 쪽 */
-function stgNestHP(d){return Math.round(d.gold*(1.6+.08*d.s)*STG_NK*(d.h?STG_HARD:1))}
-function stgNF(st,b){const r=st.nm?1-Math.max(0,st.nh)/st.nm:0;return (1-STG_NR*r)*(b&&b.boss&&st.nh<=0?STG_NX:1)}
-function stgHit(g){const st=S.stg;if(!st)return;if(st.nh<=0){st.sent=(st.sent||0)+g;if(!S.sim)stT(`${si('nestx')} 둥지는 이미 함락! 보낸 새는 인컴만 올려요`);return}st.nh-=g;st.sent=(st.sent||0)+g;const C=STG_CH[st.d.c];
- if(st.nh<=0){st.nh=0;const p=S.pl[0];for(const u of p.units)if(u.bp.boss&&u.hp>0){u.hp=Math.max(1,Math.round(u.hp*STG_NX))}/* 이미 나온 보스도 약해짐 */
-  if(!S.sim){stgBan(`${si('nestx')} 적 둥지 함락!`,`남은 새 체력 -${Math.round(STG_NR*100)}%${st.d.boss?` · ${C.bn} 체력 -${Math.round((1-STG_NX)*100)}%`:''}`);try{haptic([60,40,120])}catch(e){}}}
- else if(!S.sim)stT(`${si('send')} 역습! 둥지 -${g} · 남은 둥지 ${Math.round(st.nh/st.nm*100)}% · 새 체력 -${Math.round((1-st.nh/st.nm)*STG_NR*100)}%`);stgUI()}
-(function(){const _s=actSend;actSend=function(pid,bid,...a){if(!(S&&S.stg))return _s(pid,bid,...a);const st=S.stg,me=S.pl[pid],b=UB[bid];if(pid!==0||!me||!b||st.done)return;
- if(b.id==='egg_legs'){if(!S.sim)stT('스테이지에선 수상한 알을 보낼 수 없어요');return}
- const g0=me.gold,i0=me.income;_s(pid,bid,...a);const paid=g0-me.gold;if(paid<=0)return;me.income=i0+(me.income-i0)*STG_SI;stgHit(paid)}})();
+/* v25.8 역습(적 둥지)은 뺌(사용자 12-14 'C'): 스테이지엔 받을 사람이 없으니 새 보내기는 막음 */
+(function(){const _s=actSend;actSend=function(pid,...a){if(S&&S.stg)return;return _s(pid,...a)}})();
+/* 🧩 v25.8 보스 미로 기술(사용자 12-14 'C: 보스전을 미로 퍼즐로'): 스테이지 보스는 미로를 걸어오고(t:'G'), 10초마다 기술로 길을 바꿈.
+   2.5초 전에 칸에 색 표시(예고) → 그동안 벽·타워로 대응. peck 둥지 쪼아 부수기 · drop 오리 부대 미로 한가운데 낙하 · jump 앞으로 순간이동
+   · dune 모래 언덕(18초 뒤 사라짐) · move 내 벽 옮기기 · ice 타워를 얼음 다리로(9초). 길이 완전히 막히는 수는 쓰지 않음(allOK) */
+const STG_BWK=1.5,STG_TRT=10,STG_TRW=2.5,STG_TRC={peck:0xef4444,drop:0xef4444,jump:0xfacc15,dune:0xb45309,move:0xa855f7,ice:0x38bdf8};
+const STG_TRN={peck:'둥지 쪼아 부수기',drop:'오리 부대 낙하',jump:'번개 점프',dune:'모래 언덕',move:'벽 옮기기',ice:'얼음 다리'};
+function stgMark(x,y,col,dur,big){if(S.sim||typeof Sc==='undefined'||!Sc)return null;try{const g=new THREE.Group(),m=new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.85,depthTest:false,side:THREE.DoubleSide});
+ const ring=new THREE.Mesh(new THREE.RingGeometry(.3,.47,6,1),m);ring.rotation.z=Math.PI/6;g.add(ring);const dot=new THREE.Mesh(new THREE.CircleGeometry(.3,6),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.45,depthTest:false}));dot.rotation.z=Math.PI/6;g.add(dot);
+ g.position.set(cellX(x,y),BH-cellY(y),.12);g.renderOrder=40;g.traverse(o=>o.renderOrder=40);if(big)g.scale.setScalar(1.25);Sc.add(g);const k={g,t0:S.t,end:S.t+dur};S.stg.mk.push(k);return k}catch(e){return null}}
+function stgMarkTick(st){if(!st.mk||!st.mk.length)return;st.mk=st.mk.filter(k=>{if(S.t>=k.end||k.kill){try{Sc.remove(k.g)}catch(e){}return false}const a=S.t-k.t0;k.g.scale.setScalar((k.g.userData.s0||(k.g.userData.s0=k.g.scale.x))*(1+.12*Math.sin(a*9)));return true})}
+function stgFx(x,y,col){if(S.sim)return;try{artFx('smoke',{x:cellX(x,y),y:BH-cellY(y),r:.8,col})}catch(e){}}
+const stgCell=u=>nearCell(u.x,u.y);
+function stgOK(g){try{return !!allOK(g)}catch(e){return false}}
+/* 보스의 남은 길에서 k칸 앞 */
+function stgAhead(u,k){if(!u.path||!u.path.length)return null;return u.path[Math.min(u.path.length-1,Math.max(0,u.pi)+k)]}
+function stgPick(st,p,u){const tr=u.bp.tr,G=p.grid,c=stgCell(u),L0=(bfs(G,c.x,c.y)||[]).length;
+ if(tr==='peck'||tr==='ice'){/* 치우면 보스 길이 가장 많이 줄어드는 타워(보스 근처 4줄 안) */let best=null,bv=1;for(let y=Math.max(0,c.y-1);y<=Math.min(ROWS-1,c.y+4);y++)for(let x=0;x<COLS;x++){const t=G[y][x];if(!t||!t.bp||t.dune||t.ice||t.carrier)continue;G[y][x]=null;const L=(bfs(G,c.x,c.y)||[]).length;G[y][x]=t;const v=L0-L-Math.hypot(x-c.x,y-c.y)*.3;if(L&&v>bv){bv=v;best={x,y}}}
+  if(!best){let nd=2.2;for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){const t=G[y][x];if(!t||!t.bp||t.dune||t.ice||t.carrier)continue;const d=Math.hypot(cellX(x,y)-u.x,cellY(y)-u.y);if(d<nd){nd=d;best={x,y}}}}return best}
+ if(tr==='drop'){const pa=bfs(G,COLS>>1,0)||[],m=pa.filter(q=>q.y>=5&&q.y<=ROWS-4&&q.y>c.y+1);if(!m.length)return null;const q=m[Math.floor(m.length*(.35+Math.random()*.3))];return {x:q.x,y:q.y}}
+ if(tr==='jump'){const L=(u.path||[]).length-u.pi;if(L<7)return null;const q=stgAhead(u,Math.min(7,L-3));return q&&{x:q.x,y:q.y}}
+ if(tr==='dune'){const out=[];for(let k=2;k<=7&&out.length<2;k++){const q=stgAhead(u,k);if(!q||q.y>=ROWS-1||q.y<1||G[q.y][q.x])continue;G[q.y][q.x]={dune:1};const ok=stgOK(G)&&bfs(G,c.x,c.y);G[q.y][q.x]=null;if(ok&&!out.some(o=>o.x===q.x&&o.y===q.y)){out.push({x:q.x,y:q.y});G[q.y][q.x]={dune:1}}}out.forEach(o=>G[o.y][o.x]=null);return out.length?{x:out[0].x,y:out[0].y,more:out.slice(1)}:null}
+ if(tr==='move'){const W=[];for(let y=1;y<ROWS-1;y++)for(let x=0;x<COLS;x++){const t=G[y][x];if(t&&t.bp&&t.bp.id==='wall'&&!t.dune&&!t.carrier)W.push({x,y,d:Math.abs(y-c.y)})}if(!W.length)return null;W.sort((a,b)=>a.d-b.d);
+  for(const w of W.slice(0,6)){const t=G[w.y][w.x];G[w.y][w.x]=null;const L1=(bfs(G,c.x,c.y)||[]).length;const E=[];for(let y=1;y<ROWS-1;y++)for(let x=0;x<COLS;x++){if(G[y][x]||(x===w.x&&y===w.y))continue;G[y][x]=t;if(stgOK(G))E.push({x,y});G[y][x]=null}G[w.y][w.x]=t;if(E.length&&L1<L0+1){const to=E[Math.floor(Math.random()*E.length)];return {x:w.x,y:w.y,to}}}return null}
+ return null}
+function stgDo(st,p,u,P){const tr=u.bp.tr,G=p.grid,C=STG_CH[st.d.c],say=t=>{if(!S.sim)try{popTxt(u,t)}catch(e){}};
+ if(tr==='peck'||tr==='ice'){const t=G[P.y][P.x];if(!t||!t.bp)return;if(tr==='peck'){p.gold+=Math.floor((t.inv||0)*.5);G[P.y][P.x]=null;refreshPaths(p);say('콰직!');stgFx(P.x,P.y,0xfacc15);if(!S.sim)stT(`${si('boss')} ${C.bn}가 ${t.bp.n||'둥지'}를 쪼아 부쉈어요! (절반 환불)`)}
+  else{t.ice=1;t.iceT=9;t.dis=Math.max(t.dis||0,9);refreshPaths(p);say('얼음 다리!');stgFx(P.x,P.y,0xbae6fd);stgMark(P.x,P.y,0x7dd3fc,9);if(!S.sim)stT(`${si('ch6')} 타워가 9초 동안 얼음 다리가 됐어요! 새들이 그 칸을 지나가요`)}return}
+ if(tr==='drop'){const b=UB.duck,h=u.bp.trh||200;for(let i=0;i<3;i++)spawnAt(p,b,1,h,cellX(P.x,P.y)+(i-1)*.28,cellY(P.y),{mig:1,mh:h});say('오리 부대, 상륙!');stgFx(P.x,P.y,0x60a5fa);return}
+ if(tr==='jump'){const np=bfs(G,P.x,P.y);if(!np)return;u.x=cellX(P.x,P.y);u.y=cellY(P.y);u.path=np;u.pi=0;say('번쩍!');stgFx(P.x,P.y,0xfacc15);return}
+ if(tr==='dune'){const L=[P].concat(P.more||[]);let n=0;for(const q of L){if(G[q.y][q.x])continue;const t=mk(TB.wall);t.dune=1;t.dt=18;t.inv=0;G[q.y][q.x]=t;if(!stgOK(G)){G[q.y][q.x]=null;continue}n++;stgFx(q.x,q.y,0xd97706)}if(n){refreshPaths(p);say('모래바람!');if(!S.sim)stT(`${si('ch4')} 모래 언덕 ${n}개! 18초 동안 길이 바뀌어요`)}return}
+ if(tr==='move'){const t=G[P.y][P.x],to=P.to;if(!t||!to||G[to.y][to.x])return;G[P.y][P.x]=null;G[to.y][to.x]=t;if(!stgOK(G)){G[to.y][to.x]=null;G[P.y][P.x]=t;return}refreshPaths(p);say('부엉~ 벽 이사!');stgFx(P.x,P.y,0xa855f7);stgFx(to.x,to.y,0xa855f7);if(!S.sim)stT(`${si('ch5')} 벽 하나가 다른 칸으로 옮겨졌어요!`)}}
+function stgTrick(st,p,dt){stgMarkTick(st);const G=p.grid;
+ for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){const t=G[y][x];if(!t)continue;if(t.dune&&(t.dt-=dt)<=0){G[y][x]=null;refreshPaths(p);stgFx(x,y,0xd97706)}else if(t.ice&&(t.iceT-=dt)<=0){t.ice=0;refreshPaths(p)}}/* 모래 언덕·얼음 다리 시간 끝 */
+ for(const u of p.units){const b=u.bp;if(!b.boss||!b.tr||u.hp<=0)continue;
+  if(u.trP){u.trP.t-=dt;if(u.trP.t<=0){const P=u.trP;u.trP=null;(P.mk||[]).forEach(k=>k&&(k.kill=1));try{stgDo(st,p,u,P)}catch(e){console.log(e)}}continue}
+  u.trT=(u.trT??5)-dt;if(u.trT>0)continue;u.trT=STG_TRT;const P=stgPick(st,p,u);if(!P)continue;P.t=STG_TRW;const col=STG_TRC[b.tr];P.mk=[stgMark(P.x,P.y,col,STG_TRW+.2,1)];(P.more||[]).forEach(q=>P.mk.push(stgMark(q.x,q.y,col,STG_TRW+.2,1)));if(P.to)P.mk.push(stgMark(P.to.x,P.to.y,0xd8b4fe,STG_TRW+.2));u.trP=P;
+  if(!S.sim){try{popTxt(u,STG_TRN[b.tr]+'!')}catch(e){}if(!st.trw){st.trw=1;stgBan(`${si('warn')} ${STG_TRN[b.tr]}!`,`${STG_CH[st.d.c].bn}가 ${STG_TRW}초 뒤에 표시된 칸의 길을 바꿔요`)}}}}
+/* 모래 언덕은 내 타워가 아니라 팔거나 업그레이드할 수 없음 */
+(function(){const _d=actDem;actDem=function(pid,x,y,...a){try{const t=S&&S.stg&&S.pl[pid].grid[y][x];if(t&&t.dune)return}catch(e){}return _d(pid,x,y,...a)};const _u=actUpg;actUpg=function(pid,x,y,...a){try{const t=S&&S.stg&&S.pl[pid].grid[y][x];if(t&&t.dune)return}catch(e){}return _u(pid,x,y,...a)}})();
 /* 🖼 v25.7 새 목록은 이모티콘 대신 도감 3D 사진(필요한 새만 바로 찍음). 사진이 없으면 새 그림 아이콘 */
 function stgBI(id){const k='u_'+id;if(!DXC[k])try{stgShot(id)}catch(e){}return DXC[k]?`<img class="sbi" src="${DXC[k]}" alt="">`:si('left','sbi')}
 function stgShot(id){if(typeof THREE==='undefined'||(S&&S.sim))return;const u=UB[id];if(!u)return;let R=STG.r;if(!R){const r=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});r.setPixelRatio(1);r.setSize(120,120);
