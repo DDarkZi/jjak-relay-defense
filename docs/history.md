@@ -357,3 +357,4 @@
 - 2026-12-15 v28.4 우리 까마귀(accParts crow)에 GPT 장점: 리본 매듭 고리 2개(0xef4444)+긴 끈 2개, 등 망토(0x6b1420 납작 타원 + 어깨 깃 0x3b0a12 + 끝 3갈래 원뿔). 비교 docs/design/crow_cape_v28.4.png.
 - 2026-12-15 v28.5 '최소 설명' 프롬프트 2번 GPTB.goose/GPTA.goose 일진 거위(선글라스·모자·눈썹). GPT 부리가 옆을 봐서 앞으로만 고침. 비교 docs/design/goose_gpt_v28.5.png.
 - 2026-12-15 v28.6 '최소 설명' 프롬프트 3·4번 GPTB.owl(다크서클·처진 눈꺼풀·사원증, 조는 움직임)·GPTB.parrot(빨간 머리·화난 눈썹·큰 갈고리 부리·금목걸이, 부리 딱딱). 축 고침 없이 그대로. 비교 docs/design/owl_gpt_v28.6.png·parrot_gpt_v28.6.png.
+- 2026-12-15 v28.7 ⚠️ FACE 표는 FACE_ON=false(v21.39 사용자 요청)라 v28.2 딱따구리 sw가 실제로 안 붙었음 → `FACE2`(FACE_ON과 상관없이 켜짐) 새로 만들어 woodpecker sw·owl dc 0x5b3f5e(다크서클 2겹)·parrot lid 'brow'(굵은 V자 눈썹) 넣음. FACE 원래 값은 되돌림. 비교 docs/design/face2_v28.7.png.

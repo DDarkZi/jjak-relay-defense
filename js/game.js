@@ -2137,6 +2137,7 @@ const ART=(()=>{
   if(isDark(c)||(id==='owl'&&c.r>.9&&c.g>.8)||(id==='vampire'&&c.r>.9&&c.g<.3))out.push(o)});return out.slice(0,2)}
  /* 🎭 v21.38 새마다 다른 얼굴: FACE[id]={es:눈 크기 배율, ec:눈 색, hl:눈빛(dual 점2·single 큰점1·tri 점3·none 없음), lid:눈꺼풀(half 졸림·angry 화남·sad 처짐·lash 속눈썹), bl:[볼터치 색,크기,모양(round·oval·bars·dots·none)]} */
  const FACE_ON=false;/* v21.39 사용자 요청으로 끔(옛 얼굴로 복귀). 새 20종 얼굴 만들 때 true로 다시 쓸 수 있음 */
+ const FACE2={woodpecker:{sw:1},owl:{dc:0x5b3f5e},parrot:{lid:'brow'}};/* 🎭 v28.7 FACE가 꺼져 있어도 따로 켜는 얼굴 부품(GPT에서 배운 것): sw 흰자 테두리·dc 다크서클·lid 'brow' 굵은 화난 눈썹 */
  const FACE={
   chick:{es:1.22,bl:[0xff8fb1,1.35,'round']},owl:{ec:0x7a3b00,lid:'half',bl:[0xd8b4fe,.8,'round']},eagle:{ec:0xf59e0b,hl:'single',lid:'angry',bl:'none'},
   pigeon:{es:.95,hl:'single',bl:[0xfda4af,.7,'dots']},penguin:{hl:'single',bl:[0xbae6fd,1.1,'round']},falcon:{hl:'single',lid:'angry',bl:[0x94a3b8,.9,'bars']},
@@ -2154,10 +2155,10 @@ const ART=(()=>{
   rooster:{hl:'single',lid:'angry',bl:[0xef4444,1,'bars']},seagull:{hl:'single',lid:'angry',bl:'none'},
   stormeagle:{ec:0x93c5fd,hl:'single',lid:'angry',bl:'none'},thunderbird:{ec:0xfde047,hl:'single',lid:'angry',bl:[0xfde047,.9,'bars']},
   turkey:{es:1.05,hl:'dual',lid:'half',bl:[0xef4444,1.35,'round']},voltbat:{es:1.1,hl:'tri',bl:[0xf9a8d4,.8,'round']},
-  woodpecker:{hl:'dual',sw:1,lid:'angry',bl:[0xef4444,1,'bars']}};
+  woodpecker:{hl:'single',lid:'angry',bl:[0xef4444,1,'bars']}};
  const shadeC=(c,k)=>{const r=Math.round(((c>>16)&255)*k),g=Math.round(((c>>8)&255)*k),b=Math.round((c&255)*k);return(r<<16)|(g<<8)|b};
  function faceParts(id,eyes,ek,H,b){// 하이라이트 + 볼터치 + 눈꺼풀·눈썹 + (수상한 알: 삐딱한 눈썹·식은땀)
-  const F=(FACE_ON&&FACE[id])||{},parts=[],q=new THREE.Quaternion(),Z=V3(0,0,1),e=new THREE.Euler(),Hc=H.egg?V3(0,0,H.z0):V3(0,H.hy,H.hz),bc=(b&&b.col!=null)?b.col:0xfde68a;
+  const F=Object.assign({},(FACE_ON&&FACE[id])||{},FACE2[id]||{}),parts=[],q=new THREE.Quaternion(),Z=V3(0,0,1),e=new THREE.Euler(),Hc=H.egg?V3(0,0,H.z0):V3(0,H.hy,H.hz),bc=(b&&b.col!=null)?b.col:0xfde68a;
   const onEgg=d=>{const a=.26,b=.325,c=.247,k=1/Math.sqrt((d.x/a)**2+(d.y/b)**2+(d.z/c)**2),p=d.clone().multiplyScalar(k);return[p.clone().add(Hc),V3(p.x/a/a,p.y/b/b,p.z/c/c).normalize()]};
   const hs=F.hl||'dual';
   eyes.forEach(([x,y,z,er])=>{const s=Math.sign(x)||1,E=V3(x,y,z);er*=ek;
@@ -2166,8 +2167,10 @@ const ART=(()=>{
     parts.push([SG(),h.x,h.y,h.z,er*k1,er*k1,er*k1,0,0,0,0xffffff]);
     if(hs==='dual'||hs==='tri'){const h2=E.clone().add(V3(-s*.35,-.7,.15).normalize().multiplyScalar(er*.88));const k2=hs==='tri'?.14:.17;parts.push([SG(),h2.x,h2.y,h2.z,er*k2,er*k2,er*k2,0,0,0,0xffffff])}
     if(hs==='tri'){const h3=E.clone().add(V3(s*.55,-.4,.5).normalize().multiplyScalar(er*.86));parts.push([SG(),h3.x,h3.y,h3.z,er*.1,er*.1,er*.1,0,0,0,0xffffff])}}
-   if(F.sw){/* 👁 v28.2 흰자 테두리(GPT 딱따구리에서 배움): 검은 눈 뒤에 조금 큰 흰 타원 */const n=E.clone().sub(Hc).normalize(),th=Math.atan2(n.x,-n.y),c=E.clone().add(n.clone().multiplyScalar(er*.12));parts.push([SG(),c.x,c.y,c.z,er*1.36,er*.45,er*1.48,0,0,th,0xffffff])}
+   if(F.sw){/* 👁 v28.2 흰자 테두리(GPT 딱따구리에서 배움): 검은 눈 뒤에 조금 큰 흰 타원 */const n=E.clone().sub(Hc).normalize(),th=Math.atan2(n.x,-n.y),c=E.clone().sub(n.clone().multiplyScalar(er*.2));parts.push([SG(),c.x,c.y,c.z,er*1.32,er*.5,er*1.42,0,0,th,0xffffff])}
+   if(F.dc!=null){/* 😩 v28.7 다크서클(GPT 야근 올빼미에서 배움): 눈 바로 아래 납작한 어두운 반달 2겹 */const n=E.clone().sub(Hc).normalize(),th=Math.atan2(n.x,-n.y);[[.9,1.05,.32,F.dc],[1.12,.8,.22,shadeC(F.dc,.8)]].forEach(([dz,w,h,cc],k)=>{let c=E.clone().add(V3(0,0,-er*dz));c=onHead(c).add(n.clone().multiplyScalar(er*(.08-k*.04)));parts.push([SG(),c.x,c.y,c.z,er*w,er*.35,er*h,0,0,th,cc])})}
    const ld=F.lid;if(ld==='half')parts.push([SG(),x,y,z+er*.5,er*1.1,er*1.1,er*.62,0,0,0,shadeC(bc,.88)]);
+   else if(ld==='brow'){/* 😠 v28.7 굵은 화난 눈썹(GPT 욕쟁이 앵무새에서 배움): 눈 위로 떨어져 V자로 기울어진 검은 막대 */parts.push([BG(),x-s*er*.1,y-er*.25,z+er*1.45,er*2.3,er*.5,er*.5,0,-s*.62,0,0x111111])}
    else if(ld==='angry'||ld==='sad'){const dir=ld==='angry'?-1:1;parts.push([BG(),x,y-er*.15,z+er*1.12,er*2.1,er*.34,er*.3,0,dir*s*.55,0,0x2a1a1a])}
    else if(ld==='lash'){[0,1].forEach(i=>parts.push([BG(),x+s*er*(.78+i*.1),y-er*.2,z+er*(.78+i*.45),er*.62,er*.13,er*.13,0,-s*(.6+i*.3),0,0x1a1020]))}});
   const bl=F.bl===undefined?[0xff8fb1,1,'round']:F.bl;
