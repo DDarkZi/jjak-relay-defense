@@ -559,6 +559,25 @@ header button{min-width:44px;min-height:44px;font-size:18px;padding:2px 6px}
 .msbu{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#fde047;box-shadow:0 0 6px #facc15;pointer-events:none;animation:msbu .6s ease-out forwards}
 @keyframes msbu{from{transform:rotate(var(--a)) translateX(0);opacity:1}to{transform:rotate(var(--a)) translateX(30px);opacity:0}}
 .mss .mslc{position:absolute;left:50%;top:50%;transform:translate(-50%,-45%);line-height:0;pointer-events:none}.mss .mslc .si{width:13px;height:13px;margin:0}
+/* 💗 v27.5 하트 · 🃏 숙련도 카드 */
+.hrtc{display:inline-flex;align-items:center;gap:1px;background:#18181b;border:3px solid #000;border-radius:14px;padding:3px 8px;margin-left:6px}.hrtc i{display:inline-flex}.hrtc i .si{width:18px;height:18px}.hrtc i.off{filter:grayscale(1) brightness(.45)}.hrtc small{color:#fde68a;font-size:12px;font-weight:800;margin-left:4px;min-width:30px;font-variant-numeric:tabular-nums}
+.stgmap .stghd{flex-wrap:wrap;gap:4px}
+#hrtm{z-index:60}.hrtbox{position:relative;max-width:320px;text-align:center;padding:18px 16px;gap:8px}.hrtbox h3{margin:0;font-size:22px;color:#fff}.hrtbox p{margin:0;color:#e2e8f0;font-size:15px}.hrtbox p small{display:block;color:#94a3b8;font-size:12px;margin-top:3px}.hrtt{color:#fde047;font-size:20px;font-variant-numeric:tabular-nums}
+.hrtx{position:absolute;top:6px;right:8px;background:none;border:0;color:#fff;font-size:20px}.hrtbig{position:relative;display:inline-block;margin:0 auto}.hrtbig .si{width:64px;height:64px;filter:grayscale(.7)}.hrtbig b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px;text-shadow:0 2px 0 #000}
+.hrtf,.hrt8{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:10px;border:3px solid #000;border-radius:14px;font-size:16px;font-weight:800;color:#1f2937;background:#fde047}.hrtf span{background:#fff8;border-radius:10px;padding:1px 8px}.hrtf:disabled{opacity:.45}.hrt8{background:#60a5fa;color:#fff}.hrtfc{color:#94a3b8}
+.hrtg{display:block;font-size:11px;font-weight:600;opacity:.85}.hrtrw{font-size:14px;color:#fecaca}
+.cdrw{display:flex;flex-direction:column;align-items:center;gap:6px}.cdrw>b{font-size:16px;color:#fde047}.cdrow{display:flex;gap:8px;justify-content:center;perspective:700px}
+.cdc{width:96px;padding:0;border:0;background:none;animation:cdin .45s both}.cdin{position:relative;transform-style:preserve-3d;animation:cdflip .55s both;animation-delay:inherit}
+.cdf,.cdbk{backface-visibility:hidden;-webkit-backface-visibility:hidden;border:3px solid #000;border-radius:12px;box-shadow:inset 0 0 0 3px var(--c)}
+.cdf{position:relative;background:linear-gradient(180deg,#312e81,#1e1b4b);padding:6px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;color:#fff}.cdf img{width:64px;height:64px}.cdf>.si{width:40px;height:40px;margin:12px}.cdf b{font-size:12px;line-height:1.2;min-height:2.4em;display:flex;align-items:center}.cdf small{font-size:10px;color:#c7d2fe;font-weight:600}
+.cdk{position:absolute;top:-8px;right:-6px;background:var(--c);color:#1f2937;border:2px solid #000;border-radius:10px;padding:0 6px;font-size:13px;font-style:normal;font-weight:900}
+.cdb{display:block;width:84%;height:7px;background:#0b0a24;border:1px solid #000;border-radius:5px;overflow:hidden}.cdb i{display:block;height:100%;background:linear-gradient(90deg,#a78bfa,#fde047);transition:width .6s}
+.cdbk{position:absolute;inset:0;transform:rotateY(180deg);background:repeating-linear-gradient(45deg,#4c1d95 0 8px,#5b21b6 8px 16px);display:flex;align-items:center;justify-content:center}.cdbk .si{width:44px;height:44px}
+.cdc.pk{transform:scale(1.1);transition:transform .3s}.cdc.pk .cdf{box-shadow:inset 0 0 0 3px var(--c),0 0 16px #fde047}.cdc.dim{opacity:.35;transform:scale(.92);transition:.3s}.cdc.lvup .cdf{animation:cdlv .5s 2}
+.cdmsg{font-size:12px;color:#e2e8f0;font-weight:600;text-align:center}
+@keyframes cdin{from{opacity:0;transform:translateY(30px) scale(.8)}to{opacity:1}}@keyframes cdflip{0%,30%{transform:rotateY(180deg)}100%{transform:none}}@keyframes cdlv{50%{transform:translateY(-6px) rotate(-3deg)}}
+.mscn{display:block;font-size:10px;color:#c7d2fe;margin-top:1px}.mscn .si{width:12px;height:12px}
+.mscb{margin:6px 8px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:#0b0a24;border:2px solid #000;border-radius:12px;padding:6px 8px;margin-bottom:6px;color:#e2e8f0;font-size:13px;font-weight:700}.mscb button{margin-left:auto;background:#fde047;border:3px solid #000;border-radius:12px;padding:4px 10px;font-weight:800;color:#1f2937}.mscb button:disabled{opacity:.45}.mscb small{width:100%;text-align:right;color:#94a3b8;font-size:11px}
 
 /* 🏁 v29.2 스테이지 결과창 단순화(제미나이 회의: 지도 화면과 같은 단색 패널·검은 3px 테두리·아래 그림자 버튼) */
 #eInfo{display:none}

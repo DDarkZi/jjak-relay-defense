@@ -347,3 +347,4 @@
 - 2026-12-15 v28.0 (main엔 독수리만, 사용자 '독수리만 올려줘') 🦅 대머리 독수리: 진한 갈색 몸 col 0x553a26·날개 0x3d2414, 큰 부리 [.095,.28,0xf59e0b], 노란 긴 생머리 가발(앞머리 없음). v27.5~v27.9(하트·카드·GPT 시험장·몸통 다듬기)는 아직 작업 브랜치에만. 비교 docs/design/eagle_wig_v28.0.png.
 - 2026-12-15 main 반영(사용자 '디자인이랑 시험장만'): v27.6~v28.8의 새 디자인(쏙독새 등 무늬·몸통 bodyDeform·땅 새 발가락·까마귀 매듭·망토·FACE2 얼굴·볼터치 빼기·올빼미 피곤한 눈) + GPT 시험장(js/gpt/gptbirds.js, ?gpt=1). v27.5 하트·숙련도 카드는 회의 뒤로 미룸(main 미반영).
 - 2026-12-15 v29.2 🏁 스테이지 결과창 단순화(제미나이 회의 docs/meetings/2026-12-15-제미나이회의_결과창.md): stage.js `stgResUI`가 #end에 .stgr(.lose/.det) 붙이고 home→'지도'·again→'다시하기', 상세는 #eInfo로 펼침. `finish`를 감싸 8인 대전 결과창은 원래대로. 깃털 줄 .stgfw, 진 판 힌트 .stghn, heartcard 카드 안내문 빈칸. 비교 docs/design/stage_result_v29.2.png. (main 반영, 하트·카드 없이)
+- 2026-12-15 main 반영: v27.5 숙련도 카드 + v29.3 하트 끔 + v29.4 카드 안전장치(MSC.on). 하트는 HRT.open=false로 꺼진 채.
