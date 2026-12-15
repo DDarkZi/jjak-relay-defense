@@ -314,6 +314,87 @@ GPTB.dodo=function(THREE) {
 /* GPT가 준 각설이 움직임: 좌우로 흔들 + 날개 까딱 + 통통 */
 GPTA.dodo=function(bird,time){bird.rotation.z=Math.sin(time*5)*.09;const flap=Math.sin(time*7)*.22;bird.userData.wingL.rotation.y=-flap;bird.userData.wingR.rotation.y=flap;bird.position.z=.04+Math.abs(Math.sin(time*5))*.045};
 
+/* GPT 락스핏 딱따구리(2026-12-15, 사용자가 올린 html에서 모델 부분만 옮김). GPT는 위=Y·앞=-Z로 만들어서 우리 쪽(위=Z·앞=-Y)으로 돌리고 0.38배로 줄임 */
+GPTB.woodpecker=function(THREE) {
+  const bird = new THREE.Group(), turn = new THREE.Group(), model = new THREE.Group();
+  bird.name = "rockspit_woodpecker";
+  turn.rotation.set(Math.PI / 2, 0, Math.PI, 'ZYX');/* Y위→Z위, -Z앞→-Y앞 */
+  turn.scale.setScalar(0.38);
+  bird.add(turn); turn.add(model);
+  const mat = (color, roughness = 0.82) => new THREE.MeshStandardMaterial({ color, roughness });
+  const M = {
+    body: mat(0x252a31), wing: mat(0x343b43), belly: mat(0xf1eee2),
+    white: mat(0xfff8e8), red: mat(0xe64c45), red2: mat(0xb92f35),
+    beak: mat(0xf0a52d, 0.58), beakDark: mat(0x9c641c),
+    eye: mat(0x17191d, 0.35), shine: mat(0xffffff, 0.25),
+    feet: mat(0xd87832), claw: mat(0x4a3430)
+  };
+  function ellipsoid(parent, material, pos, scale, seg = 16) {
+    const mesh = new THREE.Mesh(new THREE.SphereGeometry(1, seg, Math.max(8, Math.floor(seg * 0.7))), material);
+    mesh.position.set(...pos); mesh.scale.set(...scale); parent.add(mesh); return mesh;
+  }
+  function capsuleBetween(parent, material, a, b, radius, radial = 8) {
+    const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b);
+    const d = new THREE.Vector3().subVectors(B, A);
+    const mesh = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, d.length(), radial), material);
+    mesh.position.copy(A).add(B).multiplyScalar(0.5);
+    mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize());
+    parent.add(mesh); return mesh;
+  }
+  ellipsoid(model, M.body, [0, 1.03, 0], [0.57, 0.76, 0.48], 20);
+  ellipsoid(model, M.belly, [0, 0.96, -0.315], [0.39, 0.58, 0.23], 18);
+  for (let i = -1; i <= 1; i++) {
+    const tail = ellipsoid(model, M.wing, [i * 0.13, 0.64, 0.48], [0.105, 0.12, 0.52], 10);
+    tail.rotation.x = -0.18; tail.rotation.z = i * 0.13;
+  }
+  const headPivot = new THREE.Group();
+  headPivot.position.set(0, 1.58, -0.08);
+  model.add(headPivot);
+  ellipsoid(headPivot, M.body, [0, 0.12, -0.02], [0.47, 0.43, 0.43], 18);
+  ellipsoid(headPivot, M.white, [-0.28, 0.02, -0.285], [0.16, 0.22, 0.105], 12);
+  ellipsoid(headPivot, M.white, [0.28, 0.02, -0.285], [0.16, 0.22, 0.105], 12);
+  const crest = new THREE.Group(); crest.position.set(0, 0.38, 0.03); headPivot.add(crest);
+  ellipsoid(crest, M.red, [0, 0.12, 0.04], [0.29, 0.20, 0.28], 12);
+  const crestTip = ellipsoid(crest, M.red2, [0, 0.29, 0.12], [0.17, 0.25, 0.16], 10);
+  crestTip.rotation.x = -0.25;
+  const beakPivot = new THREE.Group();
+  beakPivot.position.set(0, -0.02, -0.37);
+  headPivot.add(beakPivot);
+  const upperBeak = new THREE.Mesh(new THREE.ConeGeometry(0.17, 0.62, 6), M.beak);
+  upperBeak.rotation.x = -Math.PI / 2; upperBeak.position.set(0, -0.03, -0.28);
+  upperBeak.scale.set(0.85, 1, 0.72); beakPivot.add(upperBeak);
+  ellipsoid(beakPivot, M.beakDark, [0, 0, -0.055], [0.19, 0.12, 0.16], 10);
+  for (const side of [-1, 1]) {
+    ellipsoid(headPivot, M.white, [side * 0.205, 0.16, -0.355], [0.105, 0.12, 0.075], 12);
+    ellipsoid(headPivot, M.eye, [side * 0.205, 0.16, -0.419], [0.057, 0.073, 0.035], 12);
+    ellipsoid(headPivot, M.shine, [side * 0.225, 0.19, -0.447], [0.018, 0.022, 0.012], 8);
+  }
+  const wings = [];
+  for (const side of [-1, 1]) {
+    const pivot = new THREE.Group(); pivot.position.set(side * 0.47, 1.25, 0.03); model.add(pivot);
+    const wing = ellipsoid(pivot, M.wing, [side * 0.11, -0.05, 0.04], [0.22, 0.48, 0.16], 14);
+    wing.rotation.z = side * -0.22;
+    for (let k = 0; k < 3; k++) {
+      const feather = ellipsoid(pivot, M.body, [side * (0.13 + k * 0.045), -0.27, -0.015], [0.07, 0.22, 0.075], 8);
+      feather.rotation.z = side * -0.28;
+    }
+    wings.push(pivot);
+  }
+  for (const side of [-1, 1]) {
+    const leg = new THREE.Group(); leg.position.set(side * 0.22, 0.47, -0.01); model.add(leg);
+    capsuleBetween(leg, M.feet, [0, 0, 0], [0, -0.27, -0.015], 0.055, 8);
+    for (let t = -1; t <= 1; t++) {
+      capsuleBetween(leg, M.feet, [0, -0.25, 0], [t * 0.12, -0.31, -0.17], 0.035, 6);
+      ellipsoid(leg, M.claw, [t * 0.12, -0.31, -0.17], [0.035, 0.025, 0.045], 7);
+    }
+  }
+  model.position.y = -0.12;
+  bird.userData = { wingL: wings[0], wingR: wings[1], head: headPivot, beak: beakPivot, model };
+  return bird;
+};
+/* GPT 대기 모션 + 1.5초마다 '연속 쪼기' 3번(GPT 공격 애니메이션을 반복) */
+GPTA.woodpecker=function(bird,time){const u=bird.userData,c=time%1.5;u.model.position.y=-.12+Math.sin(time*2.6)*.035;let hx=Math.sin(time*2.2)*.025,bx=0;if(c<.57){const p=(c%.19)/.19,s=Math.sin(Math.PI*Math.min(1,p*1.35));hx=-.18-s*.58;bx=-s*.24}u.head.rotation.x=hx;u.beak.rotation.x=bx;u.wingL.rotation.z=-.03+Math.sin(time*2)*.025;u.wingR.rotation.z=.03-Math.sin(time*2)*.025};
+
 ;/* 앞 GPT 함수와 붙지 않게 */(function(){if(!GPT_ON)return;const _b=birdMesh3;birdMesh3=function(b,oc){const g=_b(b,oc);try{const f=b&&!b.look&&GPTB[b.id];if(f&&typeof THREE.Group==='function'){const m=f(THREE);m.userData.gpt=1;m.name='gptbird';
   let first=null;m.traverse(o=>{if(o.isMesh&&!first)first=o});
   if(first)first.onBeforeRender=()=>{g.children.forEach(c=>{if(c!==m)c.visible=false});const an=GPTA[b.id];if(an){try{an(m,performance.now()/1000)}catch(e){}return}const t=performance.now()*.008,L=m.userData.wingL,R=m.userData.wingR;if(L)L.rotation.y=Math.sin(t)*.6;if(R)R.rotation.y=-Math.sin(t)*.6};
