@@ -350,3 +350,4 @@
 - 2026-12-15 v27.7b GPT 2번째 쏙독새 코드를 GPTB.s_nightjar에 넣음(1번째는 커밋 41a7c3e). 비교 docs/design/nightjar_gpt2_v27.7.png.
 - 2026-12-15 v27.8 🐦 (사용자 '몸통을 더 정교하게, 그냥 동그라미 원통') game.js `bodyDeform(geo)`: 몸 공(SphereGeometry .26)의 점을 옮겨 가슴 볼록·어깨 올림·꼬리 쪽 가늘게(x 50%·z 42%)·등 평평·배 통통. `SPB` = 기본·tall 몸통에만(펭귄·병아리·악어새 그대로), 외곽선 공도 같은 모양(`geometry.userData.bdy`). 종류(SphereGeometry)와 radius는 그대로라 findEyes·외곽선 코드와 호환. 주소 ?body=0이면 예전 몸. 비교 docs/design/body_v27.8.png. smoke 9/9 PASS.
 - 2026-12-15 v27.9 GPT 가발 흰머리독수리를 GPTB.eagle로(?gpt=1), GPT가 준 움직임은 GPTA[id](bird,초)로 넣을 수 있게 함(날갯짓+가발 흔들림). 비교 docs/design/eagle_gpt_v27.9.png.
+- 2026-12-15 v28.0 🦅 대머리 독수리: GPT 장점(진한 갈색 몸 col 0x553a26·날개 0x3d2414, 큰 부리 bk [.095,.28,0xf59e0b]) + 노란 긴 생머리 가발(birdMesh3 eagle 'wig' 그룹, 앞머리는 사용자가 '빼자'). GPTB.dodo/GPTA.dodo 각설이 도도새(GPT가 Y축으로 만든 삿갓·다리 축만 우리가 고침). 비교 docs/design/eagle_wig_v28.0.png·dodo_gpt_v28.0.png.

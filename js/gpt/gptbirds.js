@@ -190,6 +190,130 @@ GPTB.eagle=function(THREE) {
 
 /* GPT가 준 독수리 움직임: 날갯짓 + 가발이 살짝 흔들림 */
 GPTA.eagle=function(bird,time){const flap=Math.sin(time*6)*.3;bird.userData.wingL.rotation.y=-flap;bird.userData.wingR.rotation.y=flap;bird.rotation.z=Math.sin(time*3)*.025};
+/* GPT 각설이 도도새(2026-12-15, 사용자가 붙여 넣음): 삿갓·누더기 조끼·엿 깡통·지팡이 */
+GPTB.dodo=function(THREE) {
+  const bird = new THREE.Group();
+  bird.name = "s_dodo_gakseoli";
+  const M = {
+    body: new THREE.MeshLambertMaterial({ color: 0x82705b }),
+    bodyLight: new THREE.MeshLambertMaterial({ color: 0xa18a6b }),
+    bodyDark: new THREE.MeshLambertMaterial({ color: 0x594a3b }),
+    belly: new THREE.MeshLambertMaterial({ color: 0xc0aa88 }),
+    beak: new THREE.MeshLambertMaterial({ color: 0x9b5934 }),
+    beakTip: new THREE.MeshLambertMaterial({ color: 0x493024 }),
+    orange: new THREE.MeshLambertMaterial({ color: 0xd98b32 }),
+    black: new THREE.MeshBasicMaterial({ color: 0x171313 }),
+    white: new THREE.MeshBasicMaterial({ color: 0xffffff }),
+    blush: new THREE.MeshLambertMaterial({ color: 0xe98d91 }),
+    cloth: new THREE.MeshLambertMaterial({ color: 0x684b3c }),
+    clothRed: new THREE.MeshLambertMaterial({ color: 0x963e35 }),
+    clothBlue: new THREE.MeshLambertMaterial({ color: 0x425d69 }),
+    clothYellow: new THREE.MeshLambertMaterial({ color: 0xc69a45 }),
+    clothGreen: new THREE.MeshLambertMaterial({ color: 0x68764b }),
+    straw: new THREE.MeshLambertMaterial({ color: 0xb99854 }),
+    strawDark: new THREE.MeshLambertMaterial({ color: 0x806334 }),
+    metal: new THREE.MeshLambertMaterial({ color: 0x9a9b91 }),
+    metalDark: new THREE.MeshLambertMaterial({ color: 0x555b59 }),
+    wood: new THREE.MeshLambertMaterial({ color: 0x70482b }),
+    candy: new THREE.MeshLambertMaterial({ color: 0xe9a13d }),
+    outline: new THREE.MeshBasicMaterial({ color: 0x17131a, side: THREE.BackSide })
+  };
+  const sphere = new THREE.SphereGeometry(1, 14, 10);
+  function part(parent, geo, mat, pos, scale, rot = [0, 0, 0], outline = true) {
+    const group = new THREE.Group();
+    group.position.set(...pos);
+    group.rotation.set(...rot);
+    parent.add(group);
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.scale.set(...scale);
+    mesh.castShadow = true;
+    group.add(mesh);
+    if (outline) {
+      const edge = new THREE.Mesh(geo, M.outline);
+      edge.scale.set(scale[0] * 1.06, scale[1] * 1.06, scale[2] * 1.06);
+      group.add(edge);
+    }
+    return group;
+  }
+  function ball(parent, mat, pos, size, rot) { return part(parent, sphere, mat, pos, size, rot); }
+  /* 1. 몸통 */
+  ball(bird, M.body, [0, 0, 0.26], [0.34, 0.43, 0.31]);
+  ball(bird, M.belly, [0, -0.20, 0.20], [0.25, 0.25, 0.20]);
+  [[-0.20, 0.12, 0.43], [0.19, 0.17, 0.43], [-0.23, -0.06, 0.32], [0.22, -0.02, 0.35], [-0.15, 0.29, 0.40], [0.13, 0.30, 0.42]].forEach((p, i) => {
+    ball(bird, i % 2 ? M.bodyDark : M.bodyLight, p, [0.055, 0.075, 0.025]);
+  });
+  /* 2. 머리 */
+  ball(bird, M.body, [0, -0.32, 0.49], [0.20, 0.19, 0.17]);
+  [-1, 0, 1].forEach(i => {
+    ball(bird, M.bodyDark, [i * 0.075, -0.29, 0.63], [0.045, 0.07, 0.05], [0, 0, -i * 0.25]);
+  });
+  [-1, 1].forEach(s => {
+    ball(bird, M.black, [s * 0.115, -0.475, 0.53], [0.035, 0.025, 0.045]);
+    ball(bird, M.white, [s * 0.105, -0.497, 0.55], [0.011, 0.009, 0.013]);
+    ball(bird, M.blush, [s * 0.15, -0.45, 0.45], [0.035, 0.015, 0.022]);
+  });
+  /* 3. 큰 부리 */
+  ball(bird, M.beak, [0, -0.49, 0.46], [0.105, 0.095, 0.075]);
+  const beakTip = new THREE.ConeGeometry(0.065, 0.15, 8);
+  part(bird, beakTip, M.beakTip, [0, -0.52, 0.38], [1, 1, 1], [Math.PI, 0, 0]);
+  ball(bird, M.beak, [0, -0.48, 0.37], [0.08, 0.06, 0.035]);
+  /* 4. 삿갓 */
+  const hatTop = new THREE.ConeGeometry(0.17, 0.15, 10);
+  part(bird, hatTop, M.straw, [0, -0.30, 0.74], [1, 1, 1], [Math.PI / 2, 0.15, 0]);/* 우리가 고침: GPT가 Y축 위로 만들어 옆으로 서 있었음 */
+  const hatBrim = new THREE.CylinderGeometry(0.27, 0.27, 0.035, 14);
+  part(bird, hatBrim, M.strawDark, [0, -0.30, 0.66], [1, 1, 0.72], [Math.PI / 2, 0, 0]);
+  const hatRing = new THREE.TorusGeometry(0.22, 0.018, 6, 16);
+  part(bird, hatRing, M.straw, [0, -0.30, 0.69], [1, 0.72, 1]);
+  for (let i = 0; i < 6; i++) {
+    ball(bird, M.strawDark, [Math.cos(i * Math.PI / 3) * 0.17, -0.30 + Math.sin(i * Math.PI / 3) * 0.12, 0.70], [0.018, 0.018, 0.012]);
+  }
+  /* 5. 누더기 옷 */
+  ball(bird, M.cloth, [0, -0.08, 0.28], [0.30, 0.27, 0.22]);
+  ball(bird, M.clothRed, [-0.16, -0.20, 0.36], [0.09, 0.07, 0.045], [0, 0, -0.25]);
+  ball(bird, M.clothBlue, [0.15, -0.16, 0.39], [0.09, 0.08, 0.04], [0, 0, 0.3]);
+  ball(bird, M.clothYellow, [-0.12, 0.05, 0.46], [0.08, 0.09, 0.035]);
+  ball(bird, M.clothGreen, [0.13, 0.06, 0.45], [0.08, 0.07, 0.035]);
+  for (let i = 0; i < 5; i++) {
+    const x = (i - 2) * 0.105;
+    ball(bird, i % 2 ? M.clothRed : M.cloth, [x, -0.12, 0.08], [0.07, 0.09, 0.045], [0, 0, (i - 2) * 0.2]);
+  }
+  ball(bird, M.clothYellow, [0.05, -0.18, 0.48], [0.055, 0.24, 0.045], [0, 0, -0.5]);
+  /* 6. 날개와 소품 */
+  const wingL = new THREE.Group();
+  const wingR = new THREE.Group();
+  wingL.position.set(-0.27, 0.02, 0.32);
+  wingR.position.set(0.27, 0.02, 0.32);
+  bird.add(wingL, wingR);
+  function makeWing(parent, side) {
+    ball(parent, M.bodyDark, [side * 0.10, 0.05, 0], [0.13, 0.24, 0.09], [0, 0, -side * 0.45]);
+    ball(parent, M.bodyLight, [side * 0.16, 0.15, 0.04], [0.09, 0.16, 0.055], [0, 0, -side * 0.55]);
+  }
+  makeWing(wingL, -1);
+  makeWing(wingR, 1);
+  const tinCan = new THREE.CylinderGeometry(0.075, 0.065, 0.13, 10);
+  part(wingL, tinCan, M.metal, [-0.17, 0.28, 0.04], [1, 1, 1], [Math.PI / 2, 0, 0]);
+  const canRim = new THREE.TorusGeometry(0.07, 0.012, 6, 12);
+  part(wingL, canRim, M.metalDark, [-0.17, 0.21, 0.04], [1, 1, 1]);
+  ball(wingL, M.candy, [-0.17, 0.24, 0.09], [0.045, 0.035, 0.025]);
+  const stick = new THREE.CylinderGeometry(0.018, 0.024, 0.46, 7);
+  part(wingR, stick, M.wood, [0.17, 0.20, 0.05], [1, 1, 1], [0, 0, -0.35]);
+  ball(wingR, M.straw, [0.25, 0.42, 0.05], [0.045, 0.045, 0.045]);
+  /* 7. 다리와 발 */
+  [-1, 1].forEach(s => {
+    const leg = new THREE.CylinderGeometry(0.025, 0.025, 0.13, 7);
+    part(bird, leg, M.orange, [s * 0.13, -0.06, 0.02], [1, 1, 1], [Math.PI / 2, 0, 0]);
+    ball(bird, M.orange, [s * 0.13, -0.12, -0.02], [0.08, 0.09, 0.035]);
+    for (let i = 0; i < 3; i++) {
+      ball(bird, M.orange, [s * 0.13 + (i - 1) * 0.045, -0.18, -0.025], [0.025, 0.055, 0.022]);
+    }
+  });
+  bird.userData.wingL = wingL;
+  bird.userData.wingR = wingR;
+  return bird;
+};
+/* GPT가 준 각설이 움직임: 좌우로 흔들 + 날개 까딱 + 통통 */
+GPTA.dodo=function(bird,time){bird.rotation.z=Math.sin(time*5)*.09;const flap=Math.sin(time*7)*.22;bird.userData.wingL.rotation.y=-flap;bird.userData.wingR.rotation.y=flap;bird.position.z=.04+Math.abs(Math.sin(time*5))*.045};
+
 ;/* 앞 GPT 함수와 붙지 않게 */(function(){if(!GPT_ON)return;const _b=birdMesh3;birdMesh3=function(b,oc){const g=_b(b,oc);try{const f=b&&!b.look&&GPTB[b.id];if(f&&typeof THREE.Group==='function'){const m=f(THREE);m.userData.gpt=1;m.name='gptbird';
   let first=null;m.traverse(o=>{if(o.isMesh&&!first)first=o});
   if(first)first.onBeforeRender=()=>{g.children.forEach(c=>{if(c!==m)c.visible=false});const an=GPTA[b.id];if(an){try{an(m,performance.now()/1000)}catch(e){}return}const t=performance.now()*.008,L=m.userData.wingL,R=m.userData.wingR;if(L)L.rotation.y=Math.sin(t)*.6;if(R)R.rotation.y=-Math.sin(t)*.6};
