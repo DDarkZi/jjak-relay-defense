@@ -49,6 +49,7 @@
 - 🐣 v27.2 스테이지 새 15종은 js/stgbirds.js(stage.js 다음 로드, hidden:1, 표 `N`). 속성 저항·약점 `rs`(fire·ice·thunder·wind·dark 배율, resM 감쌈), 능력 cln·dive·chute·mw·shg는 `sbTick`, 소품 `SBX`, 부리 `SBK`. ⚠️ U에 새를 나중에 push하면 `u.el`(상점 버튼)이 없어 ui()가 멈추니 숨은 el을 붙일 것.
 - 🔬 v26.3 연구소(스테이지 전용, js/stage.js 끝): `RLAB` 공통 연구 6종(⚠️ `LAB`은 game.js 실험실 전역이라 쓰면 stage.js 전체가 안 읽힘), `labV(k)` 효과값, `labCap()`=1+완주 챕터, 저장 `SV.lab`·`SV.labD`(하루 첫 승리). 성장 설계 전체 docs/tower_growth_ideas.md(다음: 숙련도·타워 연구).
 - 🌟 v26.5 숙련도(스테이지 전용): 데이터 `MS_D`(js/mastery_data.js), 엔진 js/mastery.js(stage.js 다음 로드, stgInit/stgTick/stgEnd를 감쌈, 저장 `SV.ms{xp,pk}`). game.js 타워 명중 훅 `msHit`(S.stg && p.id 0만). 판 안 시간 지연은 setTimeout 말고 `msLater`(게임 시간 큐). 합성 효과음은 `SFX.add(이름,f)`.
+- 💗 v27.5 하트·숙련도 카드는 js/heartcard.js(mastery.js 다음). 하트 `HRT`(5개·20분·깃털 15 가득, 시작 때 빼고 이기면 돌려줌, `SV.hrt`), 시험은 `STG.auto`면 안 씀. 숙련도 `SV.ms.xp`는 이제 **카드 장수**(v:2, `msNeed`=`MSC.need`), 판 끝 3장 중 1장(`mscRoll`·`SV.ms.pend`), 깃털 구매는 골라 사기만(무작위 뽑기 금지 — 깃털 판매 예정이라 확률형이 됨).
 - 🦸 영웅 아이디어 모음 docs/hero_ideas.md(적용 결정 전, 사용자 "최대한 모아서 최종 판단").
 - 🔭 v26.0 (사용자 12-14) **스테이지와 8인 대전을 확실히 나눠서 업데이트.** 새는 유닛으로만 쓰고, 예전 '영웅'(SV.hero·heroMesh·heroBoard·BOSSH)은 **8인 대전 정찰새**로 이름만 바꿈(코드 키는 hero 그대로). 정찰 온 새는 `heroBoard`에서 그 판 출구 줄에 번호 순서(`visitorsOf` 정렬, 최대 7)로 서고, `S.stg`면 안 보임. **진짜 영웅은 새와 따로 새로 만들 예정**(설계 전, 사용자와 정하기).
 - ⚠️ 큰 코드 덩어리를 지운 뒤엔 도감 그림을 지우기 전 버전과 비교할 것(v22.2 종족 삭제 때 바로 뒤의 `A.towerMesh`·찌르봇 로봇 옷까지 지워져 타워·새가 옛 모양으로 돌아감 → v22.4 복구). 비교는 `dxThumbs()`의 DXC 그림 문자열 비교.
