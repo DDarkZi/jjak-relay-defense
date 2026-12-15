@@ -454,6 +454,60 @@ GPTA.crow=function(bird, time) {
   u.cape.rotation.y = Math.sin(time * 3) * 0.08;
 };
 
+/* GPT 일진 거위(2026-12-15, '이름만 보고 마음대로' 프롬프트, 사용자가 붙여 넣음): 선글라스·삐딱한 모자·건방진 눈썹 */
+GPTB.goose=function(THREE) {
+  const bird = new THREE.Group();
+  const white = new THREE.MeshStandardMaterial({color: 0xf5f1e8, flatShading: true});
+  const orange = new THREE.MeshStandardMaterial({color: 0xffa21a, flatShading: true});
+  const black = new THREE.MeshStandardMaterial({color: 0x171717, flatShading: true});
+  const dark = new THREE.MeshStandardMaterial({color: 0x333333, flatShading: true});
+  function sphere(parent, x, y, z, sx, sy, sz, mat, seg=8) {
+    const m = new THREE.Mesh(new THREE.SphereGeometry(1, seg, 6), mat);
+    m.position.set(x,y,z); m.scale.set(sx,sy,sz); parent.add(m); return m;
+  }
+  function box(parent,x,y,z,sx,sy,sz,mat) {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),mat);
+    m.position.set(x,y,z); parent.add(m); return m;
+  }
+  sphere(bird,0,0,0.26,0.22,0.29,0.23,white);
+  sphere(bird,0,-0.17,0.49,0.105,0.105,0.19,white);
+  sphere(bird,0,-0.24,0.61,0.15,0.13,0.14,white);
+  const head = new THREE.Group(); head.position.set(0,-0.24,0.61); bird.add(head);
+  sphere(head,0,0,0,0.15,0.13,0.14,white);
+  const beak = new THREE.Mesh(new THREE.ConeGeometry(0.075,0.19,5), orange);
+  beak.rotation.set(Math.PI/2+Math.PI/2,0,0);/* 우리가 고침: GPT 부리가 옆을 봐서 앞(-Y)으로 */ beak.position.set(0,-0.2,-0.035); head.add(beak);
+  sphere(head,-0.075,-0.105,0.025,0.025,0.018,0.03,black);
+  sphere(head,0.075,-0.105,0.025,0.025,0.018,0.03,black);
+  box(head,0,-0.12,0.035,0.29,0.035,0.075,black);
+  sphere(head,-0.075,-0.14,0.035,0.065,0.025,0.052,dark);
+  sphere(head,0.075,-0.14,0.035,0.065,0.025,0.052,dark);
+  const cap = new THREE.Mesh(new THREE.ConeGeometry(0.14,0.09,5), black);
+  cap.position.set(0,0,0.13); cap.rotation.z = -0.2; head.add(cap);
+  sphere(head,0,0,0.095,0.15,0.13,0.025,black);
+  const wingL = new THREE.Group(), wingR = new THREE.Group();
+  wingL.position.set(-0.19,-0.02,0.31); wingR.position.set(0.19,-0.02,0.31); bird.add(wingL,wingR);
+  sphere(wingL,-0.06,0,0,0.105,0.19,0.09,white);
+  sphere(wingR,0.06,0,0,0.105,0.19,0.09,white);
+  wingL.rotation.y = -0.2; wingR.rotation.y = 0.2;
+  sphere(bird,0,0.24,0.34,0.10,0.12,0.09,white);
+  for (const x of [-0.105,0.105]) {
+    box(bird,x,-0.015,0.075,0.035,0.04,0.16,orange);
+    sphere(bird,x,-0.075,0.025,0.07,0.11,0.025,orange);
+  }
+  box(head,-0.075,-0.12,0.085,0.07,0.025,0.018,black);
+  box(head,0.075,-0.12,0.085,0.07,0.025,0.018,black);
+  bird.userData.wingL = wingL; bird.userData.wingR = wingR; bird.userData.head = head;
+  return bird;
+};
+GPTA.goose=function(bird, time) {
+  const t = time;
+  bird.position.z = Math.sin(t * 3) * 0.018;
+  bird.rotation.z = Math.sin(t * 1.8) * 0.035;
+  bird.userData.wingL.rotation.y = -0.2 - Math.sin(t * 4) * 0.18;
+  bird.userData.wingR.rotation.y = 0.2 + Math.sin(t * 4) * 0.18;
+  bird.userData.head.rotation.z = Math.sin(t * 2) * 0.06;
+};
+
 ;/* 앞 GPT 함수와 붙지 않게 */(function(){if(!GPT_ON)return;const _b=birdMesh3;birdMesh3=function(b,oc){const g=_b(b,oc);try{const f=b&&!b.look&&GPTB[b.id];if(f&&typeof THREE.Group==='function'){const m=f(THREE);m.userData.gpt=1;m.name='gptbird';
   let first=null;m.traverse(o=>{if(o.isMesh&&!first)first=o});
   if(first)first.onBeforeRender=()=>{g.children.forEach(c=>{if(c!==m)c.visible=false});const an=GPTA[b.id];if(an){try{an(m,performance.now()/1000)}catch(e){}return}const t=performance.now()*.008,L=m.userData.wingL,R=m.userData.wingR;if(L)L.rotation.y=Math.sin(t)*.6;if(R)R.rotation.y=-Math.sin(t)*.6};
