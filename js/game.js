@@ -2154,7 +2154,7 @@ const ART=(()=>{
   rooster:{hl:'single',lid:'angry',bl:[0xef4444,1,'bars']},seagull:{hl:'single',lid:'angry',bl:'none'},
   stormeagle:{ec:0x93c5fd,hl:'single',lid:'angry',bl:'none'},thunderbird:{ec:0xfde047,hl:'single',lid:'angry',bl:[0xfde047,.9,'bars']},
   turkey:{es:1.05,hl:'dual',lid:'half',bl:[0xef4444,1.35,'round']},voltbat:{es:1.1,hl:'tri',bl:[0xf9a8d4,.8,'round']},
-  woodpecker:{hl:'single',lid:'angry',bl:[0xef4444,1,'bars']}};
+  woodpecker:{hl:'dual',sw:1,lid:'angry',bl:[0xef4444,1,'bars']}};
  const shadeC=(c,k)=>{const r=Math.round(((c>>16)&255)*k),g=Math.round(((c>>8)&255)*k),b=Math.round((c&255)*k);return(r<<16)|(g<<8)|b};
  function faceParts(id,eyes,ek,H,b){// 하이라이트 + 볼터치 + 눈꺼풀·눈썹 + (수상한 알: 삐딱한 눈썹·식은땀)
   const F=(FACE_ON&&FACE[id])||{},parts=[],q=new THREE.Quaternion(),Z=V3(0,0,1),e=new THREE.Euler(),Hc=H.egg?V3(0,0,H.z0):V3(0,H.hy,H.hz),bc=(b&&b.col!=null)?b.col:0xfde68a;
@@ -2166,6 +2166,7 @@ const ART=(()=>{
     parts.push([SG(),h.x,h.y,h.z,er*k1,er*k1,er*k1,0,0,0,0xffffff]);
     if(hs==='dual'||hs==='tri'){const h2=E.clone().add(V3(-s*.35,-.7,.15).normalize().multiplyScalar(er*.88));const k2=hs==='tri'?.14:.17;parts.push([SG(),h2.x,h2.y,h2.z,er*k2,er*k2,er*k2,0,0,0,0xffffff])}
     if(hs==='tri'){const h3=E.clone().add(V3(s*.55,-.4,.5).normalize().multiplyScalar(er*.86));parts.push([SG(),h3.x,h3.y,h3.z,er*.1,er*.1,er*.1,0,0,0,0xffffff])}}
+   if(F.sw){/* 👁 v28.2 흰자 테두리(GPT 딱따구리에서 배움): 검은 눈 뒤에 조금 큰 흰 타원 */const n=E.clone().sub(Hc).normalize(),th=Math.atan2(n.x,-n.y),c=E.clone().add(n.clone().multiplyScalar(er*.12));parts.push([SG(),c.x,c.y,c.z,er*1.36,er*.45,er*1.48,0,0,th,0xffffff])}
    const ld=F.lid;if(ld==='half')parts.push([SG(),x,y,z+er*.5,er*1.1,er*1.1,er*.62,0,0,0,shadeC(bc,.88)]);
    else if(ld==='angry'||ld==='sad'){const dir=ld==='angry'?-1:1;parts.push([BG(),x,y-er*.15,z+er*1.12,er*2.1,er*.34,er*.3,0,dir*s*.55,0,0x2a1a1a])}
    else if(ld==='lash'){[0,1].forEach(i=>parts.push([BG(),x+s*er*(.78+i*.1),y-er*.2,z+er*(.78+i*.45),er*.62,er*.13,er*.13,0,-s*(.6+i*.3),0,0x1a1020]))}});
@@ -2260,7 +2261,7 @@ const ART=(()=>{
     sides(s=>{Bx(s*.118,hy+.015,hz-.06,.022,.19,.03,[-.2,0,s*.18],BK2);Bx(s*.11,hy+.13,hz-.12,.022,.05,.11,[0,0,s*.2],BK2);/* 콧수염 줄 → 목 옆으로 내려감 */
      SB(s*.12,-.05,.2,.075,.14,.045,W,[0,s*.55,0]);/* 등의 흰 어깨 무늬(위에서 잘 보임) */
      [-.07,-.025,.02,.065].forEach((dz,r)=>BB(s*(.258+.06*Math.sqrt(Math.max(0,1-(dz/.12)**2))+dz*.247),.04-r*.01,.04+dz,.014,.15-r*.012,.018,W,[0,s*.25,0]))});/* 날개 흰 줄 4줄(접은 날개 겉면을 따라) */
-    SB(0,-.1,-.06,.195,.27,.22,CR);SB(0,.27,-.12,.1,.1,.08,R);/* 흰 가슴·배, 빨간 엉덩이 */
+    {const[q,w]=bf(-.13,-.04);P.push([new THREE.SphereGeometry(1,32,24),0,q,w,.185,.24,.235,th,0,0,CR])}/* v28.2 GPT처럼 앞에서 깔끔한 타원 배 */SB(0,.27,-.12,.1,.1,.08,R);/* 흰 가슴·배, 빨간 엉덩이 */
     P.push([KG(),0,.4,.08,.088,.36,.032,-.45,0,0,BK2]);sides(s=>{K(s*.035,.55,.015,.022,.09,[-.45,0,-s*.2],BK2);S(s*.06,.36,.115,.02,.035,.012,W,0,[-.45,0,0])});/* 받침 꼬리: 엉덩이에서 뒤아래로 뻗어 바닥을 짚는 납작한 쐐기 + 끝 가시 2개 + 바깥 흰 점 */
     [[.09,-.74,.04,.5],[-.08,-.7,.1,-.7],[.02,-.8,.16,1.2]].forEach(([x,y,dz,a])=>Bx(x,y,hz-.12+dz,.045,.03,.02,[a,a*.5,a],0xb45309))},
    // 똥폭격 갈매기: 조종사 고글 + 등에 업은 똥 폭탄
@@ -3140,7 +3141,9 @@ let FURT=null;function furTex(){if(FURT)return FURT;const c=document.createEleme
   if(id==='stormeagle'){const q=PROP.hat({crown:'dome',r:.155,h:.12,br:.235,col:0xfacc15,brimCol:0xeab308});q.name='propHat';q.position.set(0,H.hy+.02,H.hz+H.hr-.045);q.rotation.x=-.32;m.add(q);const tp=wingTip(m,1);if(tp){const u=PROP.umbrella();u.name='propUmb';u.scale.setScalar(1.05);u.position.set(tp.x,-.02,.03);u.rotation.set(-.55,.25,0);tp.P.add(u)}}
   if(id==='thunderbird'||id==='plasmabird'){const q=PROP.plug(id==='plasmabird'?0x1f2937:0x374151);q.name='propPlug';q.scale.setScalar(1.55);q.rotation.x=.35;q.position.set(0,.4,H.z0+.12);m.add(q)}
   if(id==='pirate'){const tp=wingTip(m,1);if(tp){const sw=PROP.sword();sw.name='propSword';sw.scale.setScalar(1.15);sw.position.set(tp.x,-.03,.04);sw.rotation.set(-.38,.28,0);tp.P.add(sw)}}/* 🗡 오른 날개 끝에 칼 */
-  if(dex&&!air&&!H.egg&&!b.mega&&id!=='eggchief'&&id!=='crocbird'&&id!=='ostrich'&&id!=='roadrunner'){const ft=id==='woodpecker'?mat('foot_g',()=>std(0x6b7280,{flatShading:false,roughness:.6})):mat('foot',()=>std(0xf59e0b,{flatShading:false,roughness:.6}));/* 🪵 딱따구리 발은 회색 */[-1,1].forEach(s=>{const o=new THREE.Mesh(gk('hlS',()=>new THREE.SphereGeometry(1,10,6)),ft);o.position.set(s*.1,-.08,-.02);o.scale.set(.06,.085,.03);m.add(o)})}};
+  if(!air&&!H.egg&&!b.mega&&!b.look&&!PENG[id]&&!['eggchief','crocbird','ostrich','roadrunner','egg_legs','kiwi'].includes(id)){/* 🦶 v28.2 발가락 3개 + 뒷발가락 + 어두운 발톱(GPT 딱따구리에서 배움) — 두 발을 한 메시로 합쳐 새 1마리당 1개 */const fc=MLEG[id]?MLEG[id][1]:id==='crane'?0x57534e:id==='flamingo'?0xec4899:0xf97316,cc=shadeC(fc,.45),P=[];
+   (id==='flamingo'?[0]:[-1,1]).forEach(s=>{const hx0=s*.1,hy0=-.02,hz0=-.036;[-1,0,1].forEach(t=>{const a=t*.5,dx=Math.sin(a),dy=-Math.cos(a);P.push([SG(),hx0+dx*.045,hy0+dy*.045,hz0,.024,.058,.019,0,0,a,fc]);P.push([SG(),hx0+dx*.1,hy0+dy*.1,hz0-.002,.017,.022,.014,0,0,a,cc])});P.push([SG(),hx0,hy0+.032,hz0,.019,.034,.016,0,0,0,fc]);P.push([SG(),hx0,hy0,hz0+.006,.03,.03,.02,0,0,0,fc])});
+   add(gk('toes_'+id,()=>merge(P)),mat('toesM',()=>std(0xffffff,{vertexColors:true,flatShading:false,roughness:.6})),'artToes')}};
 
  // ---------- 🏗️ 타워 모델: 이름 맞춤 디자인 + 강화 Lv.1~4 진화 ----------
  // (종류,레벨)마다 부품을 재질 종류별 지오메트리 1개로 합쳐 캐시 → 타워 하나당 메시 3~12개(드로우콜 최소).
