@@ -364,3 +364,4 @@
 - 2026-12-15 v29.1 사용자 '로우폴리 다 빼고 원래대로' → v28.9(?lp 시험 스위치)·v29.0(LPB 7마리) git revert로 되돌림. 코드·그림·README·CLAUDE.md 줄 모두 빠짐. 다시 살릴 땐 커밋 67fe071·c1ad69f.
 - 2026-12-15 도입 회의(A): v27.5 하트·숙련도 카드 main 반영은 보류(4명 모두 보류/더 실험). 선행: 통째 끄기 스위치 + SV.ms v2 되돌리기 + 사람 플레이 1~3챕터. docs/meetings/2026-12-15-도입회의_하트카드_main.md.
 - 2026-12-15 main 반영: v27.6~v28.8 새 디자인 + GPT 시험장(?gpt=1), 하트·카드 제외. 백업 backup/main-before-v28.8-design.
+- 2026-12-15 v29.2 🏁 스테이지 결과창 단순화(제미나이 회의 docs/meetings/2026-12-15-제미나이회의_결과창.md): stage.js `stgResUI`가 #end에 .stgr(.lose/.det) 붙이고 home→'지도'·again→'다시하기', 상세는 #eInfo로 펼침. `finish`를 감싸 8인 대전 결과창은 원래대로. 깃털 줄 .stgfw, 진 판 힌트 .stghn, heartcard 카드 안내문 빈칸. 비교 docs/design/stage_result_v29.2.png.

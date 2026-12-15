@@ -56,7 +56,7 @@ function mscFace(id,k){const L=msLv(id),c=mscCnt(id),n1=msNeed(Math.min(MS_MAX,L
  return`<div class="cdf"><em class="cdk">+${k}</em>${img?`<img src="${img}" alt="">`:si('card')}<b>${TB[id].n}</b><small>Lv${L}${L>=MS_MAX?' · 넘치면 깃털':''}</small><span class="cdb"><i style="width:${pc}%"></i></span><small class="cdn">${L>=MS_MAX?'최대':`${c}/${n1}`}</small></div>`}
 /* 결과 화면 카드 3장 */
 function mscShow(pend){const ew=$('ew');if(!ew||!pend)return;const old=ew.querySelector('.cdrw');if(old)old.remove();
- ew.insertAdjacentHTML('beforeend',`<div class="rw cdrw"><b>${si('cards')} 숙련도 카드 · 1장 고르세요</b><div class="cdrow">${pend.o.map((id,i)=>`<button class="cdc" data-id="${id}" style="--c:${mscCol(id)};animation-delay:${i*.12}s"><div class="cdin"><div class="cdbk">${si('card')}</div>${mscFace(id,pend.k)}</div></button>`).join('')}</div><small class="cdmsg">${si('tip')} 고른 타워의 숙련도 별이 켜져요</small></div>`);
+ ew.insertAdjacentHTML('beforeend',`<div class="rw cdrw"><b>${si('cards')} 숙련도 카드 · 1장 고르세요</b><div class="cdrow">${pend.o.map((id,i)=>`<button class="cdc" data-id="${id}" style="--c:${mscCol(id)};animation-delay:${i*.12}s"><div class="cdin"><div class="cdbk">${si('card')}</div>${mscFace(id,pend.k)}</div></button>`).join('')}</div><small class="cdmsg"></small></div>`);
  const box=ew.querySelector('.cdrw');box.querySelectorAll('.cdc').forEach(b=>b.onclick=()=>{if(box.dataset.done)return;box.dataset.done=1;const id=b.dataset.id,r=mscAdd(id,pend.k);delete msSV().pend;svSave();
   box.querySelectorAll('.cdc').forEach(o=>o.classList.add(o===b?'pk':'dim'));const f=b.querySelector('.cdf');if(f)f.outerHTML=mscFace(id,pend.k);
   const nf=r.l1>r.l0&&(MS_FK.some(x=>x>r.l0&&x<=r.l1)||r.l1===MS_MAX);

@@ -578,3 +578,24 @@ header button{min-width:44px;min-height:44px;font-size:18px;padding:2px 6px}
 @keyframes cdin{from{opacity:0;transform:translateY(30px) scale(.8)}to{opacity:1}}@keyframes cdflip{0%,30%{transform:rotateY(180deg)}100%{transform:none}}@keyframes cdlv{50%{transform:translateY(-6px) rotate(-3deg)}}
 .mscn{display:block;font-size:10px;color:#c7d2fe;margin-top:1px}.mscn .si{width:12px;height:12px}
 .mscb{margin:6px 8px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:#0b0a24;border:2px solid #000;border-radius:12px;padding:6px 8px;margin-bottom:6px;color:#e2e8f0;font-size:13px;font-weight:700}.mscb button{margin-left:auto;background:#fde047;border:3px solid #000;border-radius:12px;padding:4px 10px;font-weight:800;color:#1f2937}.mscb button:disabled{opacity:.45}.mscb small{width:100%;text-align:right;color:#94a3b8;font-size:11px}
+
+/* 🏁 v29.2 스테이지 결과창 단순화(제미나이 회의: 지도 화면과 같은 단색 패널·검은 3px 테두리·아래 그림자 버튼) */
+#eInfo{display:none}
+#end.stgr>div{background:#1D1B2C!important;border:3px solid #000!important;border-radius:28px!important;box-shadow:0 6px 0 #000!important;position:relative;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 10px;padding:22px 16px 18px!important}
+#end.stgr>div>*{width:100%;box-sizing:border-box}
+#end.stgr #eH{font-size:28px;color:#FFE600;margin:4px 0 14px!important}
+#end.stgr.lose #eH{color:#FF4D4D}
+#end.stgr #eP,#end.stgr #eres,#end.stgr .stgfw small,#end.stgr #ewait,#end.stgr br,#end.stgr #recx{display:none!important}
+#end.stgr.det #eP,#end.stgr.det #eres{display:block!important}#end.stgr.det .stgfw small{display:block!important}
+#end.stgr.det #eres{background:#161522;border:2px solid #000;border-radius:12px;padding:6px 8px;margin-bottom:12px}
+.stgfw{display:flex!important;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;width:min(280px,100%)!important;margin:0 auto 18px!important;background:#161522;border:3px solid #000;border-radius:12px;padding:8px!important;color:#fff!important;font-size:22px!important}
+.stgfw .si{width:26px;height:26px}.stgfw small{width:100%;font-size:11px!important;color:#BDB9DD!important}
+.stghn{color:#BDB9DD;font-size:13px;font-weight:600;margin:0 0 18px;line-height:1.45}.stghn .si{width:15px;height:15px;vertical-align:-2px}
+#end.stgr #eInfo{display:flex;position:absolute;top:12px;right:12px;width:34px!important;height:34px;border-radius:50%;background:#3D3958;border:3px solid #000;align-items:center;justify-content:center;padding:0;z-index:2}#end.stgr #eInfo .si{width:18px;height:18px}
+#end.stgr.det #eInfo{background:#FFE600}
+#end.stgr #stgN{background:#2BC253!important;color:#fff;box-shadow:0 4px 0 #187E33!important;height:56px;font-size:20px;margin:4px 0 12px}
+#end.stgr #home,#end.stgr #again{width:calc(50% - 5px)!important;height:52px;border:3px solid #000;border-radius:14px;font-family:"Black Han Sans",system-ui;font-weight:400;font-size:18px;color:#fff;background:#3D3958;box-shadow:0 4px 0 #000;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0;margin:0}
+#end.stgr #home .si{width:20px;height:20px}#end.stgr #home{order:1}#end.stgr #again{order:2;background:#3D3958!important;color:#fff!important;text-shadow:none}
+#end.stgr.lose #again{background:#FF9C00!important;box-shadow:0 4px 0 #B86800}
+#end.stgr .cdrw>b{color:#A8A3D0;font-size:15px}#end.stgr .cdf{background:#242238}#end.stgr .cdmsg:empty{display:none}
+#end.stgr .rw{margin:0 0 14px}
