@@ -508,6 +508,135 @@ GPTA.goose=function(bird, time) {
   bird.userData.head.rotation.z = Math.sin(t * 2) * 0.06;
 };
 
+/* GPT 야근 올빼미(2026-12-15, '이름만 보고 마음대로' 프롬프트, 사용자가 붙여 넣음): 다크서클·처진 눈꺼풀·사원증 목걸이 */
+GPTB.owl=function(THREE) {
+  const bird = new THREE.Group();
+  const brown = new THREE.MeshStandardMaterial({color:0x95603c,flatShading:true});
+  const lightBrown = new THREE.MeshStandardMaterial({color:0xc18b5c,flatShading:true});
+  const cream = new THREE.MeshStandardMaterial({color:0xf3dfb9,flatShading:true});
+  const white = new THREE.MeshStandardMaterial({color:0xffffff,flatShading:true});
+  const black = new THREE.MeshStandardMaterial({color:0x252525,flatShading:true});
+  const orange = new THREE.MeshStandardMaterial({color:0xffa52d,flatShading:true});
+  const blue = new THREE.MeshStandardMaterial({color:0x3278b9,flatShading:true});
+  function sphere(p,x,y,z,sx,sy,sz,mat) {
+    const m = new THREE.Mesh(new THREE.SphereGeometry(1,8,6),mat);
+    m.position.set(x,y,z); m.scale.set(sx,sy,sz); p.add(m); return m;
+  }
+  function box(p,x,y,z,sx,sy,sz,mat) {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),mat);
+    m.position.set(x,y,z); p.add(m); return m;
+  }
+  sphere(bird,0,0,0.26,0.24,0.27,0.24,brown);
+  sphere(bird,0,-0.18,0.25,0.17,0.12,0.17,cream);
+  const head = new THREE.Group(); head.position.set(0,-0.17,0.47); bird.add(head);
+  sphere(head,0,0,0.09,0.21,0.17,0.18,brown);
+  const earL = new THREE.Mesh(new THREE.ConeGeometry(0.075,0.19,5),brown);
+  earL.position.set(-0.14,0,0.24); earL.rotation.y=-0.3; head.add(earL);
+  const earR = earL.clone(); earR.position.x=0.14; earR.rotation.y=0.3; head.add(earR);
+  sphere(head,-0.09,-0.135,0.11,0.09,0.035,0.10,cream);
+  sphere(head,0.09,-0.135,0.11,0.09,0.035,0.10,cream);
+  const tired = new THREE.MeshStandardMaterial({color:0x765b59,flatShading:true});
+  sphere(head,-0.09,-0.16,0.065,0.072,0.018,0.055,tired);
+  sphere(head,0.09,-0.16,0.065,0.072,0.018,0.055,tired);
+  sphere(head,-0.09,-0.17,0.12,0.045,0.022,0.055,white);
+  sphere(head,0.09,-0.17,0.12,0.045,0.022,0.055,white);
+  sphere(head,-0.09,-0.19,0.13,0.025,0.015,0.035,black);
+  sphere(head,0.09,-0.19,0.13,0.025,0.015,0.035,black);
+  sphere(head,-0.09,-0.17,0.17,0.075,0.025,0.025,brown);
+  sphere(head,0.09,-0.17,0.17,0.075,0.025,0.025,brown);
+  const beak = new THREE.Mesh(new THREE.ConeGeometry(0.045,0.12,5), orange);
+  beak.position.set(0,-0.20,0.055); beak.rotation.x=-Math.PI/2; head.add(beak);
+  const wingL = new THREE.Group(), wingR = new THREE.Group();
+  wingL.position.set(-0.19,-0.01,0.29); wingR.position.set(0.19,-0.01,0.29); bird.add(wingL,wingR);
+  sphere(wingL,-0.06,0,0,0.10,0.17,0.10,brown);
+  sphere(wingR,0.06,0,0,0.10,0.17,0.10,brown);
+  for(let i=0;i<3;i++) {
+    sphere(wingL,-0.09,-0.07+i*0.06,-0.04,0.035,0.065,0.04,lightBrown);
+    sphere(wingR,0.09,-0.07+i*0.06,-0.04,0.035,0.065,0.04,lightBrown);
+  }
+  sphere(bird,0,0.23,0.32,0.12,0.13,0.08,brown);
+  for(const x of [-0.11,0.11]) {
+    sphere(bird,x,-0.01,0.07,0.035,0.04,0.08,orange);
+    sphere(bird,x,-0.09,0.025,0.07,0.11,0.025,orange);
+  }
+  const strap = new THREE.Mesh(new THREE.TorusGeometry(0.085,0.009,5,12,Math.PI), blue);
+  strap.position.set(0,-0.16,0.34); strap.rotation.x=Math.PI/2; bird.add(strap);
+  box(bird,0,-0.245,0.24,0.105,0.025,0.12,blue);
+  box(bird,0,-0.263,0.26,0.06,0.008,0.012,white);
+  bird.userData.wingL=wingL; bird.userData.wingR=wingR; bird.userData.head=head;
+  return bird;
+};
+GPTA.owl=function(bird,time) {
+  const t=time;
+  bird.userData.head.rotation.x = 0.08+Math.sin(t*1.5)*0.12;
+  bird.userData.head.rotation.z = Math.sin(t*0.8)*0.035;
+  bird.position.z = Math.sin(t*1.8)*0.012;
+  bird.rotation.z = Math.sin(t*1.1)*0.025;
+  bird.userData.wingL.rotation.y = -0.1-Math.sin(t*1.5)*0.08;
+  bird.userData.wingR.rotation.y = 0.1+Math.sin(t*1.5)*0.08;
+};
+
+/* GPT 욕쟁이 앵무새(2026-12-15, '이름만 보고 마음대로' 프롬프트, 사용자가 붙여 넣음): 화난 눈썹·큰 갈고리 부리·금목걸이, 욕하듯 부리 딱딱 */
+GPTB.parrot=function(THREE) {
+  const bird = new THREE.Group();
+  const green = new THREE.MeshStandardMaterial({color:0x25b85b,flatShading:true});
+  const red = new THREE.MeshStandardMaterial({color:0xe83c32,flatShading:true});
+  const yellow = new THREE.MeshStandardMaterial({color:0xffc52e,flatShading:true});
+  const black = new THREE.MeshStandardMaterial({color:0x171717,flatShading:true});
+  const white = new THREE.MeshStandardMaterial({color:0xffffff,flatShading:true});
+  const gold = new THREE.MeshStandardMaterial({color:0xffc000,metalness:0.5,roughness:0.4});
+  function sphere(p,x,y,z,sx,sy,sz,mat) {
+    const m = new THREE.Mesh(new THREE.SphereGeometry(1,8,6),mat);
+    m.position.set(x,y,z); m.scale.set(sx,sy,sz); p.add(m); return m;
+  }
+  function cone(p,x,y,z,r,h,mat,rotation=0) {
+    const m = new THREE.Mesh(new THREE.ConeGeometry(r,h,6),mat);
+    m.position.set(x,y,z); m.rotation.x = rotation; p.add(m); return m;
+  }
+  sphere(bird,0,0,0.26,0.22,0.27,0.23,green);
+  sphere(bird,0,-0.16,0.27,0.16,0.13,0.18,new THREE.MeshStandardMaterial({color:0x91e45a,flatShading:true}));
+  const head = new THREE.Group(); head.position.set(0,-0.19,0.48); bird.add(head);
+  sphere(head,0,0,0.08,0.16,0.14,0.16,red);
+  for(let i=0;i<3;i++) cone(head,(i-1)*0.065,0,0.25,0.045,0.14,red,0.1);
+  sphere(head,-0.075,-0.12,0.12,0.045,0.025,0.05,white);
+  sphere(head,0.075,-0.12,0.12,0.045,0.025,0.05,white);
+  sphere(head,-0.075,-0.145,0.12,0.018,0.012,0.03,black);
+  sphere(head,0.075,-0.145,0.12,0.018,0.012,0.03,black);
+  const browL = new THREE.Mesh(new THREE.BoxGeometry(0.09,0.025,0.025),black);
+  browL.position.set(-0.075,-0.13,0.18); browL.rotation.y = -0.35; head.add(browL);
+  const browR = browL.clone(); browR.position.x = 0.075; browR.rotation.y = 0.35; head.add(browR);
+  const beak = new THREE.Group(); beak.position.set(0,-0.15,0.045); head.add(beak);
+  sphere(beak,0,-0.04,0,0.105,0.105,0.09,yellow);
+  const hook = new THREE.Mesh(new THREE.ConeGeometry(0.075,0.16,5), yellow);
+  hook.position.set(0,-0.12,-0.045); hook.rotation.x = Math.PI; beak.add(hook);
+  sphere(beak,0,-0.11,-0.085,0.07,0.06,0.035,new THREE.MeshStandardMaterial({color:0xd98a16,flatShading:true}));
+  const wingL = new THREE.Group(), wingR = new THREE.Group();
+  wingL.position.set(-0.18,-0.02,0.29); wingR.position.set(0.18,-0.02,0.29); bird.add(wingL,wingR);
+  sphere(wingL,-0.055,0,0,0.095,0.18,0.10,green);
+  sphere(wingR,0.055,0,0,0.095,0.18,0.10,green);
+  for(let i=0;i<3;i++) {
+    sphere(wingL,-0.09,-0.08+i*0.07,-0.04,0.035,0.075,0.045,red);
+    sphere(wingR,0.09,-0.08+i*0.07,-0.04,0.035,0.075,0.045,red);
+  }
+  for(let i=0;i<3;i++) cone(bird,(i-1)*0.07,0.25,0.24,0.035,0.22,i===1?red:green,-0.5);
+  for(const x of [-0.1,0.1]) {
+    sphere(bird,x,-0.02,0.07,0.035,0.04,0.09,yellow);
+    sphere(bird,x,-0.10,0.025,0.07,0.11,0.025,yellow);
+  }
+  const chain = new THREE.Mesh(new THREE.TorusGeometry(0.11,0.012,5,12,Math.PI), gold);
+  chain.position.set(0,-0.16,0.35); chain.rotation.x = Math.PI/2; bird.add(chain);
+  bird.userData.wingL = wingL; bird.userData.wingR = wingR; bird.userData.head = head; bird.userData.beak = beak;
+  return bird;
+};
+GPTA.parrot=function(bird,time) {
+  const t = time;
+  bird.position.z = Math.sin(t*3)*0.015;
+  bird.userData.wingL.rotation.y = -Math.sin(t*5)*0.25;
+  bird.userData.wingR.rotation.y = Math.sin(t*5)*0.25;
+  bird.userData.head.rotation.z = Math.sin(t*7)*0.07;
+  bird.userData.beak.rotation.x = Math.abs(Math.sin(t*9))*0.25;
+};
+
 ;/* 앞 GPT 함수와 붙지 않게 */(function(){if(!GPT_ON)return;const _b=birdMesh3;birdMesh3=function(b,oc){const g=_b(b,oc);try{const f=b&&!b.look&&GPTB[b.id];if(f&&typeof THREE.Group==='function'){const m=f(THREE);m.userData.gpt=1;m.name='gptbird';
   let first=null;m.traverse(o=>{if(o.isMesh&&!first)first=o});
   if(first)first.onBeforeRender=()=>{g.children.forEach(c=>{if(c!==m)c.visible=false});const an=GPTA[b.id];if(an){try{an(m,performance.now()/1000)}catch(e){}return}const t=performance.now()*.008,L=m.userData.wingL,R=m.userData.wingR;if(L)L.rotation.y=Math.sin(t)*.6;if(R)R.rotation.y=-Math.sin(t)*.6};
