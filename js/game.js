@@ -1,3 +1,12 @@
+/* 🔺 v28.9 로우폴리 시험: 주소 뒤 ?lp=1(살짝 각짐)·?lp=2(많이 각짐)이면 공·원뿔·원기둥·도넛의 면 수를 줄이고 모든 재질을 각지게 칠함. 안 붙이면 지금 그대로. */
+const LP=(()=>{const q=typeof location!=='undefined'&&/[?&]lp=(\d)/.exec(location.search);return q?+q[1]:0})();
+if(LP&&typeof THREE!=='undefined'){const C=LP>1?{sw:7,sh:5,r:6,tr:4,tt:8}:{sw:10,sh:7,r:8,tr:6,tt:12},cap=(v,d,m)=>Math.max(3,Math.min(v==null?d:v,m));
+ const oS=THREE.SphereGeometry,oK=THREE.ConeGeometry,oC=THREE.CylinderGeometry,oT=THREE.TorusGeometry;
+ THREE.SphereGeometry=class extends oS{constructor(r,w,h,...a){super(r,cap(w,8,C.sw),Math.max(2,cap(h,6,C.sh)),...a)}};
+ THREE.ConeGeometry=class extends oK{constructor(r,h,s,...a){super(r,h,cap(s,8,C.r),...a)}};
+ THREE.CylinderGeometry=class extends oC{constructor(a,b,h,s,...x){super(a,b,h,cap(s,8,C.r),...x)}};
+ THREE.TorusGeometry=class extends oT{constructor(R,r,s,t,...a){super(R,r,cap(s,8,C.tr),cap(t,6,C.tt),...a)}};
+ ['MeshStandardMaterial','MeshPhongMaterial','MeshLambertMaterial','MeshToonMaterial','MeshPhysicalMaterial'].forEach(k=>{const o=THREE[k];if(!o)return;THREE[k]=class extends o{constructor(p){super(p);if(k!=='MeshLambertMaterial')this.flatShading=true}}})}
 const COLS=7,ROWS=16,$=i=>document.getElementById(i);
 // 타워: c가격 d공격력 r사거리 cd쿨다운 t(A대공/G대지만) tech(속성 테크 전용) x(설명)
 const T=[
