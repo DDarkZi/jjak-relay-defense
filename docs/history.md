@@ -353,3 +353,4 @@
 - 2026-12-15 v28.0 🦅 대머리 독수리: GPT 장점(진한 갈색 몸 col 0x553a26·날개 0x3d2414, 큰 부리 bk [.095,.28,0xf59e0b]) + 노란 긴 생머리 가발(birdMesh3 eagle 'wig' 그룹, 앞머리는 사용자가 '빼자'). GPTB.dodo/GPTA.dodo 각설이 도도새(GPT가 Y축으로 만든 삿갓·다리 축만 우리가 고침). 비교 docs/design/eagle_wig_v28.0.png·dodo_gpt_v28.0.png.
 - 2026-12-15 v28.1 GPTB.woodpecker/GPTA.woodpecker: 사용자가 올린 GPT html(rockspit_woodpecker, Y위·-Z앞)에서 모델만 옮겨 'ZYX' 회전(PI/2,0,PI)·0.38배로 우리 좌표(Z위·-Y앞)에 맞춤, 공격 쪼기 3번을 1.5초마다 반복. 비교 docs/design/woodpecker_gpt_v28.1.png.
 - 2026-12-15 v28.2 (사용자 'GPT 딱따구리 발·눈·몸통 보고 배워줘') A.bird 발: 도감에만 있던 발 덩어리 → 땅 새 전부 발가락 3+뒷발가락+발톱(두 발을 merge 1메시 'artToes', 색 MLEG/다리색, 발톱 shadeC .45). faceParts `F.sw` 흰자 테두리(눈 뒤 납작한 흰 타원, 딱따구리만 켬, hl dual). 딱따구리 배는 32x24 구로 매끈한 타원. 비교 docs/design/woodpecker_learn_v28.2.png(위 전·가운데 후·아래 GPT).
+- 2026-12-15 v28.3 '최소 설명' 프롬프트(이름+좌표 규칙만, docs 대화) 1번 GPTB.crow/GPTA.crow 닌자 까마귀. 복면이 눈을 덮어 눈이 안 보임·서 있는 자세(우리 까마귀는 나는 새). 비교 docs/design/crow_gpt_v28.3.png.

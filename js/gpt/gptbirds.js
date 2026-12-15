@@ -395,6 +395,65 @@ GPTB.woodpecker=function(THREE) {
 /* GPT 대기 모션 + 1.5초마다 '연속 쪼기' 3번(GPT 공격 애니메이션을 반복) */
 GPTA.woodpecker=function(bird,time){const u=bird.userData,c=time%1.5;u.model.position.y=-.12+Math.sin(time*2.6)*.035;let hx=Math.sin(time*2.2)*.025,bx=0;if(c<.57){const p=(c%.19)/.19,s=Math.sin(Math.PI*Math.min(1,p*1.35));hx=-.18-s*.58;bx=-s*.24}u.head.rotation.x=hx;u.beak.rotation.x=bx;u.wingL.rotation.z=-.03+Math.sin(time*2)*.025;u.wingR.rotation.z=.03-Math.sin(time*2)*.025};
 
+/* GPT 닌자 까마귀(2026-12-15, '이름만 보고 마음대로' 프롬프트, 사용자가 붙여 넣음) */
+GPTB.crow=function(THREE) {
+  const bird = new THREE.Group();
+  const mat = (color, roughness = 0.9) => new THREE.MeshStandardMaterial({ color, roughness, flatShading: true });
+  const black = mat(0x20232c), dark = mat(0x11141c), feather = mat(0x343947), red = mat(0xc92f42), redDark = mat(0x812333), gold = mat(0xf3b83e), white = mat(0xfff3df), eyeMat = mat(0x111018);
+  function sphere(parent, material, pos, scale, seg = 8) {
+    const mesh = new THREE.Mesh(new THREE.SphereGeometry(1, seg, 6), material);
+    mesh.position.set(...pos); mesh.scale.set(...scale); parent.add(mesh); return mesh;
+  }
+  function cone(parent, material, pos, radius, height, rot = 0) {
+    const mesh = new THREE.Mesh(new THREE.ConeGeometry(radius, height, 5), material);
+    mesh.position.set(...pos); mesh.rotation.x = rot; parent.add(mesh); return mesh;
+  }
+  const body = sphere(bird, black, [0, 0, 0.26], [0.20, 0.17, 0.25]);
+  sphere(bird, feather, [0, -0.105, 0.24], [0.135, 0.075, 0.17]);
+  const head = new THREE.Group(); head.position.set(0, -0.025, 0.49); bird.add(head);
+  sphere(head, black, [0, -0.005, 0], [0.19, 0.17, 0.18]);
+  sphere(head, red, [0, -0.125, 0.015], [0.185, 0.075, 0.105]);
+  sphere(head, redDark, [0.13, 0.015, 0.105], [0.065, 0.045, 0.055]);
+  const strap = sphere(head, red, [-0.19, 0.035, 0.06], [0.105, 0.025, 0.025]); strap.rotation.z = -0.3;
+  for (const side of [-1, 1]) {
+    sphere(head, white, [side * 0.085, -0.151, 0.025], [0.045, 0.025, 0.052]);
+    sphere(head, eyeMat, [side * 0.085, -0.174, 0.025], [0.022, 0.012, 0.034]);
+  }
+  const beak = cone(head, gold, [0, -0.205, -0.015], 0.055, 0.12, Math.PI / 2); beak.scale.set(0.85, 0.8, 0.85);
+  cone(head, black, [0, 0.01, 0.19], 0.055, 0.14);
+  for (let i = -1; i <= 1; i++) {
+    const tail = sphere(bird, dark, [i * 0.07, 0.19, 0.17], [0.045, 0.17, 0.055]);
+    tail.rotation.x = -0.35; tail.rotation.z = i * 0.25;
+  }
+  function makeWing(side) {
+    const wing = new THREE.Group(); wing.position.set(side * 0.17, 0, 0.32);
+    const main = sphere(wing, feather, [side * 0.045, 0, 0], [0.085, 0.13, 0.19]); main.rotation.y = side * -0.2;
+    for (let i = 0; i < 3; i++) {
+      const f = sphere(wing, black, [side * (0.07 + i * 0.025), 0.015, -0.09 - i * 0.025], [0.035, 0.07, 0.11]); f.rotation.y = side * 0.3;
+    }
+    bird.add(wing); return wing;
+  }
+  const wingL = makeWing(-1), wingR = makeWing(1);
+  for (const side of [-1, 1]) {
+    sphere(bird, gold, [side * 0.09, -0.015, 0.055], [0.035, 0.045, 0.09]);
+    for (let i = -1; i <= 1; i++) {
+      const toe = sphere(bird, gold, [side * 0.09 + i * 0.025, -0.065, 0.045], [0.018, 0.055, 0.025]); toe.rotation.x = -0.4;
+    }
+  }
+  const cape = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.27, 5), redDark);
+  cape.position.set(0, 0.13, 0.28); cape.rotation.x = -Math.PI / 2; bird.add(cape);
+  bird.userData.wingL = wingL; bird.userData.wingR = wingR; bird.userData.head = head; bird.userData.body = body; bird.userData.cape = cape;
+  return bird;
+};
+GPTA.crow=function(bird, time) {
+  const u = bird.userData;
+  u.body.position.z = 0.26 + Math.sin(time * 3) * 0.012;
+  u.wingL.rotation.y = Math.sin(time * 4) * 0.12;
+  u.wingR.rotation.y = -Math.sin(time * 4) * 0.12;
+  u.head.rotation.x = Math.sin(time * 2) * 0.035;
+  u.cape.rotation.y = Math.sin(time * 3) * 0.08;
+};
+
 ;/* 앞 GPT 함수와 붙지 않게 */(function(){if(!GPT_ON)return;const _b=birdMesh3;birdMesh3=function(b,oc){const g=_b(b,oc);try{const f=b&&!b.look&&GPTB[b.id];if(f&&typeof THREE.Group==='function'){const m=f(THREE);m.userData.gpt=1;m.name='gptbird';
   let first=null;m.traverse(o=>{if(o.isMesh&&!first)first=o});
   if(first)first.onBeforeRender=()=>{g.children.forEach(c=>{if(c!==m)c.visible=false});const an=GPTA[b.id];if(an){try{an(m,performance.now()/1000)}catch(e){}return}const t=performance.now()*.008,L=m.userData.wingL,R=m.userData.wingR;if(L)L.rotation.y=Math.sin(t)*.6;if(R)R.rotation.y=-Math.sin(t)*.6};
