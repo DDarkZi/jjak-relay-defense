@@ -5,7 +5,8 @@
          판이 끝나면 3장 중 1장(이번 판 많이 쓴 타워·아직 덜 큰 타워·아무 타워) × 장수, 깃털로 원하는 타워 카드 묶음 사기(무작위 뽑기 없음).
          Lv15를 넘는 카드는 1장 = 깃털 1개. 저장 SV.hrt{n,t,d} · SV.ms.pend(아직 안 고른 카드) */
 const HRT={max:5,min:20,fF:15,open:false};/* 💤 사용자 12-15 '하트는 꺼 두고 카드만 먼저': open:false면 하트 안 씀(칩·창·차감 없음), 카드는 그대로 */
-const MSC={need:[0,2,5,9,14,20,26,34,42,51,60,70,80,92,103,115],pk:5,pkF:10};
+const MSC={need:[0,2,5,9,14,20,26,34,42,51,60,70,80,92,103,115],pk:5,pkF:10,on:!/[?&]card=0/.test(typeof location!=='undefined'?location.search:'')};
+/* 🛟 v29.4 안전장치(회의 12-15): MSC.on=false(또는 주소 ?card=0)면 카드를 통째로 끄고, 저장된 카드 장수를 같은 레벨·같은 진행률의 예전 경험치로 되돌림(mscRevert). ⚠️ 카드를 뺄 땐 git revert로 이 파일을 지우지 말고 MSC.on=false로 끌 것(옛 코드는 카드 장수를 경험치로 읽어 레벨이 떨어짐). */
 /* 아이콘(카드 앞·뒤) — 스테이지 아이콘 규칙(외곽선 #1f2937, 6색) */
 SI.card=`<rect x="5" y="3" width="14" height="18" rx="2.4" fill="#A78BFA"/><rect x="7.6" y="5.6" width="8.8" height="8" rx="1.4" fill="#fff"/><path d="M9.5 17.5h5" fill="none" stroke-width="1.8"/>${SI_HL(8,6.5,1.1)}`;
 SI.cards=`<rect x="3" y="5" width="12" height="16" rx="2.2" fill="#60A5FA" transform="rotate(-10 9 13)"/><rect x="9" y="3" width="12" height="16" rx="2.2" fill="#A78BFA"/><rect x="11.4" y="5.6" width="7.2" height="6.6" rx="1.2" fill="#fff"/>`;
@@ -34,12 +35,16 @@ function hrtNo(){let m=$('hrtm');if(!m){m=document.createElement('div');m.id='hr
  ovl('hrtm',1);if(!hrtTick.iv)hrtTick.iv=setInterval(hrtTick,1000)}
 
 /* ---------- 숙련도 카드 ---------- */
-const msOldNeed=L=>Math.round(30*Math.pow(L,1.7));
-msNeed=function(L){return MSC.need[Math.max(0,Math.min(MS_MAX,L))]};
+const msOldNeed=L=>Math.round((typeof MS_X0!=='undefined'?MS_X0:30)*Math.pow(L,1.7));
+/* 카드 장수 → 예전 경험치(같은 레벨·같은 진행률) */
+function mscToXp(c){let L=0;while(L<MS_MAX&&c>=MSC.need[L+1])L++;let x=msOldNeed(L);if(L<MS_MAX){const f=(c-MSC.need[L])/(MSC.need[L+1]-MSC.need[L]);x+=Math.floor(f*(msOldNeed(L+1)-msOldNeed(L)))}return x}
+function mscRevert(s){if(s.v!==2)return s;const nx={};Object.entries(s.xp||{}).forEach(([id,c])=>{const x=Math.max(mscToXp(c),0);if(x>0)nx[id]=x});s.xc=s.xp;s.xp=nx;s.v=1;delete s.pend;return s}
+if(!MSC.on){const _s=msSV;msSV=function(){const s=_s();if(s.v===2){mscRevert(s);try{svSave()}catch(e){}}return s}}
+else{msNeed=function(L){return MSC.need[Math.max(0,Math.min(MS_MAX,L))]};
 (function(){const _s=msSV;msSV=function(){const s=_s();if(s.v!==2){/* 옛 경험치 → 같은 레벨·같은 진행률의 카드 장수 */const xo=Object.assign({},s.xp),nx={};
   Object.entries(xo).forEach(([id,x])=>{let L=0;while(L<MS_MAX&&x>=msOldNeed(L+1))L++;let c=MSC.need[L];if(L<MS_MAX){const f=(x-msOldNeed(L))/(msOldNeed(L+1)-msOldNeed(L));c+=Math.floor(f*(MSC.need[L+1]-MSC.need[L]))}if(c>0)nx[id]=c});
   s.xo=xo;s.xp=nx;s.v=2;try{svSave()}catch(e){}}return s}})();
-msGain=function(){return[]};/* 경험치 대신 카드(아래 stgEnd) */
+msGain=function(){return[]}}/* 경험치 대신 카드(아래 stgEnd) */
 function mscIds(){return Object.keys(MS_D).filter(id=>TB[id])}
 function mscCnt(id){return msSV().xp[id]||0}
 /* 카드 더하기 → {l0,l1,f(넘친 깃털)} */
@@ -63,7 +68,7 @@ function mscShow(pend){const ew=$('ew');if(!ew||!pend)return;const old=ew.queryS
   box.querySelector('.cdmsg').innerHTML=r.l1>r.l0?`${si('star')} <b>${TB[id].n} Lv${r.l0} → Lv${r.l1}!</b>${nf?` ${si('unlock')} 새 특성이 열렸어요 · 연구소 → 숙련도`:''}`:`${si('card')} ${TB[id].n} 카드 +${pend.k}${r.f?` · 넘친 카드 ${si('feather')} +${r.f}`:''}`;
   if(r.l1>r.l0){b.classList.add('lvup');msSfx('ms_lvup')}else try{sfx('buy')}catch(e){}})}
 /* 안 고르고 넘어가면 첫 카드를 자동으로 받음 */
-function mscAuto(){const sv=msSV(),p=sv.pend;if(!p)return;delete sv.pend;const r=mscAdd(p.o[0],p.k);try{stT(`${si('card')} 고르지 않은 카드는 ${TB[p.o[0]].n} 카드 +${p.k}로 받았어요${r.l1>r.l0?` · Lv${r.l1}!`:''}`)}catch(e){}}
+function mscAuto(){if(!MSC.on)return;const sv=msSV(),p=sv.pend;if(!p)return;delete sv.pend;const r=mscAdd(p.o[0],p.k);try{stT(`${si('card')} 고르지 않은 카드는 ${TB[p.o[0]].n} 카드 +${p.k}로 받았어요${r.l1>r.l0?` · Lv${r.l1}!`:''}`)}catch(e){}}
 
 (function(){
  const _st=stgStart;stgStart=function(c,s,h){if(hrtOff()){try{if(!STG.auto)mscAuto()}catch(e){}return _st(c,s,h)}mscAuto();const hh=hrtSync();
@@ -72,11 +77,11 @@ function mscAuto(){const sv=msSV(),p=sv.pend;if(!p)return;delete sv.pend;const r
  const _e=stgEnd;stgEnd=function(win){if(over)return;const dmg=Object.assign({},(S.stg&&S.stg.ms&&S.stg.ms.xp)||{}),d=S.stg&&S.stg.d;const r=_e(win);
   try{let hl='';if(STG.hU){STG.hU=0;if(win){hrtGive();hl=`${si('heart')} 이겨서 하트를 돌려받았어요`}else hl=`${si('heart')} 하트 -1 · 남은 하트 ${hrtSync().n}/${HRT.max}`}
    if(hl){const ew=$('ew');if(ew)ew.insertAdjacentHTML('beforeend',`<div class="rw hrtrw">${hl}</div>`)}}catch(e){console.error(e)}
-  try{if(d&&!S.sim){const sv=msSV();if(sv.pend)mscAuto();const o=mscRoll(dmg);if(o.length){sv.pend={o,k:mscK(d,win)};svSave();mscShow(sv.pend)}}}catch(e){console.error(e)}return r};
+  try{if(MSC.on&&d&&!S.sim){const sv=msSV();if(sv.pend)mscAuto();const o=mscRoll(dmg);if(o.length){sv.pend={o,k:mscK(d,win)};svSave();mscShow(sv.pend)}}}catch(e){console.error(e)}return r};
  const _m=stgMenu;stgMenu=function(...a){mscAuto();const r=_m.apply(this,a);try{if(!hrtOff()){const hd=$('stgm').querySelector('.stghd .mhd');if(hd)hd.insertAdjacentHTML('afterend',hrtChip());const h=hrtSV();if(h.fr){h.fr=0;svSave();stT(`${si('heart')} 오늘의 무료 충전! 하트가 가득 찼어요`)}if(!hrtTick.iv)hrtTick.iv=setInterval(hrtTick,1000)}}catch(e){console.error(e)}return r};
  const _i=stgInfo;stgInfo=function(...a){const r=_i.apply(this,a);try{const g=$('stgPg');if(g&&!hrtOff()&&!g.querySelector('.hrtg'))g.insertAdjacentHTML('beforeend',`<small class="hrtg">${si('heart')}1 · 이기면 돌려받아요</small>`)}catch(e){}return r};
  /* 연구소 숙련도 탭: 카드 장수 + 깃털로 카드 묶음 사기 */
- const _t=msTab;msTab=function(box,open,sel){mscAuto();const r=_t(box,open,sel);try{
+ const _t=msTab;msTab=function(box,open,sel){mscAuto();const r=_t(box,open,sel);if(!MSC.on)return r;try{
   const n=box.querySelector('.labn');if(n)n.innerHTML=`${si('tip')} 판이 끝나면 <b>숙련도 카드</b> 3장 중 1장을 골라 모아요. 카드가 차면 별이 하나씩 켜지고, Lv3·6·9·12 갈림길에서 특성을 골라요(언제든 바꾸기). 꼭대기 Lv15면 판 안에서 쓰는 <b>각성 마법</b>! 원하는 타워 카드는 깃털로 살 수 있어요.`;
   box.querySelectorAll('.msc').forEach(c=>{const id=c.dataset.id,L=msLv(id),k=mscCnt(id),b=c.querySelector('.msb');if(b)b.insertAdjacentHTML('afterend',`<small class="mscn">${si('card')} ${L>=MS_MAX?'최대':`${k}/${msNeed(L+1)}`}</small>`);
    if(c.classList.contains('op')){const dt=c.querySelector('.msh'),poor=SV.coins<MSC.pkF,mx=L>=MS_MAX;if(dt){dt.insertAdjacentHTML('afterend',`<div class="mscb"><span>${si('cards')} 카드 ${MSC.pk}장</span><button${poor||mx?' disabled':''}>${mx?'최대 레벨':`${si('feather')} ${MSC.pkF} 사기`}</button><small>${si('feather')} 보유 ${SV.coins}</small></div>`);
