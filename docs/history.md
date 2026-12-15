@@ -362,3 +362,5 @@
 - 2026-12-15 v28.9 🔺 로우폴리 시험 `LP`(game.js 맨 위): ?lp=1 공 10×7·원뿔/원기둥 8·도넛 6×12, ?lp=2 공 7×5·6·4×8로 THREE 도형 클래스 면 수 상한 + Standard/Phong/Toon/Physical 재질 flatShading. 기본은 꺼짐(화면 전체에 적용, 도감 포함). 비교 docs/design/lowpoly_v28.9.png·lowpoly_zoom_v28.9.png(거위·펭귄 지금 vs lp=2).
 - 2026-12-15 v29.0 🔺 새별 로우폴리 `LPB`(A.bird 감싸기, A.towerMesh 바로 위): falcon·woodpecker·crow·ghostcrow·eagle·b_gyr·m_swift. 공·원뿔·원기둥·도넛을 면 수 줄여 다시 만듦(공 7×5, 몸통은 bodyDeform 다시), 옮긴 도형은 각지게 칠하기만. 눈(findEyes+같은 자리 눈 테두리)·artFace는 그대로 동그랗게. 은신 새는 재질 복제. 비교 docs/design/lowpoly7_v29.0.png.
 - 2026-12-15 v29.1 사용자 '로우폴리 다 빼고 원래대로' → v28.9(?lp 시험 스위치)·v29.0(LPB 7마리) git revert로 되돌림. 코드·그림·README·CLAUDE.md 줄 모두 빠짐. 다시 살릴 땐 커밋 67fe071·c1ad69f.
+- 2026-12-15 도입 회의(A): v27.5 하트·숙련도 카드 main 반영은 보류(4명 모두 보류/더 실험). 선행: 통째 끄기 스위치 + SV.ms v2 되돌리기 + 사람 플레이 1~3챕터. docs/meetings/2026-12-15-도입회의_하트카드_main.md.
+- 2026-12-15 main 반영: v27.6~v28.8 새 디자인 + GPT 시험장(?gpt=1), 하트·카드 제외. 백업 backup/main-before-v28.8-design.
