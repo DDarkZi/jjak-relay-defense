@@ -4,7 +4,7 @@
    카드: 숙련도 레벨이 경험치 대신 카드 장수로 오름(SV.ms.xp = 카드 장수, v2로 옮김, 옛 경험치는 SV.ms.xo).
          판이 끝나면 3장 중 1장(이번 판 많이 쓴 타워·아직 덜 큰 타워·아무 타워) × 장수, 깃털로 원하는 타워 카드 묶음 사기(무작위 뽑기 없음).
          Lv15를 넘는 카드는 1장 = 깃털 1개. 저장 SV.hrt{n,t,d} · SV.ms.pend(아직 안 고른 카드) */
-const HRT={max:5,min:20,fF:15,open:true};
+const HRT={max:5,min:20,fF:15,open:false};/* 💤 사용자 12-15 '하트는 꺼 두고 카드만 먼저': open:false면 하트 안 씀(칩·창·차감 없음), 카드는 그대로 */
 const MSC={need:[0,2,5,9,14,20,26,34,42,51,60,70,80,92,103,115],pk:5,pkF:10};
 /* 아이콘(카드 앞·뒤) — 스테이지 아이콘 규칙(외곽선 #1f2937, 6색) */
 SI.card=`<rect x="5" y="3" width="14" height="18" rx="2.4" fill="#A78BFA"/><rect x="7.6" y="5.6" width="8.8" height="8" rx="1.4" fill="#fff"/><path d="M9.5 17.5h5" fill="none" stroke-width="1.8"/>${SI_HL(8,6.5,1.1)}`;
@@ -66,7 +66,7 @@ function mscShow(pend){const ew=$('ew');if(!ew||!pend)return;const old=ew.queryS
 function mscAuto(){const sv=msSV(),p=sv.pend;if(!p)return;delete sv.pend;const r=mscAdd(p.o[0],p.k);try{stT(`${si('card')} 고르지 않은 카드는 ${TB[p.o[0]].n} 카드 +${p.k}로 받았어요${r.l1>r.l0?` · Lv${r.l1}!`:''}`)}catch(e){}}
 
 (function(){
- const _st=stgStart;stgStart=function(c,s,h){if(hrtOff())return _st(c,s,h);mscAuto();const hh=hrtSync();
+ const _st=stgStart;stgStart=function(c,s,h){if(hrtOff()){try{if(!STG.auto)mscAuto()}catch(e){}return _st(c,s,h)}mscAuto();const hh=hrtSync();
   if(hh.n<1){try{const e=$('end');if(e&&S&&S.stg&&over)e.style.display='flex'}catch(e){}hrtNo();return}
   hrtUse();STG.hU=1;return _st(c,s,h)};
  const _e=stgEnd;stgEnd=function(win){if(over)return;const dmg=Object.assign({},(S.stg&&S.stg.ms&&S.stg.ms.xp)||{}),d=S.stg&&S.stg.d;const r=_e(win);

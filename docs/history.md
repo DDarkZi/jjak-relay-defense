@@ -366,3 +366,4 @@
 - 2026-12-15 main 반영: v27.6~v28.8 새 디자인 + GPT 시험장(?gpt=1), 하트·카드 제외. 백업 backup/main-before-v28.8-design.
 - 2026-12-15 v29.2 🏁 스테이지 결과창 단순화(제미나이 회의 docs/meetings/2026-12-15-제미나이회의_결과창.md): stage.js `stgResUI`가 #end에 .stgr(.lose/.det) 붙이고 home→'지도'·again→'다시하기', 상세는 #eInfo로 펼침. `finish`를 감싸 8인 대전 결과창은 원래대로. 깃털 줄 .stgfw, 진 판 힌트 .stghn, heartcard 카드 안내문 빈칸. 비교 docs/design/stage_result_v29.2.png.
 - 2026-12-15 main 반영: v29.2 결과창(하트·카드 없이). 백업 backup/main-before-v29.2-result.
+- 2026-12-15 v29.3 사용자 '하트는 꺼 두고 카드만 먼저': HRT.open=false(칩·하트 없음 창·차감 없음), 꺼져도 stgStart에서 mscAuto(안 고른 카드 자동 지급). smoke hc 시험은 시험 안에서만 HRT.open=true. 작업 브랜치만(main은 저장 되돌리기 코드 먼저).
