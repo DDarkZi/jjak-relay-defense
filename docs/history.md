@@ -368,3 +368,4 @@
 - 2026-12-15 main 반영: v29.2 결과창(하트·카드 없이). 백업 backup/main-before-v29.2-result.
 - 2026-12-15 v29.3 사용자 '하트는 꺼 두고 카드만 먼저': HRT.open=false(칩·하트 없음 창·차감 없음), 꺼져도 stgStart에서 mscAuto(안 고른 카드 자동 지급). smoke hc 시험은 시험 안에서만 HRT.open=true. 작업 브랜치만(main은 저장 되돌리기 코드 먼저).
 - 2026-12-15 v29.4 🛟 카드 안전장치(회의 선행 조건): `MSC.on`(주소 ?card=0이면 끔) — 끄면 msNeed·msGain·카드 화면·stgEnd 카드를 안 붙이고 `mscRevert`로 SV.ms v2(카드 장수) → v1(같은 레벨·진행률의 예전 경험치, 카드는 xc에 보관). smoke `cardsafe`(Lv0~15 6종 왕복 같은 레벨). ⚠️ 카드를 뺄 땐 git revert 말고 MSC.on=false.
+- 2026-12-15 main 반영: v27.5 숙련도 카드 + v29.3 하트 끔 + v29.4 카드 안전장치. 백업 backup/main-before-v29.4-cards.
