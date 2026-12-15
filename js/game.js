@@ -2137,7 +2137,7 @@ const ART=(()=>{
   if(isDark(c)||(id==='owl'&&c.r>.9&&c.g>.8)||(id==='vampire'&&c.r>.9&&c.g<.3))out.push(o)});return out.slice(0,2)}
  /* 🎭 v21.38 새마다 다른 얼굴: FACE[id]={es:눈 크기 배율, ec:눈 색, hl:눈빛(dual 점2·single 큰점1·tri 점3·none 없음), lid:눈꺼풀(half 졸림·angry 화남·sad 처짐·lash 속눈썹), bl:[볼터치 색,크기,모양(round·oval·bars·dots·none)]} */
  const FACE_ON=false;/* v21.39 사용자 요청으로 끔(옛 얼굴로 복귀). 새 20종 얼굴 만들 때 true로 다시 쓸 수 있음 */
- const FACE2={woodpecker:{sw:1},owl:{dc:0x5b3f5e},parrot:{lid:'brow'}};/* 🎭 v28.7 FACE가 꺼져 있어도 따로 켜는 얼굴 부품(GPT에서 배운 것): sw 흰자 테두리·dc 다크서클·lid 'brow' 굵은 화난 눈썹 */
+ const FACE2={woodpecker:{sw:1},owl:{dc:0x5b3f5e,hl:'none',lid:'half',pp:1,bl:'none'},parrot:{lid:'brow'}};['goose','parrot','crow','pirate','woodpecker','seagull','falcon','plague','ghostcrow','eagle','stormeagle','crocbird','demcrane','m_cassowary','m_hammer','b_stormking','b_vulture','b_nightowl','b_gyr','s_lammergeier','s_hornbill'].forEach(k=>{FACE2[k]=Object.assign(FACE2[k]||{},{bl:'none'})});/* 😤 v28.8 볼터치 빼는 새(사용자 '분홍 볼터치가 빠질 분위기'): 일진·욕쟁이·닌자·해적·락·과속·맹금·보스 등 *//* 🎭 v28.7 FACE가 꺼져 있어도 따로 켜는 얼굴 부품(GPT에서 배운 것): sw 흰자 테두리·dc 다크서클·lid 'brow' 굵은 화난 눈썹 */
  const FACE={
   chick:{es:1.22,bl:[0xff8fb1,1.35,'round']},owl:{ec:0x7a3b00,lid:'half',bl:[0xd8b4fe,.8,'round']},eagle:{ec:0xf59e0b,hl:'single',lid:'angry',bl:'none'},
   pigeon:{es:.95,hl:'single',bl:[0xfda4af,.7,'dots']},penguin:{hl:'single',bl:[0xbae6fd,1.1,'round']},falcon:{hl:'single',lid:'angry',bl:[0x94a3b8,.9,'bars']},
@@ -2168,7 +2168,8 @@ const ART=(()=>{
     if(hs==='dual'||hs==='tri'){const h2=E.clone().add(V3(-s*.35,-.7,.15).normalize().multiplyScalar(er*.88));const k2=hs==='tri'?.14:.17;parts.push([SG(),h2.x,h2.y,h2.z,er*k2,er*k2,er*k2,0,0,0,0xffffff])}
     if(hs==='tri'){const h3=E.clone().add(V3(s*.55,-.4,.5).normalize().multiplyScalar(er*.86));parts.push([SG(),h3.x,h3.y,h3.z,er*.1,er*.1,er*.1,0,0,0,0xffffff])}}
    if(F.sw){/* 👁 v28.2 흰자 테두리(GPT 딱따구리에서 배움): 검은 눈 뒤에 조금 큰 흰 타원 */const n=E.clone().sub(Hc).normalize(),th=Math.atan2(n.x,-n.y),c=E.clone().sub(n.clone().multiplyScalar(er*.2));parts.push([SG(),c.x,c.y,c.z,er*1.32,er*.5,er*1.42,0,0,th,0xffffff])}
-   if(F.dc!=null){/* 😩 v28.7 다크서클(GPT 야근 올빼미에서 배움): 눈 바로 아래 납작한 어두운 반달 2겹 */const n=E.clone().sub(Hc).normalize(),th=Math.atan2(n.x,-n.y);[[.9,1.05,.32,F.dc],[1.12,.8,.22,shadeC(F.dc,.8)]].forEach(([dz,w,h,cc],k)=>{let c=E.clone().add(V3(0,0,-er*dz));c=onHead(c).add(n.clone().multiplyScalar(er*(.08-k*.04)));parts.push([SG(),c.x,c.y,c.z,er*w,er*.35,er*h,0,0,th,cc])})}
+   if(F.pp){/* 😪 v28.8 졸린 눈동자: 노란 눈 가운데 아래쪽 작은 검은 점 */const n=E.clone().sub(Hc).normalize(),th=Math.atan2(n.x,-n.y),c=E.clone().add(n.clone().multiplyScalar(er*.9)).add(V3(0,0,-er*.4));parts.push([SG(),c.x,c.y,c.z,er*.36,er*.32,er*.3,0,0,th,0x1a1410])}
+   if(F.dc!=null){/* 😩 v28.7 다크서클(GPT 야근 올빼미에서 배움): 눈 바로 아래 납작한 어두운 반달 2겹 */const n=E.clone().sub(Hc).normalize(),th=Math.atan2(n.x,-n.y);[[.82,1,.22,F.dc],[1.0,.75,.15,shadeC(F.dc,.8)]].forEach(([dz,w,h,cc],k)=>{let c=E.clone().add(V3(0,0,-er*dz));c=onHead(c).add(n.clone().multiplyScalar(er*(.08-k*.04)));parts.push([SG(),c.x,c.y,c.z,er*w,er*.35,er*h,0,0,th,cc])})}
    const ld=F.lid;if(ld==='half')parts.push([SG(),x,y,z+er*.5,er*1.1,er*1.1,er*.62,0,0,0,shadeC(bc,.88)]);
    else if(ld==='brow'){/* 😠 v28.7 굵은 화난 눈썹(GPT 욕쟁이 앵무새에서 배움): 눈 위로 떨어져 V자로 기울어진 검은 막대 */parts.push([BG(),x-s*er*.1,y-er*.25,z+er*1.45,er*2.3,er*.5,er*.5,0,-s*.62,0,0x111111])}
    else if(ld==='angry'||ld==='sad'){const dir=ld==='angry'?-1:1;parts.push([BG(),x,y-er*.15,z+er*1.12,er*2.1,er*.34,er*.3,0,dir*s*.55,0,0x2a1a1a])}
@@ -3121,7 +3122,7 @@ let FURT=null;function furTex(){if(FURT)return FURT;const c=document.createEleme
    if(id==='kiwi')put(PROP.kiwiTop(),'propKiwiTop',0,0,z0+.28,1);
    if(id==='kiwi'){/* v21.24 털 질감: 몸 재질을 복사해 잔털 무늬(furTex)를 입힘. 색은 그대로 곱해져서 팀색·피격색이 유지돼요 */const b0=m.children[0];if(b0&&b0.material&&b0.material.clone){const mt=b0.material.clone();mt.map=furTex();mt.roughness=1;mt.needsUpdate=true;b0.material=mt}}
    if(id==='rooster')put(PROP.clock(),'propClock',.3,-.14,z0-.06,1.35,[0,0,-.3]);
-   if(id==='owl'){const om=mat('prop_dark',()=>basic(0x6d28d9,{transparent:true,opacity:.75}));eyes.forEach(([x,y,z,er])=>{er*=ek;const q=new THREE.Mesh(gk('prop_dk',()=>{const t=new THREE.TorusGeometry(1,.26,4,10,PI);t.rotateX(-PI/2);return t}),om);q.name='propDark';q.position.set(x,y-er*.7,z-er*.45);q.scale.setScalar(er*1.15);m.add(q)});
+   if(id==='owl'){/* v28.8 옛 보라 반원 다크서클은 FACE2 owl.dc로 바꿈 */
     put(PROP.badge(),'propBadge',.11,H.hy-.04,H.hz-.13,1.3,[.15,0,-.15]);put(PROP.zz(),'propZz',.16,H.hy+.06,H.hz+H.hr+.08,1,[0,-.4,0])}
    if(id==='hatch_gold')put(PROP.spoon(),'propSpoon',0,H.hy-H.hr-.06,H.hz-.07,1.3,[-1.2,0,.3]);
    if(id==='blizgull')put(PROP.bucket(),'propBucket',0,H.hy,H.hz+H.hr+.1,1,[PI+.15,-.12,0])/* 눈사람처럼 거꾸로 씀 */;
