@@ -52,7 +52,6 @@
 - 💗 v27.5 하트·숙련도 카드는 js/heartcard.js(mastery.js 다음). 하트 `HRT`(5개·20분·깃털 15 가득, 시작 때 빼고 이기면 돌려줌, `SV.hrt`), 시험은 `STG.auto`면 안 씀. 숙련도 `SV.ms.xp`는 이제 **카드 장수**(v:2, `msNeed`=`MSC.need`), 판 끝 3장 중 1장(`mscRoll`·`SV.ms.pend`), 깃털 구매는 골라 사기만(무작위 뽑기 금지 — 깃털 판매 예정이라 확률형이 됨).
 - 🤖 v27.7 GPT 새 시험장 js/gpt/gptbirds.js(`GPTB[id]`, `?gpt=1`일 때만). GPT 코드를 붙일 땐 함수 끝에 `;` 꼭(뒤 IIFE와 붙음). 프롬프트 docs/design/gpt_bird_prompts.md.
 - 🐦 v27.8 새 몸통은 `bodyDeform`으로 다듬은 공(`SPB`, 기본·tall만). 몸통 외곽선도 같은 변형을 씀 — 몸 모양을 바꾸면 둘 다 바꿀 것. `?body=0`이면 예전 공.
-- 🔺 v29.0 새별 로우폴리는 `LPB`표(A.bird 감싸기)에 id 추가. 눈·artFace는 동그랗게 남김. 전체 시험은 주소 ?lp=1·?lp=2.
 - 🎭 v28.7 얼굴 표 `FACE`는 꺼져 있음(`FACE_ON=false`) → 새 얼굴 부품은 `FACE2[id]`에 넣을 것(sw 흰자·dc 다크서클·pp 졸린 눈동자·lid 'brow'·bl:'none' 볼터치 끔). 그림으로 꼭 전후 비교(v28.2 때 안 붙었는데 붙었다고 잘못 말함).
 - 🦸 영웅 아이디어 모음 docs/hero_ideas.md(적용 결정 전, 사용자 "최대한 모아서 최종 판단").
 - 🔭 v26.0 (사용자 12-14) **스테이지와 8인 대전을 확실히 나눠서 업데이트.** 새는 유닛으로만 쓰고, 예전 '영웅'(SV.hero·heroMesh·heroBoard·BOSSH)은 **8인 대전 정찰새**로 이름만 바꿈(코드 키는 hero 그대로). 정찰 온 새는 `heroBoard`에서 그 판 출구 줄에 번호 순서(`visitorsOf` 정렬, 최대 7)로 서고, `S.stg`면 안 보임. **진짜 영웅은 새와 따로 새로 만들 예정**(설계 전, 사용자와 정하기).

@@ -1,12 +1,3 @@
-/* 🔺 v28.9 로우폴리 시험: 주소 뒤 ?lp=1(살짝 각짐)·?lp=2(많이 각짐)이면 공·원뿔·원기둥·도넛의 면 수를 줄이고 모든 재질을 각지게 칠함. 안 붙이면 지금 그대로. */
-const LP=(()=>{const q=typeof location!=='undefined'&&/[?&]lp=(\d)/.exec(location.search);return q?+q[1]:0})();
-if(LP&&typeof THREE!=='undefined'){const C=LP>1?{sw:7,sh:5,r:6,tr:4,tt:8}:{sw:10,sh:7,r:8,tr:6,tt:12},cap=(v,d,m)=>Math.max(3,Math.min(v==null?d:v,m));
- const oS=THREE.SphereGeometry,oK=THREE.ConeGeometry,oC=THREE.CylinderGeometry,oT=THREE.TorusGeometry;
- THREE.SphereGeometry=class extends oS{constructor(r,w,h,...a){super(r,cap(w,8,C.sw),Math.max(2,cap(h,6,C.sh)),...a)}};
- THREE.ConeGeometry=class extends oK{constructor(r,h,s,...a){super(r,h,cap(s,8,C.r),...a)}};
- THREE.CylinderGeometry=class extends oC{constructor(a,b,h,s,...x){super(a,b,h,cap(s,8,C.r),...x)}};
- THREE.TorusGeometry=class extends oT{constructor(R,r,s,t,...a){super(R,r,cap(s,8,C.tr),cap(t,6,C.tt),...a)}};
- ['MeshStandardMaterial','MeshPhongMaterial','MeshLambertMaterial','MeshToonMaterial','MeshPhysicalMaterial'].forEach(k=>{const o=THREE[k];if(!o)return;THREE[k]=class extends o{constructor(p){super(p);if(k!=='MeshLambertMaterial')this.flatShading=true}}})}
 const COLS=7,ROWS=16,$=i=>document.getElementById(i);
 // 타워: c가격 d공격력 r사거리 cd쿨다운 t(A대공/G대지만) tech(속성 테크 전용) x(설명)
 const T=[
@@ -3719,18 +3710,6 @@ let FURT=null;function furTex(){if(FURT)return FURT;const c=document.createEleme
  function scanMeshes(g){const sc=new THREE.Mesh(GC('scanR',()=>new THREE.RingGeometry(.96,1,48)),new THREE.MeshBasicMaterial({color:0xa78bfa,transparent:true,opacity:.45,depthWrite:false}));sc.name='scan';sc.position.z=.04;g.add(sc);
   const sw=new THREE.Mesh(GC('scanW',()=>new THREE.CircleGeometry(1,24,0,.7)),new THREE.MeshBasicMaterial({color:0xc4b5fd,transparent:true,opacity:.16,depthWrite:false}));sw.name='scanw';sw.position.z=.05;g.add(sw)}
  /* 🤖 찌르봇: 새 몸은 숨기고(체력 막대 평면만 남겨 위로) 부위별로 조립한 로봇을 입힘 / 🐦 형제: 몸 0.7배 + 자기 파츠를 등(위에서 보이게)에 */{const ob=A.bird;A.bird=o=>{const r=ob(o);const m=o&&o.m,b=o&&o.b;if(!m||!b||m.userData.robo)return r;if(b.id==='starling'){m.userData.robo=1;m.children.forEach(c=>{if(c.geometry&&c.geometry.type==='PlaneGeometry')c.position.z=1.95;else c.visible=false});const q=PROP.jjirbot();q.name='propRobo';q.position.z=-.3;q.scale.setScalar(1.15);m.add(q)}else if(b.bro!=null){m.userData.robo=1;m.scale.multiplyScalar(.7);m.children.forEach(c=>{if(c.geometry&&c.geometry.type==='PlaneGeometry')c.visible=false});{const hm=mat('prop_bro_heart',()=>basic(0xff4d6d)),hg=gk('prop_bro_hg',()=>new THREE.SphereGeometry(1,8,6)),n=b.hits||7;for(let i=0;i<n;i++){const h=new THREE.Mesh(hg,hm);h.scale.setScalar(.045);h.position.set((i-(n-1)/2)*.11,.05,1.02);h.name='hp'+i;m.add(h)}}const k=b.bro,H=headOf(b.id),P=(q,x,y,z,sc,rx)=>{q.position.set(x,y,z);q.scale.setScalar(sc);if(rx)q.rotation.x=rx;q.name='propBro';m.add(q)};if(k===0)P(PROP.jbHelm(),0,H.hy,H.hz-.02,.82);if(k===1)P(PROP.jbChest(),0,.1,.5,.95,-PI/2+.15);if(k===2)P(PROP.jbFist(0xf5c431,-1),0,.12,.52,1.35,-PI/2+.2);if(k===3)P(PROP.jbShield(),0,.12,.5,1.25,-PI/2+.2);if(k===4)P(PROP.jbLegs(.6,1),0,.16,.6,.8,-PI/2+.35)}return r}}
- /* 🔺 v29.0 날렵한 새만 로우폴리(사용자 12-15 추천 7마리): 몸·날개·소품의 공·원뿔·원기둥·도넛을 면 수 줄여 다시 만들고 각지게 칠함. 눈(findEyes)과 얼굴(artFace: 눈 반짝이·볼터치)은 동그랗게 그대로. 옮긴 도형(rotate·translate)은 다시 만들면 자리가 틀어지니 각지게 칠하기만. */
- {const LPB={falcon:1,woodpecker:1,crow:1,ghostcrow:1,eagle:1,b_gyr:1,m_swift:1},GQ=new Map(),MQ=new Map(),SW=7,SH=5,RS=6,TR=4,TT=8;
-  const same=(a,b)=>{const p=a.attributes.position,q=b.attributes.position;if(!p||!q||p.count!==q.count)return false;for(let i=0;i<Math.min(p.count,40);i++)if(Math.abs(p.getX(i)-q.getX(i))+Math.abs(p.getY(i)-q.getY(i))+Math.abs(p.getZ(i)-q.getZ(i))>1e-4)return false;return true};
-  const lpG=g=>{if(GQ.has(g.uuid))return GQ.get(g.uuid);let n=null;const P=g.parameters||{};try{
-   if(g.type==='SphereGeometry'){const mk=(w,h)=>new THREE.SphereGeometry(P.radius,w,h,P.phiStart,P.phiLength,P.thetaStart,P.thetaLength);if(g.userData.bdy)n=bodyDeform(mk(SW,SH));else if(same(g,mk(P.widthSegments,P.heightSegments)))n=mk(Math.min(SW,P.widthSegments),Math.min(SH,P.heightSegments))}
-   else if(g.type==='ConeGeometry'){const mk=s=>new THREE.ConeGeometry(P.radius,P.height,s,P.heightSegments,P.openEnded,P.thetaStart,P.thetaLength);if(same(g,mk(P.radialSegments)))n=mk(Math.min(RS,P.radialSegments))}
-   else if(g.type==='CylinderGeometry'){const mk=s=>new THREE.CylinderGeometry(P.radiusTop,P.radiusBottom,P.height,s,P.heightSegments,P.openEnded,P.thetaStart,P.thetaLength);if(same(g,mk(P.radialSegments)))n=mk(Math.min(RS,P.radialSegments))}
-   else if(g.type==='TorusGeometry'){const mk=(a,b)=>new THREE.TorusGeometry(P.radius,P.tube,a,b,P.arc);if(same(g,mk(P.radialSegments,P.tubularSegments)))n=mk(Math.min(TR,P.radialSegments),Math.min(TT,P.tubularSegments))}
-  }catch(e){n=null}if(n)n.userData.cached=1;GQ.set(g.uuid,n);return n};
-  const lpM=(mt,own)=>{if(!mt||mt.flatShading||!('flatShading' in mt)||mt.isMeshBasicMaterial)return mt;if(own){const c=mt.clone();c.flatShading=true;return c}let c=MQ.get(mt.uuid);if(!c){c=mt.clone();c.flatShading=true;MQ.set(mt.uuid,c)}return c};
-  const lpBird=(m,b)=>{const ev=findEyes(m,b.id),keep=new Set(ev),own=!!b.stealth;m.children.forEach(o=>{if(o.isMesh&&o.geometry&&o.geometry.type==='SphereGeometry'&&ev.some(e=>e.position.distanceTo(o.position)<.04))keep.add(o)});/* 눈 테두리(송골매 노란 눈)도 동그랗게 */m.traverse(o=>{if(!o.isMesh||keep.has(o)||o.name==='artFace'||!o.geometry||o.geometry.type==='PlaneGeometry')return;const n=lpG(o.geometry);if(n)o.geometry=n;o.material=Array.isArray(o.material)?o.material.map(x=>lpM(x,own)):lpM(o.material,own)})};
-  const ob=A.bird;A.bird=o=>{const r=ob(o);const m=o&&o.m,b=o&&o.b;if(m&&b&&LPB[b.id]&&!m.userData.lpb){m.userData.lpb=1;lpBird(m,b)}return r}}
  A.towerMesh=({b,lv})=>{if(!b||typeof GC==='undefined'||typeof THREE==='undefined')return;const f=TD[b.id];if(!f)return;lv=b.id==='wall'?1:Math.max(1,Math.min(4,lv|0||1));
   const key=b.id+'_'+lv;let R=REC[key];
   if(!R){const T=tgt(new THREE.Matrix4(),0),c=cx(T,T.M);const top=f(c,lv,b);if(lv>=4)legend(c,top,b&&b.col);R=REC[key]=bake(T)}
