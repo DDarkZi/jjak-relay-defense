@@ -365,3 +365,4 @@
 - 2026-12-15 도입 회의(A): v27.5 하트·숙련도 카드 main 반영은 보류(4명 모두 보류/더 실험). 선행: 통째 끄기 스위치 + SV.ms v2 되돌리기 + 사람 플레이 1~3챕터. docs/meetings/2026-12-15-도입회의_하트카드_main.md.
 - 2026-12-15 main 반영: v27.6~v28.8 새 디자인 + GPT 시험장(?gpt=1), 하트·카드 제외. 백업 backup/main-before-v28.8-design.
 - 2026-12-15 v29.2 🏁 스테이지 결과창 단순화(제미나이 회의 docs/meetings/2026-12-15-제미나이회의_결과창.md): stage.js `stgResUI`가 #end에 .stgr(.lose/.det) 붙이고 home→'지도'·again→'다시하기', 상세는 #eInfo로 펼침. `finish`를 감싸 8인 대전 결과창은 원래대로. 깃털 줄 .stgfw, 진 판 힌트 .stghn, heartcard 카드 안내문 빈칸. 비교 docs/design/stage_result_v29.2.png.
+- 2026-12-15 main 반영: v29.2 결과창(하트·카드 없이). 백업 backup/main-before-v29.2-result.
