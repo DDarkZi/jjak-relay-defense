@@ -1113,7 +1113,14 @@ function birdMesh(b,oc){const g=new THREE.Group(),air=b.t==='A';
  const bg=new THREE.Mesh(new THREE.PlaneGeometry(.6,.09),new THREE.MeshBasicMaterial({color:0}));bg.position.set(0,.45,.6);bg.name='bg';
  const f=new THREE.Mesh(new THREE.PlaneGeometry(.56,.06),new THREE.MeshBasicMaterial({color:0x22c55e}));f.position.set(0,.45,.61);f.name='f';g.add(bg,f);
  g.scale.setScalar(bSc(b));return g}
-const GCa={},GC=(k,f)=>{let g=GCa[k];if(!g){g=GCa[k]=f();g.userData.cached=1}return g};const PI=Math.PI,SP=(r,c,o)=>M(GC("s"+r,()=>new THREE.SphereGeometry(r,22,16)),c,o),KO=(r,h,c,o)=>M(GC("k"+r+","+h,()=>new THREE.ConeGeometry(r,h,16)),c,o),BX=(w,d,h,c,o)=>M(GC("b"+w+","+d+","+h,()=>new THREE.BoxGeometry(w,d,h)),c,o),TR=(R,r,c,o)=>M(GC("t"+R+","+r,()=>new THREE.TorusGeometry(R,r,12,28)),c,o),CY=(a,d,h,c,o)=>{const m=M(GC("c"+a+","+d+","+h,()=>new THREE.CylinderGeometry(a,d,h,18)),c,o);m.rotation.x=PI/2;return m},GL=c=>({emissive:c,emissiveIntensity:.7}),TP={transparent:true,opacity:.75};
+/* 🐦 v27.8 새 몸통 다듬기(사용자 12-15 '그냥 동그라미 원통'): 공을 진짜 새 몸처럼 — 앞(-y) 가슴은 볼록·어깨가 올라가고, 뒤(+y)는 꼬리 쪽으로 가늘어지며, 등은 살짝 평평·배는 통통.
+   반지름 기준 비율로 바꿔서 몸 공(.26)과 외곽선 공(1)에 똑같이 씀. 주소 뒤 ?body=0이면 예전 공 몸통. */
+const BODY_V2=!/[?&]body=0/.test(typeof location!=='undefined'?location.search:'');
+function bodyDeform(geo){const r=geo.parameters.radius,P=geo.attributes.position,v=new THREE.Vector3();for(let i=0;i<P.count;i++){v.fromBufferAttribute(P,i);const nx=v.x/r,ny=v.y/r,nz=v.z/r,t=Math.max(0,ny),f=Math.max(0,-ny);
+ let x=v.x,y=v.y,z=v.z;x*=1-.5*t*t;z*=1-.42*t*t;y*=1+.14*t;z+=r*.1*t*t;/* 꼬리 쪽으로 가늘게 */
+ if(nz>0)z*=.84+.16*f;/* 등은 살짝 평평(가슴 위는 그대로) */z+=r*.12*f*Math.max(0,nz+.3);/* 어깨·가슴 위쪽을 올림 */y-=r*.1*f*Math.max(0,1-Math.abs(nz+.1)*1.4);/* 가슴 앞으로 볼록 */
+ if(nz<0){x*=1+.08*(1-t);z*=1+.06*(1-t)}/* 통통한 배 */P.setXYZ(i,x,y,z)}P.needsUpdate=true;geo.computeVertexNormals();geo.userData.bdy=1;return geo}
+const GCa={},GC=(k,f)=>{let g=GCa[k];if(!g){g=GCa[k]=f();g.userData.cached=1}return g};const PI=Math.PI,SP=(r,c,o)=>M(GC("s"+r,()=>new THREE.SphereGeometry(r,22,16)),c,o),SPB=(c,o)=>BODY_V2?M(GC('sbody',()=>bodyDeform(new THREE.SphereGeometry(.26,22,16))),c,o):SP(.26,c,o),KO=(r,h,c,o)=>M(GC("k"+r+","+h,()=>new THREE.ConeGeometry(r,h,16)),c,o),BX=(w,d,h,c,o)=>M(GC("b"+w+","+d+","+h,()=>new THREE.BoxGeometry(w,d,h)),c,o),TR=(R,r,c,o)=>M(GC("t"+R+","+r,()=>new THREE.TorusGeometry(R,r,12,28)),c,o),CY=(a,d,h,c,o)=>{const m=M(GC("c"+a+","+d+","+h,()=>new THREE.CylinderGeometry(a,d,h,18)),c,o);m.rotation.x=PI/2;return m},GL=c=>({emissive:c,emissiveIntensity:.7}),TP={transparent:true,opacity:.75};
 function towerMesh2(b){const g=new THREE.Group(),sp=[],id=b.id,cl=b.col,wd=0x713f12;g.userData.sp=sp;
  const at=(m,x,y,z,p)=>{m.position.set(x,y,z);(p||g).add(m);return m},rot=(z,v)=>{const q=new THREE.Group();q.position.z=z;q.userData.v=v;sp.push(q);g.add(q);return q};
  if(id==='wall'){at(TR(.34,.1,0x78350f),0,0,.1);for(let i=0;i<6;i++){const t=BX(.62,.05,.05,0x92400e);t.rotation.z=i*PI/6;at(t,0,0,.08+i%3*.04)}[[.1,.05],[-.1,.08],[0,-.1]].forEach(e=>{const s=SP(.09,0xfef3c7);s.scale.z=1.2;at(s,e[0],e[1],.2)});return g}
@@ -1176,7 +1183,7 @@ Object.assign(MHC,{b_vulture:0xf2c230});Object.assign(WINGC,{b_vulture:0x232328}
 Object.assign(MHC,{b_nightowl:0xa8733e,b_gyr:0xf8fafc});Object.assign(WINGC,{b_gyr:0xe8edf3});Object.assign(WCV,{b_gyr:0xf8fafc});Object.assign(BODYS,{b_gyr:[.86,1.55,.84]});/* ❄️ v25.5 흰매(Gyrfalcon): 흰 몸·검은 점무늬·노란 발 + 얼음 견장·하늘색 목도리(D.b_gyr) */Object.assign(WINGC,{b_nightowl:0x7a4c24});Object.assign(WCV,{b_nightowl:0xc79a62});Object.assign(BODYS,{b_nightowl:[1.2,1,1.18]});
 function birdMesh2(b,oc){const g=new THREE.Group(),id=b.id,A=b.t==='A',c=b.col,w=[],tall=id==='ostrich',LF=LIFT[id]||0,z0=tall?.6:.26+LF;g.userData.w=w;
  const at=(m,x,y,z,s)=>{m.position.set(x,y,z);if(s)m.scale.set(s[0],s[1],s[2]);g.add(m);return m};
- if(PENG[id])at(SP(.26,c),0,0,.34,[.95,.85,1.25]);else if(CHICKY[id])at(SP(.26,c),0,.02,.3,[1,1,1.05]);else if(tall)at(SP(.26,c),0,0,z0,[1.15,1.3,.95]);else if(id==='crocbird')at(SP(.26,c),0,.02,z0+.02,[.68,.85,.68]);else at(SP(.26,c),0,0,z0,BODYS[id]||[1,1.25,.95]);if(TILT[id])g.children[0].rotation.x=TILT[id];
+ if(PENG[id])at(SP(.26,c),0,0,.34,[.95,.85,1.25]);else if(CHICKY[id])at(SP(.26,c),0,.02,.3,[1,1,1.05]);else if(tall)at(SPB(c),0,0,z0,[1.15,1.3,.95]);else if(id==='crocbird')at(SP(.26,c),0,.02,z0+.02,[.68,.85,.68]);else at(SPB(c),0,0,z0,BODYS[id]||[1,1.25,.95]);if(TILT[id])g.children[0].rotation.x=TILT[id];
  const hx=HEADX[id],hc=MHC[id]??({starling:0x3a3358,starbro0:0x3a3358,starbro1:0x3a3358,starbro2:0x3a3358,starbro3:0x3a3358,starbro4:0x3a3358,eagle:0xf8fafc,turkey:0x8b5a3c,phoenix:0xfde047,duck:0x166534,pigeon:0x64748b,dodo:0x7385a8,woodpecker:0xf8fafc,ostrich:0xf5b8c8,humbee:0x16a34a,pelican:0xf8fafc,crocbird:0x9ca3af}[id]||c),hz=hx?hx.hz:tall?1.3:z0+.2,hy=hx?hx.hy:tall?-.28:-.3,hr=hx?hx.hr:id==='owl'?.2:id==='chick'?.17:.15;
  if(id==='egg_legs'){[-1,1].forEach(s=>at(SP(.035,0x111111),s*.08,-.2,z0+.14));const k=KO(.05,.12,0xf59e0b);k.rotation.z=PI;at(k,0,-.3,z0+.08)}
  else{const nk=NECK[id];if(nk){const[a,m,e,r0,r1,nc]=nk,n=tall?18:12;for(let i=0;i<n;i++){const t=i/(n-1),q=1-t;at(SP(r0+(r1-r0)*t,nc||c),0,q*q*a[0]+2*q*t*m[0]+t*t*e[0],q*q*a[1]+2*q*t*m[1]+t*t*e[1])}}
@@ -2130,6 +2137,7 @@ const ART=(()=>{
   if(isDark(c)||(id==='owl'&&c.r>.9&&c.g>.8)||(id==='vampire'&&c.r>.9&&c.g<.3))out.push(o)});return out.slice(0,2)}
  /* 🎭 v21.38 새마다 다른 얼굴: FACE[id]={es:눈 크기 배율, ec:눈 색, hl:눈빛(dual 점2·single 큰점1·tri 점3·none 없음), lid:눈꺼풀(half 졸림·angry 화남·sad 처짐·lash 속눈썹), bl:[볼터치 색,크기,모양(round·oval·bars·dots·none)]} */
  const FACE_ON=false;/* v21.39 사용자 요청으로 끔(옛 얼굴로 복귀). 새 20종 얼굴 만들 때 true로 다시 쓸 수 있음 */
+ const FACE2={woodpecker:{sw:1},owl:{dc:0x5b3f5e,hl:'none',lid:'half',pp:1,bl:'none'},parrot:{lid:'brow'}};['goose','parrot','crow','pirate','woodpecker','seagull','falcon','plague','ghostcrow','eagle','stormeagle','crocbird','demcrane','m_cassowary','m_hammer','b_stormking','b_vulture','b_nightowl','b_gyr','s_lammergeier','s_hornbill'].forEach(k=>{FACE2[k]=Object.assign(FACE2[k]||{},{bl:'none'})});/* 😤 v28.8 볼터치 빼는 새(사용자 '분홍 볼터치가 빠질 분위기'): 일진·욕쟁이·닌자·해적·락·과속·맹금·보스 등 *//* 🎭 v28.7 FACE가 꺼져 있어도 따로 켜는 얼굴 부품(GPT에서 배운 것): sw 흰자 테두리·dc 다크서클·lid 'brow' 굵은 화난 눈썹 */
  const FACE={
   chick:{es:1.22,bl:[0xff8fb1,1.35,'round']},owl:{ec:0x7a3b00,lid:'half',bl:[0xd8b4fe,.8,'round']},eagle:{ec:0xf59e0b,hl:'single',lid:'angry',bl:'none'},
   pigeon:{es:.95,hl:'single',bl:[0xfda4af,.7,'dots']},penguin:{hl:'single',bl:[0xbae6fd,1.1,'round']},falcon:{hl:'single',lid:'angry',bl:[0x94a3b8,.9,'bars']},
@@ -2150,7 +2158,7 @@ const ART=(()=>{
   woodpecker:{hl:'single',lid:'angry',bl:[0xef4444,1,'bars']}};
  const shadeC=(c,k)=>{const r=Math.round(((c>>16)&255)*k),g=Math.round(((c>>8)&255)*k),b=Math.round((c&255)*k);return(r<<16)|(g<<8)|b};
  function faceParts(id,eyes,ek,H,b){// 하이라이트 + 볼터치 + 눈꺼풀·눈썹 + (수상한 알: 삐딱한 눈썹·식은땀)
-  const F=(FACE_ON&&FACE[id])||{},parts=[],q=new THREE.Quaternion(),Z=V3(0,0,1),e=new THREE.Euler(),Hc=H.egg?V3(0,0,H.z0):V3(0,H.hy,H.hz),bc=(b&&b.col!=null)?b.col:0xfde68a;
+  const F=Object.assign({},(FACE_ON&&FACE[id])||{},FACE2[id]||{}),parts=[],q=new THREE.Quaternion(),Z=V3(0,0,1),e=new THREE.Euler(),Hc=H.egg?V3(0,0,H.z0):V3(0,H.hy,H.hz),bc=(b&&b.col!=null)?b.col:0xfde68a;
   const onEgg=d=>{const a=.26,b=.325,c=.247,k=1/Math.sqrt((d.x/a)**2+(d.y/b)**2+(d.z/c)**2),p=d.clone().multiplyScalar(k);return[p.clone().add(Hc),V3(p.x/a/a,p.y/b/b,p.z/c/c).normalize()]};
   const hs=F.hl||'dual';
   eyes.forEach(([x,y,z,er])=>{const s=Math.sign(x)||1,E=V3(x,y,z);er*=ek;
@@ -2159,7 +2167,11 @@ const ART=(()=>{
     parts.push([SG(),h.x,h.y,h.z,er*k1,er*k1,er*k1,0,0,0,0xffffff]);
     if(hs==='dual'||hs==='tri'){const h2=E.clone().add(V3(-s*.35,-.7,.15).normalize().multiplyScalar(er*.88));const k2=hs==='tri'?.14:.17;parts.push([SG(),h2.x,h2.y,h2.z,er*k2,er*k2,er*k2,0,0,0,0xffffff])}
     if(hs==='tri'){const h3=E.clone().add(V3(s*.55,-.4,.5).normalize().multiplyScalar(er*.86));parts.push([SG(),h3.x,h3.y,h3.z,er*.1,er*.1,er*.1,0,0,0,0xffffff])}}
+   if(F.sw){/* 👁 v28.2 흰자 테두리(GPT 딱따구리에서 배움): 검은 눈 뒤에 조금 큰 흰 타원 */const n=E.clone().sub(Hc).normalize(),th=Math.atan2(n.x,-n.y),c=E.clone().sub(n.clone().multiplyScalar(er*.2));parts.push([SG(),c.x,c.y,c.z,er*1.32,er*.5,er*1.42,0,0,th,0xffffff])}
+   if(F.pp){/* 😪 v28.8 졸린 눈동자: 노란 눈 가운데 아래쪽 작은 검은 점 */const n=E.clone().sub(Hc).normalize(),th=Math.atan2(n.x,-n.y),c=E.clone().add(n.clone().multiplyScalar(er*.9)).add(V3(0,0,-er*.4));parts.push([SG(),c.x,c.y,c.z,er*.36,er*.32,er*.3,0,0,th,0x1a1410])}
+   if(F.dc!=null){/* 😩 v28.7 다크서클(GPT 야근 올빼미에서 배움): 눈 바로 아래 납작한 어두운 반달 2겹 */const n=E.clone().sub(Hc).normalize(),th=Math.atan2(n.x,-n.y);[[.82,1,.22,F.dc],[1.0,.75,.15,shadeC(F.dc,.8)]].forEach(([dz,w,h,cc],k)=>{let c=E.clone().add(V3(0,0,-er*dz));c=onHead(c).add(n.clone().multiplyScalar(er*(.08-k*.04)));parts.push([SG(),c.x,c.y,c.z,er*w,er*.35,er*h,0,0,th,cc])})}
    const ld=F.lid;if(ld==='half')parts.push([SG(),x,y,z+er*.5,er*1.1,er*1.1,er*.62,0,0,0,shadeC(bc,.88)]);
+   else if(ld==='brow'){/* 😠 v28.7 굵은 화난 눈썹(GPT 욕쟁이 앵무새에서 배움): 눈 위로 떨어져 V자로 기울어진 검은 막대 */parts.push([BG(),x-s*er*.1,y-er*.25,z+er*1.45,er*2.3,er*.5,er*.5,0,-s*.62,0,0x111111])}
    else if(ld==='angry'||ld==='sad'){const dir=ld==='angry'?-1:1;parts.push([BG(),x,y-er*.15,z+er*1.12,er*2.1,er*.34,er*.3,0,dir*s*.55,0,0x2a1a1a])}
    else if(ld==='lash'){[0,1].forEach(i=>parts.push([BG(),x+s*er*(.78+i*.1),y-er*.2,z+er*(.78+i*.45),er*.62,er*.13,er*.13,0,-s*(.6+i*.3),0,0x1a1020]))}});
   const bl=F.bl===undefined?[0xff8fb1,1,'round']:F.bl;
@@ -2221,8 +2233,9 @@ const ART=(()=>{
     sides(s=>{S(s*.115,hy-.085,hz-.02,.04,.02,.035,0xef5350);Bx(s*.075,hy-.1,hz+.115,.085,.02,.022,[0,s*.5,0],0x1b1b1b)});// 빨간 볼 + 화난 눈썹
     [[-.045,-.35,.1],[0,0,.15],[.045,.35,.1]].forEach(([x,rz,h])=>K(x,hy+.06,zt+.02,.032,h,[1,0,rz],x?G1:c))},// 뒤로 넘긴 초록 볏
    // 닌자 까마귀: 머리띠 + 나부끼는 끈 + 수리검
-   crow(){T(0,hy,hz+.04,hr+.006,.022,O,0xdc2626);Bx(0,hy-hr-.002,hz+.04,.1,.014,.05,O,0xcbd5e1);Su(0,hy+hr+.01,hz+.04,.035,0xdc2626);
-    sides(s=>Bx(s*.04,hy+hr+.09,hz+.01,.035,.13,.012,[0,0,s*.3],0xdc2626));
+   crow(){T(0,hy,hz+.04,hr+.006,.022,O,0xdc2626);Bx(0,hy-hr-.002,hz+.04,.1,.014,.05,O,0xcbd5e1);Su(0,hy+hr+.01,hz+.04,.035,0xb91c1c);
+    sides(s=>{S(s*.055,hy+hr+.02,hz+.075,.055,.026,.04,0xef4444,0,[0,0,s*.5]);Bx(s*.05,hy+hr+.11,hz,.04,.17,.012,[-.25,0,s*.35],0xdc2626)});/* 🎀 v28.3 복면 매듭: 리본 고리 2개 + 긴 끈 2개(GPT 닌자 까마귀에서 배움) */
+    S(0,.1,z0+.2,.17,.25,.022,0x6b1420,0,[-.22,0,0]);S(0,-.06,z0+.21,.1,.04,.03,0x3b0a12);[-1,0,1].forEach(i=>K(i*.09,.34,z0+.14,.045,.11,[1.75,0,-i*.25],0x6b1420));/* 🧣 v28.3 등 망토: 어깨 깃 + 뒤로 펄럭이는 끝 3갈래 */
     /* 수리검은 PROP.shuriken(v18.1, 날개 끝) */belly(0x64748b,.85);[-1,0,1].forEach(i=>K(i*.07,.34,z0+.08,.045,.26,[.55,0,-i*.28],0x312e4a))},
    // 과자도둑 해적: 금귀걸이 + 훔친 과자 봉지
    // 북극해적갈매기(2026-11-16 재디자인, 사용자 제미나이 그림 기준 → 목도리 빼고 둥근 모자·큰 칼로 수정): 둥근 해적 모자(금테+물고기 뼈)·안대·허리띠(해골 버클+금화 주머니)·큰 해적 칼·휜 부리
@@ -2253,7 +2266,7 @@ const ART=(()=>{
     sides(s=>{Bx(s*.118,hy+.015,hz-.06,.022,.19,.03,[-.2,0,s*.18],BK2);Bx(s*.11,hy+.13,hz-.12,.022,.05,.11,[0,0,s*.2],BK2);/* 콧수염 줄 → 목 옆으로 내려감 */
      SB(s*.12,-.05,.2,.075,.14,.045,W,[0,s*.55,0]);/* 등의 흰 어깨 무늬(위에서 잘 보임) */
      [-.07,-.025,.02,.065].forEach((dz,r)=>BB(s*(.258+.06*Math.sqrt(Math.max(0,1-(dz/.12)**2))+dz*.247),.04-r*.01,.04+dz,.014,.15-r*.012,.018,W,[0,s*.25,0]))});/* 날개 흰 줄 4줄(접은 날개 겉면을 따라) */
-    SB(0,-.1,-.06,.195,.27,.22,CR);SB(0,.27,-.12,.1,.1,.08,R);/* 흰 가슴·배, 빨간 엉덩이 */
+    {const[q,w]=bf(-.13,-.04);P.push([new THREE.SphereGeometry(1,32,24),0,q,w,.185,.24,.235,th,0,0,CR])}/* v28.2 GPT처럼 앞에서 깔끔한 타원 배 */SB(0,.27,-.12,.1,.1,.08,R);/* 흰 가슴·배, 빨간 엉덩이 */
     P.push([KG(),0,.4,.08,.088,.36,.032,-.45,0,0,BK2]);sides(s=>{K(s*.035,.55,.015,.022,.09,[-.45,0,-s*.2],BK2);S(s*.06,.36,.115,.02,.035,.012,W,0,[-.45,0,0])});/* 받침 꼬리: 엉덩이에서 뒤아래로 뻗어 바닥을 짚는 납작한 쐐기 + 끝 가시 2개 + 바깥 흰 점 */
     [[.09,-.74,.04,.5],[-.08,-.7,.1,-.7],[.02,-.8,.16,1.2]].forEach(([x,y,dz,a])=>Bx(x,y,hz-.12+dz,.045,.03,.02,[a,a*.5,a],0xb45309))},
    // 똥폭격 갈매기: 조종사 고글 + 등에 업은 똥 폭탄
@@ -3084,7 +3097,7 @@ let FURT=null;function furTex(){if(FURT)return FURT;const c=document.createEleme
   const gz=((air?-1.4:-.05)+.035)/sc0;
   const TL=TILT[id]||0,so=add(gk('soft_'+id+(dex?'_d':'_'+sc0.toFixed(2)),()=>merge([[SG(),.075,-.07*Math.cos(TL)-.222*Math.sin(TL),H.z0-.07*Math.sin(TL)+.222*Math.cos(TL),.085,.11,.025,TL,0,-.5,0xffffff]].concat(dex||id==='kiwi'?[]:[[CG(),.06,-.06,gz,.27,.32,1,0,0,0,0x000000]]))),SMAT(),'artSoft');if(st)so.onBeforeRender=()=>{so.material.transparent=true;so.material.opacity=m.userData.st?.12:.36};if(id==='kiwi'&&!dex)add(gk('shd_'+id+'_'+sc0.toFixed(2),()=>merge([[CG(),.06,-.06,gz,.27,.32,1,0,0,0,0x000000]])),SMAT(),'shd2');/* v21.39 키위 그림자는 몸과 따로(구를 때 검은 줄 방지) */
   if(!H.egg&&OUTL[id]!==0){const b0=m.children[0],r0=(b0&&b0.geometry&&b0.geometry.parameters&&b0.geometry.parameters.radius)||.26,bp=b0?b0.position:V3(0,0,H.z0),bs=b0?b0.scale:V3(1,1,1),e=.016;
-   const og=gk('outl2_'+id,()=>merge([[new THREE.SphereGeometry(1,16,12),bp.x,bp.y,bp.z,r0*bs.x+e*2.2,r0*bs.y+e*2.2,r0*bs.z+e*2.2,b0?b0.rotation.x:0,0,0,0x141420],[new THREE.SphereGeometry(1,14,10),0,H.hy,H.hz,H.hr+e*1.6,H.hr+e*1.6,H.hr+e*1.6,0,0,0,0x141420]]));
+   const og=gk('outl2_'+id,()=>merge([[b0&&b0.geometry&&b0.geometry.userData.bdy?bodyDeform(new THREE.SphereGeometry(1,16,12)):new THREE.SphereGeometry(1,16,12),bp.x,bp.y,bp.z,r0*bs.x+e*2.2,r0*bs.y+e*2.2,r0*bs.z+e*2.2,b0?b0.rotation.x:0,0,0,0x141420],[new THREE.SphereGeometry(1,14,10),0,H.hy,H.hz,H.hr+e*1.6,H.hr+e*1.6,H.hr+e*1.6,0,0,0,0x141420]]));
    const oo=add(og,mat('outl',()=>basic(0xffffff,{vertexColors:true,side:THREE.BackSide})),'artOutl');if(st)fadeSt(oo,m)}
   animAdd(m,b,H,st,cl);
   {const ag=accGeo(b,H);if(ag.p){const o=add(ag.p,AMAT(),'artAcc');if(st)fadeSt(o,m)}if(ag.g){const o=add(ag.g,GMAT(),'artAccG');if(st)fadeSt(o,m)}}
@@ -3109,7 +3122,7 @@ let FURT=null;function furTex(){if(FURT)return FURT;const c=document.createEleme
    if(id==='kiwi')put(PROP.kiwiTop(),'propKiwiTop',0,0,z0+.28,1);
    if(id==='kiwi'){/* v21.24 털 질감: 몸 재질을 복사해 잔털 무늬(furTex)를 입힘. 색은 그대로 곱해져서 팀색·피격색이 유지돼요 */const b0=m.children[0];if(b0&&b0.material&&b0.material.clone){const mt=b0.material.clone();mt.map=furTex();mt.roughness=1;mt.needsUpdate=true;b0.material=mt}}
    if(id==='rooster')put(PROP.clock(),'propClock',.3,-.14,z0-.06,1.35,[0,0,-.3]);
-   if(id==='owl'){const om=mat('prop_dark',()=>basic(0x6d28d9,{transparent:true,opacity:.75}));eyes.forEach(([x,y,z,er])=>{er*=ek;const q=new THREE.Mesh(gk('prop_dk',()=>{const t=new THREE.TorusGeometry(1,.26,4,10,PI);t.rotateX(-PI/2);return t}),om);q.name='propDark';q.position.set(x,y-er*.7,z-er*.45);q.scale.setScalar(er*1.15);m.add(q)});
+   if(id==='owl'){/* v28.8 옛 보라 반원 다크서클은 FACE2 owl.dc로 바꿈 */
     put(PROP.badge(),'propBadge',.11,H.hy-.04,H.hz-.13,1.3,[.15,0,-.15]);put(PROP.zz(),'propZz',.16,H.hy+.06,H.hz+H.hr+.08,1,[0,-.4,0])}
    if(id==='hatch_gold')put(PROP.spoon(),'propSpoon',0,H.hy-H.hr-.06,H.hz-.07,1.3,[-1.2,0,.3]);
    if(id==='blizgull')put(PROP.bucket(),'propBucket',0,H.hy,H.hz+H.hr+.1,1,[PI+.15,-.12,0])/* 눈사람처럼 거꾸로 씀 */;
@@ -3133,7 +3146,9 @@ let FURT=null;function furTex(){if(FURT)return FURT;const c=document.createEleme
   if(id==='stormeagle'){const q=PROP.hat({crown:'dome',r:.155,h:.12,br:.235,col:0xfacc15,brimCol:0xeab308});q.name='propHat';q.position.set(0,H.hy+.02,H.hz+H.hr-.045);q.rotation.x=-.32;m.add(q);const tp=wingTip(m,1);if(tp){const u=PROP.umbrella();u.name='propUmb';u.scale.setScalar(1.05);u.position.set(tp.x,-.02,.03);u.rotation.set(-.55,.25,0);tp.P.add(u)}}
   if(id==='thunderbird'||id==='plasmabird'){const q=PROP.plug(id==='plasmabird'?0x1f2937:0x374151);q.name='propPlug';q.scale.setScalar(1.55);q.rotation.x=.35;q.position.set(0,.4,H.z0+.12);m.add(q)}
   if(id==='pirate'){const tp=wingTip(m,1);if(tp){const sw=PROP.sword();sw.name='propSword';sw.scale.setScalar(1.15);sw.position.set(tp.x,-.03,.04);sw.rotation.set(-.38,.28,0);tp.P.add(sw)}}/* 🗡 오른 날개 끝에 칼 */
-  if(dex&&!air&&!H.egg&&!b.mega&&id!=='eggchief'&&id!=='crocbird'&&id!=='ostrich'&&id!=='roadrunner'){const ft=id==='woodpecker'?mat('foot_g',()=>std(0x6b7280,{flatShading:false,roughness:.6})):mat('foot',()=>std(0xf59e0b,{flatShading:false,roughness:.6}));/* 🪵 딱따구리 발은 회색 */[-1,1].forEach(s=>{const o=new THREE.Mesh(gk('hlS',()=>new THREE.SphereGeometry(1,10,6)),ft);o.position.set(s*.1,-.08,-.02);o.scale.set(.06,.085,.03);m.add(o)})}};
+  if(!air&&!H.egg&&!b.mega&&!b.look&&!PENG[id]&&!['eggchief','crocbird','ostrich','roadrunner','egg_legs','kiwi'].includes(id)){/* 🦶 v28.2 발가락 3개 + 뒷발가락 + 어두운 발톱(GPT 딱따구리에서 배움) — 두 발을 한 메시로 합쳐 새 1마리당 1개 */const fc=MLEG[id]?MLEG[id][1]:id==='crane'?0x57534e:id==='flamingo'?0xec4899:0xf97316,cc=shadeC(fc,.45),P=[];
+   (id==='flamingo'?[0]:[-1,1]).forEach(s=>{const hx0=s*.1,hy0=-.02,hz0=-.036;[-1,0,1].forEach(t=>{const a=t*.5,dx=Math.sin(a),dy=-Math.cos(a);P.push([SG(),hx0+dx*.045,hy0+dy*.045,hz0,.024,.058,.019,0,0,a,fc]);P.push([SG(),hx0+dx*.1,hy0+dy*.1,hz0-.002,.017,.022,.014,0,0,a,cc])});P.push([SG(),hx0,hy0+.032,hz0,.019,.034,.016,0,0,0,fc]);P.push([SG(),hx0,hy0,hz0+.006,.03,.03,.02,0,0,0,fc])});
+   add(gk('toes_'+id,()=>merge(P)),mat('toesM',()=>std(0xffffff,{vertexColors:true,flatShading:false,roughness:.6})),'artToes')}};
 
  // ---------- 🏗️ 타워 모델: 이름 맞춤 디자인 + 강화 Lv.1~4 진화 ----------
  // (종류,레벨)마다 부품을 재질 종류별 지오메트리 1개로 합쳐 캐시 → 타워 하나당 메시 3~12개(드로우콜 최소).
