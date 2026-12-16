@@ -3714,18 +3714,45 @@ let FURT=null;function furTex(){if(FURT)return FURT;const c=document.createEleme
  {const ob=A.bird;A.bird=o=>{const r=ob(o);const m=o&&o.m,b=o&&o.b;if(!m||!b||!b.tg||m.userData.bdg)return r;m.userData.bdg=1;try{
   const tg=b.tg,H=headOf(b.id),hr=H.hr,g=new THREE.Group();g.name='propBdg';const P=PROP,M=(c,k)=>mat('bdg_'+k,()=>std(c,{flatShading:false,roughness:.55}));
   const add=(geo,mt,x,y,z,s,rx,ry,rz,ol)=>{const q=new THREE.Mesh(geo,mt);q.position.set(x,y,z);q.scale.set(s[0],s[1],s[2]);q.rotation.set(rx||0,ry||0,rz||0);g.add(q);if(ol)P._ol(g,q,ol,ol,ol);return q};
-  const head=tg.includes('cap')?'cap':tg.includes('helm')?'helm':tg.includes('fast')?'fast':null;
-  if(head==='cap'){const gold=M(0xffc83d,'gold');add(gk('bdg_crw',()=>new THREE.CylinderGeometry(1,1.08,1,14,1,true)),gold,0,H.hy,H.hz+hr*.95,[hr*.7,.09,hr*.7],PI/2,0,0,1.12);
-   for(let i=0;i<5;i++){const a=i/5*PI*2;add(gk('bdg_spk',()=>new THREE.ConeGeometry(1,1,6)),gold,Math.cos(a)*hr*.64,H.hy+Math.sin(a)*hr*.64,H.hz+hr*.95+.08,[.034,.07,.034],PI/2,0,0,1.25)}
-   add(gk('bdg_gem',()=>new THREE.SphereGeometry(1,10,8)),M(0xef4444,'gem'),0,H.hy-hr*.72,H.hz+hr*.95,[.03,.03,.03])}
-  if(head==='helm'){const gr=M(0x8a949e,'pot');add(gk('bdg_pot',()=>new THREE.SphereGeometry(1,18,10,0,PI*2,0,PI/2)),gr,0,H.hy,H.hz+hr*.2,[hr*1.1,hr*.95,hr*1.1],PI/2,0,0,1.08);
-   add(gk('bdg_rim',()=>new THREE.TorusGeometry(1,.09,8,24)),M(0x6b7480,'rim'),0,H.hy,H.hz+hr*.2,[hr*1.12,hr*1.12,hr*1.12]);
-   add(gk('bdg_hdl',()=>new THREE.BoxGeometry(1,1,1)),M(0x374151,'hdl'),hr*1.2,H.hy,H.hz+hr*.32,[.09,.025,.02],0,0,0,1.2)}
-  if(head==='fast'||(tg.includes('fast')&&head==='cap')){const red=M(0xe53935,'band');add(gk('bdg_band',()=>new THREE.TorusGeometry(1,.1,8,24)),red,0,H.hy,H.hz+hr*.3,[hr*1.02,hr*1.02,hr*1.3],0,0,0,1.15);
-   [-1,1].forEach(s=>add(gk('bdg_tail',()=>new THREE.BoxGeometry(1,1,1)),red,s*.025,H.hy+hr*1.15,H.hz+hr*.22,[.03,.1,.012],-.5,0,s*.4,1.2))}
-  if(tg.includes('heal')){const bd=M(0xf2c9a0,'band2');[.6,-.6].forEach(a=>add(gk('bdg_bd',()=>new THREE.BoxGeometry(1,1,1)),bd,hr*.72,H.hy-hr*.35,H.hz+hr*.5,[.16,.05,.016],.3,-.9,a,1.25));
-   add(gk('bdg_plus',()=>new THREE.BoxGeometry(1,1,1)),M(0x43d17a,'plus'),-hr*.95,H.hy,H.hz+hr*1.15,[.085,.028,.028],0,0,0,1.3);add(gk('bdg_plus',()=>new THREE.BoxGeometry(1,1,1)),M(0x43d17a,'plus'),-hr*.95,H.hy,H.hz+hr*1.15,[.028,.028,.085],0,0,0,1.3)}
-  if(tg.includes('split')){const eg=M(0xfff3d6,'egg');[-1,1].forEach(s=>add(gk('bdg_egg',()=>new THREE.SphereGeometry(1,12,10)),eg,s*.085,.16,H.z0+.3,[.075,.075,.095],-.3,0,0,1.15))}
+  const head=tg.includes('cap')?'cap':tg.includes('helm')?'helm':tg.includes('fast')?'fast':null;const V=THREE.Vector3;
+  const sub=(x,y,z,s)=>{const q=new THREE.Group();q.position.set(x,y,z);q.scale.setScalar(s);g.add(q);return q};
+  const put=(par,geo,mt,x,y,z,s,rx,ry,rz,ol)=>{const q=new THREE.Mesh(geo,mt);q.position.set(x,y,z);q.scale.set(s[0],s[1],s[2]);q.rotation.set(rx||0,ry||0,rz||0);par.add(q);if(ol)P._ol(par,q,ol,ol,ol);return q};
+  const box=gk('bdg_box',()=>new THREE.BoxGeometry(1,1,1)),ball=gk('bdg_ball',()=>new THREE.SphereGeometry(1,12,10));
+  /* 🍜 양은냄비(제미나이 회의 12-16): 뒤집어 쓴 노란 양은, 말린 테두리, 오른쪽 앞 찌그러짐·바닥 움푹, 양쪽 귀 손잡이+리벳, 바닥 동심원. 단위는 머리 반지름 1 */
+  if(head==='helm'){const q=sub(0,H.hy+hr*.08,H.hz+hr*.42,hr);q.rotation.set(-.22,.14,0);
+   const pot=gk('bdg_yang',()=>{const h=.46,G=new THREE.CylinderGeometry(1,1.1,h,26,4);G.rotateX(PI/2);G.translate(0,0,h/2);const a=G.attributes.position;
+    for(let i=0;i<a.count;i++){let x=a.getX(i),y=a.getY(i),z=a.getZ(i);const r=Math.hypot(x,y);if(r>.05){const an=Math.atan2(y,x),da=Math.atan2(Math.sin(an+.75),Math.cos(an+.75)),k=.16*Math.exp(-((da/.42)**2))*Math.min(1,z/h*1.6);if(z<h-.01||r>.92){x*=(r-k)/r;y*=(r-k)/r}}
+     if(z>h-.01){const d2=(x+.35)**2+(y-.15)**2;z-=.07*Math.exp(-d2/.07)}a.setXYZ(i,x,y,z)}G.computeVertexNormals();return G});
+   const yg=mat('bdg_yangM',()=>std(0xe5a93b,{flatShading:false,roughness:.3,metalness:.3})),yd=mat('bdg_yangD',()=>std(0xb27e15,{flatShading:false,roughness:.4,metalness:.25}));
+   put(q,pot,yg,0,0,0,[1,1,1],0,0,0,1.07);
+   put(q,gk('bdg_lip',()=>new THREE.TorusGeometry(1.11,.07,8,32)),mat('bdg_lipM',()=>std(0xf7cf6a,{flatShading:false,roughness:.25,metalness:.3})),0,0,.03,[1,1,1]);
+   put(q,gk('bdg_ring',()=>new THREE.TorusGeometry(.6,.03,6,28)),yd,0,0,.455,[1,1,1]);put(q,gk('bdg_ring2',()=>new THREE.TorusGeometry(.3,.026,6,20)),yd,0,0,.458,[1,1,1]);
+   const hg=gk('bdg_ear',()=>{const G=new THREE.TorusGeometry(.2,.075,7,12,PI);G.rotateX(PI/2);return G}),hm=mat('bdg_earM',()=>std(0xe09f15,{flatShading:false,roughness:.3,metalness:.3})),rv=mat('bdg_rivM',()=>std(0x9a6400,{roughness:.5}));
+   [-1,1].forEach(s=>{put(q,hg,hm,s*1.08,0,.22,[1,1,1],0,s*PI/2,0,1.25);[.03,.41].forEach(z=>put(q,ball,rv,s*1.06,0,z,[.06,.06,.06]))})}
+  /* 🎌 날쌘이: 빨간 머리띠 + 흰 번개 + 뒤통수 매듭·펄럭이는 끈 2개 */
+  if(head==='fast'||(tg.includes('fast')&&head==='cap')){const q=sub(0,H.hy,H.hz+hr*.54,hr);q.rotation.x=-.26;const red=M(0xff2a2a,'band'),dk=M(0xc81e1e,'bandK');
+   put(q,gk('bdg_band2',()=>new THREE.TorusGeometry(1,.1,8,30)),red,0,0,0,[.88,.88,1.5],0,0,0,1.12);
+   const bolt=gk('bdg_bolt',()=>{const s=new THREE.Shape();[[.05,.32],[-.16,-.02],[0,-.02],[-.06,-.32],[.17,.06],[.01,.06]].forEach((p,i)=>i?s.lineTo(p[0],p[1]):s.moveTo(p[0],p[1]));const G=new THREE.ExtrudeGeometry(s,{depth:.04,bevelEnabled:false});G.rotateX(PI/2);return G});
+   put(q,bolt,M(0xffffff,'bolt'),0,-.96,0,[1.1,1,1.1]);
+   const kn=sub(0,H.hy+hr*.92,H.hz+hr*.25,hr);put(kn,ball,dk,0,0,0,[.15,.13,.15],0,0,0,1.25);
+   const tl=gk('bdg_tl',()=>{const G=new THREE.BoxGeometry(1,1,1);G.translate(0,.5,0);return G});[-1,1].forEach(s=>put(kn,tl,red,s*.05,.05,0,[.2,.75,.035],-.75,0,s*.42,1.2))}
+  /* 🩹 회복: 진짜 반창고(살색 띠 + 흰 패드 + 초록 십자)를 오른쪽 볼에 */
+  if(tg.includes('heal')){const n=new V(.86,-.12,.5).normalize(),q=sub(n.x*hr*.98,H.hy+n.y*hr*.98,H.hz+n.z*hr*.98,hr*1.2);q.quaternion.setFromUnitVectors(new V(0,0,1),n);q.rotateZ(.95);
+   put(q,P._rb('bdgst',.95,.32,.05,.12),M(0xf3c8a4,'strip'),0,0,0,[1,1,1],0,0,0,1.15);put(q,P._rb('bdgpad',.34,.26,.07,.05),M(0xfff4e6,'pad'),0,0,0,[1,1,1]);
+   const gn=M(0x1dd168,'crs');put(q,box,gn,0,0,.085,[.2,.06,.03]);put(q,box,gn,0,0,.085,[.06,.2,.03])}
+  /* 🪺 분열: 등에 지푸라기 둥지 + 얼룩 알 2개 */
+  if(tg.includes('split')){const q=sub(0,.17,H.z0+.25,1.4);q.rotation.x=-.3;const st=mat('bdg_strM',()=>std(0x935116,{roughness:.9})),st2=mat('bdg_str2M',()=>std(0xc08038,{roughness:.9}));
+   put(q,gk('bdg_nest',()=>new THREE.TorusGeometry(.1,.036,7,16)),st,0,0,0,[1,1,1],0,0,0,1.28);put(q,gk('bdg_nest2',()=>new THREE.TorusGeometry(.085,.022,6,14)),st2,0,0,.03,[1,1,1],.15,-.1,.7);
+   put(q,gk('bdg_nb',()=>new THREE.CircleGeometry(.1,14)),mat('bdg_nbM',()=>std(0x5c3310,{roughness:1})),0,0,-.005,[1,1,1]);
+   [[.11,.02,.6],[-.1,-.05,-.4],[.02,.11,2]].forEach(([x,y,a])=>put(q,box,st2,x,y,.02,[.09,.008,.008],0,.3,a));
+   const eg=M(0xffe8d1,'egg2'),sp=M(0xc9935e,'eggsp');[-1,1].forEach(s=>{const e=put(q,ball,eg,s*.042,0,.06,[.05,.05,.07],0,s*.28,0,1.15);[[.6,.3,.5],[-.5,.5,.2],[.1,-.7,-.3]].forEach(([x,y,z])=>put(q,ball,sp,s*.042+x*.048+s*z*.02,y*.048,.06+z*.07+.01,[.009,.009,.009]))})}
+  /* 👑 우두머리: 작은 왕관을 오른쪽으로 삐딱하게, 빨간 쿠션 + 큰 루비 */
+  if(head==='cap'){const q=sub(hr*.32,H.hy+hr*.05,H.hz+hr*.82,hr);q.rotation.set(-.12,.38,0);const gold=mat('bdg_goldM',()=>std(0xffc700,{flatShading:false,roughness:.3,metalness:.3})),gd=mat('bdg_goldD',()=>std(0xcc8800,{flatShading:false,roughness:.4,metalness:.25}));
+   put(q,gk('bdg_cb',()=>new THREE.CylinderGeometry(.52,.46,.3,18,1,true).rotateX(PI/2).translate(0,0,.15)),mat('bdg_goldS',()=>std(0xffc700,{flatShading:false,roughness:.3,metalness:.3,side:THREE.DoubleSide})),0,0,0,[1,1,1],0,0,0,1.1);
+   put(q,gk('bdg_cr',()=>new THREE.TorusGeometry(.47,.05,6,24)),gd,0,0,.02,[1,1,1]);
+   put(q,gk('bdg_cush',()=>new THREE.SphereGeometry(1,14,8,0,PI*2,0,PI/2).rotateX(PI/2)),M(0xb3122e,'cush'),0,0,.12,[.44,.44,.34]);
+   const pk=gk('bdg_pk',()=>new THREE.ConeGeometry(1,1,4).rotateX(PI/2).translate(0,0,.5));for(let i=0;i<5;i++){const a=-PI/2+i/5*PI*2,x=Math.cos(a)*.48,y=Math.sin(a)*.48;put(q,pk,gold,x,y,.28,[.14,.14,.36],0,0,a+PI/4,1.2);put(q,ball,gold,x,y,.66,[.06,.06,.06])}
+   put(q,gk('bdg_rub',()=>new THREE.OctahedronGeometry(1)),mat('bdg_rubM',()=>std(0xe71d36,{flatShading:true,roughness:.2})),0,-.53,.15,[.11,.06,.13],0,0,0,1.25)}
   P._fin(g);m.add(g)}catch(e){console.error(e)}return r}}
  A.towerMesh=({b,lv})=>{if(!b||typeof GC==='undefined'||typeof THREE==='undefined')return;const f=TD[b.id];if(!f)return;lv=b.id==='wall'?1:Math.max(1,Math.min(4,lv|0||1));
   const key=b.id+'_'+lv;let R=REC[key];
