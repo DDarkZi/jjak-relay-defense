@@ -36,6 +36,7 @@ const SI={
  star:`<path d="${SI_STAR}" fill="#FFD23F"/>${SI_HL(9.6,9.4,1.3)}`,
  star0:`<path d="${SI_STAR}" fill="none" stroke="#fff" stroke-width="3.6" opacity=".8"/><path d="${SI_STAR}" fill="#334155"/>`,
  feather:`<path d="M19.6 2.6C10.4 3.6 4.8 10 4 19.2l2 1.2c3.4-1.2 10.4-4.4 13.6-17.8z" fill="url(#siFg)"/><path d="M5 20.4L15.8 7.6" fill="none" stroke="#B45309" stroke-width="1.5"/><path d="M8.6 13.4l-2.2-.6m5.2-3.2l-2-.8" fill="none" stroke="#B45309" stroke-width="1.2"/>`,
+ gift:`<rect x="3.5" y="10" width="17" height="11" rx="1.6" fill="#EF4444"/><rect x="2.5" y="7" width="19" height="4.2" rx="1.2" fill="#F87171"/><path d="M12 7v14" stroke="#FFD23F" stroke-width="3.2"/><path d="M12 7C9.5 2.5 5.5 3.5 7 6.2c.8 1.2 3 .8 5 .8zM12 7c2.5-4.5 6.5-3.5 5-.8-.8 1.2-3 .8-5 .8z" fill="#FFD23F"/>${SI_HL(6,9)}`,
  medal:`<path d="M7.6 1.8l-1.8 8.6 3.2 1.2 3-5.2zM16.4 1.8l1.8 8.6-3.2 1.2-3-5.2z" fill="#EF4444"/><circle cx="12" cy="15.4" r="6.2" fill="#FFD23F"/><path d="M12 11.6l1.2 2.4 2.6.3-1.9 1.8.5 2.6-2.4-1.3-2.4 1.3.5-2.6-1.9-1.8 2.6-.3z" fill="#F59E0B" stroke-width="1"/>`,
  goal:`<circle cx="12" cy="12" r="9.6" fill="#EF4444"/><circle cx="12" cy="12" r="6.2" fill="#fff"/><circle cx="12" cy="12" r="2.8" fill="#EF4444"/>`,
  heart:`<path d="M12 20.8l-8-7.9a4.9 4.9 0 0 1 8-5.8 4.9 4.9 0 0 1 8 5.8z" fill="#EF4444"/>${SI_HL(7.6,9.4,1.3)}`,

@@ -599,3 +599,6 @@ header button{min-width:44px;min-height:44px;font-size:18px;padding:2px 6px}
 #end.stgr.lose #again{background:#FF9C00!important;box-shadow:0 4px 0 #B86800}
 #end.stgr .cdrw>b{color:#A8A3D0;font-size:15px}#end.stgr .cdf{background:#242238}#end.stgr .cdmsg:empty{display:none}
 #end.stgr .rw{margin:0 0 14px}
+
+/* 🎁 v29.9 별 선물 */
+.stggf{display:flex;align-items:center;gap:10px;width:min(280px,100%);margin:0 auto 14px;background:#1D1B2C;border:3px solid #000;border-radius:12px;padding:8px 10px;color:#fff;box-shadow:0 4px 0 #000;text-align:left}.stggf b{color:#FFD23F;font-size:17px}.stggf small{display:block;font-size:11px;color:#BDB9DD}.stggf .gbx{display:inline-flex;animation:gbxp 1s ease-in-out infinite}.stggf .gbx .si{width:40px;height:40px}@keyframes gbxp{0%,100%{transform:rotate(-8deg) scale(1)}50%{transform:rotate(8deg) scale(1.12)}}
