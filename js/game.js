@@ -3730,24 +3730,27 @@ let FURT=null;function furTex(){if(FURT)return FURT;const c=document.createEleme
    const hg=gk('bdg_ear',()=>{const G=new THREE.TorusGeometry(.2,.075,7,12,PI);G.rotateX(PI/2);return G}),hm=mat('bdg_earM',()=>std(0xe09f15,{flatShading:false,roughness:.3,metalness:.3})),rv=mat('bdg_rivM',()=>std(0x9a6400,{roughness:.5}));
    [-1,1].forEach(s=>{put(q,hg,hm,s*1.08,0,.22,[1,1,1],0,s*PI/2,0,1.25);[.03,.41].forEach(z=>put(q,ball,rv,s*1.06,0,z,[.06,.06,.06]))})}
   /* 🎌 날쌘이: 빨간 머리띠 + 흰 번개 + 뒤통수 매듭·펄럭이는 끈 2개 */
-  /* 💨 날쌘이 후보(사용자 12-16 '머리띠 말고 다른 아이디어'): ?bf=gog 고글 · prop 바람개비 모자 · scarf 휘날리는 목도리 · baton 계주 바통 · band 머리띠 */
+  /* 💨 날쌘이 후보 5종(사용자 12-16 '다 그려서, 나중에 쓸 수도'): 디자인 회의(팀 4명+제미나이) 반영. 기본 BDG_FV(js/stgbadge.js), 시험 ?bf=band·gog·prop·scarf·baton */
   const FV=(typeof location!=='undefined'&&(location.search.match(/[?&]bf=(\w+)/)||[])[1])||window.BDG_FV||'band',FA=tg.includes('fast');
-  if(FA&&FV==='gog'&&head!=='cap'&&head!=='helm'){const st=sub(0,H.hy,H.hz+hr*.5,hr);st.rotation.x=-.3;put(st,gk('bdg_gst',()=>new THREE.TorusGeometry(1,.07,6,30)),M(0x4a3426,'gst'),0,0,0,[.9,.9,1.6]);
-   const lg=gk('bdg_lens',()=>new THREE.CylinderGeometry(1,1,1,18).rotateX(PI/2)),rimg=gk('bdg_lrim',()=>new THREE.TorusGeometry(1,.16,6,20)),br=mat('bdg_brass',()=>std(0xc08a3e,{flatShading:false,roughness:.3,metalness:.3})),gl=mat('bdg_glass',()=>std(0x7fd3ff,{flatShading:false,roughness:.1,emissive:0x1e6c8f,emissiveIntensity:.35}));
-   [-1,1].forEach(s=>{const n=new V(s*.36,-.78,.52).normalize(),q=sub(n.x*hr,H.hy+n.y*hr,H.hz+n.z*hr,hr);q.quaternion.setFromUnitVectors(new V(0,0,1),n);put(q,lg,br,0,0,.06,[.3,.3,.16],0,0,0,1.15);put(q,lg,gl,0,0,.15,[.24,.24,.02]);put(q,rimg,br,0,0,.15,[.25,.25,.25])});
-   put(g,box,br,0,H.hy-hr*.86,H.hz+hr*.55,[hr*.2,hr*.06,hr*.06])}
-  if(FA&&FV==='prop'&&head!=='cap'&&head!=='helm'){const q=sub(0,H.hy+hr*.12,H.hz+hr*.5,hr);q.rotation.x=-.25;
-   put(q,gk('bdg_bean',()=>new THREE.SphereGeometry(1,16,8,0,PI*2,0,PI/2).rotateX(PI/2)),M(0x2f6fe0,'bean'),0,0,0,[.86,.86,.62],0,0,0,1.08);
-   put(q,gk('bdg_bsec',()=>new THREE.SphereGeometry(1.01,16,8,0,PI*2/3,0,PI/2).rotateX(PI/2)),M(0xff3b3b,'bsec'),0,0,0,[.86,.86,.62],0,0,.3);put(q,gk('bdg_bsec',()=>0),M(0xffd23a,'bsec2'),0,0,0,[.86,.86,.62],0,0,.3+PI*2/3);
-   put(q,gk('bdg_brim',()=>new THREE.TorusGeometry(1,.08,6,24)),M(0xffffff,'bbrim'),0,0,.02,[.86,.86,.86]);
-   put(q,gk('bdg_stem',()=>new THREE.CylinderGeometry(1,1,1,8).rotateX(PI/2)),M(0x333333,'stem'),0,0,.7,[.06,.06,.22]);
-   const bl=M(0xffd23a,'blade'),bl2=M(0xff3b3b,'blade2');put(q,ball,bl,0,0,.82,[.1,.1,.08]);[0,1].forEach(i=>put(q,box,i?bl2:bl,(i?-1:1)*.42,0,.83,[.7,.2,.04],(i?-1:1)*.35,0,0,1.18))}
-  if(FA&&FV==='scarf'){const q=sub(0,H.hy+hr*.15,H.hz-hr*.82,hr);const rd=M(0xff2a2a,'scf'),wt=M(0xffffff,'scfw');
-   put(q,gk('bdg_scf',()=>new THREE.TorusGeometry(1,.26,8,28)),rd,0,0,0,[.78,.78,.9],.12,0,0,1.12);
-   let x=.3,y=.8,z=.05;for(let i=0;i<5;i++){const L=.45,rot=-.25+Math.sin(i*1.6)*.5;put(q,box,i%2?wt:rd,x,y+L/2,z,[.42,L,.08],.5,0,rot,1.15);y+=L*.85;x-=Math.sin(rot)*.25;z+=.24}}
-  if(FA&&FV==='baton'){const q=sub(0,H.hy-hr*1.02,H.hz-hr*.22,hr);q.rotation.set(0,0,.2);const bg=gk('bdg_bat',()=>new THREE.CylinderGeometry(1,1,1,12));
-   [[-.55,0xff2a2a],[0,0xffffff],[.55,0xff2a2a]].forEach(([x,c],i)=>put(q,bg,M(c,'bat'+i),x,0,0,[.15,.55,.15],0,0,PI/2,1.15));[-1,1].forEach(s=>put(q,gk('bdg_batc',()=>new THREE.CircleGeometry(1,12)),M(0xb8b8b8,'batc'),s*.83,0,0,[.15,.15,.15],0,s*PI/2,0))}
-  if(FV==='band'&&(head==='fast'||(tg.includes('fast')&&head==='cap'))){const q=sub(0,H.hy,H.hz+hr*.54,hr);q.rotation.x=-.26;const red=M(0xff2a2a,'band'),dk=M(0xc81e1e,'bandK');
+  if(FA&&FV==='gog'&&head!=='cap'&&head!=='helm'){const st=sub(0,H.hy,H.hz+hr*.56,hr);st.rotation.x=-.32;put(st,gk('bdg_gst',()=>new THREE.TorusGeometry(1,.09,6,30)),M(0x3a2414,'gst'),0,0,0,[.86,.86,1.6],0,0,0,1.15);
+   const lg=gk('bdg_lens',()=>new THREE.CylinderGeometry(1,1,1,18).rotateX(PI/2)),rimg=gk('bdg_lrim',()=>new THREE.TorusGeometry(1,.18,6,20)),br=mat('bdg_brass2',()=>std(0xe0a93a,{flatShading:false,roughness:.3,metalness:.3})),gl=mat('bdg_glass2',()=>std(0x8feaff,{flatShading:false,roughness:.1,emissive:0x2a8fb0,emissiveIntensity:.45})),hl=mat('bdg_glint',()=>basic(0xffffff));
+   [-1,1].forEach(s=>{const n=new V(s*.4,-.3,.87).normalize(),q=sub(n.x*hr,H.hy+n.y*hr,H.hz+n.z*hr,hr*1.3);q.quaternion.setFromUnitVectors(new V(0,0,1),n);put(q,lg,br,0,0,.06,[.31,.31,.17],0,0,0,1.15);put(q,lg,gl,0,0,.16,[.25,.25,.02]);put(q,rimg,br,0,0,.16,[.26,.26,.26]);put(q,ball,hl,-.08,.08,.18,[.05,.05,.02])});
+   const bq=sub(0,H.hy-hr*.4,H.hz+hr*1.1,hr);put(bq,box,br,0,0,0,[.3,.08,.08],-.3,0,0,1.25)}
+  if(FA&&FV==='prop'&&head!=='cap'&&head!=='helm'){const q=sub(0,H.hy+hr*.08,H.hz+hr*.5,hr);q.rotation.x=-.2;const sg=gk('bdg_bsec3',()=>new THREE.SphereGeometry(1.01,16,8,0,PI*2/3,0,PI/2).rotateX(PI/2));
+   [[0xe8403a,'bR'],[0x2f7be0,'bB'],[0xffffff,'bW']].forEach(([c,k],i)=>put(q,sg,M(c,k),0,0,0,[.86,.86,.62],0,0,.3+i*PI*2/3));
+   put(q,gk('bdg_bean',()=>new THREE.SphereGeometry(1,16,8,0,PI*2,0,PI/2).rotateX(PI/2)),M(0x2f7be0,'bean2'),0,0,0,[.84,.84,.6],0,0,0,1.1);
+   put(q,gk('bdg_bvis',()=>new THREE.CylinderGeometry(1,1,1,16,1,false,0,PI).rotateX(PI/2)),M(0xe8403a,'bvis'),0,-.55,.05,[.6,.5,.06],0,0,PI,1.2);
+   put(q,gk('bdg_stem',()=>new THREE.CylinderGeometry(1,1,1,8).rotateX(PI/2)),M(0x333333,'stem'),0,0,.64,[.07,.07,.24]);
+   const pr=sub(0,H.hy+hr*.08,H.hz+hr*.5,hr);pr.rotation.x=-.2;pr.name='bdgProp';const yl=M(0xffd23f,'blade3');put(pr,ball,M(0xe8403a,'hub'),0,0,.8,[.11,.11,.09],0,0,0,1.25);
+   [0,1].forEach(i=>{const b=put(pr,P._rb('bdgbl',.9,.28,.07,.1),yl,(i?-1:1)*.5,0,.77,[1,1,1],0,(i?-1:1)*.3,0);P._ol(pr,b,1.08,1.2,1.6)});
+   const ht=m.getObjectByName('propHeart');if(ht)ht.position.z+=hr*.85}
+  if(FA&&FV==='scarf'){const q=sub(0,H.hy+hr*.12,H.hz-hr*.82,hr);const rd=M(0xe8262b,'scf2'),wt=M(0xffffff,'scfw');
+   put(q,gk('bdg_scf',()=>new THREE.TorusGeometry(1,.26,8,28)),rd,0,0,0,[.78,.78,.9],.12,0,0,1.14);put(q,P._rb('bdgknot',.42,.36,.3,.1),rd,.42,.66,.2,[1,1,1],0,0,.5,1.15);
+   [[.5,.9,-.1],[.25,.95,.25]].forEach(([x0,y0,sw],k)=>{let x=x0,y=y0,z=.35+k*.08;for(let i=0;i<5;i++){const L=.5,rot=sw+Math.sin(i*1.4+k)*.55,c=(i+k)%2?wt:rd;put(q,box,c,x,y+L/2,z,[.4,L*1.05,.09],.22,0,rot,1.18);y+=L*.9;x-=Math.sin(rot)*.32;z+=.13}})}
+  if(FA&&FV==='baton'){const q=sub(hr*.15,H.hy-hr*1.0,H.hz-hr*.2,hr);q.rotation.set(0,-.35,.25);const bg=gk('bdg_bat',()=>new THREE.CylinderGeometry(1,1,1,14));
+   put(q,bg,mat('bdg_batO',()=>std(0xff9f1c,{flatShading:false,roughness:.35})),0,0,0,[.21,1.6,.21],0,0,PI/2,1.12);put(q,bg,mat('bdg_batG',()=>std(0xe8c547,{flatShading:false,roughness:.3,metalness:.3})),0,0,0,[.225,.3,.225],0,0,PI/2);
+   [-1,1].forEach(s=>put(q,bg,mat('bdg_batS',()=>std(0xe6e9ef,{flatShading:false,roughness:.3,metalness:.3})),s*.76,0,0,[.225,.1,.225],0,0,PI/2))}
+  if((FV==='band'||(head==='cap'&&(FV==='gog'||FV==='prop')))&&(head==='fast'||(tg.includes('fast')&&head==='cap'))){const q=sub(0,H.hy,H.hz+hr*.54,hr);q.rotation.x=-.26;const red=M(0xff2a2a,'band'),dk=M(0xc81e1e,'bandK');
    put(q,gk('bdg_band2',()=>new THREE.TorusGeometry(1,.1,8,30)),red,0,0,0,[.88,.88,1.5],0,0,0,1.12);
    const bolt=gk('bdg_bolt',()=>{const s=new THREE.Shape();[[.05,.32],[-.16,-.02],[0,-.02],[-.06,-.32],[.17,.06],[.01,.06]].forEach((p,i)=>i?s.lineTo(p[0],p[1]):s.moveTo(p[0],p[1]));const G=new THREE.ExtrudeGeometry(s,{depth:.04,bevelEnabled:false});G.rotateX(PI/2);return G});
    put(q,bolt,M(0xffffff,'bolt'),0,-.96,0,[1.1,1,1.1]);

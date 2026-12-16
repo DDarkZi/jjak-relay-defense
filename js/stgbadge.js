@@ -4,11 +4,13 @@
    help:  BDG 표 · bdgRate(c,s) 붙는 비율 · bdgPick 고르기 · bdgApply 능력 넣기 */
 const BDG={
  helm:{n:'단단이',i:'nest',c0:0,x:'냄비 헬멧이 먼저 피해를 막아요(번개에 약함)'},
- fast:{n:'날쌘이',i:'fast',c0:0,x:'머리띠를 묶고 더 빨리 달려요'},
+ fast:{n:'날쌘이',i:'fast',c0:0,x:'바람개비 모자를 쓰고 더 빨리 달려요'},
  heal:{n:'회복',i:'heart',c0:1,x:'반창고를 붙이고 체력이 조금씩 차요'},
  split:{n:'분열',i:'swarm',c0:2,x:'쓰러지면 꼬마 새 2마리로 나뉘어요'},
  cap:{n:'우두머리',i:'medal',c0:3,x:'왕관을 쓰고 주변 새를 빠르게 해요'},
  hide:{n:'숨기',i:'warn',c0:4,w:.35,x:'가끔 투명해져요(부엉이 CCTV엔 보여요)'}};
+/* 날쌘이 소품(디자인 회의 12-16: 바람개비 모자). 후보 band 머리띠·gog 비행 고글·scarf 목도리·baton 계주 바통은 나중에 쓰려고 남겨 둠(?bf=로 시험) */
+var BDG_FV='prop';
 const BDG_ON=!/[?&]bdg=0/.test(typeof location!=='undefined'?location.search:'');
 /* 챕터 c(0~11)·스테이지 s(0~4)별 딱지 붙는 비율, 1챕터는 3스테이지(s=2)부터 조금 */
 function bdgRate(c,s){if(!BDG_ON)return 0;if(c===0)return s>=2?.1:0;return c<=1?.12:c<=3?.15:c<=7?.2:.28}
