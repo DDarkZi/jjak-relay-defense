@@ -56,5 +56,5 @@ function modeStart(k){if(!modeOpen(k))return;STG.anim=null;STG.pend=k==='egg'?eg
 })();
 /* 판 위 작은 표시(깬 알·웨이브) */
 function modeHud(){const st=S&&S.stg;if(!st||!st.d.mode||S.sim)return;let e=$('modeH');if(!e){const mn=document.querySelector('#game main');if(!mn)return;e=document.createElement('div');e.id='modeH';mn.append(e)}
- e.style.display='';e.innerHTML=st.d.mode==='egg'?`${si('egg')}<b>${st.eggK||0}</b><small>${si('feather')}${Math.min(EGGD.cap-eggSV().g,Math.floor((st.eggK||0)/EGGD.per))}</small>`:`${si('inf')}<b>${Math.max(1,st.wi+1)}</b><small>최고 ${infSV().best}</small>`}
+ e.style.display='';e.innerHTML=st.d.mode==='egg'?`${si('egg')}<b>${st.eggK||0}</b><small>${si('feather')}${Math.min(EGGD.cap-eggSV().g,Math.floor((st.eggK||0)/EGGD.per))}</small>`:`${si('inf')}<b>${Math.max(1,st.wi+1)}</b><small>${!infSV().best?'첫 도전':st.wi+1>infSV().best?'신기록!':'최고 '+infSV().best}</small>`}
 (function(){const _i=stgInit;stgInit=function(...a){const r=_i.apply(this,a);try{const e=$('modeH');if(e)e.style.display='none';if(S&&S.stg&&S.stg.d.mode)modeHud()}catch(e){}return r}})();

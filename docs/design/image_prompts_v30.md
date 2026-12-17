@@ -12,7 +12,7 @@ STYLE: cute chunky mobile game art, soft 3D clay-toy look, thick clean shapes, b
 - 글자가 섞여 나오면 다시 생성해 주세요(글자는 게임이 따로 얹어요).
 - 저장은 **webp**(품질 80 정도)로 해 주세요. 용량이 작아야 폰에서 빨라요.
 
-## 1. 메인 화면 모드 카드 4장
+## 1. 메인 화면 모드 카드 4장 — ✅ v30.1 완료(사용자 그림)
 
 넣는 곳: `assets/ui/mode/` 폴더. 그림을 넣은 뒤 `js/ui30.js`의 `const MODE_ART=[];`에 넣은 그림 이름을 적어요(예: `['stage','vs8','egg','inf']`).
 카드 아래쪽 25%에는 이름 글자가 올라가니 차분하게 비워 두세요.
