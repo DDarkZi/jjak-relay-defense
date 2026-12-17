@@ -3,11 +3,19 @@
       예외: class="emo-ok" 안쪽, 입력칸. 끄기 ?emo=1(옛 모습 보기)
    ② 메인 화면 모드 카드 4장(스테이지·8인 대전·수상한 알·무한의 새 떼) + 아래 메뉴 줄. 옛 버튼 #go·#modeb·#stgb는 지우지 않고 숨김(스크립트가 붙잡고 있음)
    ③ 상점: 깃털 팩(현금, 첫 구매 2배) + 숙련도 카드(깃털로 골라 사기, 오늘의 할인 3칸) + 하루 무료 선물. 확률형 뽑기 없음. 실제 결제는 SHOP_OPEN·플레이 콘솔 상품 등록 뒤 */
-const EMOF={on:!/[?&]emo=1/.test(location.search),re:/(?:[\u{1F000}-\u{1FAFF}\u{1F1E6}-\u{1F1FF}☀-☄☇-✒✗-➿⬀-⬟⬢-⯿⌀-⏿←-⇿™ℹ〰〽㊗㊙]️?(?:‍[\u{1F000}-\u{1FAFF}☀-➿]️?)*|[️‍⃣])[  ]?/gu};
+/* v30.1 (사용자 12-17 '없애기만 하면 어떡해'): 화살표(→←↑↓)는 글자라 그대로 두고, 뜻이 있는 이모티콘은 지우지 않고 제미나이가 그린 SVG 아이콘(EMAP → js/stgicon.js SI)으로 바꿈. 표에 없는 것만 지움 */
+const EMOF={on:!/[?&]emo=1/.test(location.search),re:/(?:[\u{1F000}-\u{1FAFF}\u{1F1E6}-\u{1F1FF}\u2600-\u2604\u2607-\u2712\u2717-\u27BF\u2B00-\u2B1F\u2B22-\u2BFF\u2300-\u23FF\u2122\u2139\u3030\u303D\u3297\u3299]\uFE0F?(?:\u200D[\u{1F000}-\u{1FAFF}\u2600-\u27BF]\uFE0F?)*|[\uFE0F\u200D\u20E3])[ \u00A0]?/gu};
+const EMAP={'⚡':'bolt','⛈':'bolt','🌩':'bolt','🪶':'feather','🧪':'lab','⚗':'lab','🧬':'lab','🔬':'lab','🤖':'robot','🔥':'fire','🥚':'egg','✨':'sparkle','💫':'sparkle','🌪':'wind','🌬':'wind','🎨':'paint','💥':'boom','🐣':'chick','🐥':'chick','💰':'money','🪙':'gold','🎯':'target','☠':'skull','💀':'skull','📢':'megaphone','📣':'megaphone','🗺':'map','🏗':'build','👀':'eye','👁':'eye','🔍':'eye','🔎':'eye','🦖':'dino','🦕':'dino','🛡':'shield','⏸':'pause','🎲':'dice','🌐':'globe','❄':'ice','🧊':'ice','🥶':'ice','❤':'heart','💖':'heart','💗':'heart','💔':'heartb','🧱':'m_wall','🏹':'tower','🏰':'tower','🦉':'owl','🐦':'bird','🦅':'bird','🦩':'bird','🦢':'bird','🕊':'bird','🦜':'bird','🦆':'bird','🐓':'bird','🐔':'bird','🦃':'bird','🦚':'bird','🦤':'bird','🐧':'bird','🚨':'siren','📖':'book','📘':'book','💎':'gem','⏳':'time','⏱':'time','⏰':'time','⌛':'time','⚠':'warn','📋':'clip','🔊':'sound','🔇':'mute','🏞':'plaza','🔌':'plug','🏴':'flag','🏁':'flag','🚩':'flag','💨':'fast','🔒':'lock','🔓':'unlock','🔮':'orb','👑':'crown','🚪':'back','☀':'sun','🌞':'sun','🔆':'sun','🎆':'firework','🎇':'firework','🔋':'battery','🌟':'star','⭐':'star','💡':'tip','🎉':'party','🥳':'party','🎊':'party','🌙':'moon','🏠':'home','📸':'camera','📹':'camera','🎥':'camera','🛒':'shop','🏆':'trophy','🥇':'medal','🥈':'medal','🥉':'medal','🏅':'medal','🎁':'gift','🃏':'card','🗑':'trash','🔭':'scope','🌀':'tornado','🎵':'music','🎶':'music','⚔':'swords','🥊':'swords','🗡':'swords','🔨':'hammer','🪓':'hammer','🛠':'build','🔧':'build','⬆':'up','📈':'up','▶':'play','⏩':'play','➕':'plus','❓':'help','ℹ':'info','⚙':'gear','✅':'check','❌':'close'};
 function deEmo(s){return typeof s==='string'?s.replace(EMOF.re,''):s}
-(function(){if(!EMOF.on)return;const T=/[\u{1F000}-\u{1FAFF}←-⯿️]/u;
- const IC={'⏸':'pause','⏸️':'pause','▶️':'play','▶':'play','🔊':'sound','🔇':'mute','📖':'book','🚪':'back','🏠':'home','🎲':'dice','🛒':'shop','💡':'tip','🔭':'scope','🏞':'plaza','🏞️':'plaza','🐦':'scope'};/* 글자가 이모티콘 하나뿐인 버튼·칸은 같은 뜻의 SVG로 */
- const fix=n=>{if(n.nodeType===3){if(!T.test(n.data))return;const p=n.parentNode;if(p&&p.closest&&(p.closest('.emo-ok,#pemo,textarea,input,script,style')))return;{const k=IC[n.data.trim()];if(k&&p&&p.childNodes.length===1&&typeof si==='function'){p.innerHTML=si(k);return}}const r=deEmo(n.data);if(r!==n.data)n.data=r;return}
+/* 이모티콘 → 아이콘 그림 HTML. 표에 있으면 si 아이콘, 없으면 지움. 표에 있는 게 하나도 없으면 null */
+function emoKey(m){const c=[...m.replace(/[\uFE0F\u20E3 \u00A0]/g,'')];return EMAP[c[0]]}
+function emoHtml(s){let hit=0,out='',i=0;const E=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]);
+ s.replace(EMOF.re,(m,o)=>{const k=emoKey(m);out+=E(s.slice(i,o));i=o+m.length;if(k&&typeof SI!=='undefined'&&SI[k]){hit=1;out+=si(k,'sie')+(/[ \u00A0]$/.test(m)?' ':'')}return m});return hit?out+E(s.slice(i)):null}
+(function(){if(!EMOF.on)return;const T=/[\u{1F000}-\u{1FAFF}\u2300-\u23FF\u2600-\u2BFF\uFE0F\u2122\u2139]/u;
+ const fix=n=>{if(n.nodeType===3){if(!T.test(n.data))return;const p=n.parentNode;if(p&&p.closest&&(p.closest('.emo-ok,#pemo,textarea,input,script,style')))return;
+   if(p&&p.id==='lhic'&&typeof si==='function'){p.innerHTML=si('scope');return}
+   if(p&&!/^(OPTION|SELECT|TITLE|text|tspan)$/i.test(p.nodeName)){const h=emoHtml(n.data);if(h!==null){const t=document.createElement('template');t.innerHTML=h;n.replaceWith(t.content);return}}
+   const r=deEmo(n.data);if(r!==n.data)n.data=r;return}
   if(n.nodeType!==1||n.closest&&n.closest('.emo-ok,#pemo,script,style'))return;const w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT);const L=[];while(w.nextNode())L.push(w.currentNode);L.forEach(fix);
   if(n.placeholder&&T.test(n.placeholder))n.placeholder=deEmo(n.placeholder)};
  try{fix(document.body);new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')fix(m.target);else m.addedNodes.forEach(fix)}}).observe(document.body,{subtree:true,childList:true,characterData:true})}catch(e){console.error(e)}
@@ -15,14 +23,14 @@ function deEmo(s){return typeof s==='string'?s.replace(EMOF.re,''):s}
 
 /* ---------- 메인 화면 ---------- */
 /* 🖼 모드 카드 그림: 사용자가 assets/ui/mode/{stage,vs8,egg,inf}.webp 를 넣으면 여기에 이름을 적기(없는 그림을 부르면 404 오류) */
-const MODE_ART=[];
+const MODE_ART=['stage','vs8','egg','inf'];/* v30.1 사용자가 만든 그림 4장 */
 function lobModes(){try{const H=SV.hero||{},ic=$('lhic');if(ic&&ic._id!==H.id){ic._id=H.id;ic.innerHTML=si('scope')}
  const sv=SV.stg||{},n=Object.entries(sv).reduce((a,[k,v])=>a+(k[0]==='H'?0:v),0),cur=typeof stgCur==='function'?stgCur(0):[0,0];
  const S1=$('mStgS');if(S1)S1.innerHTML=`${si('star')} ${n}/${STG_CH.length*STG_N*3}`;const B=$('mStgB');if(B)B.innerHTML=n?`${si('play')} ${cur[0]+1}-${cur[1]+1} 이어하기`:`${si('play')} 1-1 시작`;
  const vs=$('mVsS');if(vs)vs.textContent=`AI ${DIFF[diff].n.split(' ').pop()}`;
  const eg=$('mEgg'),es=$('mEggS');if(eg&&es){const o=modeOpen('egg'),d=eggSV();eg.classList.toggle('lk',!o);eg.classList.toggle('done',o&&d.g>=EGGD.cap);es.innerHTML=o?(d.g>=EGGD.cap?'오늘 보상 끝':`${si('feather')} 오늘 ${d.g}/${EGGD.cap}`):`${si('lock')} 1-5 깨면`}
  const inf=$('mInf'),is=$('mInfS');if(inf&&is){const o=modeOpen('inf');inf.classList.toggle('lk',!o);is.innerHTML=o?`최고 ${infSV().best}웨이브`:`${si('lock')} 1-5 깨면`}
- MODE_ART.forEach(k=>{const e=$({stage:'mStg',vs8:'mVs',egg:'mEgg',inf:'mInf'}[k]);if(e&&!e._art){e._art=1;e.style.backgroundImage=`url(assets/ui/mode/${k}.webp),`+getComputedStyle(e).backgroundImage}});const md=$('lmodes');if(md)md.style.display=MODES.on?'':'none';document.body.classList.toggle('lob30',MODES.on)}catch(e){console.error(e)}}
+ MODE_ART.forEach(k=>{const e=$({stage:'mStg',vs8:'mVs',egg:'mEgg',inf:'mInf'}[k]);if(e&&!e._art){e._art=1;e.classList.add('art');e.style.backgroundImage=`linear-gradient(0deg,#000c,#0000 62%),url(assets/ui/mode/${k}.webp)`}});const md=$('lmodes');if(md)md.style.display=MODES.on?'':'none';document.body.classList.toggle('lob30',MODES.on)}catch(e){console.error(e)}}
 (function(){if(!MODES.on)return;const lb=document.querySelector('#title .lbot');if(!lb||$('lmodes'))return;
  lb.insertAdjacentHTML('afterbegin',`<div id="lmodes" class="lmodes">
   <button id="mStg" class="mc mstg"><span class="mci">${si('map')}</span><span class="mct"><b>스테이지</b><small id="mStgS"></small></span><em id="mStgB"></em></button>
