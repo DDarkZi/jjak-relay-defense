@@ -2092,8 +2092,16 @@ const ART=(()=>{
  function loadHex3(){if(!THREE.GLTFLoader)return;const L=new THREE.GLTFLoader(),names=[...new Set(HX3_TH.flatMap(t=>[t.b,...t.m]))];let n=names.length;const done=()=>{if(--n===0)hex3Ready()};
   names.forEach(nm=>L.load('assets/hex3d/'+nm+'.glb',g=>{g.scene.traverse(o=>{if(o.isMesh&&!HX3.geo[nm]){const geo=o.geometry.clone();geo.applyMatrix4(new THREE.Matrix4().makeRotationX(PI/2));{const pa=geo.attributes.position;let top=0;for(let i=0;i<pa.count;i++){const x=pa.getX(i),y=pa.getY(i),z=pa.getZ(i);if(Math.hypot(x,y)>.45&&z<.3)top=Math.max(top,z)}geo.translate(0,0,-top)}geo.userData.cached=1;HX3.geo[nm]=geo;if(!HX3.mat)HX3.mat=o.material}});done()},undefined,done))}
  function hex3Ready(){if(!HX3.mat||!HX3.geo.grass)return;HX3.ok=true;sc.children.forEach(o=>{if(o.userData&&o.userData.tile)o.visible=false});if(HX3.rims)HX3.rims.visible=false;HX3.theme=-1}
- function hex3Theme(th){if(!HX3.ok||HX3.theme===th)return;HX3.theme=th;HX3.meshes.forEach(m=>root.remove(m));HX3.meshes=[];const T=HX3_TH[th],G={};
-  for(let r=-2;r<ROWS+2;r++)for(let c=-1;c<COLS+1;c++){const inB=r>=0&&r<ROWS&&c>=0&&c<COLS,hh=(((c+5)*73856093)^((r+5)*19349663))>>>0,nm=inB?T.b:T.m[hh%4];if(!HX3.geo[nm])continue;
+ /* 🧪 12각형 타일 실험(T12ON은 js/tile12.js): 보드 칸만 12각형으로, 칸 사이 작은 삼각형 빈틈이 보임 */
+ const T12C={grass:0x3f9a52,sand:0xc9a862,stone:0x7f858e,dirt:0x8e6440};
+ function T12Tiles(th){const T=HX3_TH[th],geo=gk('t12geo',()=>{const sh=new THREE.Shape(),R=.5/Math.cos(PI/12);for(let k=0;k<12;k++){const a=(15+30*k)*PI/180;k?sh.lineTo(R*Math.cos(a),R*Math.sin(a)):sh.moveTo(R*Math.cos(a),R*Math.sin(a))}
+   const g=new THREE.ExtrudeGeometry(sh,{depth:.22,bevelEnabled:true,bevelThickness:.03,bevelSize:.03,bevelSegments:1,curveSegments:1});g.translate(0,0,-.25);return g}),
+   m=new THREE.InstancedMesh(geo,new THREE.MeshStandardMaterial({color:T12C[T.b]||0x86c95e,roughness:.85}),ROWS*COLS),mx=new THREE.Matrix4(),q=new THREE.Quaternion(),cc=new THREE.Color();let i=0;
+  for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){const col=r===0?[.75,1,.78]:r===ROWS-1?[1,.6,.55]:((r+c)%2?[.9,.92,.9]:[1,1,1]);mx.compose(new THREE.Vector3(cellX(c,r),BH-cellY(r),0),q,new THREE.Vector3(.94,.94,1));m.setMatrixAt(i,mx);m.setColorAt(i++,cc.setRGB(...col))}
+  m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true;m.frustumCulled=false;m.renderOrder=-1;root.add(m);HX3.meshes.push(m)}
+ function hex3Theme(th){const t12=typeof T12ON==='function'&&T12ON(),tk=th+(t12?'_12':'');if(!HX3.ok||HX3.theme===tk)return;HX3.theme=tk;HX3.meshes.forEach(m=>root.remove(m));HX3.meshes=[];const T=HX3_TH[th],G={};
+  if(t12)T12Tiles(th);
+  for(let r=-2;r<ROWS+2;r++)for(let c=-1;c<COLS+1;c++){const inB=r>=0&&r<ROWS&&c>=0&&c<COLS,hh=(((c+5)*73856093)^((r+5)*19349663))>>>0,nm=inB?T.b:T.m[hh%4];if(t12&&inB)continue;if(!HX3.geo[nm])continue;
    const col=!inB?[.8,.8,.82]:r===0?[.7,.95,.72]:r===ROWS-1?[1,.55,.5]:((r+c)%2?[.8,.82,.8]:[.88,.88,.88]);(G[nm]=G[nm]||[]).push([cellX(c,r),BH-cellY(r),inB?.97:1,col,inB?0:(hh%6)*PI/3])}
   const mx=new THREE.Matrix4(),q=new THREE.Quaternion(),Z=new THREE.Vector3(0,0,1),cc=new THREE.Color();
   Object.keys(G).forEach(nm=>{const L=G[nm],m=new THREE.InstancedMesh(HX3.geo[nm],HX3.mat,L.length);L.forEach(([x,y,s,col,rot],i)=>{q.setFromAxisAngle(Z,rot);mx.compose(new THREE.Vector3(x,y,0),q,new THREE.Vector3(s,s,1));m.setMatrixAt(i,mx);m.setColorAt(i,cc.setRGB(...col))});
