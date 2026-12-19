@@ -5,10 +5,12 @@
    - 무한의 새 떼(inf): 목숨이 0이 될 때까지. 5웨이브마다 다음 챕터 새들, 10웨이브마다 그 챕터 보스. 체력 INF.h0×INF.k^(웨이브-1), 한 웨이브 최대 INF.cap마리.
      카드는 3웨이브마다. 기록 SV.inf{best,ms:{10:1..}}: 10·20·30·40·50웨이브 처음 도달 때만 깃털(반복 파밍 없음)
    - 끄기: MODES.on=false 또는 주소 ?modes=0 (메인 화면 버튼만 숨김). 시험 smoke egg·inf */
-const MODES={on:!/[?&]modes=0/.test(location.search),open:true};/* open: 테스트 기간엔 잠금 없이 열림(출시 때 false → 1-5 보스를 깨야 열림) */
+const MODES={on:!/[?&]modes=0/.test(location.search),open:/[?&]modes=1/.test(location.search)};/* v30.3 출시: 1-5를 깨야 열림(시험은 ?modes=1) *//* open: 테스트 기간엔 잠금 없이 열림(출시 때 false → 1-5 보스를 깨야 열림) */
 const EGGD={T:12,cap:6,per:6,hk:1,W:[4,5,6,6,7,8]};
 const INF={h0:180,k:1.1,cap:40,cardE:3,ms:[[10,3],[20,5],[30,8],[40,10],[50,15]]};
-function modeOpen(k){if(!MODES.on)return false;if(MODES.open)return true;return !!(SV.stg&&SV.stg['1-5'])}
+/* v30.2 (사용자 12-19 '무한 모드는 일단 닫고 준비 중으로') MODES.soon[k]면 메인 카드에 '준비 중', 시험은 ?inf=1 */
+MODES.soon={inf:!/[?&]inf=1/.test(location.search)};
+function modeOpen(k){if(!MODES.on||MODES.soon[k])return false;if(MODES.open)return true;return !!(SV.stg&&SV.stg['1-5'])}
 function eggSV(){const t=new Date().toDateString();SV.eggD=SV.eggD||{d:t,g:0,best:0};if(SV.eggD.d!==t){SV.eggD.d=t;SV.eggD.g=0}return SV.eggD}
 function infSV(){SV.inf=SV.inf||{best:0,ms:{}};SV.inf.ms=SV.inf.ms||{};return SV.inf}
 /* 진행도: 깬 가장 뒤 챕터(없으면 0) → 알·새 체력 기준 */
@@ -52,7 +54,7 @@ function modeStart(k){if(!modeOpen(k))return;STG.anim=null;STG.pend=k==='egg'?eg
   $('ew').innerHTML=`<div class="rw stgfw">${si('feather')}<b>+${gain}</b><small>${sub}</small></div>`;
   try{if(d.mode==='inf'&&MSC.on&&!S.sim){const dmg=Object.assign({},(st.ms&&st.ms.xp)||{}),k=Math.floor(Math.max(0,st.wi)/5);if(k>0){const sv=msSV();if(sv.pend)mscAuto();const o=mscRoll(dmg);if(o.length){sv.pend={o,k};svSave();mscShow(sv.pend)}}}}catch(e){console.error(e)}
   ['spec','revive'].forEach(i=>{const b=$(i);if(b)b.style.display='none'});const nb=$('stgN');if(nb)nb.style.display='none';
-  try{stgResUI(true);$('end').classList.toggle('lose',d.mode==='egg'&&!win)}catch(e){console.error(e)}$('end').style.display='flex';try{endBtnDelay()}catch(e){}try{lobModes()}catch(e){}};
+  try{stgResUI(true);$('end').classList.toggle('lose',d.mode==='egg'&&!win);$('home').innerHTML=`${si('home')} 메인`}catch(e){console.error(e)}$('end').style.display='flex';try{endBtnDelay()}catch(e){}try{lobModes()}catch(e){}};
 })();
 /* 판 위 작은 표시(깬 알·웨이브) */
 function modeHud(){const st=S&&S.stg;if(!st||!st.d.mode||S.sim)return;let e=$('modeH');if(!e){const mn=document.querySelector('#game main');if(!mn)return;e=document.createElement('div');e.id='modeH';mn.append(e)}

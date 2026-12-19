@@ -29,7 +29,7 @@ function lobModes(){try{const H=SV.hero||{},ic=$('lhic');if(ic&&ic._id!==H.id){i
  const S1=$('mStgS');if(S1)S1.innerHTML=`${si('star')} ${n}/${STG_CH.length*STG_N*3}`;const B=$('mStgB');if(B)B.innerHTML=n?`${si('play')} ${cur[0]+1}-${cur[1]+1} 이어하기`:`${si('play')} 1-1 시작`;
  const vs=$('mVsS');if(vs)vs.textContent=`AI ${DIFF[diff].n.split(' ').pop()}`;
  const eg=$('mEgg'),es=$('mEggS');if(eg&&es){const o=modeOpen('egg'),d=eggSV();eg.classList.toggle('lk',!o);eg.classList.toggle('done',o&&d.g>=EGGD.cap);es.innerHTML=o?(d.g>=EGGD.cap?'오늘 보상 끝':`${si('feather')} 오늘 ${d.g}/${EGGD.cap}`):`${si('lock')} 1-5 깨면`}
- const inf=$('mInf'),is=$('mInfS');if(inf&&is){const o=modeOpen('inf');inf.classList.toggle('lk',!o);is.innerHTML=o?`최고 ${infSV().best}웨이브`:`${si('lock')} 1-5 깨면`}
+ const inf=$('mInf'),is=$('mInfS');if(inf&&is){const o=modeOpen('inf'),sn=MODES.soon&&MODES.soon.inf;inf.classList.toggle('lk',!o);inf.classList.toggle('soon',!!sn);is.innerHTML=sn?`${si('time')} 준비 중`:o?`최고 ${infSV().best}웨이브`:`${si('lock')} 1-5 깨면`}
  MODE_ART.forEach(k=>{const e=$({stage:'mStg',vs8:'mVs',egg:'mEgg',inf:'mInf'}[k]);if(e&&!e._art){e._art=1;e.classList.add('art');e.style.backgroundImage=`linear-gradient(0deg,#000c,#0000 62%),url(assets/ui/mode/${k}.webp)`}});const md=$('lmodes');if(md)md.style.display=MODES.on?'':'none';document.body.classList.toggle('lob30',MODES.on)}catch(e){console.error(e)}}
 (function(){if(!MODES.on)return;const lb=document.querySelector('#title .lbot');if(!lb||$('lmodes'))return;
  lb.insertAdjacentHTML('afterbegin',`<div id="lmodes" class="lmodes">
@@ -39,7 +39,7 @@ function lobModes(){try{const H=SV.hero||{},ic=$('lhic');if(ic&&ic._id!==H.id){i
   <button id="mInf" class="mc minf"><span class="mci">${si('inf')}</span><b>무한의 새 떼</b><small id="mInfS"></small></button></div></div>`);
  $('mStg').onclick=()=>{try{sfx('click')}catch(e){}stgMenu()};$('mVs').onclick=()=>{try{sfx('click')}catch(e){}openMode()};
  $('mEgg').onclick=()=>{if(!modeOpen('egg'))return stT0(`${si('lock')} 스테이지 1-5 보스를 깨면 열려요`);modeStart('egg')};
- $('mInf').onclick=()=>{if(!modeOpen('inf'))return stT0(`${si('lock')} 스테이지 1-5 보스를 깨면 열려요`);modeStart('inf')};
+ $('mInf').onclick=()=>{if(MODES.soon&&MODES.soon.inf)return stT0(`${si('time')} 무한의 새 떼는 준비 중이에요. 조금만 기다려 주세요!`);if(!modeOpen('inf'))return stT0(`${si('lock')} 스테이지 1-5 보스를 깨면 열려요`);modeStart('inf')};
  /* 8인 대전 창 안에 '시작' 버튼(옛 '플레이' 버튼 자리) */
  try{const t=document.querySelector('#modem .mhd');if(t)t.innerHTML=`${si('vs8')} 8인 대전`}catch(e){}const mb=document.querySelector('#modem .mbox');if(mb&&!$('mPlay')){const md=$('mode');const b=document.createElement('button');b.id='mPlay';b.className='lplay mok';b.innerHTML=`${si('play')} AI와 8인 대전 시작`;(md?md:mb).insertAdjacentElement('beforebegin',b);b.onclick=()=>{ovl('modem',0);tryStart()}}
  const _l=lobUI;lobUI=function(...a){const r=_l.apply(this,a);lobModes();return r};lobModes()})();
@@ -59,8 +59,8 @@ shopUI=function(){const box=$('shopl');if(!box)return;$('shopn').textContent=SV.
  const tb=`<div class="shtab"><button data-t="f" class="${SHOPT==='f'?'on':''}">${si('feather')} 깃털</button>${C?`<button data-t="c" class="${SHOPT==='c'?'on':''}">${si('cards')} 숙련도 카드</button>`:''}</div>`;
  let h='';
  if(SHOPT==='f'||!C){h+=`<div class="shfree"><span>${si('gift')}</span><div><b>오늘의 무료 선물</b><small>하루 한 번 ${si('feather')} ${SHOP2.free}</small></div><button id="shFr"${sd.fr?' disabled':''}>${sd.fr?'받음':'받기'}</button></div>`;
-  h+=SHOP2.packs.map((p,i)=>`<div class="shpk"><span class="shpi">${si('feather','sib')}${i?si('feather','sib'):''}${i>1?si('feather','sib'):''}</span><div><b>${p.n}</b><em>${si('feather')} ${p.f}${!SV.fb1?` <i class="fb">첫 구매 2배 → ${p.f*2}</i>`:p.b?` <i>${p.b}</i>`:''}</em></div><button data-sku="${p.sku}" ${SHOP_OPEN&&DGS?'':'disabled'}>${SHOP_OPEN?(DGP[p.sku]||p.p):'준비 중'}</button></div>`).join('');
-  const mk=SHOP_ITEMS.find(x=>x.make);if(mk)h+=`<details class="shmk"><summary>${si('scope')} 영웅 제작권</summary><p class="m">${deEmo(mk.d)} · <a href="hero_make.html" target="_blank">만드는 법 · 약관</a></p></details>`}
+  if(SHOP_OPEN)h+=SHOP2.packs.map((p,i)=>`<div class="shpk"><span class="shpi">${si('feather','sib')}${i?si('feather','sib'):''}${i>1?si('feather','sib'):''}</span><div><b>${p.n}</b><em>${si('feather')} ${p.f}${!SV.fb1?` <i class="fb">첫 구매 2배 → ${p.f*2}</i>`:p.b?` <i>${p.b}</i>`:''}</em></div><button data-sku="${p.sku}" ${SHOP_OPEN&&DGS?'':'disabled'}>${SHOP_OPEN?(DGP[p.sku]||p.p):'준비 중'}</button></div>`).join('');
+  const mk=null/* v30.3 영웅 제작권 판매 중단(사용자 12-19) */;if(mk)h+=`<details class="shmk"><summary>${si('scope')} 영웅 제작권</summary><p class="m">${deEmo(mk.d)} · <a href="hero_make.html" target="_blank">만드는 법 · 약관</a></p></details>`}
  else{const dl=shopDeals(),row=(id,deal)=>{const L=msLv(id),n=mscCnt(id),mx=L>=MS_MAX,pr=deal?Math.round(MSC.pkF*SHOP2.dk):MSC.pkF,used=deal&&sd.dl[id],img=typeof msShotT==='function'?msShotT(id):'';
    return `<div class="shcd${deal?' deal':''}"><span class="shci">${img?`<img src="${img}" alt="">`:si('tower')}</span><div><b>${TB[id].n}</b><small>Lv${L} · ${si('card')} ${mx?'최대':`${n}/${msNeed(L+1)}`}</small></div><button data-id="${id}" data-d="${deal?1:0}"${mx||used||SV.coins<pr?' disabled':''}>${mx?'최대':used?'오늘 삼':`${si('cards')}${MSC.pk}장 ${si('feather')}${pr}`}</button></div>`};
   h+=`<p class="m shsub">${si('tip')} 원하는 타워 카드를 골라서 사요(뽑기 없음). 숙련도는 스테이지·수상한 알·무한 모드에서만 힘을 써요</p><div class="shh">${si('time')} 오늘의 할인 (${Math.round((1-SHOP2.dk)*100)}%, 하루 한 번씩)</div>`+dl.map(id=>row(id,1)).join('')+`<div class="shh">${si('tower')} 모든 타워</div>`+mscIds().map(id=>row(id,0)).join('')}
@@ -69,5 +69,18 @@ shopUI=function(){const box=$('shopl');if(!box)return;$('shopn').textContent=SV.
  const fr=$('shFr');if(fr)fr.onclick=()=>{const s=shopDay();if(s.fr)return;s.fr=1;SV.coins+=SHOP2.free;svSave();try{sfx('buy')}catch(e){}try{lobUI();renderTitle()}catch(e){}shopUI()};
  box.querySelectorAll('.shcd button').forEach(b=>b.onclick=()=>{const id=b.dataset.id,deal=b.dataset.d==='1',s=shopDay(),pr=deal?Math.round(MSC.pkF*SHOP2.dk):MSC.pkF;if(SV.coins<pr||msLv(id)>=MS_MAX||(deal&&s.dl[id]))return;SV.coins-=pr;if(deal)s.dl[id]=1;const q=mscAdd(id,MSC.pk);svSave();
   try{if(q.l1>q.l0)msSfx('ms_lvup');else sfx('buy')}catch(e){}$('shopmsg').innerHTML=`${si('cards')} ${TB[id].n} 카드 +${MSC.pk}${q.l1>q.l0?` · Lv${q.l1}!`:''}`;try{lobUI();renderTitle()}catch(e){}shopUI()});
- const nt=document.querySelector('#shopm .shopnote');if(nt)nt.textContent='8인 대전은 돈으로 강해지지 않아요(숙련도는 혼자 하는 모드에서만 효과). 확률형 뽑기는 없어요. 구매한 깃털은 이 기기에 저장돼요(앱을 지우면 사라질 수 있어요).';
+ const nt=document.querySelector('#shopm .shopnote');if(nt)nt.textContent=SHOP_OPEN?'8인 대전은 돈으로 강해지지 않아요(숙련도는 혼자 하는 모드에서만 효과). 확률형 뽑기는 없어요. 구매한 깃털은 이 기기에 저장돼요(앱을 지우면 사라질 수 있어요).':'깃털은 스테이지·수상한 알에서 모으고, 숙련도 카드는 원하는 타워를 골라서 사요. 확률형 뽑기는 없어요.';
  const tp=document.querySelector('#shopm .mbox>p.m');if(tp&&!tp.classList.contains('shsub'))tp.innerHTML=`${si('feather')} 보유 <b id="shopn">${SV.coins}</b>`};
+
+/* ---------- 🧹 v30.3 출시 정리(사용자 12-19 출시 점검 회의 docs/meetings/2026-12-19-출시점검회의.md) ---------- */
+(function(){try{
+ /* 개발용 실험실 난이도 숨김(?lab=1이면 보임) */
+ if(!/[?&]lab=1/.test(location.search)){document.body.classList.add('nolab');try{if(SV.diff==='L'&&typeof setDiff==='function')setDiff('A')}catch(e){}}
+ /* 설명·도감 머리줄: 다른 창처럼 노란 X */
+ ['tipx','dexx'].forEach(i=>{const b=$(i);if(b){b.textContent='✕';b.classList.add('x30');b.setAttribute('aria-label','닫기')}});
+ /* 설명: 처음 하는 사람용 3줄 + 8인 대전 규칙은 접기 + 개인정보처리방침 */
+ const tb=document.querySelector('#tipm .tipb');if(tb){const cs=[...tb.querySelectorAll(':scope>.card')].filter(c=>/기본 설명|새 능력|깃털|타워 성격|모드/.test((c.querySelector('b')||{}).textContent||''));
+  const q=document.createElement('div');q.className='card tipq';q.innerHTML=`<b>${si('tip')} 처음이라면 이것만</b><ol><li>메인에서 <b>스테이지</b>를 눌러 1-1부터 시작해요. 새가 길을 따라 걸어와요.</li><li>빈 칸을 눌러 타워를 지어요. 벽으로 길을 길게 만들수록 타워가 오래 때려요.</li><li>웨이브를 막으면 카드 1장을 골라요. 별을 모으면 깃털을 받아 연구소와 숙련도에 써요.</li></ol><small class="m">8인 대전은 AI 7명과 새를 주고받는 대결이에요. 규칙은 아래에서 펼쳐 보세요.</small>`;
+  if(cs.length){const d=document.createElement('details');d.className='card tipdet';d.innerHTML='<summary><b>8인 대전 자세한 규칙</b> <small class="m">(눌러서 펼치기)</small></summary>';cs[0].before(d);cs.forEach(c=>d.append(c));d.before(q)}else tb.prepend(q);
+  const pv=document.createElement('p');pv.className='tippv';pv.innerHTML='<a href="privacy.html" target="_blank" rel="noopener">개인정보처리방침</a>';tb.append(pv)}
+}catch(e){console.error(e)}})();

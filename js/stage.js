@@ -294,7 +294,7 @@ function stT(h){try{toast(' ');const e=$('toast');if(e)e.innerHTML=h}catch(e){}}
 (function(){try{const sv=stgSV();SV.stgB=SV.stgB||{};let ch=0;STG_CH.forEach((C,c)=>{const x=BOSSH[c];if(x&&sv[stgKey(c,STG_N-1)]&&!SV.stgB[x.id]){SV.stgB[x.id]=1;ch=1}});if(ch)svSave()}catch(e){}})();
 /* 로비 버튼 */
 (function(){const go=$('go');if(!go||$('stgb'))return;const b=document.createElement('button');b.id='stgb';b.className='lstg';go.parentNode.insertBefore(b,go);b.onclick=stgMenu;stgBtn();
- const ag=$('again');if(ag){const o=ag.onclick;ag.onclick=()=>{if(S&&S.stg&&STG.cur){$('end').style.display='none';if(STG.cur.mode)return modeStart(STG.cur.mode);return stgStart(STG.cur.c,STG.cur.s,STG.cur.h)}o&&o()}}
+ const ag=$('again');if(ag){const o=ag.onclick;ag.onclick=()=>{if(S&&S.stg&&STG.cur){$('end').style.display='none';if(STG.cur.mode){if(typeof modeOpen==='function'&&!modeOpen(STG.cur.mode)){try{$('home').onclick()}catch(e){}return}return modeStart(STG.cur.mode)}return stgStart(STG.cur.c,STG.cur.s,STG.cur.h)}o&&o()}}
  const hm=$('home');if(hm){const o=hm.onclick;hm.onclick=(...a)=>{const was=!!(S&&S.stg&&STG.cur&&!STG.cur.mode),r=o&&o(...a);try{$('game').classList.remove('stgm')}catch(e){}stgNight(0);if(was)setTimeout(()=>{try{stgMenu()}catch(e){}},80);return r}}
  const mn=document.querySelector('#game main');if(mn&&!$('stgB')){const e=document.createElement('div');e.id='stgB';mn.append(e);const f=document.createElement('div');f.id='stgBB';f.style.display='none';mn.append(f)}
  const sd=document.querySelector('#game .side');if(sd&&!$('stgI')){const e=document.createElement('div');e.id='stgI';sd.prepend(e)}})();
