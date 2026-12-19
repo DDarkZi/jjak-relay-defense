@@ -384,4 +384,4 @@
 - 2026-12-19 v30.5 (사용자 '1번만 가끔 어느 스테이지에서 가끔 등장해줘'): tension.js 기습 새 떼만 켬 — `TNS.pr` .3 확률(1-1·보스·모드 판 제외), 얼리기 `TNS.fzOn`·목숨 경고 `TNS.warn` false(코드는 남김). smoke tns 수정.
 - 2026-12-19 main 반영(사용자 'main에 올려줘'): v30.2~v30.5(무한 준비 중·출시 정리·기습 새 떼). 되돌릴 지점은 바로 전 main 5de20e9. smoke 14/14.
 - 12-19 🧪 실험: 맵 타일 12각형 그림 비교(tools/lab/tile12.html → docs/design/tile12_experiment.png). 12각형만으론 삼각형 빈틈, 12·6·4각형 섞으면 빈틈 없음. 게임엔 안 넣음.
-- 12-19 v30.6 🧪 12각형 타일 실험: js/tile12.js `T12ON()`(스테이지 1-1만, ?t12=0 끔·?t12=1 모든 스테이지), game.js `T12Tiles`(hex3Theme 안, 보드 칸만 12각형 InstancedMesh). 그림 docs/design/tile12_stage_1-1.png. smoke 14/14.
+- 12-19 🗑️ 12각형 타일 실험 폐기(사용자 '12각형 폐기'): v30.6 되돌림(커밋 faa4145 revert). 게임은 육각형 그대로, 비교 그림 docs/design/tile12_experiment.png만 기록으로 남김.
