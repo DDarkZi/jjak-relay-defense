@@ -887,8 +887,11 @@ function jugTick(p){if(p.jug){if(S.t-p.jug.t>5){const t=p.grid[p.jug.y][p.jug.x]
  if(!best||bg<G.length*2)return false;p.grid[best.y][best.x]=mkR(TB.wall,p);p.gold-=tcost(p,TB.wall);refreshPaths(p);p.jug={x:best.x,y:best.y,t:S.t};return true}
 
 // ---------- 시뮬레이션 ----------
+/* 🛡 v30.7 (사용자 12-20 '비싼 새가 너무 쉽게 죽어, 중간급도 체력 더') 가격 구간 체력 배율: 중간 400~999G·비싼 1000G+·메가. 기존 hpK와 곱하되 합계 상한 cap. HPT.on=false면 예전 그대로(?hpt=0) */
+const HPT={on:!/[?&]hpt=0/.test(typeof location!=='undefined'?location.search:''),mid:1.25,hi:1.5,mega:1.5,cap:2.2};
+function hkOf(u){const k=(BAL.hpK&&BAL.hpK[u.id])||1;if(!HPT.on||u.hidden||!u.c)return k;const t=u.mega?HPT.mega:u.c>=1000?HPT.hi:u.c>=400?HPT.mid:1;return t===1?k:Math.max(k,Math.min(HPT.cap,k*t))}
 function applyModeBal(k){const m=BAL.mode[k]||BAL.mode.normal;S_MODE=k;
- U.forEach(u=>{if(u.hp0==null){u.hp0=u.hp;u.sh0=u.shield||0}const hk=(BAL.hpK&&BAL.hpK[u.id])||1;u.hp=Math.round(u.hp0*m.uh*hk);if(u.sh0)u.shield=Math.round(u.sh0*m.uh*hk)});
+ U.forEach(u=>{if(u.hp0==null){u.hp0=u.hp;u.sh0=u.shield||0}const hk=hkOf(u);u.hp=Math.round(u.hp0*m.uh*hk);if(u.sh0)u.shield=Math.round(u.sh0*m.uh*hk)});
  T.forEach(b=>{if(b.d0==null){b.d0=b.d;b.cd0=b.cd}b.d=Math.round(b.d0*m.td);b.cd=+(b.cd0*m.as).toFixed(3)})}
 let S_MODE='normal';
 /* 🎓 알파고가 다른 AI를 가르침: 성격(인컴·새 고르기·속성)은 그대로, 운영(업그레이드·벽·미로·수비·돈 쓰는 때)만 알파고 쪽으로 L만큼 */var TEACH_KEYS=['tw0','twRate','wall','def8','crisis','rush','keep','m_cx','wrep','tswap','adapt','sLead','sTrail','sLate','sDanger','learnK'];/* 가르칠 운영 유전자: 업그레이드(upAgg·upMax)는 안 가르침 — 알파고처럼 업그레이드를 끊으면 그 돈이 다 새로 가서 게임이 5분에 끝났음(2026-11-12 실험) */
@@ -1195,7 +1198,7 @@ const WTIP={starling:0x0f172a,starbro0:0x0f172a,starbro1:0x0f172a,starbro2:0x0f1
 Object.assign(WTIP,{m_ibis:0x1a1a2e,m_andes:0x1e1e24,m_macaw:0x1f6fe0,m_puffin:0x1d3d63,m_ptarm:[0x1a1a1a,0xcfe8f7],m_tern:0xbfe9ff,m_snowpet:0xdff4ff,m_hammer:0x2a1f3d,m_bittern:0x5b3a8c,m_kingf:0x3de0d0,m_kakapo:0x5d7a22,m_kite:0x3fc7c0,m_swift:0x9fe3ff,m_rrun:0x2fb7b0,m_fulmar:[0xf4f7f7,0x1e2a2e],m_ifrit:0x8e44ad,m_pitohui:[0x8fd8ff,0x1a0d22],m_secretary:0x2a2233,m_condor:0x1a1326});
 if(typeof SBW!=='undefined')Object.assign(WTIP,SBW.tip);/* 🐣 v27.3 스테이지 새 날개 끝 색 */Object.assign(WTIP,{b_gyr:0x475569,b_nightowl:0x4a2e16,b_vulture:0x141418,b_stormking:0x141418,m_kakapo:0x35521f,m_secretary:0x1c1c22,m_tern:0x4b5560});Object.assign(WTIP,{m_puffin:0x16181e,m_hammer:0x3e2a18,m_bittern:0x6b4a2a,m_kite:0x2b1d12,m_condor:0x141418,falcon:0x2b3240});/* 🐦 v24.3 진짜 새 날개 끝 색 */
 /* 📏 v24.1 새 전체 크기: 체력(일반 모드 기준)의 로그 → 비싼 새끼리도 크기 차이(예전엔 체력 3150↑ 전부 1.6배) */
-function bSc(b){if(b.bs)return b.bs;if(b.id==='crocbird')return 1.2;const hk=(BAL.hpK&&BAL.hpK[b.id])||1,m=((BAL.mode||{}).normal||{}).uh||1,h=(b.hp0??b.hp)*m*hk;return Math.max(.75,Math.min(1.65,.62+.4*Math.log10(Math.max(100,h)/100)))}
+function bSc(b){if(b.bs)return b.bs;if(b.id==='crocbird')return 1.2;const hk=hkOf(UB[b.id]||b),m=((BAL.mode||{}).normal||{}).uh||1,h=(b.hp0??b.hp)*m*hk;return Math.max(.75,Math.min(1.65,.62+.4*Math.log10(Math.max(100,h)/100)))}
  if(id!=='kiwi'&&id!=='egg_legs'&&id!=='roadrunner'&&!PENG[id]&&!tall){const big=b.mega||['eagle','phoenix','owl','vampire','stormeagle','auroraowl','pelican','b_stormking','b_vulture','b_nightowl','b_gyr'].includes(id),wl=(typeof SBW!=='undefined'&&SBW.wl[id])||(b.mega?(A?.46:.36)*(WMUL[id]||1):A?(big?.46:id==='hatch_wind'?.17:.34):id==='roadrunner'?.08:.15),wc=WINGC[id]??(A?dkn3(c,.85):c);
   // 🪶 공중 새 날개: 팔 부분 + 덮깃 + 팀 색 띠 + 부채꼴 첫째날개깃(새마다 끝 색), 박쥐는 뾰족한 손가락 + 막
 
@@ -4044,7 +4047,7 @@ const dxTi=f=>`assets/ui/badges_t/${f}.webp`;
 function dxTb(t){const k=DXT[t.id];if(!k)return'';return `<div class="kb tb${k.split(',').length>2?' k3':''}">${k.split(',').slice(0,3).map(x=>`<img src="${dxTi(x)}" alt="${DXTN[x]}" title="${DXTN[x]}">`).join('')}</div>${dxTg(t.t||'AG')}`}
 function dxTLegend(){return `<div class="cd wide kleg"><div class="cn">🏷 타워 배지 안내 <small>(최대 3개)</small></div><div class="kl">${Object.keys(DXTN).map(x=>`<span><img src="${dxTi(x)}" alt="">${DXTN[x]}</span>`).join('')}</div><div class="kl"><span><img src="${dxBi('air')}" alt="">공중만</span><span><img src="${dxBi('ground')}" alt="">지상만</span><span><img src="${dxBi('air')}" alt=""><img src="${dxBi('ground')}" alt="">둘 다</span></div><div class="cf">단일·광역·연쇄·주변은 때리는 방식, 나머지는 맞은 새에게 생기는 일이에요. 특수는 덫·유인·감지·전깃줄이에요.</div></div>`}
 function dxLegend(){return `<div class="cd wide kleg"><div class="cn">🏷 배지 안내 <small>(여러 개 겹치면 최대 3개)</small></div><div class="kl">${Object.values(DXKN).map(([f,n])=>`<span><img src="${dxBi(f)}" alt="">${n}</span>`).join('')}<span><img src="${dxBi('air')}" alt="">공중</span><span><img src="${dxBi('ground')}" alt="">지상</span><span><img src="${dxBi('split')}" alt="">공중→지상</span></div><div class="cf">⏱ 타워는 제어가 끝난 뒤 1.5초 동안 같은 제어에 면역이에요(제어마다 따로, 딱따구리 쪼기는 면역 없음).<br>빠름 속도 2↑ · 방해 타워를 멈추거나 약하게 · 방어 보호막·은신·회피 · 면역 상태이상 2가지↑ · 경제 탈출 시 인컴 · 떼 한 번에 여러 마리</div></div>`}
-/* 🩺 v21.9 도감 체력 = 게임에서 실제로 소환되는 체력(×보정·일반 모드·새별 보정) + 보호막 합계 */function dxHp(u){const hk=(BAL.hpK&&BAL.hpK[u.id])||1,m=((BAL.mode||{}).normal||{}).uh||1,h=Math.round((u.hp0??u.hp)*m*hk),sh=Math.round((u.sh0??(u.shield||0))*m*hk);return{h,sh}}
+/* 🩺 v21.9 도감 체력 = 게임에서 실제로 소환되는 체력(×보정·일반 모드·새별 보정) + 보호막 합계 */function dxHp(u){const hk=hkOf(u),m=((BAL.mode||{}).normal||{}).uh||1,h=Math.round((u.hp0??u.hp)*m*hk),sh=Math.round((u.sh0??(u.shield||0))*m*hk);return{h,sh}}
 function cardU(u){const k=tier(u.c),hp=dxHp(u);return `<div class="cd ${k}"><div class="ci" data-th="${dxTh(u)}">${dxImg('u_'+u.id)}<span class="tr ${k}">${TIERN[k]}</span>${dxBadge(u)}${dxKb(u)}</div><div class="cn">${u.ic} ${u.n}</div><div class="cf">${dxQ(u.fl)}</div>
  <div class="cs"><span>💰${u.c}G</span>${u.hits?`<span>💔${u.hits}번 맞으면 쓰러짐</span>`:`<span>❤️${hp.h+hp.sh}${hp.sh?` <small>(🛡${hp.sh} 포함)</small>`:''}${(u.count||1)>1?` <small>마리당 · ×${u.count}마리</small>`:''}</span>`}<span>${u.t==='A'?'🪶공중':'🦶지상'}</span><span>💨${u.sp}</span><span>📈인컴+${u.inc}</span><span>💥피해${u.dm}</span></div>${u.x?`<div class="cx">✨ ${u.x}</div>`:''}</div>`}
 /* 📖 v18.8 타워 도감 자세한 설명(속성값으로 자동) */function tDetail(t){if(!t.d)return'';const L=[],lv=`레벨업마다 공격력 ×1.6 · 사거리 +0.25`;

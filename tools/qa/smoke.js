@@ -40,6 +40,11 @@ const T={
   return r});await p.waitForTimeout(300);o.emo=await p.evaluate(()=>!/[\u{1F300}-\u{1FAFF}]/u.test(document.querySelector('#title').textContent));
   const ok=o.egg.over&&o.egg.g<=6&&o.egg.end==='flex'&&o.egg2+o.egg.g<=6&&o.inf.w>=5&&o.inf.mx<=60&&o.stg&&o.ch===15&&o.boss===15&&o.alt&&o.lob&&o.shop&&o.emo&&o.soon;
   return ok?['PASS',`알 ${o.egg.k}개 깨서 깃털 ${o.egg.g}(하루 상한 6) · 무한 ${o.inf.w}웨이브(최대 ${o.inf.mx}마리) · 챕터 ${o.ch} · 메인·상점·이모티콘 OK · 무한은 준비 중`]:['FAIL',JSON.stringify(o)]}},
+ hpt:{n:'새 체력 구간(v30.7): 싼 새 그대로·중간 1.25·비싼 1.5·최대 2.2배·숨은 새 제외·도감=실제·큰 새 경고',f:async(p)=>{const o=await p.evaluate(()=>{const r={};applyModeBal('normal');const m=BAL.mode.normal.uh||1,hk=u=>(BAL.hpK&&BAL.hpK[u.id])||1,ex=u=>Math.round(u.hp0*m*hk(u));
+  const ch=UB.chick,ow=UB.owl,pe=UB.pelican,cr=UB.crocbird,hid=U.find(u=>u.hidden&&u.c>=400);r.ch=ch.hp===ex(ch);r.mid=Math.abs(ow.hp/ex(ow)-1.25)<.02;r.hi=Math.abs(pe.hp/ex(pe)-1.5)<.02;r.cap=cr.hp<=Math.round(cr.hp0*m*2.2)+1&&cr.hp>=ex(cr);r.hid=!hid||hid.hp===ex(hid);
+  const d=dxHp(pe);r.dx=d.h===pe.hp;HPT.on=false;applyModeBal('normal');r.off=pe.hp===ex(pe);HPT.on=true;applyModeBal('normal');
+  diff='M';over=false;start();S.cdn=0;let n=0;const _t=toast;toast=m=>{if(/큰 새 출격/.test(m))n++;_t(m)};const o1=S.pl.find(q=>q.id!==0);spawn(S.pl[0],UB.pelican,o1.id);spawn(S.pl[0],UB.pelican,o1.id);spawn(S.pl[0],UB.chick,o1.id);toast=_t;r.bw=n===1;over=true;return r});
+  const ok=Object.values(o).every(Boolean);return{ok,msg:JSON.stringify(o)}}},
  tns:{n:'스테이지 기습 새 떼(v30.5): 가끔 한 번만, 얼리기·경고는 꺼짐, 8인 대전엔 없음',f:async(p)=>{const o=await p.evaluate(()=>{const r={};diff='M';over=false;
   let k=0;for(let i=0;i<200;i++){STG.pend=stgMake(0,1);start();try{augClose()}catch(e){}if(S.stg.tn)k++;over=true}r.pr=k/200;
   STG.pend=stgMake(0,0);start();r.no11=!S.stg.tn;over=true;
