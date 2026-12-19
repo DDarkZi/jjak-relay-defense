@@ -40,6 +40,12 @@ const T={
   return r});await p.waitForTimeout(300);o.emo=await p.evaluate(()=>!/[\u{1F300}-\u{1FAFF}]/u.test(document.querySelector('#title').textContent));
   const ok=o.egg.over&&o.egg.g<=6&&o.egg.end==='flex'&&o.egg2+o.egg.g<=6&&o.inf.w>=5&&o.inf.mx<=60&&o.stg&&o.ch===15&&o.boss===15&&o.alt&&o.lob&&o.shop&&o.emo&&o.soon;
   return ok?['PASS',`알 ${o.egg.k}개 깨서 깃털 ${o.egg.g}(하루 상한 6) · 무한 ${o.inf.w}웨이브(최대 ${o.inf.mx}마리) · 챕터 ${o.ch} · 메인·상점·이모티콘 OK · 무한은 준비 중`]:['FAIL',JSON.stringify(o)]}},
+ tns:{n:'스테이지 긴박감(v30.4): 기습 새 떼·긴급 얼리기·목숨 경고, 8인 대전엔 없음',f:async(p)=>{const o=await p.evaluate(()=>{const r={};diff='M';over=false;STG.pend=stgMake(0,1);start();try{augClose()}catch(e){}S.cdn=0;const st=S.stg;st.tn={wi:0,dl:1,n:4};let u0=-1;
+  for(let i=0;i<600&&!over;i++){step(.1);if(st.tn.t!=null&&u0<0)u0=S.pl[0].units.length;if(st.tn.done)break}r.drop=st.tn.done&&S.pl[0].units.length>=u0+4;
+  r.btn=!!$('stgFz');tnsFreeze();const U=S.pl[0].units;r.fz=U.length>0&&U.every(u=>u.stun>=2.9)&&st.tf.used===1;tnsFreeze();r.once=st.tf.used===1;
+  S.pl[0].life=st.l0*.7;step(.1);r.warn=!!(st.tw&&st.tw['0.8']);st.done=1;over=true;$('end').style.display='none';try{$('home').onclick()}catch(e){}
+  STG.pend=null;over=false;start();step(.1);const b=$('stgFz');r.vs=!S.stg&&(!b||getComputedStyle(b).display==='none');over=true;try{$('home').onclick()}catch(e){}return r});
+  return o.drop&&o.btn&&o.fz&&o.once&&o.warn&&o.vs?['PASS','기습 새 떼 내려옴 · 얼리기 1번만 · 별 경고 · 8인 대전엔 버튼 없음']:['FAIL',JSON.stringify(o)]}},
  bdg:{n:'강화 딱지(v29.5): 뒤 스테이지 새·분열·8인 대전 영향 없음',f:async(p)=>{const o=await p.evaluate(()=>{const r={};r.r=[bdgRate(0,0),bdgRate(0,2),bdgRate(11,4)];STG.auto=1;STG.pend=stgMake(9,3);start();try{augClose()}catch(e){}S.cdn=0;paused=false;let tg=0;for(let i=0;i<900;i++){step(.1);if(S.pl[0].units.some(u=>u.bp.tg))tg=1;if(tg&&i>200)break}r.tg=tg;
   const P=S.pl[0];const b=bdgApply(UB.chick,['split','heal'],500);spawn(P,b,1,500,{mig:1,mh:500});const u=P.units[P.units.length-1];stgTick(.1);const n0=P.units.length;dmgU(u,99999);r.sp=P.units.length-n0;
   let bad=[];['helm','fast','heal','split','cap'].forEach(k=>{const bb=bdgApply(UB.chick,[k],100),m=birdMesh3(bb,0x60a5fa);artFx('bird',{m,b:bb});if(!m.getObjectByName('propBdg'))bad.push(k)});r.bad=bad;
