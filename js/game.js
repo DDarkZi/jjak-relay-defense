@@ -1,4 +1,4 @@
-const COLS=7,ROWS=16,$=i=>document.getElementById(i);
+let COLS=7,ROWS=16;const $=i=>document.getElementById(i);
 // 타워: c가격 d공격력 r사거리 cd쿨다운 t(A대공/G대지만) tech(속성 테크 전용) x(설명)
 const T=[
 {id:'wall',n:'새 둥지 벽',c:20,d:0,r:0,cd:9,ic:'🧱',col:0x78350f},
@@ -367,7 +367,13 @@ function opTick(p){const o=p.cfg.fl.op,M=o.m;if(p.opJ===undefined)p.opJ=(Math.ra
  opBuyAll(p,o.ids||OP_IDS[M]);return true}
 
 // ---------- 로직 (육각 타일: 홀수 줄이 오른쪽으로 반 칸 밀린 6방향 격자) ----------
-const HH=.866025,BH=ROWS*HH,cellX=(c,r)=>c+.5+(r&1?.5:0),cellY=r=>(r+.5)*HH,EY=cellY(ROWS-1)-.05,HALF=BH*.5;
+const HH=.866025,cellX=(c,r)=>c+.5+(r&1?.5:0),cellY=r=>(r+.5)*HH;let BH=ROWS*HH,EY=cellY(ROWS-1)-.05,HALF=BH*.5;
+/* 🪺 v30.7 둥지 지키기(js/nest.js, ?nest=1): 판 크기를 바꿀 수 있게(setBoard). NEST가 있으면 둥근 판 — m[y][x] 판 안 칸, ent 입구 칸들(앞 on개만 열림), (cx,cy) 둥지 칸, (X,Y) 둥지 좌표. 새는 둥지에 닿으면 탈출. 없으면 예전 7×16 그대로 */
+let NEST=null;function setBoard(c,r){COLS=c;ROWS=r;BH=ROWS*HH;EY=cellY(ROWS-1)-.05;HALF=BH*.5}
+/* 둥지 판에선 새가 가는 쪽을 보게(체력 막대는 그대로): 체력 막대 말고 나머지를 'nrot' 묶음에 넣어 돌림. 새는 원래 -y(화면 아래)를 봄 */
+function nestFace(m,u,dt){const ud=m.userData;let g=ud.nrot;if(!g){g=new THREE.Group();g.name='nrot';const f=m.getObjectByName('f');m.children.slice().forEach(o=>{if(o===f||(o.isMesh&&o.geometry&&o.geometry.type==='PlaneGeometry'&&Math.abs(o.position.y-.45)<.02))return;g.add(o)});m.add(g);ud.nrot=g;ud.nx=u.x;ud.ny=u.y;g.rotation.z=Math.atan2(NEST.X-u.x,NEST.Y-u.y)}
+ const dx=u.x-ud.nx,dy=u.y-ud.ny;if(dx*dx+dy*dy>1e-5){const a=Math.atan2(dx,dy);let d=a-g.rotation.z;while(d>PI)d-=PI*2;while(d<-PI)d+=PI*2;g.rotation.z+=d*Math.min(1,(dt||.016)*10)}ud.nx=u.x;ud.ny=u.y}
+const prg=u=>NEST?-Math.hypot(u.x-NEST.X,u.y-NEST.Y):u.y,nestBOK=(x,y)=>!!(NEST&&NEST.m[y]&&NEST.m[y][x]&&!NEST.nb[y][x]);/* 앞선 정도(둥지 판은 둥지와 가까울수록) · 둥지 판에서 지을 수 있는 칸 */
 const NBR=[[[1,0],[-1,0],[-1,-1],[0,-1],[-1,1],[0,1]],[[1,0],[-1,0],[0,-1],[1,-1],[0,1],[1,1]]],
  NBR2=[[[-1,0],[1,0],[0,-1],[-1,-1],[0,1],[-1,1]],[[-1,0],[1,0],[1,-1],[0,-1],[1,1],[0,1]]]; // 좌우 순서를 뒤집은 판: 길찾기마다 무작위로 골라 편향 제거
 function nearCell(x,y){const r0=Math.max(0,Math.min(ROWS-1,Math.round(y/HH-.5)));let b=[0,r0],bd=1e9;
@@ -375,11 +381,11 @@ function nearCell(x,y){const r0=Math.max(0,Math.min(ROWS-1,Math.round(y/HH-.5)))
  return{x:b[0],y:b[1],d:bd}}
 function bfs(g,sx,sy){const q=[[sx,sy]],par={},seen=new Set([sx+','+sy]),NB=Math.random()<.5?NBR:NBR2;
  for(let i=0;i<q.length;i++){const[x,y]=q[i];
-  if(y===ROWS-1){const p=[];let c=[x,y];while(c){p.unshift({x:c[0],y:c[1]});c=par[c[0]+','+c[1]]}return p}
+  if(NEST?(x===NEST.cx&&y===NEST.cy):y===ROWS-1){const p=[];let c=[x,y];while(c){p.unshift({x:c[0],y:c[1]});c=par[c[0]+','+c[1]]}return p}
   for(const[dx,dy]of NB[y&1]){const nx=x+dx,ny=y+dy,k=nx+','+ny;
-   if(nx<0||nx>=COLS||ny<0||ny>=ROWS||seen.has(k)||(g[ny][nx]&&!g[ny][nx].carrier&&!g[ny][nx].ice))continue;/* ❄️ v25.8 스테이지 흰매 '얼음 다리': 얼린 타워 칸은 잠깐 길 *//* 두루미가 들고 간 타워 자리는 지나갈 수 있음 */seen.add(k);par[k]=[x,y];q.push([nx,ny])}}
+   if(nx<0||nx>=COLS||ny<0||ny>=ROWS||seen.has(k)||(NEST&&!NEST.m[ny][nx])||(g[ny][nx]&&!g[ny][nx].carrier&&!g[ny][nx].ice))continue;/* ❄️ v25.8 스테이지 흰매 '얼음 다리': 얼린 타워 칸은 잠깐 길 *//* 두루미가 들고 간 타워 자리는 지나갈 수 있음 */seen.add(k);par[k]=[x,y];q.push([nx,ny])}}
  return null}
-const allOK=g=>{let s=0;for(let x=0;x<COLS;x++){const p=bfs(g,x,0);if(!p)return 0;s+=p.length}return s};
+const allOK=g=>{let s=0;if(NEST){for(const[x,y]of NEST.ent){const p=bfs(g,x,y);if(!p)return 0;s+=p.length}return s}for(let x=0;x<COLS;x++){const p=bfs(g,x,0);if(!p)return 0;s+=p.length}return s};
 const mk=b=>({bp:b,lv:1,d:b.d,r:b.r,inv:b.c,cd:0,dis:0});
 const upc=(t,p)=>Math.floor(t.bp.c*BAL.upk*t.lv*(1+BAL.upg*(t.lv-1))*1);
 const tcost=(p,b)=>b.c,ucost=(p,b)=>b.c,refR=p=>.7,mkR=(b,p)=>mk(b);/* 종족전 삭제(v22.2): 예전 종족 할인 자리만 남김 */
@@ -398,10 +404,10 @@ const cctvN=p=>p.grid.flat().filter(t=>t&&t.bp&&t.bp.cctv).length,cctvOK=p=>(p.s
 function spawnAt(t,b,owner,hp,x,y,ex){const c=nearCell(x,y);if(b.stealth&&!t.sawSt&&owner!==t.id){t.sawSt=1;if(t.id===0&&!S.sim){toast('🦉 은신 새 목격! 이제 부엉이 CCTV를 지을 수 있어요');sfx('unlock',{k:'cctv'});try{ui()}catch(e){}}}
  const u={id:++uid,bp:b,owner,hp:hp??b.hp,x,y,path:b.t==='G'?(bfs(t.grid,c.x,c.y)||[]):null,pi:0,slow:0,stun:0,pois:0,pd:0,amp:0,hit:0,sh:b.shield||0,rv:b.revive?1:0,pk:1,hatch:0,hd:0,gold:0,col:0};
  if(ex)Object.assign(u,ex);if(u.t0==null)u.t0=S.t;t.units.push(u);return u}
-function spawn(t,b,owner,hp,ex){const x=Math.floor(Math.random()*COLS),first=hp===undefined;if(owner!==t.id){if(b.grab)t.crSeen=S.t;const m=Math.floor(S.t/60);t.inN=(t.inN||0)+1;if(REC&&t.id===0){const k=b.id,q=REC.cin;q[k]=(q[k]||0)+1}(t.mIn=t.mIn||[])[m]=(t.mIn[m]||0)+1;(t.rIn=t.rIn||[]).push(S.t)}/* 📊 들어온 새 수(분별·최근) */if(hp===undefined&&S.pl[owner]&&S.pl[owner].ai){const uh=DIFF[diff].uh;if(uh)hp=b.hp*uh}const gk=first&&BAL.grw?1+BAL.grw*Math.max(0,(S.t-BAL.grw0)/60):1;if(gk>1)hp=(hp??b.hp)*gk;/* 💪 v22.3 후반 성장: grw0초부터 1분마다 새로 보낸 새 체력 +grw (보내기 한도로 수는 줄고 한 마리는 세짐) */
+function spawn(t,b,owner,hp,ex){const x=Math.floor(Math.random()*COLS),first=hp===undefined,ne=NEST?NEST.ent[Math.floor(Math.random()*NEST.on)]:null;if(owner!==t.id){if(b.grab)t.crSeen=S.t;const m=Math.floor(S.t/60);t.inN=(t.inN||0)+1;if(REC&&t.id===0){const k=b.id,q=REC.cin;q[k]=(q[k]||0)+1}(t.mIn=t.mIn||[])[m]=(t.mIn[m]||0)+1;(t.rIn=t.rIn||[]).push(S.t)}/* 📊 들어온 새 수(분별·최근) */if(hp===undefined&&S.pl[owner]&&S.pl[owner].ai){const uh=DIFF[diff].uh;if(uh)hp=b.hp*uh}const gk=first&&BAL.grw?1+BAL.grw*Math.max(0,(S.t-BAL.grw0)/60):1;if(gk>1)hp=(hp??b.hp)*gk;/* 💪 v22.3 후반 성장: grw0초부터 1분마다 새로 보낸 새 체력 +grw (보내기 한도로 수는 줄고 한 마리는 세짐) */
  if(t.id===0&&owner!==0&&b.c>=280&&!S.sim&&!(ex&&ex.mig)&&S.t-(S.la||-9)>4){S.la=S.t;toast(`🚨 ${S.pl[owner].name}의 ${b.n} 접근!`)}
- if(b.flock){/* 💃 찌르레기단: 1초 안에 같이 들어온 멤버는 2줄 대형으로 붙어서 */let f=t._fk;if(!f||f.b!==b||f.o!==owner||S.t-f.t>1)f=t._fk={b,o:owner,t:S.t,x:Math.max(1,Math.min(COLS-2,x)),k:0};else f.k=(f.k+1)%8;f.t=S.t;const u=spawnAt(t,b,owner,hp,cellX(f.x,0)+((f.k%4)-1.5)*.3,cellY(0)-Math.floor(f.k/4)*.32,ex);if(u&&gk>1)u.mh=u.hp;return u}
- const u=spawnAt(t,b,owner,hp,cellX(x,0),cellY(0),ex);if(u&&gk>1)u.mh=u.hp;return u}
+ if(b.flock){/* 💃 찌르레기단: 1초 안에 같이 들어온 멤버는 2줄 대형으로 붙어서 */let f=t._fk;if(!f||f.b!==b||f.o!==owner||S.t-f.t>1)f=t._fk={b,o:owner,t:S.t,x:Math.max(1,Math.min(COLS-2,x)),k:0,e:ne};else f.k=(f.k+1)%8;f.t=S.t;const u=spawnAt(t,b,owner,hp,(f.e?cellX(f.e[0],f.e[1]):cellX(f.x,0))+((f.k%4)-1.5)*.3,(f.e?cellY(f.e[1]):cellY(0))-Math.floor(f.k/4)*.32,ex);if(u&&gk>1)u.mh=u.hp;return u}
+ const u=spawnAt(t,b,owner,hp,ne?cellX(ne[0],ne[1]):cellX(x,0),ne?cellY(ne[1]):cellY(0),ex);if(u&&gk>1)u.mh=u.hp;return u}
 const gainInc=(p,b)=>Math.max(1,Math.round(b.inc*BAL.ui*(BAL.incMin+(1-BAL.incMin)*BAL.incS/(BAL.incS+Math.max(0,p.income-BAL.incF)))))/* v19.7: 인컴 incF(500)까지는 깎임 없이 표시값 그대로, 그 뒤부터 줄어듦(6분 2000 근처는 예전과 비슷) */,lateMul=()=>S.stg?1:S.t>=BAL.late2?BAL.lm2:S.t>=BAL.late1?BAL.lm1:1;
 /* 🚦 v22.3 보내기 한도(Line Tower Wars 재고 방식): 새마다 재고 stkMax마리, stkR초마다 1마리씩 다시 참. 싼 새는 많이·빨리, 비싼 새는 적게·천천히. 무리 새(벌새 등)는 한 번 보내기 = 재고 1 */
 const MIG=['duck','pigeon','goose','eagle','owl','dodo'];/* 🌪 철새 대이동 순서(1분마다 다음 새) */
@@ -418,7 +424,7 @@ function cnfMove(u,b,sp,dt){/* 🦨 헷갈림: 왔던 길로 뒤돌아 걸어요
  if(!u.path||u.pi<1)return;const n=u.path[Math.min(u.pi,u.path.length)-1],tx=cellX(n.x,n.y),ty=cellY(n.y),d=Math.hypot(tx-u.x,ty-u.y);if(d<=s){u.x=tx;u.y=ty;if(u.pi>1)u.pi--}else{u.x+=(tx-u.x)/d*s;u.y+=(ty-u.y)/d*s}}
 const unHid=(p,o)=>p.reveal>0||o.seen||!(o.bp.stealth&&o.y<BH*o.bp.stealth);
 function spGlob(p,t,b,cx,cy,vis){/* ⚡ 낙뢰 예보기: 사거리 없이 내 판 어디든. 출구에 가까운 절반 중에서 무작위로 */const C=p.units.filter(o=>vis(o)&&o.hp>0);if(!C.length)return;
- const crit=t.acid>S.t?.7:1;t.cd=spCd(p,t,b);t.gN=(t.gN||0)+1;const storm=t.lv>=4&&t.gN%4===0;let n=storm?5:t.lv>=2?2:1;C.sort((a,c)=>c.y-a.y);const pool=C.slice(0,Math.max(4,Math.ceil(C.length*.5))),pick=[];
+ const crit=t.acid>S.t?.7:1;t.cd=spCd(p,t,b);t.gN=(t.gN||0)+1;const storm=t.lv>=4&&t.gN%4===0;let n=storm?5:t.lv>=2?2:1;C.sort((a,c)=>prg(c)-prg(a));const pool=C.slice(0,Math.max(4,Math.ceil(C.length*.5))),pick=[];
  while(pick.length<n&&pool.length)pick.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]);while(pick.length<n&&C.length&&storm)pick.push(C[Math.floor(Math.random()*C.length)]);
  const lvm=1+(t.lv-1)*.5;pick.forEach((tg,j)=>{const H=p.units.filter(o=>vis(o)&&o.hp>0&&Math.hypot(o.x-tg.x,o.y-tg.y)<=b.splash);H.forEach(h=>spHit(p,b,h,t.d*crit*(h===tg?1:.6)));
   if(b.stun&&!im(tg,'stun'))tg.stun=Math.max(tg.stun||0,b.stun);
@@ -434,7 +440,7 @@ function spTower(p,t,b,cx,cy,vis,tg){const crit=t.acid>S.t?.7:1,R=trng(t),lvm=1+
    else{spHit(p,b,h,t.d*crit*(t.lv>=3&&h.bn>0?1.3:1));burnU(h,b,lvm)}}
   if(!b.chill&&t.lv>=4&&S.t-(t.rgT??-9)>=5){t.rgT=S.t;/* 🔥 Lv.4 360° 불꽃 고리 */for(const o of p.units)if(vis(o)&&o.hp>0&&Math.hypot(o.x-cx,o.y-cy)<=R+.6){spHit(p,b,o,t.d*5*crit);burnU(o,b,lvm)}if(V)artFx('fring',{x:cx,y:BH-cy,r:R+.6})}
   if(V)artFx('flame',{x:cx,y:BH-cy,a:a0,ang,r:R,ice:!!b.chill,lv:t.lv})}
- else if(b.rocket){/* 🎆 폭죽: Lv만큼 로켓(최대 3), Lv.4는 세 번째 발사마다 피날레 */t.fwN=(t.fwN||0)+1;const big=t.lv>=4&&t.fwN%3===0,n=Math.min(3,t.lv),C=p.units.filter(o=>vis(o)&&o.hp>0&&Math.hypot(o.x-cx,o.y-cy)<=R).sort((a,c)=>c.y-a.y).slice(0,n);
+ else if(b.rocket){/* 🎆 폭죽: Lv만큼 로켓(최대 3), Lv.4는 세 번째 발사마다 피날레 */t.fwN=(t.fwN||0)+1;const big=t.lv>=4&&t.fwN%3===0,n=Math.min(3,t.lv),C=p.units.filter(o=>vis(o)&&o.hp>0&&Math.hypot(o.x-cx,o.y-cy)<=R).sort((a,c)=>prg(c)-prg(a)).slice(0,n);
   while(C.length<n)C.push(tg);C.forEach(g=>{const sp=b.splash*(big?2:1);for(const h of p.units)if(vis(h)&&h.hp>0&&Math.hypot(h.x-g.x,h.y-g.y)<=sp){spHit(p,b,h,t.d*crit*(big?2:1));burnU(h,b,lvm)}
    if(p.id===view)artFx('shoot',{tower:b.id,x:cx,y:BH-cy,tx:g.x,ty:BH-g.y,air:true,col:b.col,b,big})});if(big&&V)popAt(cx,cy,1.35,'🎆피날레!','hn hbig')}
  else if(b.arc){/* 🔌 테슬라: 가까운 새부터 여러 마리, Lv.3 4초마다 기절 파동, Lv.4 옆 새로 한 번 더 */const n=b.arc+t.lv-1,C=p.units.filter(o=>vis(o)&&o.hp>0&&Math.hypot(o.x-cx,o.y-cy)<=R).sort((a,c)=>Math.hypot(a.x-cx,a.y-cy)-Math.hypot(c.x-cx,c.y-cy)).slice(0,n),pts=[],hit=new Set(C);
@@ -455,7 +461,7 @@ function tornTick(p,dt){if(!p.torns||!p.torns.length)return;p.torns=p.torns.filt
   for(const u of p.units){if(o.hit.has(u)||u.hp<=0||!unHid(p,u)||Math.hypot(u.x-o.x,u.y-o.y)>o.r)continue;o.hit.add(u);spHit(p,o.b,u,o.d);kbU(u,1);
    if(o.lift&&!im(u,'kb')&&!(u.fl>0)&&!(u.bbt>0)&&u.hp>0){u.fl=1;u.bbt=3;u.fpop=0;u.fsrc=o.b.id}}
   if(V){o.fx=(o.fx||0)-dt;if(o.fx<=0){o.fx=.06;artFx('torn',{x:o.x,y:BH-o.y,r:o.r})}}}}
-function kbU(u,n,force){if(!force&&(im(u,'kb')||u.kbt>0))return;if(u.bp.t==='G'&&u.pi>1)u.pi=Math.max(0,u.pi-2*n);else u.y=Math.max(cellY(0),u.y-1.1*n);u.kbt=7+Math.random()*3}
+function kbU(u,n,force){if(!force&&(im(u,'kb')||u.kbt>0))return;if(u.bp.t==='G'&&u.pi>1)u.pi=Math.max(0,u.pi-2*n);else if(NEST){const dx=u.x-NEST.X,dy=u.y-NEST.Y,d=Math.hypot(dx,dy)||1,k=Math.min(1.1*n,Math.max(0,NEST.R-d));u.x+=dx/d*k;u.y+=dy/d*k}else u.y=Math.max(cellY(0),u.y-1.1*n);u.kbt=7+Math.random()*3}
 function addPois(u,pv,src){if(src==='miasma')u.hcT=S.t+BAL.pdur;u.pst=Math.min(BAL.pmax,(u.pst||0)+1);u.ps=BAL.pdur;if(pv>=(u.pv||0)){u.pv=pv;u.psrc=src}}
 /* 💃 칼군무: 뭉친 찌르레기(해체 안 한 5마리 이상)는 한 마리만 노린 공격을 똑같이 나눠 맞음 */
 const flockOf=(p,h)=>p.units.filter(o=>o.bp.flock&&!o.solo&&o.hp>0&&Math.hypot(o.x-h.x,o.y-h.y)<2.2);
@@ -543,7 +549,7 @@ function cell(x,y){
  pend=null;
  if(netG()){me.grid[y][x]=mkR(sel,me);const ok=allOK(me.grid);me.grid[y][x]=null;if(!ok)return toast('⚠️ 길이 막혀서 건설할 수 없어요');NET.cmd({a:'build',x,y,t:sel.id});sfx('build',{tower:sel.id});sel=null;return ui()}
  actBuild(0,x,y,sel.id);haptic(15);sel=null;ui()}
-function actBuild(pid,x,y,tid){const me=S.pl[pid],b=TB[tid];if(!me||!me.alive||!b||S.cdn>0||y<=0||y>=ROWS-1||x<0||x>=COLS||me.grid[y][x])return;
+function actBuild(pid,x,y,tid){const me=S.pl[pid],b=TB[tid];if(!me||!me.alive||!b||S.cdn>0||(NEST?!nestBOK(x,y):(y<=0||y>=ROWS-1))||x<0||x>=COLS||me.grid[y][x])return;
  if(!techOK(me,b))return say(pid,'선택한 테크의 타워만 지을 수 있어요');if(b.cctv&&!cctvOK(me))return say(pid,'부엉이 CCTV는 아직 지을 수 없어요');if(me.gold<tcost(me,b))return say(pid,'골드가 부족해요');
  me.grid[y][x]=mkR(b,me);if(!allOK(me.grid)){me.grid[y][x]=null;return say(pid,'⚠️ 길이 막혀서 건설할 수 없어요')}
  me.gold-=tcost(me,b);recEv(pid,'b',x,y,tid);if(pid===0)sfx('build',{tower:b.id});refreshPaths(me)}
@@ -1000,12 +1006,12 @@ function step(dt){const D=DIFF[diff];S.t+=dt;S.inc+=dt;recTick();if(S.stg&&typeo
     if(u.jt>0){u.jt-=dt;sp=Math.max(sp,5);if(u.jt<=0){u.jt=0;/* 🩰 착지: 주변 타워 1초 흔들림 */for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){const t=p.grid[y][x];if(t&&t.bp.d&&Math.hypot(cellX(x,y)-u.x,cellY(y)-u.y)<1.5&&ctrlHit(t,'shake',.6))t.dis=Math.max(t.dis||0,.6)}if(p.id===view&&!S.sim)PXS.play('impacts/ground-slam',u.x,BH-u.y,0,{fit:2})}}
     if(u.spr>0){const k=u.spr/.4;u.x+=u.bvx*k*dt;u.y=Math.max(cellY(0),u.y+u.bvy*k*dt);u.spr-=dt}else if(u.lx!=null&&Math.abs(u.lx-u.x)>.02){const d=u.lx-u.x;u.x+=Math.sign(d)*Math.min(Math.abs(d),2.2*dt)}if(u.spr!=null)u.x=Math.max(.35,Math.min(COLS+.15,u.x));/* 🐦 5형제 퍼지기 */
     if(u.cnf>0){u.cnf-=dt;cnfMove(u,b,sp,dt)}
-    else if(b.t==='A'||b.over)u.y+=sp*dt*(b.over?BAL.ovs:.9);
+    else if(b.t==='A'||b.over){const s=sp*dt*(b.over?BAL.ovs:.9);if(NEST){/* 🪺 둥지 판: 하늘 새는 둥지로 곧장 */const dx=NEST.X-u.x,dy=NEST.Y-u.y,d=Math.hypot(dx,dy)||1,m=Math.min(s,d);u.x+=dx/d*m;u.y+=dy/d*m}else u.y+=s}
     else if(u.path&&u.pi<u.path.length){const n=u.path[u.pi],tx=cellX(n.x,n.y),ty=cellY(n.y),d=Math.hypot(tx-u.x,ty-u.y),s=sp*dt;
      if(d<=s){u.x=tx;u.y=ty;u.pi++}else{u.x+=(tx-u.x)/d*s;u.y+=(ty-u.y)/d*s}}}
-   if(b.zz&&b.t==='A'&&u.hp>0){if(u.zx0==null){u.zx0=u.x;u.zph=Math.random()*6.28}u.x=Math.max(.35,Math.min(COLS+.15,u.zx0+Math.sin(S.t*b.zz.f+u.zph)*b.zz.a))}
+   if(b.zz&&b.t==='A'&&u.hp>0&&!NEST){if(u.zx0==null){u.zx0=u.x;u.zph=Math.random()*6.28}u.x=Math.max(.35,Math.min(COLS+.15,u.zx0+Math.sin(S.t*b.zz.f+u.zph)*b.zz.a))}
    if(b.mega)megaTick(p,u,b,dt);
-   if(u.y>=EY){escape(p,u);return false}return true});
+   if(NEST?Math.hypot(u.x-NEST.X,u.y-NEST.Y)<.4:u.y>=EY){escape(p,u);return false}return true});
   born.forEach(u=>spawnAt(p,UB.egg_legs,u.owner,undefined,u.x+(Math.random()-.5)*.4,u.y));
   robo.forEach(u=>{const n=u.bp.robo,LN=[0,-1.5,1.5,-3,3];for(let i=0;i<n;i++){const a=i*PI*2/n+PI/2,lx=Math.max(.6,Math.min(COLS-.1,u.x+LN[i]));spawnAt(p,UB['starbro'+i],u.owner,undefined,u.x,u.y,Object.assign({src:'starling',spr:.4,bvx:Math.cos(a)*3.2,bvy:Math.sin(a)*2.4,lx,tkN:i===0||i===3?2:3},u.tag?{tag:u.tag}:{}))}if(p.id===view&&!S.sim){PXS.play('explosions/plasma-explosion',u.x,BH-u.y,1.4,{fit:3.4});PXS.play('holy/feather-burst',u.x,BH-u.y,1.5,{fit:2,delay:.08,life:1.1});artFx('crit',{u});popTxt(u,'💥분리!')}if(!S.sim&&(p.id===view||p.id===0))sfx('robosplit',{mine:p.id===0})});/* 🤖 찌르봇 격추 → 5형제가 사방으로 흩어짐(회의 C 2026-11-25) */
   if(drop.length){const PAX=['chick','turkey','rooster','kiwi','goose','duck'];drop.forEach(u=>spawnAt(p,UB[PAX[Math.floor(Math.random()*PAX.length)]],u.owner,undefined,Math.max(.3,Math.min(COLS+.2,u.x+(Math.random()-.5)*1.4)),u.y+(Math.random()-.5)*.8,Object.assign({src:'pelican'},u.tag?{tag:u.tag}:{})));
@@ -1038,13 +1044,13 @@ function step(dt){const D=DIFF[diff];S.t+=dt;S.inc+=dt;recTick();if(S.stg&&typeo
    if(t.cd>0){t.cd-=dt;continue}
    const b=t.bp,cx=cellX(x,y),cy=cellY(y),vis=o=>(!b.t||b.t===(o.gr>0?'G':o.fl>0?'A':o.bp.t))&&(p.reveal>0||o.seen||!(o.bp.stealth&&o.y<BH*o.bp.stealth));
    if(b.glob){spGlob(p,t,b,cx,cy,vis);continue}
-   let tg=null,my=-1;for(const u of p.units){if(vis(u)&&Math.hypot(u.x-cx,u.y-cy)<=trng(t)&&u.y>my){my=u.y;tg=u}}
+   let tg=null,my=-1e9;for(const u of p.units){if(vis(u)&&Math.hypot(u.x-cx,u.y-cy)<=trng(t)&&prg(u)>my){my=prg(u);tg=u}}
    if(!tg){if(t.heat)t.heat=Math.max(0,t.heat-dt*.6);continue}
    if(b.nox){spTower(p,t,b,cx,cy,vis,tg);if(S.stg&&!p.id&&typeof msHit==='function')msHit(p,t,b,tg,[tg],cx,cy);continue}
    let crit=t.acid>S.t?.7:1;/* 🦩 산성 침 맞은 타워 공격력 -30% */if(b.rapid)t.heat=Math.min(1,(t.heat||0)+BAL.rh);if(b.heavy){t.hc=(t.hc||0)+1;if(t.hc%3===0)crit*=BAL.hcr}
    t.cd=b.cd*(p.boost>0?.5:1)/(b.rapid?1+BAL.rs*t.heat:1)*(t.poop>S.t?1.6:1)*(S.t<(t.tsU||0)?1/(1-t.tsP):1);
    if(b.trap){// 🪴 파리지옥: 머리 수(Lv1~3, 최대 3)만큼 지상 새를 물어 묶고 독. 덩치 큰 새(체력 2000+)는 절반만. Lv.4는 체력 12% 이하면 꿀꺽
-    const heads=Math.min(3,t.lv),hold=t.lv>=3?1.8:1.6,lvm=1+(t.lv-1)*.5,C=p.units.filter(u=>vis(u)&&!(u.held>S.t)&&Math.hypot(u.x-cx,u.y-cy)<=trng(t)).sort((a,c)=>c.y-a.y).slice(0,heads);
+    const heads=Math.min(3,t.lv),hold=t.lv>=3?1.8:1.6,lvm=1+(t.lv-1)*.5,C=p.units.filter(u=>vis(u)&&!(u.held>S.t)&&Math.hypot(u.x-cx,u.y-cy)<=trng(t)).sort((a,c)=>prg(c)-prg(a)).slice(0,heads);
     if(!C.length){t.cd=.2;continue}
     for(const u of C){const big=u.bp.hp>=2000,h=hold*(big?.5:1);let ef;
      if(t.lv>=4&&u.hp<=u.bp.hp*.12){ef=dmgU(u,u.hp+1);if(p.id===view&&!S.sim)artFx('gulp',{u})}
@@ -1449,17 +1455,17 @@ function guideUpd(){const on=sel&&!sel.cctv&&S&&!S.sim&&!over&&view===0&&S.pl[0]
  if(!g){g=GUIDE.g=new THREE.Group();g.renderOrder=4;Sc.add(g);const M=(c,o)=>new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:o,depthWrite:false});GUIDE.geo={ok:new THREE.RingGeometry(.39,.46,6),bad:new THREE.CircleGeometry(.44,6),dot:new THREE.CircleGeometry(.14,12)};GUIDE.mat={ok:M(0x4ade80,.6),bad:M(0xef4444,.42),dot:M(0xfde047,1),dot2:M(0x111827,.7)}}
  g.visible=true;if(key===GUIDE.key)return;GUIDE.key=key;while(g.children.length)g.remove(g.children[0]);
  const add=(geo,mat,x,y,z,rot,sc)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);if(rot)m.rotation.z=rot;if(sc)m.scale.set(sc,sc,1);g.add(m)};
- for(let y=1;y<ROWS-1;y++)for(let x=0;x<COLS;x++){if(G[y][x])continue;if(pend&&pend.x===x&&pend.y===y)continue;G[y][x]=1;const ok=allOK(G);G[y][x]=null;
+ for(let y=NEST?0:1;y<(NEST?ROWS:ROWS-1);y++)for(let x=0;x<COLS;x++){if(G[y][x]||(NEST&&!nestBOK(x,y)))continue;if(pend&&pend.x===x&&pend.y===y)continue;G[y][x]=1;const ok=allOK(G);G[y][x]=null;
   add(ok?GUIDE.geo.ok:GUIDE.geo.bad,ok?GUIDE.mat.ok:GUIDE.mat.bad,cellX(x,y),BH-cellY(y),.045,Math.PI/6)}
- if(pend)G[pend.y][pend.x]=1;const pa=bfs(G,COLS>>1,0);if(pend)G[pend.y][pend.x]=null;
- if(pa)for(let i=0;i<pa.length;i++){const a=pa[i],ax=cellX(a.x,a.y),ay=BH-cellY(a.y);add(GUIDE.geo.dot,GUIDE.mat.dot2,ax,ay,.05,0,1.35);add(GUIDE.geo.dot,GUIDE.mat.dot,ax,ay,.055);const b=pa[i+1];if(b){const bx=cellX(b.x,b.y),by=BH-cellY(b.y);add(GUIDE.geo.dot,GUIDE.mat.dot,(ax+bx)/2,(ay+by)/2,.055,0,.6)}}}
+ if(pend)G[pend.y][pend.x]=1;const PA=NEST?NEST.ent.slice(0,NEST.on).map(([ex,ey])=>bfs(G,ex,ey)):[bfs(G,COLS>>1,0)];if(pend)G[pend.y][pend.x]=null;
+ for(const pa of PA)if(pa)for(let i=0;i<pa.length;i++){const a=pa[i],ax=cellX(a.x,a.y),ay=BH-cellY(a.y);add(GUIDE.geo.dot,GUIDE.mat.dot2,ax,ay,.05,0,1.35);add(GUIDE.geo.dot,GUIDE.mat.dot,ax,ay,.055);const b=pa[i+1];if(b){const bx=cellX(b.x,b.y),by=BH-cellY(b.y);add(GUIDE.geo.dot,GUIDE.mat.dot,(ax+bx)/2,(ay+by)/2,.055,0,.6)}}}
 /* 🚀 v21.37 새떼 LOD: 화면에 새가 많으면 눈·발·작은 소품 같은 작은 부품을 숨겨 그리기 호출을 줄여요(팀 색·이름 붙은 부품은 그대로) */
 const LOD_R=[0,.08,.12,.16],LOD_N=[50,100,160];function lodLevel(n,cur){let L=0;while(L<3&&n>LOD_N[L]+(cur>L?-8:0))L++;return L}
 function lodBuild(m){const L=[],bb=new THREE.Box3(),sz=new THREE.Vector3(),ws=new THREE.Vector3();m.updateMatrixWorld(true);m.getWorldScale(ws);const k=Math.max(ws.x,ws.y,ws.z)||1;
  m.traverse(o=>{if(!o.isMesh||o.name||o.userData.noStone||!o.visible)return;bb.setFromObject(o);bb.getSize(sz);L.push([o,Math.max(sz.x,sz.y,sz.z)/k/2])});m.userData.lodL=L}
 function lodApply(m,lv){const ud=m.userData;if(ud.lodV===lv||(lv===0&&!ud.lodL))return;if(!ud.lodL)lodBuild(m);ud.lodV=lv;const r=LOD_R[lv];for(const [o,d] of ud.lodL)o.visible=!(r>0&&d<r)}
 let talkN=0;function sync3(dt){try{prevUpd()}catch(e){}try{guideUpd()}catch(e){}sync3.talkOn=talkN;talkN=0;try{heroBoard(dt)}catch(e){}if(typeof PFX!=='undefined')PFX.update(dt);PXS.update(dt);if(typeof newsUpd==='function')newsUpd(dt);const p=S.pl[view],seen=new Set();
- p.grid.forEach((row,y)=>row.forEach((t,x)=>{if(!t)return;const k=y*8+x;seen.add(k);let m=tm.get(k);
+ p.grid.forEach((row,y)=>row.forEach((t,x)=>{if(!t)return;const k=y*16+x;seen.add(k);let m=tm.get(k);
   if(!m||m.userData.t!==t||m.userData.lv0!==t.lv){if(m)rmM(m);m=mkTowerMesh(t.bp,t.lv);m.userData.t=t;m.userData.lv0=t.lv;Sc.add(m);tm.set(k,m)}
   m.position.set(cellX(x,y),BH-cellY(y),0);const s=1+(t.lv-1)*.15;if(t.carrier){const cu=t.carrier;m.position.set(cu.x,BH-cu.y,1.25+Math.sin(S.t*6)*.05);craneCone(t,cellX(x,y),BH-cellY(y))}m.scale.set(s/XK,s,s);if(t.kick>0){t.kick=Math.max(0,t.kick-dt*7);const k=t.kick*t.kick;m.scale.set(s/XK*(1+.1*k),s*(1+.1*k),s*(1-.16*k))}/* 쏠 때 움찔 반동 */
   m.rotation.z=t.carrier?Math.sin(S.t*3)*.15:t.dis>0?Math.sin(S.t*30)*.2:0;if(t.carrier)m.scale.multiplyScalar(.62);{const pk=t.popT!=null?(S.t-t.popT)/(t.lv>=4?.9:.5):9;if(pk>=0&&pk<1){m.scale.multiplyScalar(1+(t.lv>=4?.45:.22)*Math.sin(PI*pk));if(t.lv>=4)m.rotation.z+=PI*2*(1-(1-pk)*(1-pk))}}/* 🎉 v18.7 업그레이드 뿅·Lv4 한 바퀴 변신 */
@@ -1477,7 +1483,7 @@ let talkN=0;function sync3(dt){try{prevUpd()}catch(e){}try{guideUpd()}catch(e){}
   if(u.bp.hits){const n=u.bp.hits,left=Math.max(0,Math.ceil(u.hp/((u.mh||u.bp.hp)/n)-1e-6));for(let i=0;i<n;i++){const h=m.getObjectByName('hp'+i);if(h)h.visible=i<left}}
   if(u.bp.robo){const lo=u.hp<(u.mh||u.bp.hp)*.3,on=!lo||Math.sin(S.t*18)>0;for(let i=0;i<5;i++){const d=m.getObjectByName('rdot'+i);if(d)d.visible=on}}
   if(u.bp.wig){const w=m.getObjectByName('wig'),gl=m.getObjectByName('glare');if(w)w.visible=!u.wg;if(gl){gl.visible=!!u.wg;gl.material.emissiveIntensity=.7+.8*Math.abs(Math.sin(S.t*4))}if(u.wgfx){u.wgfx=0;if(!S.sim){artFx('smoke',{x:u.x,y:BH-u.y,r:.6,col:0x6b4423});artFx('crit',{u})}}}
-  m.visible=!(u.popT&&S.t<u.popT);m.position.set(u.x,BH-u.y,u.bp.t==='A'?(u.gr>0?.35:1.4):u.fl>0?.75+Math.sin(S.t*5)*.06:.05+(u.jt>0?Math.sin(PI*(1-u.jt/.5))*.9:0));if(u.bp.id==='egg_legs'&&!u.hd&&(u.ha||0)>BAL.hatchT-1.2){const k=((u.ha||0)-(BAL.hatchT-1.2))/1.2;m.position.x+=Math.sin(S.t*55)*.035*k;m.position.y+=Math.cos(S.t*47)*.02*k}/* 🥚 v18.3 부화 직전 덜덜 */{const wh=m.userData.whirl;if(wh)wh.forEach((q,i)=>q.rotation.x=-S.t*(u.stun>0||u.held?0:24)-i*.8);const wl=m.userData.wheel;if(wl){const st=u.stun>0||u.held;let bob=0;wl.forEach((q,i)=>{const T=(st?(u.wT||(u.wT=S.t)):(u.wT=0,S.t))*(i?1.13:1)+i*.37,f=T%1.5,a=14*(T-.2*Math.floor(T/1.5)-Math.min(f,.2));q.rotation.x=-a;bob=Math.max(bob,f<.2?.04*(1-f/.2):0)});m.position.z+=bob+.012*Math.abs(Math.sin(S.t*20))}const fp=m.userData.flap;if(fp)fp.forEach((q,i)=>q.rotation.x=Math.sin(S.t*14-i*1.3)*.42+.1);const sr=m.userData.str;if(sr)sr.forEach((q,i)=>q.rotation.x=Math.sin(S.t*11+i*1.7)*.25)}/* 🌀 로드러너 프로펠러 다리 */{const fl=m.userData.flames;if(fl)fl.forEach((q,i)=>q.scale.set(1,.7+.5*Math.abs(Math.sin(S.t*31+i*1.7)),1));const ne=m.userData.neon;if(ne)ne.material.opacity=.75+.25*Math.sin(S.t*6)}{let bb=m.userData.bub;if(u.fl>0&&!bb){bb=m.userData.bub=new THREE.Mesh(new THREE.SphereGeometry(.42,16,12),new THREE.MeshStandardMaterial({color:0xbae6fd,emissive:0x7dd3fc,emissiveIntensity:.5,transparent:true,opacity:.42,roughness:.1,depthWrite:false}));bb.position.z=.28;const hl=new THREE.Mesh(new THREE.SphereGeometry(.07,8,6),new THREE.MeshBasicMaterial({color:0xffffff}));hl.position.set(-.18,-.2,.2);bb.add(hl);m.add(bb)}if(bb)bb.visible=u.fl>0}m.scale.x=m.scale.y/XK;
+  m.visible=!(u.popT&&S.t<u.popT);m.position.set(u.x,BH-u.y,u.bp.t==='A'?(u.gr>0?.35:1.4):u.fl>0?.75+Math.sin(S.t*5)*.06:.05+(u.jt>0?Math.sin(PI*(1-u.jt/.5))*.9:0));if(NEST)nestFace(m,u,dt);if(u.bp.id==='egg_legs'&&!u.hd&&(u.ha||0)>BAL.hatchT-1.2){const k=((u.ha||0)-(BAL.hatchT-1.2))/1.2;m.position.x+=Math.sin(S.t*55)*.035*k;m.position.y+=Math.cos(S.t*47)*.02*k}/* 🥚 v18.3 부화 직전 덜덜 */{const wh=m.userData.whirl;if(wh)wh.forEach((q,i)=>q.rotation.x=-S.t*(u.stun>0||u.held?0:24)-i*.8);const wl=m.userData.wheel;if(wl){const st=u.stun>0||u.held;let bob=0;wl.forEach((q,i)=>{const T=(st?(u.wT||(u.wT=S.t)):(u.wT=0,S.t))*(i?1.13:1)+i*.37,f=T%1.5,a=14*(T-.2*Math.floor(T/1.5)-Math.min(f,.2));q.rotation.x=-a;bob=Math.max(bob,f<.2?.04*(1-f/.2):0)});m.position.z+=bob+.012*Math.abs(Math.sin(S.t*20))}const fp=m.userData.flap;if(fp)fp.forEach((q,i)=>q.rotation.x=Math.sin(S.t*14-i*1.3)*.42+.1);const sr=m.userData.str;if(sr)sr.forEach((q,i)=>q.rotation.x=Math.sin(S.t*11+i*1.7)*.25)}/* 🌀 로드러너 프로펠러 다리 */{const fl=m.userData.flames;if(fl)fl.forEach((q,i)=>q.scale.set(1,.7+.5*Math.abs(Math.sin(S.t*31+i*1.7)),1));const ne=m.userData.neon;if(ne)ne.material.opacity=.75+.25*Math.sin(S.t*6)}{let bb=m.userData.bub;if(u.fl>0&&!bb){bb=m.userData.bub=new THREE.Mesh(new THREE.SphereGeometry(.42,16,12),new THREE.MeshStandardMaterial({color:0xbae6fd,emissive:0x7dd3fc,emissiveIntensity:.5,transparent:true,opacity:.42,roughness:.1,depthWrite:false}));bb.position.z=.28;const hl=new THREE.Mesh(new THREE.SphereGeometry(.07,8,6),new THREE.MeshBasicMaterial({color:0xffffff}));hl.position.set(-.18,-.2,.2);bb.add(hl);m.add(bb)}if(bb)bb.visible=u.fl>0}m.scale.x=m.scale.y/XK;
   // 💬 말하는 새: 끝까지 가는 동안 진행 25%·50%·75%에서 딱 한 마디씩(3번), 1.6초. 화면에 동시에 최대 3개
   if(u.bp.talk){let sp=m.userData.talk;const prog=u.y/BH,nx=u.tkN||0;
    if(nx<3&&(!u.bp.flock||u.ctr)&&prog>=(nx+1)*.25){u.tkN=nx+1;const A=sync3.tA=(sync3.tA||[]).filter(t=>t>S.t);if(A.length<3){u.tkI=nx%u.bp.talk.length;u.tkT=S.t+1.6;A.push(u.tkT)}}
@@ -2095,9 +2101,9 @@ const ART=(()=>{
  function loadHex3(){if(!THREE.GLTFLoader)return;const L=new THREE.GLTFLoader(),names=[...new Set(HX3_TH.flatMap(t=>[t.b,...t.m]))];let n=names.length;const done=()=>{if(--n===0)hex3Ready()};
   names.forEach(nm=>L.load('assets/hex3d/'+nm+'.glb',g=>{g.scene.traverse(o=>{if(o.isMesh&&!HX3.geo[nm]){const geo=o.geometry.clone();geo.applyMatrix4(new THREE.Matrix4().makeRotationX(PI/2));{const pa=geo.attributes.position;let top=0;for(let i=0;i<pa.count;i++){const x=pa.getX(i),y=pa.getY(i),z=pa.getZ(i);if(Math.hypot(x,y)>.45&&z<.3)top=Math.max(top,z)}geo.translate(0,0,-top)}geo.userData.cached=1;HX3.geo[nm]=geo;if(!HX3.mat)HX3.mat=o.material}});done()},undefined,done))}
  function hex3Ready(){if(!HX3.mat||!HX3.geo.grass)return;HX3.ok=true;sc.children.forEach(o=>{if(o.userData&&o.userData.tile)o.visible=false});if(HX3.rims)HX3.rims.visible=false;HX3.theme=-1}
- function hex3Theme(th){if(!HX3.ok||HX3.theme===th)return;HX3.theme=th;HX3.meshes.forEach(m=>root.remove(m));HX3.meshes=[];const T=HX3_TH[th],G={};
-  for(let r=-2;r<ROWS+2;r++)for(let c=-1;c<COLS+1;c++){const inB=r>=0&&r<ROWS&&c>=0&&c<COLS,hh=(((c+5)*73856093)^((r+5)*19349663))>>>0,nm=inB?T.b:T.m[hh%4];if(!HX3.geo[nm])continue;
-   const col=!inB?[.8,.8,.82]:r===0?[.7,.95,.72]:r===ROWS-1?[1,.55,.5]:((r+c)%2?[.8,.82,.8]:[.88,.88,.88]);(G[nm]=G[nm]||[]).push([cellX(c,r),BH-cellY(r),inB?.97:1,col,inB?0:(hh%6)*PI/3])}
+ function hex3Theme(th){const key=NEST?th+'n'+COLS+'_'+NEST.on:th;if(!HX3.ok||HX3.theme===key)return;HX3.theme=key;HX3.meshes.forEach(m=>root.remove(m));HX3.meshes=[];const T=HX3_TH[th],G={};
+  for(let r=-2;r<ROWS+2;r++)for(let c=NEST?-2:-1;c<COLS+(NEST?2:1);c++){const inB=r>=0&&r<ROWS&&c>=0&&c<COLS&&(!NEST||!!NEST.m[r][c]),hh=(((c+5)*73856093)^((r+5)*19349663))>>>0,nm=inB?T.b:T.m[hh%4];if(!HX3.geo[nm])continue;
+   const ni=NEST&&inB?NEST.ent.findIndex(([ex,ey])=>ex===c&&ey===r):-1,col=!inB?(NEST?[.5,.54,.6]:[.8,.8,.82]):NEST?(c===NEST.cx&&r===NEST.cy?[1,.86,.55]:ni>=0?(ni<NEST.on?[.7,.95,.72]:[.95,.8,.6]):NEST.nb[r][c]?[.97,.92,.78]:((r+c)%2?[.8,.82,.8]:[.88,.88,.88])):r===0?[.7,.95,.72]:r===ROWS-1?[1,.55,.5]:((r+c)%2?[.8,.82,.8]:[.88,.88,.88]);(G[nm]=G[nm]||[]).push([cellX(c,r),BH-cellY(r),inB?.97:1,col,inB?0:(hh%6)*PI/3])}
   const mx=new THREE.Matrix4(),q=new THREE.Quaternion(),Z=new THREE.Vector3(0,0,1),cc=new THREE.Color();
   Object.keys(G).forEach(nm=>{const L=G[nm],m=new THREE.InstancedMesh(HX3.geo[nm],HX3.mat,L.length);L.forEach(([x,y,s,col,rot],i)=>{q.setFromAxisAngle(Z,rot);mx.compose(new THREE.Vector3(x,y,0),q,new THREE.Vector3(s,s,1));m.setMatrixAt(i,mx);m.setColorAt(i,cc.setRGB(...col))});
    m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true;m.frustumCulled=false;m.renderOrder=-1;root.add(m);HX3.meshes.push(m)})}
@@ -2127,7 +2133,9 @@ const ART=(()=>{
   buildGround();buildRims();buildGates();loadHex3();buildDecor();buildFireflies();mkPools();
   PA=mkSys(170,THREE.AdditiveBlending,11);PN=mkSys(170,THREE.NormalBlending,10);root.add(PN.o,PA.o);lastXK=XK;
   const pre=new THREE.Group();'sgtwax'.split('').forEach(k=>pre.add(new THREE.Mesh(tpr('B'),TMAT(k))));pre.position.z=-50;root.add(pre);
-  try{ren.compile(sc,cam)}catch(e){}root.remove(pre)};// 셰이더 미리 컴파일 → 첫 이펙트 때 멈칫 방지
+  try{ren.compile(sc,cam)}catch(e){}root.remove(pre)};
+ /* 🪺 v30.7 둥지 판: 네모 판 둘레 장식·입구/출구 띠를 숨기고 바닥 타일을 다시 깔게 함 */
+ A.nestMode=on=>{if(!root)return;DEC.forEach(d=>{const o=d.m||d.one;if(o)o.visible=!on});['inS','outS','inC','outC'].forEach(k=>{if(GATE[k])GATE[k].visible=!on});sc.children.forEach(o=>{if(o.userData&&o.userData.tile)o.visible=!on&&!HX3.ok});HX3.theme=-1};// 셰이더 미리 컴파일 → 첫 이펙트 때 멈칫 방지
 
  // ---------- 새 꾸미기 ----------
  // 지오메트리는 (새 종류+눈 배치) 별로 1번만 만들어 캐시 → 유닛이 수백 마리 생겨도 지오메트리 수 고정

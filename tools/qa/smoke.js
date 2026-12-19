@@ -44,7 +44,24 @@ const T={
   const ch=UB.chick,ow=UB.owl,pe=UB.pelican,cr=UB.crocbird,hid=U.find(u=>u.hidden&&u.c>=400);r.ch=ch.hp===ex(ch);r.mid=Math.abs(ow.hp/ex(ow)-1.25)<.02;r.hi=Math.abs(pe.hp/ex(pe)-1.5)<.02;r.cap=cr.hp<=Math.round(cr.hp0*m*2.2)+1&&cr.hp>=ex(cr);r.hid=!hid||hid.hp===ex(hid);
   const d=dxHp(pe);r.dx=d.h===pe.hp;HPT.on=false;applyModeBal('normal');r.off=pe.hp===ex(pe);HPT.on=true;applyModeBal('normal');
   diff='M';over=false;start();S.cdn=0;let n=0;const _t=toast;toast=m=>{if(/큰 새 출격/.test(m))n++;_t(m)};const o1=S.pl.find(q=>q.id!==0);spawn(S.pl[0],UB.pelican,o1.id);spawn(S.pl[0],UB.pelican,o1.id);spawn(S.pl[0],UB.chick,o1.id);toast=_t;r.bw=n===1;over=true;return r});
-  const ok=Object.values(o).every(Boolean);return{ok,msg:JSON.stringify(o)}}},
+  const ok=Object.values(o).every(Boolean);return ok?['PASS','싼 새 그대로 · 부엉이 1.25배 · 펠리컨 1.5배 · 악어새 2.2배 이하 · 숨은 새 제외 · 도감=실제 · 끄면 예전 · 큰 새 경고 1번']:['FAIL',JSON.stringify(o)]}},
+ revstg:{n:'스테이지 광고 부활(v30.7): 지면 한 번 묻고, 이어하면 목숨 절반·별 최대 2개, 두 번째는 결과창',f:async(p)=>{const o=await p.evaluate(async()=>{const r={},W=window.__showRewardedAd;window.__showRewardedAd=(ok)=>ok();diff='M';STG.auto=0;over=false;
+  STG.pend=stgMake(0,0);start();try{augClose()}catch(e){}r.no11=!stgRvOK();over=true;
+  STG.pend=stgMake(0,2);start();try{augClose()}catch(e){}S.cdn=0;const me=S.pl[0],l0=S.stg.l0;me.life=0;me.alive=false;stgEnd(false);r.ask=!!S.stg.rvAsk&&!over&&$('stgRv')&&$('stgRv').style.display!=='none';
+  const t0=S.t;step(.1);r.frozen=S.t===t0;stgRvGo();await new Promise(z=>setTimeout(z,300));r.back=me.alive&&me.life===Math.round(l0*STGRV.lifeK)&&!over&&!S.stg.rvAsk&&S.stg.rv===1;r.star=stgStars(l0,l0)<=2;
+  me.life=0;me.alive=false;stgEnd(false);r.second=over&&!S.stg.rvAsk;window.__showRewardedAd=W;over=true;return r});
+  const ok=Object.values(o).every(Boolean);return ok?['PASS','1-1은 안 물음 · 지면 물음(시간 멈춤) · 이어하기 목숨 절반 · 별 최대 2 · 두 번째는 결과창']:['FAIL',JSON.stringify(o)]}},
+ nest:{n:'둥지 지키기(v30.7, ?nest=1): 둥근 판·입구·둥지 칸 못 지음·길 막기 금지·새가 둥지로·끝나면 네모 판으로',f:async(p)=>{const o=await p.evaluate(()=>{const r={},on0=NESTD.on;NESTD.on=true;diff='M';STG.auto=1;over=false;
+  STG.pend=infMake();start();try{augClose()}catch(e){}S.cdn=0;const me=S.pl[0];r.board=COLS===11&&ROWS===11&&!!NEST&&me.grid.length===11&&me.grid[0].length===11&&S.stg.d.nest===1;
+  r.ent=NEST.ent.length===4&&NEST.ent.every(([x,y])=>NEST.m[y][x])&&NEST.on===2;me.gold=99999;
+  actBuild(0,NEST.cx,NEST.cy,'acorn');actBuild(0,NEST.ent[0][0],NEST.ent[0][1],'acorn');r.nb=!me.grid[NEST.cy][NEST.cx]&&!me.grid[NEST.ent[0][1]][NEST.ent[0][0]];
+  let k=0;for(let y=0;y<11;y++)for(let x=0;x<11;x++){if(!nestBOK(x,y))continue;const d=Math.hypot(cellX(x,y)-NEST.X,cellY(y)-NEST.Y);if(d>1.5&&d<2.4){actBuild(0,x,y,'wall');if(me.grid[y][x])k++}}r.wall=k>3&&!!allOK(me.grid);
+  for(let y=0;y<11;y++)for(let x=0;x<11;x++){const t=me.grid[y][x];if(t)me.grid[y][x]=null}
+  const L0=me.life;let sp=0;for(let i=0;i<900&&!over;i++){step(.1);if(me.units.some(u=>Math.hypot(u.x-cellX(NEST.ent[1][0],NEST.ent[1][1]),u.y-cellY(NEST.ent[1][1]))<.6))sp=1;if(me.life<L0&&sp)break}r.walk=sp===1&&me.life<L0;
+  const a=spawn(me,UB.swallow||U.find(u=>u.t==='A'&&!u.hidden),1);const d0=Math.hypot(a.x-NEST.X,a.y-NEST.Y);for(let i=0;i<10;i++)step(.1);r.air=!a.hp||Math.hypot(a.x-NEST.X,a.y-NEST.Y)<d0-.3||!me.units.includes(a);
+  for(let i=0;i<2000&&!over&&NEST.on<3;i++){S.stg.wi=Math.max(S.stg.wi,3);step(.1)}r.open=NEST.on===3;over=true;
+  STG.pend=null;S.stg=null;start();r.back=COLS===7&&ROWS===16&&!NEST&&S.pl[0].grid.length===16;over=true;NESTD.on=on0;STG.auto=0;return r});
+  const ok=Object.values(o).every(Boolean);return ok?['PASS','11×11 둥근 판 · 입구 4곳(처음 2곳) · 둥지·입구 칸 못 지음 · 길 안 막힘 · 새가 남쪽 입구에서 와서 둥지에 닿으면 목숨 감소 · 하늘 새는 둥지로 · 4웨이브에 입구 3곳 · 끝나면 7×16']:['FAIL',JSON.stringify(o)]}},
  tns:{n:'스테이지 기습 새 떼(v30.5): 가끔 한 번만, 얼리기·경고는 꺼짐, 8인 대전엔 없음',f:async(p)=>{const o=await p.evaluate(()=>{const r={};diff='M';over=false;
   let k=0;for(let i=0;i<200;i++){STG.pend=stgMake(0,1);start();try{augClose()}catch(e){}if(S.stg.tn)k++;over=true}r.pr=k/200;
   STG.pend=stgMake(0,0);start();r.no11=!S.stg.tn;over=true;

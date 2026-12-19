@@ -132,7 +132,7 @@ function sbTick(st,p,dt){if(!st||st.cOpen||S.cdn>0)return;const U2=p.units;
   if(rs.fire!=null&&u.bn>0&&u.bv&&u._bvR!==u.bv){u.bv*=rs.fire;u._bvR=u.bv}
   if(rs.dark!=null){if(u.pois>0&&u.pd&&u._pdR!==u.pd){u.pd*=rs.dark;u._pdR=u.pd}if(u.ps>0&&u.pv&&u._pvR!==u.pv){u.pv*=rs.dark;u._pvR=u.pv}}
   if(b.cln){u.clT=(u.clT??2)-dt;if(u.clT<=0){u.clT=4;let n=0;for(const o of U2){if(o.hp>0&&Math.hypot(o.x-u.x,o.y-u.y)<1.6&&(o.bn>0||o.pois>0||o.ps>0)){o.bn=0;o.pois=0;o.ps=0;o.pst=0;o.pv=0;n++}}if(n&&!S.sim)try{popTxt(u,'촥촥~ 씻었다!')}catch(e){}}}
-  if(b.dive&&!u.dvd&&u.hp<(u.mh||b.hp)*.5){u.dvd=1;u.y=Math.min(cellY(ROWS-2),u.y+2.2);if(!S.sim)try{popTxt(u,'급강하!')}catch(e){}}
+  if(b.dive&&!u.dvd&&u.hp<(u.mh||b.hp)*.5){u.dvd=1;if(NEST){/* 🪺 둥지 판: 둥지 쪽으로 급강하 */if(b.t==='A'){const dx=NEST.X-u.x,dy=NEST.Y-u.y,d=Math.hypot(dx,dy)||1,k=Math.min(2.2,d-.8);if(k>0){u.x+=dx/d*k;u.y+=dy/d*k}}}else u.y=Math.min(cellY(ROWS-2),u.y+2.2);if(!S.sim)try{popTxt(u,'급강하!')}catch(e){}}
   if(b.chute){if(u.kbt>0&&!u._kb){u.pcU=S.t+2;if(!S.sim)try{popTxt(u,'낙하산 펼쳐!')}catch(e){}}u._kb=u.kbt>0}
   if(b.mw){u.mwT=(u.mwT??3)-dt;if(u.mwT<=0){u.mwT=6;u.mwU=S.t+1;if(!S.sim)try{popTxt(u,'문워크~')}catch(e){}}}
   if(b.shg){u.sgT=(u.sgT??2)-dt;if(u.sgT<=0){u.sgT=4;let best=null,bd=1.6;for(const o of U2){if(o===u||o.hp<=0||o.sh>0||o.bp.boss)continue;const d=Math.hypot(o.x-u.x,o.y-u.y);if(d<bd){bd=d;best=o}}if(best){best.sh=Math.round((best.mh||best.bp.hp)*.2);if(!S.sim)try{popTxt(best,'태양 보호막!')}catch(e){}}}}}}
