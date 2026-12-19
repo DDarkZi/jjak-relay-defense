@@ -664,3 +664,12 @@ header .si{width:18px;height:18px;vertical-align:-3px}header button .si{width:20
 i>.sie:only-child,.ti>.sie{width:1.5em;height:1.5em}
 /* v30.2 무한 모드 준비 중 카드 */
 .mc.soon{filter:grayscale(.75) brightness(.8)}
+/* 🧹 v30.3 출시 정리 */
+.nolab .dk-L{display:none!important}
+#shopx{display:none}
+.dexh{position:relative;justify-content:center}
+.dexh>b{background:#18181b;border:3px solid #000;border-radius:16px;padding:4px 22px;box-shadow:0 3px 0 #000}
+.dexh>button.x30{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:40px;height:40px;padding:0;border:3px solid #000;border-radius:12px;background:#fde047;color:#422006;font-size:21px;font-weight:900;box-shadow:0 3px 0 #000;line-height:1}
+.tipq ol{margin:6px 0 4px;padding-left:20px;line-height:1.6}.tipq li{margin:3px 0}
+.tipdet>summary{cursor:pointer;list-style:none;padding:2px 0}.tipdet>.card{margin-top:8px}
+.tippv{text-align:center;margin:10px 0 4px}.tippv a{color:#a5b4fc;font-size:13px}

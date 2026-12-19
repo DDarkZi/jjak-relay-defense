@@ -4125,7 +4125,7 @@ const BHB=Object.fromEntries(BOSSH.map(x=>[x.id,x]));
 function hInfo(id){const c=CHB[id];if(c)return{id,n:c.n,ic:c.ic,custom:1,c};const x=BHB[id];if(x){const u=UB[x.b];return{id,n:x.n,ic:u.ic,u,boss:x}}const u=UB[id]||UB.chick;return{id:u.id,n:u.sn||u.n,ic:u.ic,u}}
 const heroValid=id=>!!(CHB[id]||BHB[id]||(UB[id]&&heroPool().some(u=>u.id===id)));
 /* 🪶 영웅 해금: 기본 3마리 무료, 나머지는 깃털로. 테스트 기간엔 HERO_ALL_OPEN=true로 전부 열어 둠(출시 때 false) */
-const HERO_ALL_OPEN=true,HERO_FREE=['chick','duck','penguin'];
+const HERO_ALL_OPEN=/[?&]heroall=1/.test(location.search)/* v30.3 출시: 꺼짐(시험 ?heroall=1) */,HERO_FREE=['chick','duck','penguin'];
 const heroPrice=u=>u.c<300?10:u.c<700?20:u.c<2000?30:50;
 const heroOwn=id=>BHB[id]?!!(SV.stgB&&SV.stgB[id]):CHB[id]?(SV.heroes||[]).includes(id):HERO_ALL_OPEN||HERO_FREE.includes(id)||(SV.heroes||[]).includes(id);
 let hOwned=null;/* 꾸미기 창을 열 때 마지막으로 가진 영웅(잠긴 새를 구경만 하고 닫으면 되돌림) */
@@ -4222,7 +4222,7 @@ function heroOpt(){const h=SV.hero,o=$('hopt');
   const btn=u=>{const own=heroOwn(u.id),c=CHB[u.id];return `<button data-v="${u.id}" class="${h.id===u.id?'on':''}${own?'':' hlk'}${c?' hcus':''}"><i>${u.ic}</i>${c?c.n:u.sn||u.n}${own?'':c&&!chOn(c)?'<small>판매 종료</small>':`<small>🔒🪶${c?c.p:heroPrice(u)}</small>`}</button>`};
   const bbtn=x=>{const own=heroOwn(x.id);return `<button data-v="${x.id}" class="hboss${h.id===x.id?' on':''}${own?'':' hlk'}"><i>${UB[x.b].ic}</i>${x.n}${own?'':`<small>챕터 ${x.c+1} 보스</small>`}</button>`};
   o.innerHTML=(lk&&cu.boss?`<div class="hbuy">🔒 <b>${cu.n}</b> 구경 중 · 스테이지 챕터 ${cu.boss.c+1} 보스를 깨면 정찰새로 열려요</div>`:lk?`<div class="hbuy">🔒 <b>${cu.n}</b> 구경 중 · ${sold?'판매가 끝났어요':`🪶${pr}로 해금 <button id="hbuyb">🔓 해금</button>`}</div>`:HERO_ALL_OPEN&&!cu.custom?'<div class="hnote">🧪 테스트 기간: 기본 정찰새는 모두 열려 있어요</div>':'')+
-   `<div class="hsec">🐣 제작 정찰새 <small>신작은 한 달 한정 판매</small></div>`+CHERO.map(c=>btn({id:c.id,ic:c.ic})).join('')+
+   (CHERO.some(c=>heroOwn(c.id))?`<div class="hsec">🐣 제작 정찰새</div>`+CHERO.filter(c=>heroOwn(c.id)).map(c=>btn({id:c.id,ic:c.ic})).join(''):'')/* v30.3 영웅 제작권 판매 중단: 가진 것만 */+
    (cu.custom?`<div class="hcred">🎨 제작: ${cu.c.by} · ${cu.c.d}${cu.c.until?` · ${chOn(cu.c)?`${cu.c.until.slice(5).replace('-','/')}까지 판매`:'판매 종료'}`:''}</div>`:'')+
    `<div class="hsec">👑 보스 정찰새 <small>스테이지 보스를 깨면 열려요</small></div>`+BOSSH.map(bbtn).join('')+
    `<div class="hsec">🐦 기본 정찰새</div>`+heroPool().map(btn).join('');
@@ -4304,7 +4304,7 @@ function shopUI(){$('shopn').textContent=SV.coins;const ok=SV.makeOK===MAKE_TERM
    (od.length?`<span class="sord">📨 주문 번호: ${od.map(o=>'<b>'+o.code+'</b>').join(' · ')}<br>메일 제목에 적어 .glb 파일을 보내 주세요</span>`:''):'')+
   `</span><button data-sku="${it.sku}" ${SHOP_OPEN&&DGS&&(!it.make||ok)?'':'disabled'}>${SHOP_OPEN?(DGP[it.sku]||it.p):'준비 중'}</button></div>`).join('');
  const c=$('mkok');if(c)c.onchange=()=>{SV.makeOK=c.checked?MAKE_TERMS:null;svSave();shopUI()}}
-async function openShop(){ovl('shopm',1);$('shopmsg').textContent='';shopUI();if(!SHOP_OPEN){$('shopmsg').textContent='🔒 지금은 판매를 잠시 닫아 두었어요';return}const s=await shopSvc();
+async function openShop(){ovl('shopm',1);$('shopmsg').textContent='';shopUI();if(!SHOP_OPEN){return}const s=await shopSvc();
  if(!s){$('shopmsg').textContent='💡 구매는 플레이 스토어에서 받은 앱에서만 할 수 있어요';shopUI();return}
  try{for(const d of await s.getDetails(SHOP_ITEMS.map(x=>x.sku))){try{DGP[d.itemId]=new Intl.NumberFormat('ko-KR',{style:'currency',currency:d.price.currency}).format(+d.price.value)}catch(e){}}}catch(e){}shopUI()}
 async function shopBuy(sku){if(!SHOP_OPEN)return;const s=await shopSvc();if(!s)return;const m=$('shopmsg');m.textContent='결제 창을 여는 중…';
@@ -4327,7 +4327,7 @@ const TUT=[
  ['🏹','타워 세우기','<b>타워</b> 탭에서 타워를 고르고 빈 칸을 눌러 세워요. 시작할 때 아래에서 <b>속성</b>(🔥❄️⚡🌪️☠️)을 하나 고르면 전용 타워가 열려요. 타워로 길을 구불구불하게 만들면 새가 더 오래 맞아요.','t1'],
  ['🪶','새 보내기','<b>유닛 전송</b> 탭에서 새를 사면 다음 사람 진영으로 달려가요. 보낼 때마다 📈 인컴이 올라서 4초마다 돈이 더 들어와요.','t2'],
  ['🏆','이기는 법','라이프가 0이 되면 탈락! 8명 중 마지막까지 버틴 1명이 우승해요. 오른쪽 위 작은 지도를 누르면 다른 진영을 볼 수 있어요.','lane']];
-function tutOpen(){if(!S||S.net||S.sim||$('tut'))return;const pv=paused;paused=true;let i=0;const o=document.createElement('div');o.id='tut';document.body.appendChild(o);
+function tutOpen(){if(!S||S.net||S.sim||S.stg||$('tut'))return;/* v30.3 튜토리얼은 8인 대전 내용이라 스테이지·모드 판에선 안 띄움 */const pv=paused;paused=true;let i=0;const o=document.createElement('div');o.id='tut';document.body.appendChild(o);
  const hl=id=>{document.querySelectorAll('.tuthl').forEach(e=>e.classList.remove('tuthl'));const e=id&&$(id);if(e)e.classList.add('tuthl')};
  const end=()=>{hl(null);o.remove();paused=pv;SV.tut=1;svSave()};
  const draw=()=>{const[ic,t,d,h]=TUT[i];hl(h);o.className=h==='lane'?'':'top';o.innerHTML=`<div class="tutc"><div class="tuti"><img class="tuai" src="assets/ui/ai.png" alt="AI"><i>${ic}</i></div><small class="tusp">📢 AI의 꿀팁</small><b>${t}</b><p>${d}</p><div class="tutd">${TUT.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('')}</div><div class="tutb"><button class="tsk">건너뛰기</button><button class="tnx">${i<TUT.length-1?'다음 ▶':'시작! 🎉'}</button></div></div>`;
