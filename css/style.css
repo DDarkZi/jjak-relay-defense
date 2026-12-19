@@ -662,3 +662,5 @@ header .si{width:18px;height:18px;vertical-align:-3px}header button .si{width:20
 .mc.art .mci{display:none}
 .sie{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;margin:0 .06em;overflow:visible;flex:none}
 i>.sie:only-child,.ti>.sie{width:1.5em;height:1.5em}
+/* v30.2 무한 모드 준비 중 카드 */
+.mc.soon{filter:grayscale(.75) brightness(.8)}

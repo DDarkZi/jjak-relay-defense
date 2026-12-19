@@ -29,7 +29,7 @@ function lobModes(){try{const H=SV.hero||{},ic=$('lhic');if(ic&&ic._id!==H.id){i
  const S1=$('mStgS');if(S1)S1.innerHTML=`${si('star')} ${n}/${STG_CH.length*STG_N*3}`;const B=$('mStgB');if(B)B.innerHTML=n?`${si('play')} ${cur[0]+1}-${cur[1]+1} 이어하기`:`${si('play')} 1-1 시작`;
  const vs=$('mVsS');if(vs)vs.textContent=`AI ${DIFF[diff].n.split(' ').pop()}`;
  const eg=$('mEgg'),es=$('mEggS');if(eg&&es){const o=modeOpen('egg'),d=eggSV();eg.classList.toggle('lk',!o);eg.classList.toggle('done',o&&d.g>=EGGD.cap);es.innerHTML=o?(d.g>=EGGD.cap?'오늘 보상 끝':`${si('feather')} 오늘 ${d.g}/${EGGD.cap}`):`${si('lock')} 1-5 깨면`}
- const inf=$('mInf'),is=$('mInfS');if(inf&&is){const o=modeOpen('inf');inf.classList.toggle('lk',!o);is.innerHTML=o?`최고 ${infSV().best}웨이브`:`${si('lock')} 1-5 깨면`}
+ const inf=$('mInf'),is=$('mInfS');if(inf&&is){const o=modeOpen('inf'),sn=MODES.soon&&MODES.soon.inf;inf.classList.toggle('lk',!o);inf.classList.toggle('soon',!!sn);is.innerHTML=sn?`${si('time')} 준비 중`:o?`최고 ${infSV().best}웨이브`:`${si('lock')} 1-5 깨면`}
  MODE_ART.forEach(k=>{const e=$({stage:'mStg',vs8:'mVs',egg:'mEgg',inf:'mInf'}[k]);if(e&&!e._art){e._art=1;e.classList.add('art');e.style.backgroundImage=`linear-gradient(0deg,#000c,#0000 62%),url(assets/ui/mode/${k}.webp)`}});const md=$('lmodes');if(md)md.style.display=MODES.on?'':'none';document.body.classList.toggle('lob30',MODES.on)}catch(e){console.error(e)}}
 (function(){if(!MODES.on)return;const lb=document.querySelector('#title .lbot');if(!lb||$('lmodes'))return;
  lb.insertAdjacentHTML('afterbegin',`<div id="lmodes" class="lmodes">
@@ -39,7 +39,7 @@ function lobModes(){try{const H=SV.hero||{},ic=$('lhic');if(ic&&ic._id!==H.id){i
   <button id="mInf" class="mc minf"><span class="mci">${si('inf')}</span><b>무한의 새 떼</b><small id="mInfS"></small></button></div></div>`);
  $('mStg').onclick=()=>{try{sfx('click')}catch(e){}stgMenu()};$('mVs').onclick=()=>{try{sfx('click')}catch(e){}openMode()};
  $('mEgg').onclick=()=>{if(!modeOpen('egg'))return stT0(`${si('lock')} 스테이지 1-5 보스를 깨면 열려요`);modeStart('egg')};
- $('mInf').onclick=()=>{if(!modeOpen('inf'))return stT0(`${si('lock')} 스테이지 1-5 보스를 깨면 열려요`);modeStart('inf')};
+ $('mInf').onclick=()=>{if(MODES.soon&&MODES.soon.inf)return stT0(`${si('time')} 무한의 새 떼는 준비 중이에요. 조금만 기다려 주세요!`);if(!modeOpen('inf'))return stT0(`${si('lock')} 스테이지 1-5 보스를 깨면 열려요`);modeStart('inf')};
  /* 8인 대전 창 안에 '시작' 버튼(옛 '플레이' 버튼 자리) */
  try{const t=document.querySelector('#modem .mhd');if(t)t.innerHTML=`${si('vs8')} 8인 대전`}catch(e){}const mb=document.querySelector('#modem .mbox');if(mb&&!$('mPlay')){const md=$('mode');const b=document.createElement('button');b.id='mPlay';b.className='lplay mok';b.innerHTML=`${si('play')} AI와 8인 대전 시작`;(md?md:mb).insertAdjacentElement('beforebegin',b);b.onclick=()=>{ovl('modem',0);tryStart()}}
  const _l=lobUI;lobUI=function(...a){const r=_l.apply(this,a);lobModes();return r};lobModes()})();
