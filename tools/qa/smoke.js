@@ -51,6 +51,17 @@ const T={
   const t0=S.t;step(.1);r.frozen=S.t===t0;stgRvGo();await new Promise(z=>setTimeout(z,300));r.back=me.alive&&me.life===Math.round(l0*STGRV.lifeK)&&!over&&!S.stg.rvAsk&&S.stg.rv===1;r.star=stgStars(l0,l0)<=2;
   me.life=0;me.alive=false;stgEnd(false);r.second=over&&!S.stg.rvAsk;window.__showRewardedAd=W;over=true;return r});
   const ok=Object.values(o).every(Boolean);return ok?['PASS','광고 코드 꺼짐(아무것도 안 불러옴) · 1-1은 안 물음 · 지면 물음(시간 멈춤) · 이어하기 목숨 절반 · 별 최대 2 · 두 번째는 결과창']:['FAIL',JSON.stringify(o)]}},
+ nb308:{n:'새 새·오로라(v30.8): 투칸 우산 보호막·굴올빼미 땅굴(독만 들어감·나오면 지침)·오로라 어그로·3D 소품',f:async(p)=>{const o=await p.evaluate(()=>{const r={};diff='M';over=false;start();S.cdn=0;const me=S.pl[0],o1=S.pl.find(q=>q.id!==0);me.gold=99999;
+  r.data=!!UB.toucan&&!!UB.burowl&&UB.toucan.c===2400&&UB.burowl.c===3800&&!UB.auroraowl.shield&&!!UB.auroraowl.tnt;
+  const tc=spawn(me,UB.toucan,o1.id),c1=spawn(me,UB.chick,o1.id),c2=spawn(me,UB.chick,o1.id);for(let i=0;i<25;i++)step(.1);r.umb=c1.us>0&&c2.us>0&&!(tc.us>0);
+  const h1=c1.hp;dmgU(c1,c1.us/2);r.umbAbs=c1.hp===h1&&c1.us>0;for(let i=0;i<40;i++)step(.1);r.umbEnd=!(c1.us>0);me.units.length=0;
+  const bo=spawn(me,UB.burowl,o1.id);let seen=0;for(let i=0;i<120&&!seen;i++){step(.1);if(bo.bur>0){seen=1;const h2=bo.hp;r.inv=dmgU(bo,500)===0&&bo.hp===h2;bo.pois=3;bo.pd=200;step(.1);r.dot=bo.hp<h2}}
+  for(let i=0;i<40&&bo.bur>0;i++)step(.1);r.tired=bo.vuT>S.t&&Math.abs(dmgU(bo,100)-140)<1;me.units.length=0;
+  const tw=(x,y)=>{actBuild(0,x,y,'egg');return me.grid[y][x]};const T0=tw(3,9);const cx=cellX(3,9),cy=cellY(9);
+  const pg=spawn(me,UB.pigeon,o1.id),au=spawn(me,UB.auroraowl,o1.id);const ph=pg.hp,ah=au.hp;for(let i=0;i<30;i++){pg.x=cx+.7;pg.y=cy+.3;au.x=cx+1.3;au.y=cy;step(.1)}r.taunt=pg.hp===ph&&au.hp<ah;me.units.length=0;
+  const pg2=spawn(me,UB.pigeon,o1.id),p2h=pg2.hp;for(let i=0;i<30;i++){pg2.x=cx+.7;pg2.y=cy+.3;step(.1)}r.ctl=pg2.hp<p2h;
+  const mk=id=>{const m=birdMesh3(UB[id],0x60a5fa);artFx('bird',{m,b:UB[id],dex:true});return m};r.mesh=!!mk('toucan').getObjectByName('propUmb')&&!!mk('burowl').getObjectByName('propStrap');over=true;return r});
+  const ok=Object.values(o).every(Boolean);return ok?['PASS','투칸 우산 2마리·막아 줌·4초 뒤 사라짐 · 굴올빼미 땅굴 무적·독은 들어감·나오면 피해 1.4배 · 오로라가 비둘기 대신 맞음 · 소품 붙음']:['FAIL',JSON.stringify(o)]}},
  nest:{n:'둥지 지키기(v30.7, ?nest=1): 둥근 판·입구·둥지 칸 못 지음·길 막기 금지·새가 둥지로·끝나면 네모 판으로',f:async(p)=>{const o=await p.evaluate(()=>{const r={},on0=NESTD.on;NESTD.on=true;diff='M';STG.auto=1;over=false;
   STG.pend=infMake();start();try{augClose()}catch(e){}S.cdn=0;const me=S.pl[0];r.board=COLS===11&&ROWS===11&&!!NEST&&me.grid.length===11&&me.grid[0].length===11&&S.stg.d.nest===1;
   r.ent=NEST.ent.length===4&&NEST.ent.every(([x,y])=>NEST.m[y][x])&&NEST.on===2;me.gold=99999;

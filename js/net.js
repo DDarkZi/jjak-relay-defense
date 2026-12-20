@@ -76,7 +76,7 @@ const NET=(()=>{
  const gridEnc=p=>{const o=[];p.grid.forEach((r,y)=>r.forEach((t,x)=>{if(t)o.push([y*COLS+x,TIX[t.bp.id],t.lv,t.d,Math.round(t.r*100),t.dis>0?1:0,t.inv])}));return o};
  function snap(k){const pl=Array(8);S.pl.forEach(p=>{pl[rot(p.id,k)]=[Math.floor(p.gold),p.income,Math.round(p.life),p.alive?1:0,p.tech||'',p.tech2||'',p.skU?1:0,Math.ceil(p.skCD||0),p.boost>0?1:0,p.reveal>0?1:0,p.dieT?Math.round(p.dieT):0,Math.round(p.dealt||0),p.kills||0,Math.round(p.earn||0),(p.tOff||[]).join(','),p.rrl?1:0]});
   const vb=st.gview[k]??k,v=S.pl[vb],hid=u=>u.bp.stealth&&u.y<BH*u.bp.stealth&&!(v.reveal>0)&&!u.seen;
-  const us=v.units.map(u=>[u.id,UIX[u.bp.id],Math.round(u.x*100),Math.round(u.y*100),Math.round(Math.max(0,u.hp)/u.bp.hp*1000),rot(u.owner,k),(u.sh>0?1:0)|(u.fl>0?2:0)|(u.gr>0?4:0)|(u.stun>0?8:0)|(u.slow>0?16:0)|(u.bn>0?32:0)|((u.pois>0||u.ps>0)?64:0)|(u.hit>0?128:0)|(hid(u)?0:256)|(u.amp>0?512:0)].concat(u.col?[u.col]:[]));
+  const us=v.units.map(u=>[u.id,UIX[u.bp.id],Math.round(u.x*100),Math.round(u.y*100),Math.round(Math.max(0,u.hp)/u.bp.hp*1000),rot(u.owner,k),(u.sh>0?1:0)|(u.fl>0?2:0)|(u.gr>0?4:0)|(u.stun>0?8:0)|(u.slow>0?16:0)|(u.bn>0?32:0)|((u.pois>0||u.ps>0)?64:0)|(u.hit>0?128:0)|(hid(u)?0:256)|(u.amp>0?512:0)|(u.us>0?1024:0)|(u.bur>0?2048:0)].concat(u.col?[u.col]:[]));
   const g={},cid=st.slot2cid[k],L=st.lastG[cid]||(st.lastG[cid]={}),full=st.nameT<=0,addG=(b,p)=>{const e=gridEnc(p),js=JSON.stringify(e);if(full||L[b]!==js){g[rot(b,k)]=e;L[b]=js}};addG(vb,v);if(vb!==k)addG(k,S.pl[k]);
   /* 미니맵: 내 새가 가 있는 판(또는 고른 판)의 타워·새 위치를 0.3초마다 */
   let ln=null;st.lc[k]=(st.lc[k]||0)+1;if(st.lc[k]%3===1){const cnt={};S.pl.forEach(p=>{if(p.alive&&p.id!==k){const n=p.units.filter(u=>u.owner===k).length;if(n)cnt[p.id]=n}});const ids=Object.keys(cnt).map(Number),pk=st.glane[k];
@@ -123,7 +123,7 @@ const NET=(()=>{
   Object.keys(d.g).forEach(i=>gGrid(S.pl[+i],d.g[i]));
   const v=d.v,p=S.pl[v],old=new Map(p.units.map(u=>[u.id,u])),nu=[];
   d.u.forEach(([id,bi,x,y,hp,ow,f,col])=>{const b=U[bi];let u=old.get(id);if(!u){u={id,bp:b,x:x/100,y:y/100,owner:ow,col:col||0};}else old.delete(id);
-   u.bp=b;u.tx=x/100;u.ty=y/100;u.hp=hp/1000*b.hp;u.owner=ow;u.sh=f&1?1:0;u.fl=f&2?1:0;u.gr=f&4?1:0;u.stun=f&8?1:0;u.slow=f&16?1:0;u.bn=f&32?1:0;u.pois=f&64?1:0;u.ps=0;u.hit=f&128?.05:0;u.seen=!!(f&256);u.amp=f&512?1:0;u.col=col||0;nu.push(u)});
+   u.bp=b;u.tx=x/100;u.ty=y/100;u.hp=hp/1000*b.hp;u.owner=ow;u.sh=f&1?1:0;u.fl=f&2?1:0;u.gr=f&4?1:0;u.stun=f&8?1:0;u.slow=f&16?1:0;u.bn=f&32?1:0;u.pois=f&64?1:0;u.ps=0;u.hit=f&128?.05:0;u.seen=!!(f&256);u.amp=f&512?1:0;u.us=f&1024?1:0;u.bur=f&2048?1:0;u.col=col||0;nu.push(u)});
   if(v===view)old.forEach(u=>{if(u.hp/u.bp.hp<.3&&u.ty<EY-.6){artFx('die',{u,col:u.bp.col,air:u.bp.t==='A'});sfx('die',{unit:u.bp.id})}});
   const lb0=S.laneNet?S.laneNet.b:-1;S.pl.forEach((q,i)=>{if(i!==v&&i!==lb0)q.units=[]});p.units=nu;p.gtn=(d.tn||[]).map(a=>({x:a[0]/100,y:a[1]/100,r:a[2]/100}));
   if(d.ln){S.laneNet=d.ln;S.esc=d.ln.e;S.kl=d.ln.k;const lb=d.ln.b;if(lb!==v){S.pl.forEach((q,i)=>{if(i!==v&&i!==lb)q.units=[]});S.pl[lb].units=d.ln.u.map(a=>({x:a[0]/20,y:a[1]/20,owner:a[2]?0:9,hp:a[3],bp:{hp:100,t:a[4]?'A':'G'},gr:0}))}}
