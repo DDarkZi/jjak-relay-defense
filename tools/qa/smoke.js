@@ -40,6 +40,54 @@ const T={
   return r});await p.waitForTimeout(300);o.emo=await p.evaluate(()=>!/[\u{1F300}-\u{1FAFF}]/u.test(document.querySelector('#title').textContent));
   const ok=o.egg.over&&o.egg.g<=6&&o.egg.end==='flex'&&o.egg2+o.egg.g<=6&&o.inf.w>=5&&o.inf.mx<=60&&o.stg&&o.ch===15&&o.boss===15&&o.alt&&o.lob&&o.shop&&o.emo&&o.soon;
   return ok?['PASS',`알 ${o.egg.k}개 깨서 깃털 ${o.egg.g}(하루 상한 6) · 무한 ${o.inf.w}웨이브(최대 ${o.inf.mx}마리) · 챕터 ${o.ch} · 메인·상점·이모티콘 OK · 무한은 준비 중`]:['FAIL',JSON.stringify(o)]}},
+ hpt:{n:'새 체력 구간(v30.7): 싼 새 그대로·중간 1.25·비싼 1.5·최대 2.2배·숨은 새 제외·도감=실제·큰 새 경고',f:async(p)=>{const o=await p.evaluate(()=>{const r={};applyModeBal('normal');const m=BAL.mode.normal.uh||1,hk=u=>(BAL.hpK&&BAL.hpK[u.id])||1,ex=u=>Math.round(u.hp0*m*hk(u));
+  const ch=UB.chick,ow=UB.owl,pe=UB.pelican,cr=UB.crocbird,hid=U.find(u=>u.hidden&&u.c>=400);r.ch=ch.hp===ex(ch);r.mid=Math.abs(ow.hp/ex(ow)-1.25)<.02;r.hi=Math.abs(pe.hp/ex(pe)-1.5)<.02;r.cap=cr.hp<=Math.round(cr.hp0*m*2.2)+1&&cr.hp>=ex(cr);r.hid=!hid||hid.hp===ex(hid);
+  const d=dxHp(pe);r.dx=d.h===pe.hp;HPT.on=false;applyModeBal('normal');r.off=pe.hp===ex(pe);HPT.on=true;applyModeBal('normal');
+  diff='M';over=false;start();S.cdn=0;let n=0;const _t=toast;toast=m=>{if(/큰 새 출격/.test(m))n++;_t(m)};const o1=S.pl.find(q=>q.id!==0);spawn(S.pl[0],UB.pelican,o1.id);spawn(S.pl[0],UB.pelican,o1.id);spawn(S.pl[0],UB.chick,o1.id);toast=_t;r.bw=n===1;over=true;return r});
+  const ok=Object.values(o).every(Boolean);return ok?['PASS','싼 새 그대로 · 부엉이 1.25배 · 펠리컨 1.5배 · 악어새 2.2배 이하 · 숨은 새 제외 · 도감=실제 · 끄면 예전 · 큰 새 경고 1번']:['FAIL',JSON.stringify(o)]}},
+ revstg:{n:'스테이지 광고 부활(v30.7): 지면 한 번 묻고, 이어하면 목숨 절반·별 최대 2개, 두 번째는 결과창',f:async(p)=>{const o=await p.evaluate(async()=>{const r={},W=window.__showRewardedAd;r.adsOff=typeof W!=='function'&&ADS.pub===''&&!document.querySelector('script[src*="googlesyndication"]');window.__showRewardedAd=(ok)=>ok();diff='M';STG.auto=0;over=false;
+  STG.pend=stgMake(0,0);start();try{augClose()}catch(e){}r.no11=!stgRvOK();over=true;
+  STG.pend=stgMake(0,2);start();try{augClose()}catch(e){}S.cdn=0;const me=S.pl[0],l0=S.stg.l0;me.life=0;me.alive=false;stgEnd(false);r.ask=!!S.stg.rvAsk&&!over&&$('stgRv')&&$('stgRv').style.display!=='none';
+  const t0=S.t;step(.1);r.frozen=S.t===t0;stgRvGo();await new Promise(z=>setTimeout(z,300));r.back=me.alive&&me.life===Math.round(l0*STGRV.lifeK)&&!over&&!S.stg.rvAsk&&S.stg.rv===1;r.star=stgStars(l0,l0)<=2;
+  me.life=0;me.alive=false;stgEnd(false);r.second=over&&!S.stg.rvAsk;window.__showRewardedAd=W;over=true;return r});
+  const ok=Object.values(o).every(Boolean);return ok?['PASS','광고 코드 꺼짐(아무것도 안 불러옴) · 1-1은 안 물음 · 지면 물음(시간 멈춤) · 이어하기 목숨 절반 · 별 최대 2 · 두 번째는 결과창']:['FAIL',JSON.stringify(o)]}},
+ nb308:{n:'새 새·오로라(v30.8): 투칸 우산 보호막·굴올빼미 땅굴(독만 들어감·나오면 지침)·오로라 어그로·3D 소품',f:async(p)=>{const o=await p.evaluate(()=>{const r={};diff='M';over=false;start();S.cdn=0;const me=S.pl[0],o1=S.pl.find(q=>q.id!==0);me.gold=99999;
+  r.data=!!UB.toucan&&!!UB.burowl&&UB.toucan.c===2400&&UB.burowl.c===3800&&!UB.auroraowl.shield&&!!UB.auroraowl.tnt;
+  const tc=spawn(me,UB.toucan,o1.id),c1=spawn(me,UB.chick,o1.id),c2=spawn(me,UB.chick,o1.id);for(let i=0;i<25;i++){c1.x=tc.x+.4;c1.y=tc.y;c2.x=tc.x-.4;c2.y=tc.y;step(.1)}/* 무작위 출발 위치 탓에 멀어지지 않게 붙여 둠 */r.umb=c1.us>0&&c2.us>0&&!(tc.us>0);
+  const h1=c1.hp;dmgU(c1,c1.us/2);r.umbAbs=c1.hp===h1&&c1.us>0;for(let i=0;i<40;i++)step(.1);r.umbEnd=!(c1.us>0);me.units.length=0;
+  const bo=spawn(me,UB.burowl,o1.id);let seen=0;for(let i=0;i<120&&!seen;i++){step(.1);if(bo.bur>0){seen=1;const h2=bo.hp;r.inv=dmgU(bo,500)===0&&bo.hp===h2;bo.pois=3;bo.pd=200;step(.1);r.dot=bo.hp<h2}}
+  for(let i=0;i<40&&bo.bur>0;i++)step(.1);r.tired=bo.vuT>S.t&&Math.abs(dmgU(bo,100)-140)<1;me.units.length=0;
+  const tw=(x,y)=>{actBuild(0,x,y,'egg');return me.grid[y][x]};const T0=tw(3,9);const cx=cellX(3,9),cy=cellY(9);
+  const pg=spawn(me,UB.pigeon,o1.id),au=spawn(me,UB.auroraowl,o1.id);const ph=pg.hp,ah=au.hp;for(let i=0;i<30;i++){pg.x=cx+.7;pg.y=cy+.3;au.x=cx+1.3;au.y=cy;step(.1)}r.taunt=pg.hp===ph&&au.hp<ah;me.units.length=0;
+  const pg2=spawn(me,UB.pigeon,o1.id),p2h=pg2.hp;for(let i=0;i<30;i++){pg2.x=cx+.7;pg2.y=cy+.3;step(.1)}r.ctl=pg2.hp<p2h;
+  const mk=id=>{const m=birdMesh3(UB[id],0x60a5fa);artFx('bird',{m,b:UB[id],dex:true});return m};r.mesh=!!mk('toucan').getObjectByName('propUmb')&&!!mk('burowl').getObjectByName('propStrap');over=true;return r});
+  const ok=Object.values(o).every(Boolean);return ok?['PASS','투칸 우산 2마리·막아 줌·4초 뒤 사라짐 · 굴올빼미 땅굴 무적·독은 들어감·나오면 피해 1.4배 · 오로라가 비둘기 대신 맞음 · 소품 붙음']:['FAIL',JSON.stringify(o)]}},
+ nb309:{n:'새 10종(v30.9): 반려 무적·법카 커피·에어프라이어·거울 반사·스몸비 어그로·복붙·언박싱·한 방 상한·칼유턴·두꺼비집',f:async(p)=>{const o=await p.evaluate(()=>{const r={};diff='M';over=false;start();S.cdn=0;const me=S.pl[0],o1=S.pl.find(q=>q.id!==0);me.gold=99999;
+  r.data=['heron','magpie','nightjar','mkf','smpigeon','quail','jay','sandpip','uswal','pcondor'].every(k=>UB[k]&&!UB[k].hidden&&NM[k]);
+  const tw=(x,y,k)=>{actBuild(0,x,y,k||'egg');return me.grid[y][x]};const cx=cellX(3,9),cy=cellY(9);
+  let h=spawn(me,UB.heron,o1.id),a=spawn(me,UB.chick,o1.id);a.x=h.x+.3;a.y=h.y;a.pois=5;a.pd=10;a.slow=3;h.hp=-1;step(.05);r.rej=a.pois<=0&&!(a.slow>0)&&a.ivT>S.t&&dmgU(a,100)===0;me.units.length=0;
+  {const mg=spawn(me,UB.magpie,o1.id),fr=spawn(me,UB.chick,o1.id),far=spawn(me,UB.chick,o1.id);mg.cfT=0;fr.x=mg.x+.4;fr.y=mg.y;far.x=mg.x;far.y=mg.y+3.5;step(.05);r.cof=fr.hsU>S.t&&Math.abs(fr.hsP-.25)<1e-9&&!(far.hsU>S.t)&&!(mg.hsU>S.t);me.units.length=0}
+  const fb={tech:'fire'},ib={tech:'ice'},nj=spawn(me,UB.nightjar,o1.id);r.fry=resM(nj,fb)===0&&Math.abs(resM(nj,ib)-1.8)<1e-9;me.units.length=0;
+  const T0=tw(3,9);r.tw=!!T0;const kf=spawn(me,UB.mkf,o1.id),kh=kf.hp;for(let i=0;i<40&&!(kf.mrT>S.t);i++){kf.x=cx+.6;kf.y=cy+.2;step(.1)}r.mir=kf.mrT>S.t&&me.grid.some(R=>R.some(t=>t&&t.im&&t.im.mir>S.t));me.units.length=0;T0.dis=0;T0.im={};
+  const pg=spawn(me,UB.smpigeon,o1.id),ck=spawn(me,UB.chick,o1.id);const ph=pg.hp,chh=ck.hp;for(let i=0;i<20;i++){pg.x=cx+1.2;pg.y=cy-.2;ck.x=cx+.6;ck.y=cy+.3;step(.1)}r.smb=pg.hp<ph&&ck.hp===chh;me.units.length=0;
+  const q=spawn(me,UB.quail,o1.id);q.x=cx;q.y=cellY(2);for(let i=0;i<120;i++){step(.1);q.hp=q.mh||UB.quail.hp}const cps=me.units.filter(u=>u.cp);r.cpy=cps.length===3&&cps.every(c=>Math.abs(c.hp-(q.mh||UB.quail.hp)*.3)<2||c.hp<(q.mh||UB.quail.hp)*.31)&&!cps.some(c=>c.cpN);me.units.length=0;
+  const T1=tw(5,9);T0.lv=3;const jy=spawn(me,UB.jay,o1.id);for(let i=0;i<25;i++){jy.x=cx+.5;jy.y=cy;step(.1)}r.stl=T0.stl>S.t&&jy.sh>0&&!(T1.stl>S.t);me.units.length=0;
+  const sd=spawn(me,UB.sandpip,o1.id),mh=sd.mh||UB.sandpip.hp;const e1=dmgU(sd,99999);r.cap=Math.abs(e1-mh*.07)<1&&sd.hp>0;const hp1=sd.hp;dmgU(sd,500,0,'dot');r.capDot=Math.abs(hp1-sd.hp-500)<1;me.units.length=0;
+  const sw=spawn(me,UB.uswal,o1.id);sw.y=8;const smh=sw.mh||UB.uswal.hp;sw.hp=smh*.3;step(.05);r.ut=sw.utd===1&&sw.y<7.9&&sw.hsU>S.t;me.units.length=0;
+  T0.dis=0;T0.im={};const pc=spawn(me,UB.pcondor,o1.id);for(let i=0;i<35;i++){pc.x=cx+.4;pc.y=cy+.4;pc.stun=1;step(.1)}r.brk=T0.dis>0&&!(T1.dis>0);me.units.length=0;
+  const mk=id=>{const m=birdMesh3(UB[id],0x60a5fa);artFx('bird',{m,b:UB[id],dex:true});return m};r.mesh=['heron','magpie','nightjar','mkf','smpigeon','quail','jay','sandpip','uswal','pcondor'].every(k=>{let n=0;mk(k).traverse(o=>{if(o.name&&o.name.startsWith('prop'))n++});return n>0});over=true;return r});
+  const ok=Object.values(o).every(Boolean);return ok?['PASS','새 10종 능력 10개 모두 작동 · 소품 붙음']:['FAIL',JSON.stringify(o)]}},
+ nest:{n:'둥지 지키기(v30.7, ?nest=1): 둥근 판·입구·둥지 칸 못 지음·길 막기 금지·새가 둥지로·끝나면 네모 판으로',f:async(p)=>{const o=await p.evaluate(()=>{const r={},on0=NESTD.on;NESTD.on=true;diff='M';STG.auto=1;over=false;
+  STG.pend=infMake();start();try{augClose()}catch(e){}S.cdn=0;const me=S.pl[0];r.board=COLS===11&&ROWS===11&&!!NEST&&me.grid.length===11&&me.grid[0].length===11&&S.stg.d.nest===1;
+  r.ent=NEST.ent.length===4&&NEST.ent.every(([x,y])=>NEST.m[y][x])&&NEST.on===2;me.gold=99999;
+  actBuild(0,NEST.cx,NEST.cy,'acorn');actBuild(0,NEST.ent[0][0],NEST.ent[0][1],'acorn');r.nb=!me.grid[NEST.cy][NEST.cx]&&!me.grid[NEST.ent[0][1]][NEST.ent[0][0]];
+  let k=0;for(let y=0;y<11;y++)for(let x=0;x<11;x++){if(!nestBOK(x,y))continue;const d=Math.hypot(cellX(x,y)-NEST.X,cellY(y)-NEST.Y);if(d>1.5&&d<2.4){actBuild(0,x,y,'wall');if(me.grid[y][x])k++}}r.wall=k>3&&!!allOK(me.grid);
+  for(let y=0;y<11;y++)for(let x=0;x<11;x++){const t=me.grid[y][x];if(t)me.grid[y][x]=null}
+  const L0=me.life;let sp=0;for(let i=0;i<900&&!over;i++){step(.1);if(me.units.some(u=>Math.hypot(u.x-cellX(NEST.ent[1][0],NEST.ent[1][1]),u.y-cellY(NEST.ent[1][1]))<.6))sp=1;if(me.life<L0&&sp)break}r.walk=sp===1&&me.life<L0;
+  const a=spawn(me,UB.swallow||U.find(u=>u.t==='A'&&!u.hidden),1);const d0=Math.hypot(a.x-NEST.X,a.y-NEST.Y);for(let i=0;i<10;i++)step(.1);r.air=!a.hp||Math.hypot(a.x-NEST.X,a.y-NEST.Y)<d0-.3||!me.units.includes(a);
+  for(let i=0;i<2000&&!over&&NEST.on<3;i++){S.stg.wi=Math.max(S.stg.wi,3);step(.1)}r.open=NEST.on===3;over=true;
+  STG.pend=null;S.stg=null;start();r.back=COLS===7&&ROWS===16&&!NEST&&S.pl[0].grid.length===16;over=true;NESTD.on=on0;STG.auto=0;return r});
+  const ok=Object.values(o).every(Boolean);return ok?['PASS','11×11 둥근 판 · 입구 4곳(처음 2곳) · 둥지·입구 칸 못 지음 · 길 안 막힘 · 새가 남쪽 입구에서 와서 둥지에 닿으면 목숨 감소 · 하늘 새는 둥지로 · 4웨이브에 입구 3곳 · 끝나면 7×16']:['FAIL',JSON.stringify(o)]}},
  tns:{n:'스테이지 기습 새 떼(v30.5): 가끔 한 번만, 얼리기·경고는 꺼짐, 8인 대전엔 없음',f:async(p)=>{const o=await p.evaluate(()=>{const r={};diff='M';over=false;
   let k=0;for(let i=0;i<200;i++){STG.pend=stgMake(0,1);start();try{augClose()}catch(e){}if(S.stg.tn)k++;over=true}r.pr=k/200;
   STG.pend=stgMake(0,0);start();r.no11=!S.stg.tn;over=true;

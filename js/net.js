@@ -8,7 +8,9 @@ const NET=(()=>{
  const st={role:null,code:'',tr:null,slots:[],me:-1,started:false,gview:{},cid2slot:{},slot2cid:{},acc:0,ended:false,lost:false,lastView:0,nameT:0,tok:{},myTok:'',lastG:{},bytes:0,retry:0,glane:{},lc:{},lastLane:-2};
  const ICE={iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302','stun:stun.cloudflare.com:3478']},{urls:['turn:eu-0.turn.peerjs.com:3478','turn:us-0.turn.peerjs.com:3478'],username:'peerjs',credential:'peerjsp'}]};// 직접 연결이 안 되면 PeerJS 무료 중계(TURN)로
  const UIX={};U.forEach((u,i)=>UIX[u.id]=i);const TIX={};T.forEach((t,i)=>TIX[t.id]=i);
- const myHello=()=>{let ic='🐥',n='짹짹이',hero=null;try{ic=hInfo(SV.hero.id).ic;n=SV.hero.name||n;const h=SV.hero;hero={id:h.id}}catch(e){}return{nick:String(n).slice(0,10),ic,hero}};
+ const myHello=()=>{let ic='🐥',n='짹짹이',hero=null;try{ic=hInfo(SV.hero.id).ic;n=SV.hero.name||n;const h=SV.hero;hero={id:h.id}}catch(e){}return{nick:String(n).slice(0,10),ic,hero,uv:uvSig()}};
+ /* 🔖 v30.9c 새 목록 지문: 방장·손님 버전이 다르면 새 번호(U[bi])가 어긋나니 들어오기 전에 막음 */
+ function uvSig(){let h=0;const t=U.map(u=>u.id).join(',');for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;return (h>>>0).toString(36)+'.'+U.length}
  const rot=(i,k)=>((i-k)%8+8)%8;// 방장 번호 i → 손님 k 화면의 번호
 
  // ---------- 연결(트랜스포트) ----------
@@ -57,6 +59,7 @@ const NET=(()=>{
    join:cid=>{},leave:cid=>hLeave(cid),msg:(cid,d)=>hMsg(cid,d)})}
  function hBroadcastLobby(){Object.keys(st.cid2slot).forEach(cid=>st.tr.send(cid,{t:'lobby',slots:st.slots,you:st.cid2slot[cid],tok:st.tok[st.cid2slot[cid]],code:st.code,diff}));renderSlots()}
  function hMsg(cid,d){if(!d||!d.t)return;
+  if(d.t==='hello'&&d.uv!==uvSig()){st.tr.send(cid,{t:'full',m:'게임 버전이 방장과 달라요. 앱을 껐다 켜거나 새로고침한 뒤 다시 들어와 주세요'});return}
   if(d.t==='hello'&&d.rejoin&&st.started){const i=d.slot|0,p=S&&S.pl[i];if(i<1||i>7||st.tok[i]!==d.rejoin||st.slot2cid[i]||!p){st.tr.send(cid,{t:'full',m:'다시 들어갈 수 없어요 (게임이 끝났거나 자리가 없어요)'});return}
    st.cid2slot[cid]=i;st.slot2cid[i]=cid;delete st.lastG[cid];if(p.alive&&p.ai){p.ai=false;p.cfg=null;p.name=p.name.replace(/ 🤖$/,'')}st.gview[i]=i;
    st.tr.send(cid,{t:'start',k:i,hoff:S.off,names:S.pl.map(q=>q.name),diff,re:1});toast(`📶 ${st.slots[i].nick} 님이 다시 연결됐어요`);return}
@@ -76,7 +79,7 @@ const NET=(()=>{
  const gridEnc=p=>{const o=[];p.grid.forEach((r,y)=>r.forEach((t,x)=>{if(t)o.push([y*COLS+x,TIX[t.bp.id],t.lv,t.d,Math.round(t.r*100),t.dis>0?1:0,t.inv])}));return o};
  function snap(k){const pl=Array(8);S.pl.forEach(p=>{pl[rot(p.id,k)]=[Math.floor(p.gold),p.income,Math.round(p.life),p.alive?1:0,p.tech||'',p.tech2||'',p.skU?1:0,Math.ceil(p.skCD||0),p.boost>0?1:0,p.reveal>0?1:0,p.dieT?Math.round(p.dieT):0,Math.round(p.dealt||0),p.kills||0,Math.round(p.earn||0),(p.tOff||[]).join(','),p.rrl?1:0]});
   const vb=st.gview[k]??k,v=S.pl[vb],hid=u=>u.bp.stealth&&u.y<BH*u.bp.stealth&&!(v.reveal>0)&&!u.seen;
-  const us=v.units.map(u=>[u.id,UIX[u.bp.id],Math.round(u.x*100),Math.round(u.y*100),Math.round(Math.max(0,u.hp)/u.bp.hp*1000),rot(u.owner,k),(u.sh>0?1:0)|(u.fl>0?2:0)|(u.gr>0?4:0)|(u.stun>0?8:0)|(u.slow>0?16:0)|(u.bn>0?32:0)|((u.pois>0||u.ps>0)?64:0)|(u.hit>0?128:0)|(hid(u)?0:256)|(u.amp>0?512:0)].concat(u.col?[u.col]:[]));
+  const us=v.units.map(u=>[u.id,UIX[u.bp.id],Math.round(u.x*100),Math.round(u.y*100),Math.round(Math.max(0,u.hp)/u.bp.hp*1000),rot(u.owner,k),(u.sh>0?1:0)|(u.fl>0?2:0)|(u.gr>0?4:0)|(u.stun>0?8:0)|(u.slow>0?16:0)|(u.bn>0?32:0)|((u.pois>0||u.ps>0)?64:0)|(u.hit>0?128:0)|(hid(u)?0:256)|(u.amp>0?512:0)|(u.us>0?1024:0)|(u.bur>0?2048:0)].concat(u.col?[u.col]:[]));
   const g={},cid=st.slot2cid[k],L=st.lastG[cid]||(st.lastG[cid]={}),full=st.nameT<=0,addG=(b,p)=>{const e=gridEnc(p),js=JSON.stringify(e);if(full||L[b]!==js){g[rot(b,k)]=e;L[b]=js}};addG(vb,v);if(vb!==k)addG(k,S.pl[k]);
   /* 미니맵: 내 새가 가 있는 판(또는 고른 판)의 타워·새 위치를 0.3초마다 */
   let ln=null;st.lc[k]=(st.lc[k]||0)+1;if(st.lc[k]%3===1){const cnt={};S.pl.forEach(p=>{if(p.alive&&p.id!==k){const n=p.units.filter(u=>u.owner===k).length;if(n)cnt[p.id]=n}});const ids=Object.keys(cnt).map(Number),pk=st.glane[k];
@@ -111,7 +114,7 @@ const NET=(()=>{
   if(d.t==='s')return gApply(d);
   if(d.t==='msg')return toast(d.m);
   if(d.t==='end'){st.ended=true;const w=d.w;if(w===0)return finish(true);if(w>=0&&(S.spec||st.lost))return specEnd(S.pl[w]);if(w>=0){endLocal('👀',`${S.pl[w].name} 우승!`)}else endLocal('🏁','게임 종료')}}
- function gStart(d){st.k=d.k;if(d.re&&S&&S.net==='guest'){st.retry=0;S.pl.forEach(p=>{p.units=[]});toast('📶 다시 연결됐어요!');return}try{heroReset()}catch(e){}diff=d.diff||'M';gameMode='normal';applyModeBal('normal');EGG.n=0;ovl('netm',0);
+ function gStart(d){st.k=d.k;if(d.re&&S&&S.net==='guest'){st.retry=0;S.pl.forEach(p=>{p.units=[]});toast('📶 다시 연결됐어요!');return}try{heroReset()}catch(e){}try{if(NEST||COLS!==7||ROWS!==16){NEST=null;setBoard(7,16);if(ART.nestMode)ART.nestMode(false);if(typeof nestClear==='function')nestClear()}}catch(e){}/* 🪺 v30.7 둥지 판을 한 뒤 손님으로 들어와도 7×16 */diff=d.diff||'M';gameMode='normal';applyModeBal('normal');EGG.n=0;ovl('netm',0);
   S={t:0,inc:0,kills:0,dealt:0,off:(d.hoff+d.k)%8,sim:false,cdn:5,lm:1,pl:[],net:'guest'};techPend=null;
   for(let i=0;i<8;i++)S.pl.push({id:i,name:d.names[(i+d.k)%8],hero:d.heroes?heroSafe(d.heroes[i]):heroRand(),tech:null,tech2:null,skU:0,skCD:0,boost:0,reveal:0,color:PC[i],gold:500,income:30,ai:i>0,life:100,alive:true,grid:Array.from({length:ROWS},()=>Array(COLS).fill(null)),units:[],cfg:null,dealt:0});
   sel=null;insp=null;view=0;st.lastView=0;paused=false;over=false;spd=1;document.querySelector('footer').style.opacity='';$n('pz').textContent='⏸';$n('sp').textContent='1x';$n('end').style.display='none';
@@ -123,7 +126,7 @@ const NET=(()=>{
   Object.keys(d.g).forEach(i=>gGrid(S.pl[+i],d.g[i]));
   const v=d.v,p=S.pl[v],old=new Map(p.units.map(u=>[u.id,u])),nu=[];
   d.u.forEach(([id,bi,x,y,hp,ow,f,col])=>{const b=U[bi];let u=old.get(id);if(!u){u={id,bp:b,x:x/100,y:y/100,owner:ow,col:col||0};}else old.delete(id);
-   u.bp=b;u.tx=x/100;u.ty=y/100;u.hp=hp/1000*b.hp;u.owner=ow;u.sh=f&1?1:0;u.fl=f&2?1:0;u.gr=f&4?1:0;u.stun=f&8?1:0;u.slow=f&16?1:0;u.bn=f&32?1:0;u.pois=f&64?1:0;u.ps=0;u.hit=f&128?.05:0;u.seen=!!(f&256);u.amp=f&512?1:0;u.col=col||0;nu.push(u)});
+   u.bp=b;u.tx=x/100;u.ty=y/100;u.hp=hp/1000*b.hp;u.owner=ow;u.sh=f&1?1:0;u.fl=f&2?1:0;u.gr=f&4?1:0;u.stun=f&8?1:0;u.slow=f&16?1:0;u.bn=f&32?1:0;u.pois=f&64?1:0;u.ps=0;u.hit=f&128?.05:0;u.seen=!!(f&256);u.amp=f&512?1:0;u.us=f&1024?1:0;u.bur=f&2048?1:0;u.col=col||0;nu.push(u)});
   if(v===view)old.forEach(u=>{if(u.hp/u.bp.hp<.3&&u.ty<EY-.6){artFx('die',{u,col:u.bp.col,air:u.bp.t==='A'});sfx('die',{unit:u.bp.id})}});
   const lb0=S.laneNet?S.laneNet.b:-1;S.pl.forEach((q,i)=>{if(i!==v&&i!==lb0)q.units=[]});p.units=nu;p.gtn=(d.tn||[]).map(a=>({x:a[0]/100,y:a[1]/100,r:a[2]/100}));
   if(d.ln){S.laneNet=d.ln;S.esc=d.ln.e;S.kl=d.ln.k;const lb=d.ln.b;if(lb!==v){S.pl.forEach((q,i)=>{if(i!==v&&i!==lb)q.units=[]});S.pl[lb].units=d.ln.u.map(a=>({x:a[0]/20,y:a[1]/20,owner:a[2]?0:9,hp:a[3],bp:{hp:100,t:a[4]?'A':'G'},gr:0}))}}
