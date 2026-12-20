@@ -62,12 +62,11 @@ const T={
   const pg2=spawn(me,UB.pigeon,o1.id),p2h=pg2.hp;for(let i=0;i<30;i++){pg2.x=cx+.7;pg2.y=cy+.3;step(.1)}r.ctl=pg2.hp<p2h;
   const mk=id=>{const m=birdMesh3(UB[id],0x60a5fa);artFx('bird',{m,b:UB[id],dex:true});return m};r.mesh=!!mk('toucan').getObjectByName('propUmb')&&!!mk('burowl').getObjectByName('propStrap');over=true;return r});
   const ok=Object.values(o).every(Boolean);return ok?['PASS','투칸 우산 2마리·막아 줌·4초 뒤 사라짐 · 굴올빼미 땅굴 무적·독은 들어감·나오면 피해 1.4배 · 오로라가 비둘기 대신 맞음 · 소품 붙음']:['FAIL',JSON.stringify(o)]}},
- nb309:{n:'새 10종(v30.9): 반려 무적·법카 돈·에어프라이어·거울 반사·스몸비 어그로·복붙·언박싱·한 방 상한·칼유턴·두꺼비집',f:async(p)=>{const o=await p.evaluate(()=>{const r={};diff='M';over=false;start();S.cdn=0;const me=S.pl[0],o1=S.pl.find(q=>q.id!==0);me.gold=99999;
+ nb309:{n:'새 10종(v30.9): 반려 무적·법카 커피·에어프라이어·거울 반사·스몸비 어그로·복붙·언박싱·한 방 상한·칼유턴·두꺼비집',f:async(p)=>{const o=await p.evaluate(()=>{const r={};diff='M';over=false;start();S.cdn=0;const me=S.pl[0],o1=S.pl.find(q=>q.id!==0);me.gold=99999;
   r.data=['heron','magpie','nightjar','mkf','smpigeon','quail','jay','sandpip','uswal','pcondor'].every(k=>UB[k]&&!UB[k].hidden&&NM[k]);
   const tw=(x,y,k)=>{actBuild(0,x,y,k||'egg');return me.grid[y][x]};const cx=cellX(3,9),cy=cellY(9);
   let h=spawn(me,UB.heron,o1.id),a=spawn(me,UB.chick,o1.id);a.x=h.x+.3;a.y=h.y;a.pois=5;a.pd=10;a.slow=3;h.hp=-1;step(.05);r.rej=a.pois<=0&&!(a.slow>0)&&a.ivT>S.t&&dmgU(a,100)===0;me.units.length=0;
-  let g0=me.gold;h=spawn(me,UB.magpie,o1.id);h.hp=-1;step(.05);r.cardK=me.gold-g0>=Math.ceil(UB.magpie.c*BAL.kr)+45;me.units.length=0;
-  g0=me.gold;const m2=spawn(o1,UB.magpie,0);m2.y=EY+.1;step(.05);r.cardG=me.gold-g0>=90;o1.units.length=0;
+  {const mg=spawn(me,UB.magpie,o1.id),fr=spawn(me,UB.chick,o1.id),far=spawn(me,UB.chick,o1.id);mg.cfT=0;fr.x=mg.x+.4;fr.y=mg.y;far.x=mg.x;far.y=mg.y+3.5;step(.05);r.cof=fr.hsU>S.t&&Math.abs(fr.hsP-.25)<1e-9&&!(far.hsU>S.t)&&!(mg.hsU>S.t);me.units.length=0}
   const fb={tech:'fire'},ib={tech:'ice'},nj=spawn(me,UB.nightjar,o1.id);r.fry=resM(nj,fb)===0&&Math.abs(resM(nj,ib)-1.8)<1e-9;me.units.length=0;
   const T0=tw(3,9);r.tw=!!T0;const kf=spawn(me,UB.mkf,o1.id),kh=kf.hp;for(let i=0;i<40&&!(kf.mrT>S.t);i++){kf.x=cx+.6;kf.y=cy+.2;step(.1)}r.mir=kf.mrT>S.t&&me.grid.some(R=>R.some(t=>t&&t.im&&t.im.mir>S.t));me.units.length=0;T0.dis=0;T0.im={};
   const pg=spawn(me,UB.smpigeon,o1.id),ck=spawn(me,UB.chick,o1.id);const ph=pg.hp,chh=ck.hp;for(let i=0;i<20;i++){pg.x=cx+1.2;pg.y=cy-.2;ck.x=cx+.6;ck.y=cy+.3;step(.1)}r.smb=pg.hp<ph&&ck.hp===chh;me.units.length=0;
