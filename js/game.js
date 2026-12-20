@@ -3264,8 +3264,8 @@ let FURT=null;function furTex(){if(FURT)return FURT;const c=document.createEleme
   if(id==='b_gyr'){put3(PROP.sandscarf(.15,[0x0284c7,0xf8fafc,0xcbd5e1,0x1e3a8a]),'propScarf',0,H.hy+.06,H.hz-.14,1.12,[.42,0,0])}/* 3차: 흰 몸에 묻혀서 진한 파랑·꼬리가 등 위로 보이게 */
   if(id==='b_vulture'){put3(PROP.sandscarf(.17),'propScarf',0,H.hy+.1,H.hz-.13,1.15,[.35,0,0])}
   /* 🆕 v30.9 새 10종 소품 */
-  if(id==='heron'){put3(PROP.folder(),'propFold',0,H.hy+.02,H.hz+H.hr+.015,1.4,[-.12,0,.12]);{const o=m.getObjectByName('propFold'),sg=o&&o.children.find(c=>c.isGroup);if(sg)(m.userData.a9=m.userData.a9||[]).push([sg,'stp'])}}
-  if(id==='magpie'){put3(PROP.card(),'propCard',.03,H.hy-H.hr-.17,H.hz-.05,1.85,[.0,0,.25]);put3(PROP.card(),'propCard2',0,.1,H.z0+.27,2.8,[PI/2+.5,0,.15])}/* 등에도 큰 법카(폰은 위에서 봄) */
+  if(id==='heron'){put3(PROP.folder(),'propFold',0,H.hy+.07,H.hz+H.hr+.0,1.35,[-.32,0,.12]);{const o=m.getObjectByName('propFold'),sg=o&&o.children.find(c=>c.isGroup);if(sg)(m.userData.a9=m.userData.a9||[]).push([sg,'stp'])}}
+  if(id==='magpie'){put3(PROP.card(),'propCard',.03,H.hy-H.hr-.17,H.hz-.05,1.85,[.8,0,.25])/* 3차: 앞·위 둘 다 보이게 45도 */;put3(PROP.card(),'propCard2',0,.1,H.z0+.27,2.8,[PI/2+.5,0,.15])}/* 등에도 큰 법카(폰은 위에서 봄) */
   if(id==='nightjar'){put3(PROP.dial(),'propDial',0,-.37,H.z0-.03,1.3,[-.2,0,0]);put3(PROP.dial(),'propDial2',0,.08,H.z0+.23,2.3,[-PI/2+.2,0,0]);put3(PROP.steam(),'propSteam',.02,.2,H.z0+.3,1.1,[0,0,0]);{const o=m.getObjectByName('propSteam');if(o)(m.userData.a9=m.userData.a9||[]).push([o,'stm'])}/* 등 위 큰 타이머(폰은 위에서 봄) */}
   if(id==='mkf'){const tp=wingTip(m,1);if(tp){const q=PROP.mirror();q.name='propMir';q.scale.setScalar(2.1);q.position.set(tp.x,-.06,.07);q.rotation.set(-.95,.45,-.2);tp.P.add(q)}}
   if(id==='smpigeon'){put3(PROP.phone(),'propPhone',.0,H.hy-H.hr-.1,H.hz+.02,1.15,[-.35,0,0]);put3(PROP.wifi(),'propWifi',0,H.hy+.02,H.hz+H.hr+.08,1.5,[0,0,0]);{const o=m.getObjectByName('propWifi');if(o)(m.userData.a9=m.userData.a9||[]).push([o,'wfi'])}}
