@@ -53,7 +53,7 @@ const T={
   const ok=Object.values(o).every(Boolean);return ok?['PASS','광고 코드 꺼짐(아무것도 안 불러옴) · 1-1은 안 물음 · 지면 물음(시간 멈춤) · 이어하기 목숨 절반 · 별 최대 2 · 두 번째는 결과창']:['FAIL',JSON.stringify(o)]}},
  nb308:{n:'새 새·오로라(v30.8): 투칸 우산 보호막·굴올빼미 땅굴(독만 들어감·나오면 지침)·오로라 어그로·3D 소품',f:async(p)=>{const o=await p.evaluate(()=>{const r={};diff='M';over=false;start();S.cdn=0;const me=S.pl[0],o1=S.pl.find(q=>q.id!==0);me.gold=99999;
   r.data=!!UB.toucan&&!!UB.burowl&&UB.toucan.c===2400&&UB.burowl.c===3800&&!UB.auroraowl.shield&&!!UB.auroraowl.tnt;
-  const tc=spawn(me,UB.toucan,o1.id),c1=spawn(me,UB.chick,o1.id),c2=spawn(me,UB.chick,o1.id);for(let i=0;i<25;i++)step(.1);r.umb=c1.us>0&&c2.us>0&&!(tc.us>0);
+  const tc=spawn(me,UB.toucan,o1.id),c1=spawn(me,UB.chick,o1.id),c2=spawn(me,UB.chick,o1.id);for(let i=0;i<25;i++){c1.x=tc.x+.4;c1.y=tc.y;c2.x=tc.x-.4;c2.y=tc.y;step(.1)}/* 무작위 출발 위치 탓에 멀어지지 않게 붙여 둠 */r.umb=c1.us>0&&c2.us>0&&!(tc.us>0);
   const h1=c1.hp;dmgU(c1,c1.us/2);r.umbAbs=c1.hp===h1&&c1.us>0;for(let i=0;i<40;i++)step(.1);r.umbEnd=!(c1.us>0);me.units.length=0;
   const bo=spawn(me,UB.burowl,o1.id);let seen=0;for(let i=0;i<120&&!seen;i++){step(.1);if(bo.bur>0){seen=1;const h2=bo.hp;r.inv=dmgU(bo,500)===0&&bo.hp===h2;bo.pois=3;bo.pd=200;step(.1);r.dot=bo.hp<h2}}
   for(let i=0;i<40&&bo.bur>0;i++)step(.1);r.tired=bo.vuT>S.t&&Math.abs(dmgU(bo,100)-140)<1;me.units.length=0;
