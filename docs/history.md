@@ -402,3 +402,4 @@
 - 12-21 v31.1 🧪 왜가리 시험(사용자 '왜가리로 먼저 시험', 제미나이 연구 3번): `H2`(?h2=1만) HEADX hy -.66·hz .74, NECK 앞으로, 부리 .3→.44, 작은 서류철 대신 `PROP.bigstamp()` 등 위 ×1.8(속 그룹이 stp로 쿵쿵). 그림 docs/design/heron_pilot_v31.1.png. 기본은 예전 왜가리.
 - 12-21 v31.1b 🐦 왜가리 새 디자인 확정(사용자 '좋아 X 넣고 왜가리 바꿔'): `H2` 기본 켜짐(예전 ?h2=0), bigstamp 윗면 크림판+큰 빨간 X, 손잡이는 모서리. 그림 docs/design/heron_v31.1.png.
 - 12-21 v31.2 🐦 새 전체 다듬기(사용자 '모든 새 싹 다 회의해서 수정'): js/birdfix.js `BFX`(?bfx=0 끔). artFx('bird') 끝의 `bfApply`가 prop* 1.5배(옷·몸 부품은 keep 그대로), accGeo의 `bfAcc`가 .05 미만 깨알을 빼고 `f.acc`(색목록 가능)로 부분 확대, MGA의 `bfMega`가 8,000G 피벗 소품 확대. 새별 표 16종, 회의록 docs/meetings/2026-12-21-디자인회의_새전체다듬기.md, 그림 docs/design/birdfix_v31.2_*.jpg. smoke 19/19.
+- 12-21 v31.3 🧸 귀여운 소품 시험 8종(사용자 '헤어롤 병아리 같은 의견' → 2번): js/birdfix.js `CUTE.D`/`cuteApply`(?cute=1만, bfApply 끝에서 propCute 그룹 추가). 병아리 헤어롤(하트 숨김)·닭둘기 식빵·올빼미 안대·도도 바가지 모자·펭귄 털모자·냉동펭귄 등 얼음·거위 풍선껌(선글라스 1.5배)·오리 밀짚모자. 그림 docs/design/cute_v31.3.jpg. 사용자 고르기 대기.
