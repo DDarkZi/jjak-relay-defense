@@ -400,3 +400,4 @@
 - 12-21 v31.0 🧪 모드 정리(사용자 '수상한 알 닫고 무한은 실험용으로 열어'): modes.js `MODES.soon.egg`(준비 중, 시험 ?egg=1)·`MODES.lab.inf`(modeOpen이 1-5 잠금 없이 true, 카드 '실험 중 · 최고 N'). smoke modes 갱신.
 - 12-21 v31.0 🪺 둥지 모델(사용자 '둥지 하나 놓아서 그림으로'): polyfork.dev 'Empty Bird Nest' GLB → assets/models/polyfork/(CREDITS.md, CC BY 4.0), nest.js `NESTGLB`(?pfnest=0 끔, 코드 둥지는 숨김만). 그림 docs/design/nest_polyfork_v31.0.png. 🎨 툰 셰이딩 시험 js/toon.js(?toon=1만, 밝은 새가 바래서 보류) + 제미나이 연구 docs/design/gemini_bird_style_research_20261221.md.
 - 12-21 v31.1 🧪 왜가리 시험(사용자 '왜가리로 먼저 시험', 제미나이 연구 3번): `H2`(?h2=1만) HEADX hy -.66·hz .74, NECK 앞으로, 부리 .3→.44, 작은 서류철 대신 `PROP.bigstamp()` 등 위 ×1.8(속 그룹이 stp로 쿵쿵). 그림 docs/design/heron_pilot_v31.1.png. 기본은 예전 왜가리.
+- 12-21 v31.1b 🐦 왜가리 새 디자인 확정(사용자 '좋아 X 넣고 왜가리 바꿔'): `H2` 기본 켜짐(예전 ?h2=0), bigstamp 윗면 크림판+큰 빨간 X, 손잡이는 모서리. 그림 docs/design/heron_v31.1.png.

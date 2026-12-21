@@ -541,3 +541,4 @@
 | v31.0 (12-21) | 둥지 지키기 둥지 → Polyfork 'Empty Bird Nest' 모델(CC BY 4.0) | docs/design/nest_polyfork_v31.0.png |
 | v31.0 (12-21) | 툰 셰이딩+림 시험(?toon=1, 보류: 밝은 새 바램) | docs/design/toon_v31.0.png |
 | v31.1 (12-21) | 왜가리 시험(?h2=1): 목·부리 앞으로, 등에 큰 결재 도장(서류철 뺌) | docs/design/heron_pilot_v31.1.png |
+| v31.1b (12-21) | 왜가리 확정: 큰 도장 윗면에 빨간 X(반려), 손잡이 모서리, 기본 켜짐(?h2=0 예전) | docs/design/heron_v31.1.png |
