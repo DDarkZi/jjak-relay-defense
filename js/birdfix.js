@@ -28,7 +28,7 @@ function bfApply(m,b){if(!BFX.on||!b)return;const f=BFX.D[b.id]||BFX.D[b.look]||
 function bfMega(id,g,d){if(!BFX.on)return;const f=BFX.D[id];if(!f||(f.mg==null&&!f.mgi))return;let i=0;for(const o of [...g.children,...d.children]){if(o.type!=='Group')continue;const k=f.mgi&&f.mgi[i]!=null?f.mgi[i]:(f.mg||1);i++;if(k!==1)o.scale.multiplyScalar(k)}}
 /* 🧸 v31.3 귀여운 소품 시험(사용자 12-21 '헤어롤 병아리 같은 의견', 2번 진행): ?cute=1일 때만. 마음에 드는 것만 남길 예정.
    CUTE[id](add,H,z0) — add(이름,모양,색,위치,크기,회전) 은 둥근 덩어리+검은 외곽선을 'propCute' 그룹에 붙임 */
-const CUTE={on:/[?&]cute=1/.test(location.search),mats:{},
+const CUTE={on:/[?&]cute=1/.test(location.search),off:/[?&]cute=0/.test(location.search),base:{chick:1,penguin:1,duck:1}/* v31.4 사용자 12-21 확정: 헤어롤 병아리·털모자 펭귄·밀짚모자 오리는 기본(?cute=0 끔), 나머지는 ?cute=1 시험 */,mats:{},
  m(c){return this.mats[c]||(this.mats[c]=new THREE.MeshStandardMaterial({color:c,roughness:.7,metalness:0}))},
  ol:null,geo:{},g(k,f){return this.geo[k]||(this.geo[k]=f())},
  D:{
@@ -41,7 +41,7 @@ const CUTE={on:/[?&]cute=1/.test(location.search),mats:{},
   goose:(a,H)=>{a('gum','sph',0xf472b6,[0,H.hy-H.hr-.16,H.hz-.02],[.1,.1,.1]);a('gum2','sph',0xfbcfe8,[-.03,H.hy-H.hr-.2,H.hz+.03],[.03,.03,.03]);return{scale:{propShades:1.5}}},
   duck:(a,H)=>{const t=H.hz+H.hr;a('brim','cyl',0xfde68a,[0,H.hy,t-.03],[.24,.02,.24],[Math.PI/2,0,0]);a('crown','cyl',0xfcd34d,[0,H.hy,t+.02],[.12,.08,.12],[Math.PI/2,0,0]);a('band','cyl',0xdc2626,[0,H.hy,t+.0],[.125,.025,.125],[Math.PI/2,0,0])}
  }};
-function cuteApply(m,b){if(!CUTE.on||!b)return;const f=CUTE.D[b.id];if(!f)return;
+function cuteApply(m,b){if(!b||CUTE.off||!(CUTE.on||CUTE.base[b.id]))return;const f=CUTE.D[b.id];if(!f)return;
  const H=headPos(b.id),z0=.26+((typeof LIFT!=='undefined'&&LIFT[b.id])||0),G=new THREE.Group();G.name='propCute';
  const OL=CUTE.ol||(CUTE.ol=new THREE.MeshBasicMaterial({color:0x141420,side:THREE.BackSide}));
  const GEO={cyl:()=>new THREE.CylinderGeometry(1,1,1,18),box:()=>new THREE.BoxGeometry(1,1,1),sph:()=>new THREE.SphereGeometry(1,18,12),
