@@ -542,3 +542,4 @@
 | v31.0 (12-21) | 툰 셰이딩+림 시험(?toon=1, 보류: 밝은 새 바램) | docs/design/toon_v31.0.png |
 | v31.1 (12-21) | 왜가리 시험(?h2=1): 목·부리 앞으로, 등에 큰 결재 도장(서류철 뺌) | docs/design/heron_pilot_v31.1.png |
 | v31.1b (12-21) | 왜가리 확정: 큰 도장 윗면에 빨간 X(반려), 손잡이 모서리, 기본 켜짐(?h2=0 예전) | docs/design/heron_v31.1.png |
+| v31.2 (12-21) | 새 전체 다듬기: 소품 1.5배·깨알 빼기, 16종 따로 조정(js/birdfix.js, ?bfx=0 예전) | docs/design/birdfix_v31.2_1~7.jpg · birdfix_v31.2_focus.jpg |
