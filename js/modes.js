@@ -9,8 +9,9 @@ const MODES={on:!/[?&]modes=0/.test(location.search),open:/[?&]modes=1/.test(loc
 const EGGD={T:12,cap:6,per:6,hk:1,W:[4,5,6,6,7,8]};
 const INF={h0:180,k:1.1,cap:40,cardE:3,ms:[[10,3],[20,5],[30,8],[40,10],[50,15]]};
 /* v30.2 (사용자 12-19 '무한 모드는 일단 닫고 준비 중으로') MODES.soon[k]면 메인 카드에 '준비 중', 시험은 ?inf=1 */
-MODES.soon={inf:!/[?&]inf=1/.test(location.search)};
-function modeOpen(k){if(!MODES.on||MODES.soon[k])return false;if(MODES.open)return true;return !!(SV.stg&&SV.stg['1-5'])}
+MODES.soon={inf:false,egg:!/[?&]egg=1/.test(location.search)};/* v31.0 (사용자 12-21 '수상한 알 닫고 무한은 실험용으로 열어') 알은 준비 중(시험 ?egg=1), 무한은 MODES.lab이라 1-5 잠금 없이 '실험 중' */
+MODES.lab={inf:true};
+function modeOpen(k){if(!MODES.on||MODES.soon[k])return false;if(MODES.lab&&MODES.lab[k])return true;if(MODES.open)return true;return !!(SV.stg&&SV.stg['1-5'])}
 function eggSV(){const t=new Date().toDateString();SV.eggD=SV.eggD||{d:t,g:0,best:0};if(SV.eggD.d!==t){SV.eggD.d=t;SV.eggD.g=0}return SV.eggD}
 function infSV(){SV.inf=SV.inf||{best:0,ms:{}};SV.inf.ms=SV.inf.ms||{};return SV.inf}
 /* 진행도: 깬 가장 뒤 챕터(없으면 0) → 알·새 체력 기준 */
