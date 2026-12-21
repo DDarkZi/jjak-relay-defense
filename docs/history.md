@@ -398,3 +398,4 @@
 - 12-20 v30.9b ☕ 법카요정 까치 능력 변경(사용자 '까치만 능력 바꿔 보자', 4안 중 '커피 쏜다' 선택): card(통과 +90G·처치 +45G) → cof{ev:6,R:1.8,p:.25,d:3} 근처 친구 이속 +25% 3초(hsU·hsP 재사용), smoke nb309 cof
 - 12-20 v30.9c 🔖 온라인 버전 확인(main 올리기 회의, 제미나이 '버전이 다르면 새 번호 U[bi]가 어긋남'): net.js `uvSig()`(U id 목록 지문)를 hello에 넣고 방장과 다르면 'full'로 막음. 두 창 시험: 같은 버전 입장·다른 버전 차단. 회의록 docs/meetings/2026-12-20-도입회의_v30.9_main.md.
 - 12-21 v31.0 🧪 모드 정리(사용자 '수상한 알 닫고 무한은 실험용으로 열어'): modes.js `MODES.soon.egg`(준비 중, 시험 ?egg=1)·`MODES.lab.inf`(modeOpen이 1-5 잠금 없이 true, 카드 '실험 중 · 최고 N'). smoke modes 갱신.
+- 12-21 v31.0 🪺 둥지 모델(사용자 '둥지 하나 놓아서 그림으로'): polyfork.dev 'Empty Bird Nest' GLB → assets/models/polyfork/(CREDITS.md, CC BY 4.0), nest.js `NESTGLB`(?pfnest=0 끔, 코드 둥지는 숨김만). 그림 docs/design/nest_polyfork_v31.0.png. 🎨 툰 셰이딩 시험 js/toon.js(?toon=1만, 밝은 새가 바래서 보류) + 제미나이 연구 docs/design/gemini_bird_style_research_20261221.md.
