@@ -399,3 +399,4 @@
 - 12-20 v30.9c 🔖 온라인 버전 확인(main 올리기 회의, 제미나이 '버전이 다르면 새 번호 U[bi]가 어긋남'): net.js `uvSig()`(U id 목록 지문)를 hello에 넣고 방장과 다르면 'full'로 막음. 두 창 시험: 같은 버전 입장·다른 버전 차단. 회의록 docs/meetings/2026-12-20-도입회의_v30.9_main.md.
 - 12-21 v31.0 🧪 모드 정리(사용자 '수상한 알 닫고 무한은 실험용으로 열어'): modes.js `MODES.soon.egg`(준비 중, 시험 ?egg=1)·`MODES.lab.inf`(modeOpen이 1-5 잠금 없이 true, 카드 '실험 중 · 최고 N'). smoke modes 갱신.
 - 12-21 v31.0 🪺 둥지 모델(사용자 '둥지 하나 놓아서 그림으로'): polyfork.dev 'Empty Bird Nest' GLB → assets/models/polyfork/(CREDITS.md, CC BY 4.0), nest.js `NESTGLB`(?pfnest=0 끔, 코드 둥지는 숨김만). 그림 docs/design/nest_polyfork_v31.0.png. 🎨 툰 셰이딩 시험 js/toon.js(?toon=1만, 밝은 새가 바래서 보류) + 제미나이 연구 docs/design/gemini_bird_style_research_20261221.md.
+- 12-21 v31.1 🧪 왜가리 시험(사용자 '왜가리로 먼저 시험', 제미나이 연구 3번): `H2`(?h2=1만) HEADX hy -.66·hz .74, NECK 앞으로, 부리 .3→.44, 작은 서류철 대신 `PROP.bigstamp()` 등 위 ×1.8(속 그룹이 stp로 쿵쿵). 그림 docs/design/heron_pilot_v31.1.png. 기본은 예전 왜가리.
