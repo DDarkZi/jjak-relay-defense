@@ -5,7 +5,6 @@ services:
     runtime: node
     plan: free
     region: singapore
-    branch: main
     rootDir: server
     buildCommand: npm install --omit=dev
     startCommand: node server.js
