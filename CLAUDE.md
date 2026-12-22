@@ -80,7 +80,7 @@
 - 방장 기기만 `step()`, 손님은 명령(`NET.cmd`)만 보내고 0.1초 스냅샷을 그림. 손님 화면에선 자기가 0번(번호 회전 `(i-k+8)%8`).
 - 행동 함수는 플레이어 번호를 받음: `actSend/actBuild/actUpg/actDem/actTech/actSkill(pid,…)`, UI 함수는 손님이면 `NET.cmd`. 안내는 `say(pid,msg)`.
 - 손님이 나가면 AI가 대신, 재연결 토큰 있음. 방장 앱이 백그라운드로 가면 게임 멈춤.
-- 🖥 v31.5 게임 서버 server/server.js(jsdom에서 js/*.js를 그대로 돌림 → game.js 전역을 바꾸면 서버도 같이 바뀜, `window.__G`로 S·over·NET 접근). net.js `NET_SRV`(배포 주소, 비면 PeerJS)·`?srv=`. 서버 방은 `st.srvH`(서버 쪽)·`st.srv`(손님 쪽), 0번 자리도 손님, 방장 `st.lead`. say(0)는 서버면 tell. 설명·배포 docs/server.md·render.yaml.
+- 🖥 v31.5 게임 서버 server/server.js(jsdom에서 js/*.js를 그대로 돌림 → game.js 전역을 바꾸면 서버도 같이 바뀜, `window.__G`로 S·over·NET 접근). net.js `NET_SRV`(배포 주소, 비면 PeerJS)·`?srv=`. 서버 방은 `st.srvH`(서버 쪽)·`st.srv`(손님 쪽), 0번 자리도 손님, 방장 `st.lead`. say(0)는 서버면 tell. 설명·배포 docs/server.md·render.yaml. **v31.7(12-22 회의): main에선 서버 꺼 둠 `NET_SRV=''`, 폰 2대 5판 시험 뒤 켜기.** 서버 실패면 PeerJS로 자동 전환.
 
 ## 📝 미뤄 둔 일 (자세한 내용은 docs/history.md 검색)
 - 1200G 지상 새: 후보는 `docs/bird_ideas.md`(팀 회의 10종 + 예전 안). 폭주 로드러너는 디자인 시안까지(게임 미반영). **사용자 결정(11-20): 나중에 인스타 릴스로 시청자에게 새 아이디어를 받아 보기**(릴스 대본·투표 문구는 그때 준비).

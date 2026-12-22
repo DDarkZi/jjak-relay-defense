@@ -44,12 +44,14 @@ const upCall=cmd=>fetch(UP,{method:'POST',headers:{Authorization:'Bearer '+UPT,'
 if(UP&&UPT)upCall(['GET',UPK]).then(r=>{if(r&&r.result){const o=JSON.parse(r.result);for(const k in o)if(!RANK[k]||(o[k].g||0)>(RANK[k].g||0))RANK[k]=o[k];log('rank loaded from redis',Object.keys(RANK).length)}}).catch(e=>log('redis load fail',e.message));
 const PTS=[30,20,14,9,5,2,0,0];/* 8명 중 등수별 점수(깎지 않음) */
 let rankDirty=false;
-function addResult(list,diff){for(const r of list){if(!r.dev)continue;const o=RANK[r.dev]||(RANK[r.dev]={n:r.n,g:0,w:0,pt:0});o.n=String(r.n||'손님').slice(0,10);o.g++;if(r.pl===1)o.w++;o.pt+=PTS[r.pl-1]||0;o.t=Date.now()}rankDirty=true;log('result',diff,JSON.stringify(list))}
+function addResult(list,diff){{const seen=new Set();list=list.filter(r=>r.dev&&!seen.has(r.dev)&&seen.add(r.dev))}if(list.length<2){log('result skipped (1 human)');return}/* 혼자+AI 판은 점수 없음(회의 12-22) */for(const r of list){if(!r.dev)continue;const o=RANK[r.dev]||(RANK[r.dev]={n:r.n,g:0,w:0,pt:0});o.n=String(r.n||'손님').slice(0,10);o.g++;if(r.pl===1)o.w++;o.pt+=r.on===false?0:(PTS[r.pl-1]||0);/* 중간에 나가면 0점 */o.t=Date.now()}rankDirty=true;log('result',diff,JSON.stringify(list))}
 setInterval(()=>{if(!rankDirty)return;rankDirty=false;const js=JSON.stringify(RANK);try{fs.writeFileSync(RANKF+'.tmp',js);fs.renameSync(RANKF+'.tmp',RANKF)}catch(e){log('rank save fail',e.message)}if(UP&&UPT)upCall(['SET',UPK,js]).catch(e=>log('redis save fail',e.message))},10000);
 const rankTop=()=>Object.entries(RANK).map(([d,o])=>({n:o.n,pt:o.pt,g:o.g,w:o.w,me:d.slice(0,4)})).sort((a,b)=>b.pt-a.pt||b.w-a.w).slice(0,50);
 
 /* ---------- 방 ---------- */
 const rooms=new Map();let cidN=0;
+/* 서버 게임 버전 지문(net.js uvSig와 같은 계산) */
+const UVS=(()=>{const g=makeGame(),v=g.w.eval("(function(){let h=0;const t=U.map(u=>u.id).join(',');for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;return (h>>>0).toString(36)+'.'+U.length})()");try{g.w.close()}catch(e){}return v})();
 function newCode(){for(;;){const c=Array.from({length:5},()=>CODE_CH[Math.floor(Math.random()*CODE_CH.length)]).join('');if(!rooms.has(c))return c}}
 function createRoom(quick){
  if(rooms.size>=MAX_ROOMS)return null;
@@ -86,20 +88,21 @@ const server=http.createServer((req,res)=>{
  res.writeHead(404,H);res.end('{}')});
 const wss=new WebSocketServer({server,path:'/ws',maxPayload:16*1024});
 wss.on('connection',(ws,req)=>{
- const q=new URL(req.url,'http://x').searchParams;let room=null;
+ const q=new URL(req.url,'http://x').searchParams;let room=null,cid=null;ws.isAlive=true;
  const fail=m=>{try{ws.send(JSON.stringify({t:'full',m}));ws.close()}catch(e){}};
- try{ if(q.get('room')){room=rooms.get(String(q.get('room')).toUpperCase());if(!room)return fail('그런 방이 없어요. 코드를 확인해 주세요')}
- else if(q.get('quick')){room=[...rooms.values()].find(r=>r.quick&&!r.started&&r.h.humans()<8)||createRoom(true)}
- else room=createRoom(false);}catch(e){log('room error',e.stack);return fail('서버 오류예요. 잠시 뒤 다시 해 보세요')}
- if(!room)return fail('서버가 꽉 찼어요. 잠시 뒤 다시 해 보세요');
- const cid='c'+(++cidN);room.conns.set(cid,ws);ws.isAlive=true;
- ws.send(JSON.stringify({t:'room',code:room.code}));
+ /* 방 참가는 바로, 새 방·빠른 대전은 올바른 인사(hello, 같은 버전)를 받은 뒤에 방을 만듦(빈 접속으로 방 차지 막기, 회의 12-22) */
+ const attach=()=>{cid='c'+(++cidN);room.conns.set(cid,ws);ws.send(JSON.stringify({t:'room',code:room.code}))};
+ if(q.get('room')){room=rooms.get(String(q.get('room')).toUpperCase());if(!room)return fail('그런 방이 없어요. 코드를 확인해 주세요');attach()}
+ const hello=setTimeout(()=>{if(!room)fail('연결 시간이 지났어요. 다시 해 보세요')},15000);
  let n=0,t0=Date.now();
  ws.on('message',buf=>{if(++n>60){if(Date.now()-t0<1000)return;n=0;t0=Date.now()}/* 1초 60개 넘으면 버림 */
   let d;try{d=JSON.parse(buf)}catch(e){return}if(!d||typeof d!=='object')return;
+  if(!room){if(d.t!=='hello')return;if(d.uv!==UVS)return fail('게임 버전이 서버와 달라요. 앱을 껐다 켜거나 새로고침한 뒤 다시 해 주세요');
+   try{room=q.get('quick')?([...rooms.values()].find(r=>r.quick&&!r.started&&r.h.humans()<8)||createRoom(true)):createRoom(false)}catch(e){log('room error',e.stack);return fail('서버 오류예요. 잠시 뒤 다시 해 보세요')}
+   if(!room)return fail('서버가 꽉 찼어요. 잠시 뒤 다시 해 보세요');attach()}
   try{room.h.msg(cid,d)}catch(e){log('msg error',room.code,e.message)}syncStarted(room)});
  ws.on('pong',()=>{ws.isAlive=true});
- ws.on('close',()=>{room.conns.delete(cid);try{room.h.leave(cid)}catch(e){}});
+ ws.on('close',()=>{clearTimeout(hello);if(!room||!cid)return;room.conns.delete(cid);try{room.h.leave(cid)}catch(e){}});
 });
 /* 연결 살아 있는지 25초마다 확인(무료 서버 프록시가 조용한 연결을 끊지 않게) */
 setInterval(()=>{for(const ws of wss.clients){if(!ws.isAlive){ws.terminate();continue}ws.isAlive=false;try{ws.ping()}catch(e){}}},25000);

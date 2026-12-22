@@ -27,7 +27,7 @@
   - `ws /ws?new=1` 새 방 · `?room=코드` 참가 · `?quick=1` 빠른 대전
 
 ## 지금 상태 (12-22)
-- 켜짐: `https://jjak-server.onrender.com` (Render 무료, Blueprint, **작업 브랜치에서 배포 중** → main에 올린 뒤 Render 설정의 브랜치를 main으로 바꾸기). `NET_SRV`에 넣어 둠.
+- 켜짐: `https://jjak-server.onrender.com` (Render 무료, Blueprint, **작업 브랜치에서 배포 중** → main에 올린 뒤 Render 설정의 브랜치를 main으로 바꾸기). 12-22 회의로 main에선 `NET_SRV=''`(꺼짐). 시험은 게임 주소 뒤 `?srv=wss://jjak-server.onrender.com`, 끄기 `?srv=0`.
 
 ## 켜는 방법 (사용자가 직접, 휴대폰으로도 가능)
 1. https://render.com 에 GitHub 계정으로 가입해요. 무료이고 카드가 필요 없어요.
