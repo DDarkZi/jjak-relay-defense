@@ -28,12 +28,16 @@ function nestDeco(){nestClear();if(typeof Sc==='undefined'||!Sc||typeof THREE===
  for(let i=0;i<14;i++){const a=i/14*Math.PI*2,s=new THREE.Mesh(new THREE.CylinderGeometry(.018,.018,.34,5),M(i%2?0xc9a063:0xa47148));s.position.set(Math.cos(a)*.4,Math.sin(a)*.4,.2);s.rotation.set(Math.PI/2,0,a+.9);nest.add(s)}
  NESTD.eggs=[];[[-.1,-.04,0xfff7e6],[.1,-.05,0xfde7c8],[0,.09,0xfff1f2]].forEach(([x,y,c])=>{const e=new THREE.Mesh(new THREE.SphereGeometry(.13,16,12),M(c,{roughness:.4,emissive:0x3a2a10,emissiveIntensity:.15}));e.scale.set(1,1,1.3);e.position.set(x,y,.26);nest.add(e);NESTD.eggs.push(e)});
  const glow=new THREE.Mesh(new THREE.RingGeometry(.5,.62,32),new THREE.MeshBasicMaterial({color:0xfde047,transparent:true,opacity:.55,depthWrite:false}));glow.position.z=.04;glow.name='glow';nest.add(glow);
- g.add(nest);NESTD.nest=nest;
+ g.add(nest);NESTD.nest=nest;nestGLB(nest,[bowl,base,...nest.children.filter(c=>c.geometry&&c.geometry.type==='CylinderGeometry'&&c!==base)]);
  NESTD.marks=NEST.ent.map(([x,y],i)=>{const k=new THREE.Group();k.position.set(cellX(x,y),BH-cellY(y),.05);
   const ring=new THREE.Mesh(new THREE.RingGeometry(.3,.42,6),new THREE.MeshBasicMaterial({color:0x4ade80,transparent:true,opacity:.8,depthWrite:false}));ring.rotation.z=Math.PI/6;k.add(ring);
   const ar=new THREE.Mesh(new THREE.ConeGeometry(.13,.3,3),new THREE.MeshBasicMaterial({color:0xeafff3,transparent:true,opacity:.9,depthWrite:false}));
   const dx=NEST.X-cellX(x,y),dy=NEST.Y-cellY(y);ar.rotation.z=Math.atan2(-dx,-dy);/* 콘은 +y가 뾰족, 화면 좌표(BH-y)로 둥지 쪽 */ar.position.z=.06;k.add(ar);k.userData={ring,ar,i};g.add(k);return k});
  g.renderOrder=5;Sc.add(g);NESTD.g=g;nestMarkUpd()}
+/* 🪺 v31.0 둥지 모델: polyfork.dev 'Empty Bird Nest'(CC BY 4.0, 크레딧은 assets/models/polyfork/CREDITS.md). 불러오면 코드 둥지(그릇·바닥·막대)를 숨김, 끄기 ?pfnest=0 */
+const NESTGLB={on:!/[?&]pfnest=0/.test(typeof location!=='undefined'?location.search:''),f:'assets/models/polyfork/empty-bird-nest.glb',sc:5.6,s:null};
+function nestGLB(nest,old){if(!NESTGLB.on||typeof THREE==='undefined'||!THREE.GLTFLoader)return;const put=src=>{if(NESTD.nest!==nest)return;const m=src.clone(true);m.rotation.x=Math.PI/2;m.scale.setScalar(NESTGLB.sc);m.position.z=0;m.name='pfnest';nest.add(m);old.forEach(o=>o.visible=false);NESTD.eggs.forEach(e=>{e.position.z=.24;e.scale.set(.85,.85,1.1)})};
+ if(NESTGLB.s)return put(NESTGLB.s);new THREE.GLTFLoader().load(NESTGLB.f,g=>{NESTGLB.s=g.scene;g.scene.traverse(o=>{if(o.isMesh){o.castShadow=o.receiveShadow=true}});put(g.scene)},undefined,e=>console.warn('nest glb',e))}
 function nestClear(){try{if(NESTD.g&&NESTD.g.parent)NESTD.g.parent.remove(NESTD.g)}catch(e){}NESTD.g=null;NESTD.marks=null;NESTD.nest=null;NESTD.eggs=[]}
 function nestMarkUpd(){if(!NESTD.marks||!NEST)return;NESTD.marks.forEach(k=>{const i=k.userData.i,op=i<NEST.on,nx=i===NEST.on&&NESTD.warned>=NEST.on+1;k.visible=op||nx;k.userData.ring.material.color.setHex(op?0x4ade80:0xfb923c);k.userData.ar.material.color.setHex(op?0xeafff3:0xffedd5)})}
 

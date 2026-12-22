@@ -1,0 +1,18 @@
+# 🖥 새떼 주의보 게임 서버 (Render 무료 웹 서비스). 설명: docs/server.md
+services:
+  - type: web
+    name: jjak-server
+    runtime: node
+    plan: free
+    region: singapore
+    rootDir: server
+    buildCommand: npm install --omit=dev
+    startCommand: node server.js
+    healthCheckPath: /health
+    envVars:
+      - key: MAX_ROOMS
+        value: "5"
+      - key: UPSTASH_REDIS_REST_URL
+        sync: false
+      - key: UPSTASH_REDIS_REST_TOKEN
+        sync: false

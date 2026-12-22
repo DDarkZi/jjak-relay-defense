@@ -5,10 +5,10 @@
 // 자리 번호: 손님 화면에선 항상 자기가 0번이 되도록 돌려서(회전) 기존 1인용 화면 코드를 그대로 써요.
 const NET=(()=>{
  const CODE_CH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',HZ=.1;
- const st={role:null,code:'',tr:null,slots:[],me:-1,started:false,gview:{},cid2slot:{},slot2cid:{},acc:0,ended:false,lost:false,lastView:0,nameT:0,tok:{},myTok:'',lastG:{},bytes:0,retry:0,glane:{},lc:{},lastLane:-2};
+ const st={dev:{},srvH:0,srv:0,lead:-1,quick:false,qs:0,role:null,code:'',tr:null,slots:[],me:-1,started:false,gview:{},cid2slot:{},slot2cid:{},acc:0,ended:false,lost:false,lastView:0,nameT:0,tok:{},myTok:'',lastG:{},bytes:0,retry:0,glane:{},lc:{},lastLane:-2};
  const ICE={iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302','stun:stun.cloudflare.com:3478']},{urls:['turn:eu-0.turn.peerjs.com:3478','turn:us-0.turn.peerjs.com:3478'],username:'peerjs',credential:'peerjsp'}]};// 직접 연결이 안 되면 PeerJS 무료 중계(TURN)로
  const UIX={};U.forEach((u,i)=>UIX[u.id]=i);const TIX={};T.forEach((t,i)=>TIX[t.id]=i);
- const myHello=()=>{let ic='🐥',n='짹짹이',hero=null;try{ic=hInfo(SV.hero.id).ic;n=SV.hero.name||n;const h=SV.hero;hero={id:h.id}}catch(e){}return{nick:String(n).slice(0,10),ic,hero,uv:uvSig()}};
+ const myHello=()=>{let ic='🐥',n='짹짹이',hero=null;try{ic=hInfo(SV.hero.id).ic;n=SV.hero.name||n;const h=SV.hero;hero={id:h.id}}catch(e){}return{nick:String(n).slice(0,10),ic,hero,uv:uvSig(),dev:devId()}};
  /* 🔖 v30.9c 새 목록 지문: 방장·손님 버전이 다르면 새 번호(U[bi])가 어긋나니 들어오기 전에 막음 */
  function uvSig(){let h=0;const t=U.map(u=>u.id).join(',');for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;return (h>>>0).toString(36)+'.'+U.length}
  const rot=(i,k)=>((i-k)%8+8)%8;// 방장 번호 i → 손님 k 화면의 번호
@@ -17,6 +17,17 @@ const NET=(()=>{
  function loadPeer(cb,err){if(window.Peer)return cb();const src=['https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js','https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js'];let i=0;
   const tryOne=()=>{if(i>=src.length)return err('연결 도구를 불러오지 못했어요. 인터넷을 확인해 주세요');const s=document.createElement('script');s.src=src[i++];s.onload=()=>window.Peer?cb():tryOne();s.onerror=tryOne;document.head.appendChild(s)};tryOne()}
  const local=/[?&]net=local/.test(location.search);
+ /* 🖥 v31.5 게임 서버(사용자 12-21 '서버도 만들자'): SRV가 있으면 서버가 방장 노릇(모두 손님). 방장 폰이 꺼져도 게임이 계속됨.
+    주소: ?srv=wss://… (시험) > localStorage jjj_srv > NET_SRV(배포 후 넣기). ?srv=0 이면 예전 PeerJS */
+ const NET_SRV='';/* 12-22 회의: 폰 시험 전까지 기본은 꺼 둠. 서버 주소 wss://jjak-server.onrender.com (시험 링크 ?srv=…) */
+ let SRV=(()=>{try{const q=new URLSearchParams(location.search).get('srv');if(q==='0'){try{localStorage.removeItem('jjj_srv')}catch(e){}return''}if(q){try{localStorage.setItem('jjj_srv',q)}catch(e){}return q}return localStorage.getItem('jjj_srv')||NET_SRV}catch(e){return NET_SRV}})().replace(/\/$/,'');
+ const devId=()=>{try{let d=localStorage.getItem('jjj_dev');if(!d){d=Math.random().toString(36).slice(2,12);localStorage.setItem('jjj_dev',d)}return d}catch(e){return'x'}};
+ function wsT(q,h){let ws=null,open=false,closed=false;const o={send:d=>{if(ws&&open)try{ws.send(JSON.stringify(d))}catch(e){}},close:()=>{closed=true;try{ws&&ws.close()}catch(e){}}};
+  try{ws=new WebSocket(SRV+'/ws?'+q)}catch(e){setTimeout(()=>h.err('error'),0);return o}
+  const to=setTimeout(()=>{if(!open)h.slow&&h.slow()},12000);
+  ws.onopen=()=>{open=true;clearTimeout(to);h.ready()};ws.onmessage=e=>{let d;try{d=JSON.parse(e.data)}catch(x){return}if(d.t==='room'){st.code=d.code;const c=$n('ncd');if(c)c.textContent=d.code;return}if(d.t==='ping')return;h.msg(d)};
+  ws.onclose=()=>{clearTimeout(to);if(!open&&!closed)return h.err('noserver');if(!closed)h.close()};ws.onerror=()=>{};
+  addEventListener('pagehide',()=>{try{ws.close()}catch(e){}});return o}
  function hostT(code,h,pre){pre=pre||'jjak-';
   if(local){const bc=new BroadcastChannel(pre+code);bc.onmessage=e=>{const m=e.data;if(m.to!=='H')return;if(m.k==='open')h.join(m.from);else if(m.k==='close')h.leave(m.from);else h.msg(m.from,m.d)};setTimeout(h.ready,0);
    return{send:(cid,d)=>bc.postMessage({to:cid,from:'H',k:'d',d}),close:()=>{try{bc.postMessage({to:'*',from:'H',k:'close'});bc.close()}catch(e){}}}}
@@ -39,42 +50,47 @@ const NET=(()=>{
  function panel(which){$n('netA').style.display=which==='a'?'':'none';$n('netR').style.display=which==='r'?'':'none'}
  function status(m){$n('nst').textContent=m||''}
  /* 🤖 AI 난이도: 방장만 바꿀 수 있고 손님은 보기만 */
- function renderDiff(){const b=$n('ndif');if(!b)return;const host=st.role==='host',k=st.role==='guest'?(st.diff||'N'):diff;
+ const ctl=()=>st.role==='host'&&!st.srv||(st.srv&&st.me>=0&&st.lead===st.me&&!st.quick);/* 🖥 서버 방에선 먼저 들어온 사람(방장)이 시작·난이도를 정함 */
+ function renderDiff(){const b=$n('ndif');if(!b)return;const host=ctl(),k=st.role==='guest'?(st.diff||'N'):diff;
   b.innerHTML=Object.keys(DIFF).map(x=>`<button data-k="${x}" class="${x===k?'on':''}"${host?'':' disabled'}>${DIFF[x].n.replace(' ','<br>')}</button>`).join('');
   $n('ndd').textContent=(host?'':'방장이 정해요 · ')+DIFF[k].d}
  function renderSlots(){renderDiff();const box=$n('nsl');if(!box)return;box.innerHTML='';for(let i=0;i<8;i++){const s=st.slots[i],d=document.createElement('div');d.className='nslot'+(s&&s.kind!=='ai'?' on':'')+(i===st.me?' me':'');
-   d.innerHTML=`<em class="nav" style="background-position:-${i*44}px 0"></em><b></b><small></small>`;/* 🎨 v21.7 자리 카드: 자리 색 새 얼굴 + 사람/AI 구분 */d.querySelector('b').textContent=s&&s.kind!=='ai'?`${s.ic} ${s.nick}`:`🤖 AI·${DIFF[st.role==='guest'?(st.diff||'N'):diff].n.split(' ').pop()}`;d.querySelector('small').textContent=s&&s.kind==='host'?'👑 방장':i===st.me?'나':s&&s.kind!=='ai'?'준비됨':'';box.append(d)}
-  const n=st.slots.filter(s=>s&&s.kind!=='ai').length;{const w=$n('nwait');if(w)w.textContent=`대기 중 ${n}/8`}$n('ngo').style.display=st.role==='host'?'':'none';$n('ngo').textContent=`▶ 게임 시작 (${n}명 + AI ${8-n})`;
-  if(st.role==='guest')status('방장이 게임을 시작하기를 기다리는 중…')}
- function open(){ovl('netm',1);panel('a');status('');const q=new URLSearchParams(location.search).get('room');if(q&&!st.role){$n('ncode').value=q.toUpperCase();}
+   d.innerHTML=`<em class="nav" style="background-position:-${i*44}px 0"></em><b></b><small></small>`;/* 🎨 v21.7 자리 카드: 자리 색 새 얼굴 + 사람/AI 구분 */d.querySelector('b').textContent=s&&s.kind!=='ai'?`${s.ic} ${s.nick}`:`🤖 AI·${DIFF[st.role==='guest'?(st.diff||'N'):diff].n.split(' ').pop()}`;d.querySelector('small').textContent=s&&(s.kind==='host'||(st.srv&&st.lead===i&&!st.quick))?'👑 방장':i===st.me?'나':s&&s.kind!=='ai'?'준비됨':'';box.append(d)}
+  const n=st.slots.filter(s=>s&&s.kind!=='ai').length;{const w=$n('nwait');if(w)w.textContent=`대기 중 ${n}/8`}$n('ngo').style.display=ctl()?'':'none';$n('ngo').textContent=`▶ 게임 시작 (${n}명 + AI ${8-n})`;
+  if(st.role==='guest'&&!ctl())status(st.quick?(st.qs>0?`빠른 대전: ${st.qs}초 뒤 시작해요 (사람이 다 차면 바로)`:'빠른 대전: 곧 시작해요'):'방장이 게임을 시작하기를 기다리는 중…');else if(st.srv)status('친구에게 방 코드나 초대 링크를 보내고, 다 모이면 시작을 눌러 주세요 (서버가 게임을 돌려서 앱을 내려도 게임이 계속돼요)')}
+ function open(){ovl('netm',1);panel('a');status('');if(SRV)try{fetch(SRV.replace(/^ws/,'http')+'/health').catch(()=>{})}catch(e){}/* 🖥 잠든 무료 서버 미리 깨우기 */const q=new URLSearchParams(location.search).get('room');if(q&&!st.role){$n('ncode').value=q.toUpperCase();}
   const h=myHello();$n('nme').textContent=`${h.ic} ${h.nick}`}
  function close(){leave();ovl('netm',0)}
  function inviteURL(){const u=new URL(location.href);u.searchParams.set('room',st.code);return u.toString()}
 
  // ---------- 방장 ----------
- function host(){if(st.role)return;st.role='host';st.code=Array.from({length:5},()=>CODE_CH[Math.floor(Math.random()*CODE_CH.length)]).join('');
+ function srvGo(q,code){st.role='guest';st.srv=1;st.code=code||'';st.ended=false;st.lost=false;panel('r');$n('ncd').textContent=code||'…';status('서버에 연결하는 중… (처음엔 30초쯤 걸릴 수 있어요)');st.slots=Array(8).fill(null);renderSlots();st.myTok='';st.retry=0;st.srvQ=q;gConnect(false)}
+ function host(){if(st.role)return;if(SRV)return srvGo('new=1');st.role='host';st.code=Array.from({length:5},()=>CODE_CH[Math.floor(Math.random()*CODE_CH.length)]).join('');
   st.slots=Array(8).fill(null);st.slots[0]=Object.assign({kind:'host'},myHello());st.me=0;st.started=false;st.ended=false;
   panel('r');$n('ncd').textContent=st.code;status('방을 여는 중…');renderSlots();
   st.tr=hostT(st.code,{ready:()=>status('친구에게 방 코드나 초대 링크를 보내 주세요! 📌 방장은 게임 내내 앱을 화면에 켜 두세요(방장 폰이 게임을 유지해요)'),err:e=>{if(e==='taken'){leave();return host()}status('⚠️ 연결 오류: '+e+' (잠시 후 다시 시도해 주세요)')},
    join:cid=>{},leave:cid=>hLeave(cid),msg:(cid,d)=>hMsg(cid,d)})}
- function hBroadcastLobby(){Object.keys(st.cid2slot).forEach(cid=>st.tr.send(cid,{t:'lobby',slots:st.slots,you:st.cid2slot[cid],tok:st.tok[st.cid2slot[cid]],code:st.code,diff}));renderSlots()}
+ function hBroadcastLobby(){Object.keys(st.cid2slot).forEach(cid=>st.tr.send(cid,{t:'lobby',slots:st.slots,you:st.cid2slot[cid],tok:st.tok[st.cid2slot[cid]],code:st.code,diff,lead:st.lead,quick:st.quick,qs:Math.ceil(st.qs||0)}));if(!st.srvH)renderSlots()}
  function hMsg(cid,d){if(!d||!d.t)return;
   if(d.t==='hello'&&d.uv!==uvSig()){st.tr.send(cid,{t:'full',m:'게임 버전이 방장과 달라요. 앱을 껐다 켜거나 새로고침한 뒤 다시 들어와 주세요'});return}
-  if(d.t==='hello'&&d.rejoin&&st.started){const i=d.slot|0,p=S&&S.pl[i];if(i<1||i>7||st.tok[i]!==d.rejoin||st.slot2cid[i]||!p){st.tr.send(cid,{t:'full',m:'다시 들어갈 수 없어요 (게임이 끝났거나 자리가 없어요)'});return}
+  if(d.t==='hello'&&d.rejoin&&st.started){const i=d.slot|0,p=S&&S.pl[i];if(st.tok[i]===d.rejoin&&st.slot2cid[i]&&st.slot2cid[i]!==cid){const oc=st.slot2cid[i];delete st.cid2slot[oc];delete st.slot2cid[i];delete st.lastG[oc]}/* 📶 와이파이↔데이터가 바뀌어 옛 연결이 남아 있어도 같은 토큰이면 새 연결로 바꿈 */
+   if(i<(st.srvH?0:1)||i>7||st.tok[i]!==d.rejoin||st.slot2cid[i]||!p){st.tr.send(cid,{t:'full',m:'다시 들어갈 수 없어요 (게임이 끝났거나 자리가 없어요)'});return}
    st.cid2slot[cid]=i;st.slot2cid[i]=cid;delete st.lastG[cid];if(p.alive&&p.ai){p.ai=false;p.cfg=null;p.name=p.name.replace(/ 🤖$/,'')}st.gview[i]=i;
    st.tr.send(cid,{t:'start',k:i,hoff:S.off,names:S.pl.map(q=>q.name),diff,re:1});toast(`📶 ${st.slots[i].nick} 님이 다시 연결됐어요`);return}
-  if(d.t==='hello'){if(st.started){st.tr.send(cid,{t:'full',m:'이미 시작한 방이에요'});return}if(st.cid2slot[cid]!=null)return;let i=st.slots.findIndex((s,j)=>j>0&&!s);if(i<0){st.tr.send(cid,{t:'full',m:'방이 꽉 찼어요 (8명)'});return}
-   st.slots[i]={kind:'guest',nick:String(d.nick||'손님').slice(0,10),ic:String(d.ic||'🐦').slice(0,4),hero:heroSafe(d.hero)};st.cid2slot[cid]=i;st.slot2cid[i]=cid;st.tok[i]=Math.random().toString(36).slice(2,10);hBroadcastLobby();if(!S)toast(`👋 ${st.slots[i].nick} 님이 들어왔어요`);return}
+  if(d.t==='hello'){if(st.started){st.tr.send(cid,{t:'full',m:'이미 시작한 방이에요'});return}if(st.cid2slot[cid]!=null)return;if(st.srvH&&d.dev&&Object.keys(st.dev).some(j=>st.dev[j]===String(d.dev).slice(0,16)&&st.slots[j])){st.tr.send(cid,{t:'full',m:'이 기기는 벌써 이 방에 들어와 있어요'});return}/* 한 기기 한 자리 */let i=st.slots.findIndex((s,j)=>(st.srvH?j>=0:j>0)&&!s);if(i<0){st.tr.send(cid,{t:'full',m:'방이 꽉 찼어요 (8명)'});return}
+   st.slots[i]={kind:'guest',nick:String(d.nick||'손님').slice(0,10),ic:String(d.ic||'🐦').slice(0,4),hero:heroSafe(d.hero)};st.cid2slot[cid]=i;st.slot2cid[i]=cid;st.tok[i]=Math.random().toString(36).slice(2,10);st.dev[i]=String(d.dev||'').slice(0,16);if(st.srvH&&(st.lead<0||!st.slots[st.lead]))st.lead=i;hBroadcastLobby();if(!S)toast(`👋 ${st.slots[i].nick} 님이 들어왔어요`);return}
+  if(st.srvH&&!st.started&&(d.t==='go'||d.t==='diff')){const i=st.cid2slot[cid];if(i==null||i!==st.lead||st.quick)return;if(d.t==='go')hStart();else if(DIFF[d.k]&&d.k!=='L'){setDiff(d.k);hBroadcastLobby()}return}
   const pid=st.cid2slot[cid];if(pid==null||!S||S.net!=='host')return;
   if(d.t==='view'){if(d.v>=0&&d.v<8)st.gview[pid]=d.v;return}
   if(d.t==='lane'){st.glane[pid]=d.v>=0&&d.v<8?d.v:null;return}
   if(d.t==='cmd'&&d.c){const c=d.c;try{if(c.a==='send')actSend(pid,String(c.b));else if(c.a==='build')actBuild(pid,c.x|0,c.y|0,String(c.t));else if(c.a==='upg')actUpg(pid,c.x|0,c.y|0);
    else if(c.a==='dem')actDem(pid,c.x|0,c.y|0);else if(c.a==='tech')actTech(pid,String(c.k));else if(c.a==='rr')actReroll(pid);else if(c.a==='skill')actSkill(pid)}catch(e){console.log(e)}}}
  function hLeave(cid){const i=st.cid2slot[cid];if(i==null)return;delete st.cid2slot[cid];delete st.slot2cid[i];delete st.lastG[cid];
-  if(!st.started){st.slots[i]=null;hBroadcastLobby();return}
+  if(!st.started){st.slots[i]=null;if(st.srvH&&st.lead===i)st.lead=st.slots.findIndex(s=>s);hBroadcastLobby();return}
   const p=S&&S.pl[i];if(p&&p.alive){const a=AIS[Math.floor(Math.random()*AIS.length)];p.cfg=Object.assign({},a.g);p.ai=true;p.aiT=0;if(!p.tech){p.tech=p.tOff&&p.tOff.length?augPick(p.tOff,[]):TK[Math.floor(Math.random()*5)];rollOff(p)}if(!p.tech2plan&&!p.tech2){p.tech2plan=augPick(p.tOff&&p.tOff.length?p.tOff:TK.filter(k=>k!==p.tech),[])}if(!/ 🤖$/.test(p.name))p.name+=' 🤖';toast(`📴 ${st.slots[i].nick} 님 연결이 끊겨 AI가 대신해요 (다시 들어오면 돌려줘요)`)}}
  function hStart(){if(st.role!=='host'||st.started)return;st.started=true;ovl('netm',0);gameMode='normal';start();S.net='host';
-  for(let i=1;i<8;i++){const s=st.slots[i];if(!s||s.kind!=='guest')continue;const p=S.pl[i];p.cfg=null;p.ai=false;p.gold=500;p.income=30;p.tech=null;p.tech2=null;p.tech2plan=null;rollOff(p);p.name=`${(i+S.off)%8+1}번 ${s.ic}${s.nick}`;p.hero=s.hero||heroRand();st.gview[i]=i}
+  if(st.srvH){S.sim=1;const p=S.pl[0],s0=st.slots[0];if(!s0||s0.kind!=='guest'){const a=AIS[Math.floor(Math.random()*AIS.length)];p.cfg=Object.assign({},a.g);p.ai=true;p.aiT=0;if(!p.tech){p.tech=p.tOff&&p.tOff.length?augPick(p.tOff,[]):TK[Math.floor(Math.random()*5)];rollOff(p)}if(!p.tech2plan&&!p.tech2)p.tech2plan=augPick(p.tOff&&p.tOff.length?p.tOff:TK.filter(k=>k!==p.tech),[]);p.name=`${(S.off)%8+1}번 AI`}}
+  for(let i=st.srvH?0:1;i<8;i++){const s=st.slots[i];if(!s||s.kind!=='guest')continue;const p=S.pl[i];p.cfg=null;p.ai=false;p.gold=500;p.income=30;p.tech=null;p.tech2=null;p.tech2plan=null;rollOff(p);p.name=`${(i+S.off)%8+1}번 ${s.ic}${s.nick}`;p.hero=s.hero||heroRand();st.gview[i]=i}
   ui();Object.keys(st.cid2slot).forEach(cid=>{const k=st.cid2slot[cid];st.tr.send(cid,{t:'start',k,hoff:S.off,names:S.pl.map(p=>p.name),heroes:S.pl.map((p,i)=>S.pl[(i+k)%8].hero),diff})})}
  const gridEnc=p=>{const o=[];p.grid.forEach((r,y)=>r.forEach((t,x)=>{if(t)o.push([y*COLS+x,TIX[t.bp.id],t.lv,t.d,Math.round(t.r*100),t.dis>0?1:0,t.inv])}));return o};
  function snap(k){const pl=Array(8);S.pl.forEach(p=>{pl[rot(p.id,k)]=[Math.floor(p.gold),p.income,Math.round(p.life),p.alive?1:0,p.tech||'',p.tech2||'',p.skU?1:0,Math.ceil(p.skCD||0),p.boost>0?1:0,p.reveal>0?1:0,p.dieT?Math.round(p.dieT):0,Math.round(p.dealt||0),p.kills||0,Math.round(p.earn||0),(p.tOff||[]).join(','),p.rrl?1:0]});
@@ -89,25 +105,29 @@ const NET=(()=>{
   const sk={},P0=S.pl[k];if(P0.stk)for(const id in P0.stk){const b=UB[id];if(b&&P0.stk[id]<stkMax(b))sk[id]=[Math.round(P0.stk[id]*100)/100,Math.round((P0.stkT[id]||0)*10)/10]}/* 🚦 v22.3 손님 화면 재고 표시 */
   const o={t:'s',sk,T:Math.round(S.t*10)/10,c:Math.round(S.cdn*10)/10,i:Math.round(S.inc*10)/10,v:rot(vb,k),pl,g,u:us,eg:S.pl[k].egg||0,vz:visitorsOf(vb).map(j=>rot(j,k))};if(ln)o.ln=ln;if(v.torns&&v.torns.length)o.tn=v.torns.map(q=>[Math.round(q.x*100),Math.round(q.y*100),Math.round(q.r*100)]);/* 🌪 v23 토네이도 위치 */if(st.nameT<=0)o.n=S.pl.map((p,i)=>S.pl[(i+k)%8].name);return o}
  function htick(dt){if(!st.tr||!st.started)return;st.acc+=dt;const hz=Object.keys(st.cid2slot).length>=4?.15:HZ;/* 손님이 많으면 조금 덜 자주(방장 폰 업로드 줄이기) */if(st.acc<hz)return;st.acc=0;st.nameT-=HZ;Object.keys(st.cid2slot).forEach(cid=>{const k=st.cid2slot[cid];try{const o=snap(k);st.bytes+=JSON.stringify(o).length;st.tr.send(cid,o)}catch(e){}});if(st.nameT<=0)st.nameT=2}
- function hOver(w){if(st.ended||st.role!=='host')return;st.ended=true;Object.keys(st.cid2slot).forEach(cid=>st.tr.send(cid,{t:'end',w:w<0?-1:rot(w,st.cid2slot[cid])}))}
+ function hOver(w){if(st.ended||st.role!=='host')return;st.ended=true;if(st.srvH&&st.onOver)try{const ord=S.pl.slice().sort((a,b)=>(b.alive?1e9:(b.dieT||0))-(a.alive?1e9:(a.dieT||0)));st.onOver(st.slots.map((s,i)=>s&&s.kind==='guest'?{dev:st.dev[i],n:s.nick,pl:ord.indexOf(S.pl[i])+1,on:!!st.slot2cid[i]}:null).filter(Boolean),diff)}catch(e){}Object.keys(st.cid2slot).forEach(cid=>st.tr.send(cid,{t:'end',w:w<0?-1:rot(w,st.cid2slot[cid])}))}
+ /* 🖥 v31.5 서버 방장(서버의 브라우저 흉내 속에서만 불림): tr={send(cid,d),close()} , 서버가 hMsg/hLeave를 부름 */
+ function srvHost(code,tr,o){o=o||{};Object.assign(st,{role:'host',srvH:1,code,tr,slots:Array(8).fill(null),me:-1,started:false,ended:false,lead:-1,quick:!!o.quick,qs:o.qs||0,dev:{},onOver:o.onOver||null});if(o.diff&&DIFF[o.diff])setDiff(o.diff);return{msg:hMsg,leave:hLeave,start:hStart,lobby:hBroadcastLobby,humans:()=>st.slots.filter(s=>s&&s.kind==='guest').length,setQs:v=>{st.qs=v}}}
+ function srvTick(dt){if(!S||over)return;if(S.cdn>0){S.cdn-=dt;if(S.cdn<0)S.cdn=0}else step(dt);htick(dt)}
  function tell(pid,m){const cid=st.slot2cid[pid];if(cid&&st.tr)st.tr.send(cid,{t:'msg',m})}
 
  // ---------- 손님 ----------
  function join(){if(st.role)return;const code=String($n('ncode').value||'').trim().toUpperCase().replace(/[^A-Z0-9]/g,'');if(code.length!==5)return status('방 코드 5자리를 입력해 주세요');
-  st.role='guest';st.code=code;st.ended=false;st.lost=false;panel('r');$n('ncd').textContent=code;status('방에 연결하는 중…');st.slots=Array(8).fill(null);renderSlots();
+  if(SRV)return srvGo('room='+code,code);st.role='guest';st.code=code;st.ended=false;st.lost=false;panel('r');$n('ncd').textContent=code;status('방에 연결하는 중…');st.slots=Array(8).fill(null);renderSlots();
   st.myTok='';st.retry=0;gConnect(false)}
  function gConnect(re){const code=st.code;
-  st.tr=guestT(code,{ready:()=>{if(re){st.tr.send(Object.assign({t:'hello',rejoin:st.myTok,slot:st.k},myHello()));return}status('들어가는 중…');st.tr.send(Object.assign({t:'hello'},myHello()))},msg:d=>gMsg(d),
-   slow:()=>{if(re)return;status('⏳ 연결이 오래 걸려요… 방장 화면이 켜져 있는지 확인하고, 안 되면 와이파이↔데이터를 바꿔 다시 들어와 보세요')},
+  st.tr=(st.srv?(h=>wsT(re||st.code?'room='+st.code:st.srvQ,h)):(h=>guestT(code,h)))({ready:()=>{if(re){st.tr.send(Object.assign({t:'hello',rejoin:st.myTok,slot:st.k},myHello()));return}status('들어가는 중…');st.tr.send(Object.assign({t:'hello'},myHello()))},msg:d=>gMsg(d),
+   slow:()=>{if(re)return;if(st.srv)return status('⏳ 서버가 깨어나는 중이에요… 조금만 기다려 주세요');status('⏳ 연결이 오래 걸려요… 방장 화면이 켜져 있는지 확인하고, 안 되면 와이파이↔데이터를 바꿔 다시 들어와 보세요')},
    close:()=>gLost(),
-   err:e=>{if(re||(S&&S.net==='guest'&&st.myTok))return gLost();status(e==='noroom'?'⚠️ 그런 방이 없어요. 코드를 확인해 주세요':'⚠️ 연결 오류: '+e+' (와이파이↔데이터를 바꿔 보세요)');st.role=null;try{st.tr&&st.tr.close()}catch(x){}st.tr=null}})}
+   err:e=>{if(re||(S&&S.net==='guest'&&st.myTok))return gLost();if(st.srv&&e==='noserver'&&st.srvQ==='new=1'){/* 🖥 서버가 꺼져 있으면 예전 방식(방장 폰)으로 */try{st.tr&&st.tr.close()}catch(x){}st.tr=null;st.role=null;st.srv=0;SRV='';toast('서버가 쉬는 중이라 예전 방식(방장 폰)으로 방을 열어요');return host()}status(e==='noserver'?'⚠️ 게임 서버에 연결하지 못했어요. 잠시 뒤 다시 해 보세요':e==='noroom'?'⚠️ 그런 방이 없어요. 코드를 확인해 주세요':'⚠️ 연결 오류: '+e+' (와이파이↔데이터를 바꿔 보세요)');st.role=null;try{st.tr&&st.tr.close()}catch(x){}st.tr=null}})}
  /* 게임 중 끊기면 3초마다 최대 6번 다시 연결해요. 그동안 내 자리는 AI가 잠깐 대신해요 */
  function gLost(){if(!S||S.net!=='guest'){if(!S)status('📴 방이 닫혔어요');return}if(st.ended||st.lost)return;
   try{st.tr&&st.tr.close()}catch(e){}st.tr=null;if(st.retry>=6||!st.myTok){st.ended=true;endLocal('📴','방장과 연결이 끊겼어요');return}
   st.retry++;toast(`📶 연결이 끊겼어요… 다시 연결하는 중 (${st.retry}/6)`);setTimeout(()=>{if(!st.ended&&S&&S.net==='guest')gConnect(true)},3000)}
  function endLocal(ic,h){over=true;$n('eT').textContent=ic;$n('eH').textContent=h;$n('eP').textContent='';$n('ew').innerHTML='';$n('spec').style.display='none';$n('end').style.display='flex'}
  function gMsg(d){if(!d||!d.t)return;
-  if(d.t==='lobby'){st.slots=d.slots;st.me=d.you;if(d.tok)st.myTok=d.tok;if(d.diff)st.diff=d.diff;renderSlots();return}
+  if(d.t==='lobby'){st.slots=d.slots;st.me=d.you;if(d.tok)st.myTok=d.tok;if(d.diff)st.diff=d.diff;st.lead=d.lead??-1;st.quick=!!d.quick;st.qs=d.qs||0;if(d.code){st.code=d.code;$n('ncd').textContent=d.code}renderSlots();return}
+  if(d.t==='full'&&st.srv&&st.srvQ==='new=1'&&!S&&/꽉 찼|오류/.test(d.m||'')){try{st.tr.close()}catch(e){}st.tr=null;st.role=null;st.srv=0;SRV='';toast('서버가 바빠서 예전 방식(방장 폰)으로 방을 열어요');return host()}
   if(d.t==='full'){if(S&&S.net==='guest'){st.ended=true;try{st.tr.close()}catch(e){}st.tr=null;endLocal('📴',d.m);return}status('⚠️ '+d.m);try{st.tr.close()}catch(e){}st.tr=null;st.role=null;return}
   if(d.t==='start')return gStart(d);
   if(!S||S.net!=='guest')return;
@@ -146,10 +166,14 @@ const NET=(()=>{
    beam(cx,BH-cy,tg,t.bp.col);sfx('shoot',{tower:t.bp.id});artFx('shoot',{tower:t.bp.id,x:cx,y:BH-cy,tx:tg.x,ty:BH-tg.y,air:tg.bp.t==='A',col:t.bp.col,b:t.bp})}))}
  function cmd(c){if(st.tr)st.tr.send({t:'cmd',c})}
 
+ /* 🏆 v31.5 랭킹(서버에 저장된 8인 대전 점수) */
+ function rankUI(){const b=$n('nrankb');if(!b)return;b.style.display='';b.textContent='불러오는 중…';const me=devId();
+  fetch(SRV.replace(/^ws/,'http')+'/rank').then(r=>r.json()).then(L=>{b.innerHTML='';if(!L.length){b.textContent='아직 기록이 없어요. 첫 1등이 되어 보세요! (시험 기간 랭킹: 사람 2명 이상인 판만, 초기화될 수 있어요)';return}{const h=document.createElement('div');h.className='m';h.textContent='시험 기간 랭킹 · 사람 2명 이상인 판만 · 중간에 나가면 0점';b.append(h)}
+   L.slice(0,30).forEach((r,i)=>{const d=document.createElement('div');d.className='nrk'+(r.me===me.slice(0,4)?' me':'');d.textContent=`${i+1}. ${r.n}  ${r.pt}점 · ${r.g}판 ${r.w}승`;b.append(d)})}).catch(()=>{b.textContent='랭킹을 불러오지 못했어요'})}
  // ---------- 공통 ----------
  function leave(){try{if(st.role==='guest'&&st.tr)st.tr.close();if(st.role==='host'&&st.tr)st.tr.close()}catch(e){}
-  Object.assign(st,{role:null,code:'',tr:null,slots:[],me:-1,started:false,gview:{},cid2slot:{},slot2cid:{},acc:0,ended:false,lost:false,tok:{},myTok:'',lastG:{},bytes:0,retry:0,glane:{},lc:{},lastLane:-2});if($n('netm'))panel('a')}
- function bind(){if(!$n('netm'))return;$n('ndif').onclick=e=>{const b=e.target.closest('button');if(!b||st.role!=='host'||st.started)return;setDiff(b.dataset.k);hBroadcastLobby()};$n('nmk').onclick=host;$n('njoin').onclick=join;$n('ngo').onclick=hStart;$n('nx').onclick=close;
+  Object.assign(st,{srvH:0,dev:{},srv:0,lead:-1,quick:false,qs:0,role:null,code:'',tr:null,slots:[],me:-1,started:false,gview:{},cid2slot:{},slot2cid:{},acc:0,ended:false,lost:false,tok:{},myTok:'',lastG:{},bytes:0,retry:0,glane:{},lc:{},lastLane:-2});if($n('netm'))panel('a')}
+ function bind(){if(!$n('netm'))return;$n('ndif').onclick=e=>{const b=e.target.closest('button');if(!b||!ctl()||st.started)return;if(st.srv){st.tr&&st.tr.send({t:'diff',k:b.dataset.k});return}setDiff(b.dataset.k);hBroadcastLobby()};$n('nmk').onclick=host;$n('njoin').onclick=join;$n('ngo').onclick=()=>{if(st.srv){st.tr&&st.tr.send({t:'go'});return}hStart()};{const q=$n('nquick');if(q)q.onclick=()=>{if(st.role)return;srvGo('quick=1')};const r=$n('nrank');if(r)r.onclick=rankUI;if(!SRV){q&&(q.style.display='none');r&&(r.style.display='none')}}$n('nx').onclick=close;
   $n('ncode').addEventListener('keydown',e=>{if(e.key==='Enter')join()});
   $n('ncopy').onclick=async()=>{const url=inviteURL(),txt=`🚨 새떼 주의보: 짹짹 디펜스 같이 해요! 방 코드: ${st.code}\n${url}`;try{if(navigator.share){await navigator.share({title:'새떼 주의보: 짹짹 디펜스',text:txt,url});return}}catch(e){}
    try{await navigator.clipboard.writeText(txt);toast('📋 초대 링크를 복사했어요')}catch(e){prompt('초대 링크를 복사해 주세요',url)}};
@@ -160,4 +184,4 @@ const NET=(()=>{
  function nick(i){if(!st.started&&!(S&&S.net==='guest'))return null;const hi=st.role==='guest'?(i+st.k)%8:i,s=st.slots[hi];return i!==0&&s&&s.kind!=='ai'?s.nick:null}
  /* 🏞 광장도 같은 연결 도구를 써요(방 id 앞머리만 jjpz-) */
  const newCode=()=>Array.from({length:5},()=>CODE_CH[Math.floor(Math.random()*CODE_CH.length)]).join('');
- return{open,cmd,tell,htick,gtick,nick,over:hOver,leave,pzHost:(c,h)=>hostT(c,h,'jjpz-'),pzGuest:(c,h)=>guestT(c,h,'jjpz-'),newCode,get role(){return st.role},_st:st,_drop:()=>{try{st.tr&&st.tr.close()}catch(e){}gLost()}}})();
+ return{srvHost,srvTick,get srv(){return!!st.srvH},open,cmd,tell,htick,gtick,nick,over:hOver,leave,pzHost:(c,h)=>hostT(c,h,'jjpz-'),pzGuest:(c,h)=>guestT(c,h,'jjpz-'),newCode,get role(){return st.role},_st:st,_drop:()=>{try{st.tr&&st.tr.close()}catch(e){}gLost()}}})();
