@@ -515,7 +515,7 @@ function fossilLand(p,u){const cs=[];for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x
   p.grid.forEach((row,ty)=>row.forEach((t,tx)=>{if(t&&t.bp.d&&Math.hypot(cellX(tx,ty)-u.x,cellY(ty)-u.y)<1.8&&ctrlHit(t,'land',2))t.dis=Math.max(t.dis||0,2)}));
   if(p.id===view&&!S.sim){sfx('hatch',{to:'hatch_dino'});u.popT=S.t+.5;/* 1) 하늘의 돌 화석이 금 가며 깨짐 → 2) 내려온 칸에 뼈 화석 돌판 → 3) 그 위에서 깨어난 시조새 */if(PXS.has('nature/fossil-crack')){PXS.play('nature/fossil-crack',ax,BH-ay,.6,{fit:3})}else PXS.play('impacts/ground-slam',u.x,BH-u.y,0,{fit:3.6});artFx('smoke',{x:u.x,y:BH-u.y,r:1.8,col:0xd6c7a1});setTimeout(()=>artFx('hatch',{u}),500);if(p.id===0)toast('🦖 화석이 깨지고 시조새가 깨어났어요! · 주변 타워 2초 기절')}return}}
 function refreshPaths(p){p.units.forEach(u=>{if(u.bp.t!=='G')return;const c=nearCell(u.x,u.y),np=bfs(p.grid,c.x,c.y);if(np){u.path=np;u.pi=0}})}
-function toast(m){const e=$('toast');let pos='b';try{pos=SV.toastPos||'b'}catch(e){}if(pos==='off'&&S&&!S.sim&&$('game').style.display!=='none'){e.style.display='none';return}/* 📢 알림: 아래(기본)·위·끄기 — 게임판 첫 줄을 가리지 않게 */e.className=pos==='t'?'top':'bot';e.textContent=m;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2400)}
+function toast(m){if(/골드가 부족/.test(m)){const q=$('gd');if(q){q.classList.remove('no31');void q.offsetWidth;q.classList.add('no31');setTimeout(()=>q.classList.remove('no31'),320)}}const e=$('toast');let pos='b';try{pos=SV.toastPos||'b'}catch(e){}if(pos==='off'&&S&&!S.sim&&$('game').style.display!=='none'){e.style.display='none';return}/* 📢 알림: 아래(기본)·위·끄기 — 게임판 첫 줄을 가리지 않게 */e.className=pos==='t'?'top':'bot';e.textContent=m;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2400)}
 
 // 🌐 행동은 '누가(pid)' 하는지 받아요: 0번은 이 기기, 그 밖은 온라인 손님(방장이 대신 처리)
 const netG=()=>!!(S&&S.net==='guest'),say=(pid,m)=>{if(pid===0&&!(typeof NET!=='undefined'&&NET.srv))toast(m);else if(typeof NET!=='undefined')NET.tell(pid,m)};
@@ -4105,7 +4105,7 @@ try{if(typeof SFX!=='undefined'&&SFX.muted)$('snd').textContent='🔇'}catch(e){
 /* 🎲 v24 속성 증강 창: 후보 3장 카드(혼자 할 땐 고르는 동안 카운트다운 멈춤) */let augOn=false;
 function augOpen(){const me=S&&S.pl[0],e=$('aug');if(!e||!me||S.sim||!me.alive||me.tech2||!me.tOff||!me.tOff.length)return;const sec=!!me.tech;
  const card=k=>{const t=TECH[k],cb=sec?comboOf(me.tech,k):null;return`<button class="augc" data-k="${k}" style="--c:#${t.col.toString(16).padStart(6,'0')}"><i>${t.ic}</i><b>${t.n}</b><s>${t.d}</s><p>${t.t.map(id=>`<span>${TB[id].ic} ${TB[id].n}</span>`).join('')}</p><em>전용 새 ${UB[t.u].ic} ${UB[t.u].n}</em>${cb?`<em class="cb">✨ 조합 ${TB[cb.t].ic}${TB[cb.t].n}</em>`:''}</button>`};
- setH(e,`<div class="augw"><h2>🎲 ${sec?'두 번째':'첫'} 속성 고르기</h2><small>${sec?`3개 중 1개 · ${TECH2C}G`:'3개 중 1개 · 무료'}</small><div class="augl">${me.tOff.map(card).join('')}</div>${me.rrl?'':'<button class="augr">🎲 다시 뽑기 (이번 판 1번 무료)</button>'}<button class="augx">나중에 고를게요 (타워 탭)</button></div>`);
+ setH(e,`<div class="augw"><h2>🎲 ${sec?'두 번째':'첫'} 속성 고르기</h2><small>${sec?`3개 중 1개 · ${TECH2C}G`:'3개 중 1개 · 무료'}</small><div class="augl">${me.tOff.map(card).join('')}</div>${me.rrl?'':'<button class="augr">🎲 다시 뽑기 (1번 무료)</button>'}<button class="augx">나중에 고르기</button></div>`);
  e.querySelectorAll('.augc').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(sec&&me.gold<TECH2C)return toast('골드가 부족해요');techPend=k;pickTech(k)});e.querySelector('.augx').onclick=augClose;const rb=e.querySelector('.augr');if(rb)rb.onclick=augReroll;e.style.display='flex';augOn=true}
 function actReroll(pid){const me=S.pl[pid];if(!me||!me.alive||me.rrl||!me.tOff||me.tech2)return;me.rrl=1;rollOff(me);say(pid,'🎲 속성 후보를 다시 뽑았어요 (이번 판 무료 다시 뽑기 끝)')}
 function augReroll(){const me=S.pl[0];if(!me||me.rrl||!me.tOff)return;if(netG()){NET.cmd({a:'rr'});me.rrl=1;S.augRe=me.tOff.join();augClose();return toast('🎲 다시 뽑는 중…')}actReroll(0);augOpen()}
@@ -4163,7 +4163,7 @@ function dxThumbs(part){if(DXC['done_'+part]||DXC['run_'+part])return;DXC['run_'
   cam.position.set(c.x+d*.3,c.y-d*.82,c.z+d*.5);cam.lookAt(c);r.render(sc,cam);DXC[key]=r.domElement.toDataURL();sc.remove(m);m.traverse(o=>{if(o.material)o.material.dispose()})};
  const tasks=[];try{if(part==='u')U.forEach(u=>tasks.push(()=>{if((u.count||1)>1){const g=new THREE.Group(),n=Math.min(3,u.count),P=[[0,-.08,0],[-.45,.22,0],[.45,.22,0]];for(let i=0;i<n;i++){const m=birdMesh3(u,0x60a5fa);artFx('bird',{m,b:u,dex:true});if(u.flock&&!i){const cr=m.getObjectByName('propCrown');if(cr)cr.visible=true}/* 👑 도감: 가운데가 센터 */m.position.set(...P[i]);if(i){m.scale.multiplyScalar(.88);m.rotation.z=i===1?.35:-.35}g.add(m)}shotRaw(g,'u_'+u.id)}else shot(birdMesh3(u,0x60a5fa),'u_'+u.id)}));else T.forEach(t=>tasks.push(()=>{for(let lv=1;lv<=(t.id==='wall'?1:4);lv++){const m=artFx('towerMesh',{b:t,lv})||towerMesh3(t);artFx('tower',{m,b:t,lv,dex:true});shotRaw(m,lv===1?'t_'+t.id:'t_'+t.id+'_'+lv)}}))}catch(e){console.log(e)}
  /* 🚀 프레임마다 조금씩 찍고 사진이 준비되는 대로 카드에 채움(도감 열 때 멈추지 않음) */let ti=0;const stp=()=>{const t0=performance.now();try{while(ti<tasks.length&&performance.now()-t0<22)tasks[ti++]()}catch(e){console.log(e);ti++}dxFill();if(ti<tasks.length)requestAnimationFrame(stp);else{r.dispose();if(r.forceContextLoss)r.forceContextLoss();DXC['done_'+part]=1;dxFill()}};requestAnimationFrame(stp)}
-function dxFill(){document.querySelectorAll('#dexb [data-dk]').forEach(e=>{const k=e.dataset.dk;if(DXC[k]){const im=new Image();im.alt='';im.src=DXC[k];e.replaceWith(im)}})}
+function dxFill(){document.querySelectorAll('#dexb [data-dk],#hopt [data-dk]').forEach(e=>{const k=e.dataset.dk;if(DXC[k]){const im=new Image();if(e.className==='hph')im.className='sbi';im.alt='';im.src=DXC[k];e.replaceWith(im)}})}
 const dxQ=f=>/^["“]/.test(f||'')?f:'“'+f+'”';const tier=c=>c>=1000?'lg':c>=500?'ep':c>=250?'rr':'cm',TIERN={cm:'일반',rr:'희귀',ep:'영웅',lg:'전설'};
 const dxBadge=x=>x.tech?`<em>${TECH[x.tech].ic} ${TECH[x.tech].n} 전용</em>`:x.combo?`<em>${x.combo.map(k=>TECH[k].ic).join('')} 조합</em>`:x.ord?`<em>💎 ${x.ord.map(k=>TECH[k].ic).join('→')} 순서</em>`:'';
 const DXTH={starling:'sky',starbro0:'sky',starbro1:'sky',starbro2:'sky',starbro3:'sky',starbro4:'sky',flamingo:'water',humbee:'meadow',pelican:'sky',crocbird:'water',penguin:'ice',frostpeng:'ice',blizgull:'ice',auroraowl:'aurora',dodo:'stage',phoenix:'fire',plasmabird:'fire',comet:'sky',swan:'water',duck:'water',seagull:'water',pirate:'ice',albatross:'sky',peacock:'stage',parrot:'stage',rooster:'stage',owl:'night',crow:'night',ghostcrow:'night',vampire:'night',plague:'night',voltbat:'storm',thunderbird:'storm',stormeagle:'storm',crane:'spa',falcon:'sky',eagle:'sky'};
@@ -4356,17 +4356,18 @@ function lobUI(){try{$('lwin').textContent=SV.wins||0;$('lhic').textContent=hInf
  $('lmodet').innerHTML='난이도 바꾸기'+'<small class="lmd">지금 '+DIFF[diff].n.split(' ').pop()+'</small>'}catch(e){}}
 const ovl=(id,on)=>{$(id).style.display=on?'flex':'none'};
 function openMode(){ovl('modem',1);renderTitle()}
+/* 🖼 v31.10 정찰새 칸에도 진짜 3D 사진(도감 사진을 프레임마다 조금씩 찍어 채움) */const hImg=k=>DXC[k]?`<img class="sbi" src="${DXC[k]}" alt="">`:`<b class="hph" data-dk="${k}"></b>`;
 function heroOpt(){const h=SV.hero,o=$('hopt');
  {const cu=hInfo(h.id),lk=!heroOwn(h.id),pr=cu.custom?cu.c.p:heroPrice(cu.u),sold=cu.custom&&!chOn(cu.c);
-  const btn=u=>{const own=heroOwn(u.id),c=CHB[u.id];return `<button data-v="${u.id}" class="${h.id===u.id?'on':''}${own?'':' hlk'}${c?' hcus':''}"><i>${u.ic}</i>${c?c.n:u.sn||u.n}${own?'':c&&!chOn(c)?'<small>판매 종료</small>':`<small>🔒🪶${c?c.p:heroPrice(u)}</small>`}</button>`};
-  const bbtn=x=>{const own=heroOwn(x.id);return `<button data-v="${x.id}" class="hboss${h.id===x.id?' on':''}${own?'':' hlk'}"><i>${UB[x.b].ic}</i>${x.n}${own?'':`<small>챕터 ${x.c+1} 보스</small>`}</button>`};
+  const btn=u=>{const own=heroOwn(u.id),c=CHB[u.id];return `<button data-v="${u.id}" class="${h.id===u.id?'on':''}${own?'':' hlk'}${c?' hcus':''}"><i>${c?u.ic:hImg('u_'+u.id)}</i>${c?c.n:u.sn||u.n}${own?'':c&&!chOn(c)?'<small>판매 종료</small>':`<small>🔒🪶${c?c.p:heroPrice(u)}</small>`}</button>`};
+  const bbtn=x=>{const own=heroOwn(x.id);return `<button data-v="${x.id}" class="hboss${h.id===x.id?' on':''}${own?'':' hlk'}"><i>${hImg('u_'+x.b)}</i>${x.n}${own?'':`<small>챕터 ${x.c+1} 보스</small>`}</button>`};
   o.innerHTML=(lk&&cu.boss?`<div class="hbuy">🔒 <b>${cu.n}</b> 구경 중 · 스테이지 챕터 ${cu.boss.c+1} 보스를 깨면 정찰새로 열려요</div>`:lk?`<div class="hbuy">🔒 <b>${cu.n}</b> 구경 중 · ${sold?'판매가 끝났어요':`🪶${pr}로 해금 <button id="hbuyb">🔓 해금</button>`}</div>`:HERO_ALL_OPEN&&!cu.custom?'<div class="hnote">🧪 테스트 기간: 기본 정찰새는 모두 열려 있어요</div>':'')+
    (CHERO.some(c=>heroOwn(c.id))?`<div class="hsec">🐣 제작 정찰새</div>`+CHERO.filter(c=>heroOwn(c.id)).map(c=>btn({id:c.id,ic:c.ic})).join(''):'')/* v30.3 영웅 제작권 판매 중단: 가진 것만 */+
    (cu.custom?`<div class="hcred">🎨 제작: ${cu.c.by} · ${cu.c.d}${cu.c.until?` · ${chOn(cu.c)?`${cu.c.until.slice(5).replace('-','/')}까지 판매`:'판매 종료'}`:''}</div>`:'')+
-   `<div class="hsec">👑 보스 정찰새 <small>스테이지 보스를 깨면 열려요</small></div>`+BOSSH.map(bbtn).join('')+
-   `<div class="hsec">🐦 기본 정찰새</div>`+heroPool().map(btn).join('');
+   `<div class="hsec">🐦 기본 정찰새</div>`+heroPool().map(btn).join('')+
+   `<div class="hsec">👑 보스 정찰새 <small>스테이지 보스를 깨면 열려요</small></div>`+BOSSH.map(bbtn).join('');
   const bb=$('hbuyb');if(bb)bb.onclick=e=>{e.stopPropagation();if(SV.coins<pr){$('hbuyb').textContent=`🪶 ${SV.coins}/${pr} 부족`;return}SV.coins-=pr;(SV.heroes=SV.heroes||[]).push(h.id);hOwned=h.id;svSave();sfx('unlock',{k:'hero'});heroOpt();lobUI();renderTitle()}}}
-function openHero(){hOwned=heroOwn(SV.hero.id)?SV.hero.id:HERO_FREE[0];lobMode='hero';ovl('herom',1);lobAttach($('hpv'));$('hname').value=SV.hero.name;heroOpt()}
+function openHero(){hOwned=heroOwn(SV.hero.id)?SV.hero.id:HERO_FREE[0];lobMode='hero';ovl('herom',1);lobAttach($('hpv'));$('hname').value=SV.hero.name;heroOpt();setTimeout(()=>{try{dxThumbs('u')}catch(e){}},250)}
 function closeHero(){const n=$('hname').value.trim();if(n)SV.hero.name=n.slice(0,10);if(!heroOwn(SV.hero.id))SV.hero.id=hOwned&&heroOwn(hOwned)?hOwned:HERO_FREE[0];svSave();ovl('herom',0);lobMode='lobby';lobAttach($('lstage'));lobUI()}
 /* 🏞 광장 꾸미기: 가운데 분수 둘레를 속성 5구역(화염·빙결·뇌전·폭풍·독)으로 나누고, 구역마다 기념비 + 그 속성 스킬 픽셀 이펙트 */
 const PZ_EL=['fire','ice','thunder','wind','dark'],PZ_A0=-PI/2-PI/5,PZ_FLOOR=[0xd9622e,0x7cc4e8,0xd9b02a,0x2fae8c,0x8f5fcf];/* 구역 바닥: 주황 흙·얼음·노란 모래·청록 풀·보라 늪 */
@@ -4494,7 +4495,7 @@ function aiLobbySay(txt){const b=aiLobbyEl(),sp=b.lastChild;sp.textContent=txt;s
 function aiLobby(t,hero){const b=aiLobbyEl();if(!LAI&&aiMascotGet()){const w=new THREE.Group(),m=aiMascotMesh();m.rotation.x=-.18;w.add(m);w.scale.setScalar(.42);LS.add(w);LAI=w;
   if(!SV.aiIntro){AIB.q=AIL.intro.slice();SV.aiIntro=1;svSave();AIB.next=1.2}}
  if(!LAI||hero){if(LAI)LAI.visible=false;b.style.display='none';return}
- LAI.visible=true;b.style.display='';const x=.66,z=1.3+Math.sin(t*1.7)*.07;LAI.position.set(x,-.55,z);LAI.rotation.z=Math.sin(t*.9)*.25;aiSpin(LAI.children[0],t);
+ LAI.visible=true;b.style.display='';const x=Math.min(.66,LC.aspect*1.667-.27),z=1.15+Math.sin(t*1.7)*.07;LAI.position.set(x,-.55,z);LAI.rotation.z=Math.sin(t*.9)*.25;aiSpin(LAI.children[0],t);
  const dt=Math.min(.05,t-(AIB.lt||t));AIB.lt=t;if(AIB.t>0){AIB.t-=dt;if(AIB.t<=0)b.lastChild.style.display='none'}else{AIB.next-=dt;if(AIB.next<=0){AIB.next=AIB.q.length?.5:13+Math.random()*7;aiLobbySay(AIB.q.length?AIB.q.shift():aiPick('lobby'))}}
  const v=new THREE.Vector3(x,-.55,z+.1).project(LC);b.style.left=((v.x+1)/2*100)+'%';b.style.top=((1-v.y)/2*100)+'%'}
 /* 광장: AI가 하늘에 떠서 돌아다니며 생중계 */
