@@ -83,7 +83,7 @@ function mscAuto(){if(!MSC.on)return;const sv=msSV(),p=sv.pend;if(!p)return;dele
  /* 연구소 숙련도 탭: 카드 장수 + 깃털로 카드 묶음 사기 */
  const _t=msTab;msTab=function(box,open,sel){mscAuto();const r=_t(box,open,sel);if(!MSC.on)return r;try{
   const n=box.querySelector('.labn');if(n)n.innerHTML=`${si('tip')} 판이 끝나면 <b>숙련도 카드</b> 3장 중 1장을 골라 모아요. 카드가 차면 별이 하나씩 켜지고, Lv3·6·9·12 갈림길에서 특성을 골라요(언제든 바꾸기). 꼭대기 Lv15면 판 안에서 쓰는 <b>각성 마법</b>! 원하는 타워 카드는 깃털로 살 수 있어요.`;
-  box.querySelectorAll('.msc').forEach(c=>{const id=c.dataset.id,L=msLv(id),k=mscCnt(id),b=c.querySelector('.msb');if(b)b.insertAdjacentHTML('afterend',`<small class="mscn">${si('card')} ${L>=MS_MAX?'최대':`${k}/${msNeed(L+1)}`}</small>`);
+  box.querySelectorAll('.msc').forEach(c=>{const id=c.dataset.id,L=msLv(id),k=mscCnt(id),b=c.querySelector('.msb');if(b)b.insertAdjacentHTML('afterend',`<small class="mscn">${si('card')} ${L>=MS_MAX?'최대':`다음 별까지 ${k-msNeed(L)}/${msNeed(L+1)-msNeed(L)}`}</small>`);
    if(c.classList.contains('op')){const dt=c.querySelector('.msh'),poor=SV.coins<MSC.pkF,mx=L>=MS_MAX;if(dt){dt.insertAdjacentHTML('afterend',`<div class="mscb"><span>${si('cards')} 카드 ${MSC.pk}장</span><button${poor||mx?' disabled':''}>${mx?'최대 레벨':`${si('feather')} ${MSC.pkF} 사기`}</button><small>${si('feather')} 보유 ${SV.coins}</small></div>`);
     c.querySelector('.mscb button').onclick=e=>{e.stopPropagation();if(SV.coins<MSC.pkF||msLv(id)>=MS_MAX)return;SV.coins-=MSC.pkF;const q=mscAdd(id,MSC.pk);const lf=document.querySelector('#labm .labf b');if(lf)lf.textContent=SV.coins;if(q.l1>q.l0)msSfx('ms_lvup');else try{sfx('buy')}catch(er){}msTab(box,id,sel)}}}})}catch(e){console.error(e)}return r};
 })();

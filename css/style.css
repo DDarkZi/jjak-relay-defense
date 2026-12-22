@@ -773,3 +773,10 @@ body:has(#tut) #aug{visibility:hidden}
 .msf.m2 .msdt{min-height:118px}
 #game.stgm #cdn{background:linear-gradient(90deg,transparent 60%,#0b0a2499)}/* v32.0 스테이지 카운트다운 동안 판을 어둡게 하지 않음(배치를 보며 준비) */
 .msf.m2 .mss.op span{text-shadow:none}
+
+/* v32.1 회의: 속성 카드 타워 목록(점 하나로 통일)·대기실 초대 버튼·연구소 제목 가운데 */
+.augc p span{position:relative;padding-left:10px}.augc p span::before{content:"";position:absolute;left:1px;top:50%;width:5px;height:5px;margin-top:-3px;border-radius:50%;background:var(--c)}
+#ncopy{min-height:42px;padding:6px 16px;font-weight:800;font-size:15px;color:#1d1b2c;background:#fde047;border:3px solid #000;border-radius:12px;box-shadow:0 3px 0 #000}
+.ndifw .row button{border:2px solid #000;border-radius:10px;min-height:40px}
+.labbox .stghd{position:relative;justify-content:center}.labbox .stghd>button{position:absolute;right:0;top:50%;transform:translateY(-50%)}
+.augc em s{display:block;text-decoration:none;font-size:11px;color:#fde047;margin:0;min-height:0}
