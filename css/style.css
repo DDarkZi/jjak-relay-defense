@@ -758,3 +758,18 @@ body:has(#tut) #aug{visibility:hidden}
 .tr{font-size:11px;padding:2px 7px}.cs span{font-size:11px;padding:2px 4px}
 #eres table{font-size:12px}#eres th{font-size:11px}#eres td.nm{max-width:132px}#eres td{padding:6px 3px}
 #eres .rk{display:inline-flex;width:22px;height:22px;align-items:center;justify-content:center;border-radius:50%;border:2px solid #000;font-style:normal;font-size:13px;font-weight:900;color:#1D1B2C;background:#ffd23f}#eres .rk.r2{background:#d5dbe6}#eres .rk.r3{background:#e39a5b}
+
+/* 🌟 v32.0 숙련도 새 특성: 꼬리표·갈림길 질문·타워 정보창의 특성 칩 */
+.mstx{display:inline-block;height:auto;width:auto;font-size:11px;line-height:1;padding:3px 5px;border-radius:6px;color:#1b1526;font-weight:900;margin-right:4px;vertical-align:1px;border:1.5px solid #1b1526}
+.mshd{font-weight:900;font-size:14px;color:#fde047;margin:2px 2px 5px}
+.msr button b{line-height:1.45}.msr button small{font-size:12px;line-height:1.35}.msr button{padding:7px 8px;gap:3px}
+.mst2w{display:flex;flex-wrap:wrap;gap:3px;margin-top:2px;max-height:34px;overflow:hidden}
+.mst2{font-size:11px;line-height:1;font-weight:800;color:#1b1526;background:var(--tc);border-radius:5px;padding:2px 5px;white-space:nowrap}.mst2.off{background:#475569;color:#e2e8f0}
+.msf.m2 .msky{background:radial-gradient(circle at 50% 52%,var(--tw) -45%,transparent 58%),linear-gradient(#17133a,#0d0b22)}
+.msbig{position:absolute;left:50%;top:52%;width:300px;height:300px;transform:translate(-50%,-50%);opacity:.5;object-fit:contain;filter:drop-shadow(0 0 14px #0b0a24);pointer-events:none}
+.msf.m2 .mss.op{width:44px;height:44px}.msf.m2 .mss.op i{background:var(--tg);opacity:.75}.msf.m2 .mss.op.lk i{background:#475569}.msf.m2 .mss.op.pk i{background:var(--tg);opacity:1;width:32px;height:32px;filter:drop-shadow(0 0 7px var(--tg))}
+.msf.m2 .mss.op.uq i{width:30px;height:30px}.msf.m2 .mss.op.uq.pk i{width:38px;height:38px}
+.msf.m2 .mss.op span{font-size:12px;top:calc(100% - 6px);background:#0d0b22cc;border-radius:6px;padding:1px 6px;color:#cbd5e1}.msf.m2 .mss.op.pk span{color:#1b1526;background:var(--tg)}.msf.m2 .mss.op.cur span{outline:2px solid #fff}
+.msf.m2 .msdt{min-height:118px}
+#game.stgm #cdn{background:linear-gradient(90deg,transparent 60%,#0b0a2499)}/* v32.0 스테이지 카운트다운 동안 판을 어둡게 하지 않음(배치를 보며 준비) */
+.msf.m2 .mss.op span{text-shadow:none}

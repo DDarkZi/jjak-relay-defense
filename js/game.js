@@ -1058,8 +1058,9 @@ function step(dt){const D=DIFF[diff];S.t+=dt;S.inc+=dt;recTick();if(S.stg&&typeo
    if(t.dis>0){t.dis-=dt;continue}
    if(t.cd>0){t.cd-=dt;continue}
    const b=t.bp,cx=cellX(x,y),cy=cellY(y),vis=o=>!(o.bur>0)&&(!b.t||b.t===(o.gr>0?'G':o.fl>0?'A':o.bp.t))&&(p.reveal>0||o.seen||!(o.bp.stealth&&o.y<BH*o.bp.stealth));
-   if(b.glob){spGlob(p,t,b,cx,cy,vis);continue}
+   if(b.glob){spGlob(p,t,b,cx,cy,vis);if(S.stg&&!p.id&&typeof MS2!=='undefined'&&MS2.on&&MS2.h.length)msHit(p,t,b,MS2.h[0][1],[MS2.h[0][1]],cx,cy);continue}
    let tg=null,my=-1e9;for(const u of p.units){if(vis(u)&&Math.hypot(u.x-cx,u.y-cy)<=trng(t)&&prg(u)>my){my=prg(u);tg=u}}
+   if(t.foc&&t.foc.u>S.t&&t.foc.o.hp>0&&vis(t.foc.o)&&Math.hypot(t.foc.o.x-cx,t.foc.o.y-cy)<=trng(t))tg=t.foc.o;/* v32.0 CCTV 레이저 포인터 */
    if(tg){if(p._tt!==S.t){p._tt=S.t;p._tn=p.units.some(o=>o.bp.tnt&&o.hp>0)}if(p._tn&&!tg.bp.tnt){const ta=(tg.bp.t==='A'||tg.fl>0)&&!(tg.gr>0);let tq=null,td=1e9;for(const o of p.units){const T=o.bp.tnt;if(!T||o.hp<=0||!vis(o)||!(ta||T.all)||(T.d&&S.t-(o.t0||0)>T.d))continue;/* 📱 v30.9 all: 땅 새도 · d: 들어온 뒤 d초만 */const dd=Math.hypot(o.x-tg.x,o.y-tg.y);if(dd<=o.bp.tnt.R&&dd<td&&Math.hypot(o.x-cx,o.y-cy)<=trng(t)){td=dd;tq=o}}if(tq){tg=tq;if(S.st)S.st.tnt=(S.st.tnt||0)+1;if(p.id===view&&!S.sim&&S.t>(tq.tpT||0)){tq.tpT=S.t+3;popTxt(tq,tq.bp.tnt.all?'폰 보는 중…':'여기 봐!')}}}}/* 🌠 v30.8 오로라 덕후 어그로: 근처 공중 새 대신 맞음 */
    if(!tg){if(t.heat)t.heat=Math.max(0,t.heat-dt*.6);continue}
    if(b.nox){spTower(p,t,b,cx,cy,vis,tg);if(S.stg&&!p.id&&typeof msHit==='function')msHit(p,t,b,tg,[tg],cx,cy);continue}
@@ -1072,6 +1073,7 @@ function step(dt){const D=DIFF[diff];S.t+=dt;S.inc+=dt;recTick();if(S.stg&&typeo
      if(t.lv>=4&&u.hp<=u.bp.hp*.12){ef=dmgU(u,u.hp+1);if(p.id===view&&!S.sim)artFx('gulp',{u})}
      else{ef=dmgU(u,t.d);u.stun=Math.max(u.stun||0,h);u.held=S.t+h;if(!im(u,'poison'))addPois(u,b.poison*BAL.pk*lvm,b.id);if(p.id===view&&!S.sim){artFx('vine',{x:cx,y:BH-cy,tx:u.x,ty:BH-u.y,life:h});if(typeof PFX!=='undefined')PFX.play('chomp',u.x,BH-u.y,.05,0,1,h)}}
      if(S.st)S.st.td[b.id]=(S.st.td[b.id]||0)+(ef||0);if(REC&&p.id===0)recTD(b.id,(ef||0));if(p.id===view&&!S.sim)dmgPop(u,ef||0,false)}
+    if(S.stg&&!p.id&&typeof msHit==='function')msHit(p,t,b,C[0],C,cx,cy);/* v32.0 파리지옥은 숙련 특성이 안 나가던 버그 */
     if(p.id===view){t.kick=1;sfx('shoot',{tower:'acid'})}continue}
    let hits=b.self?p.units.filter(o=>vis(o)&&Math.hypot(o.x-cx,o.y-cy)<=trng(t)):b.splash?p.units.filter(o=>vis(o)&&Math.hypot(o.x-tg.x,o.y-tg.y)<=b.splash):[tg];
    if(b.chain){const set=[tg];let cur=tg;for(let k=1;k<b.chain;k++){let nb=null,nd=1.8;for(const o of p.units){if(set.includes(o)||!vis(o))continue;const d=Math.hypot(o.x-cur.x,o.y-cur.y);if(d<nd){nd=d;nb=o}}
@@ -1568,7 +1570,7 @@ function ui(){const me=S.pl[0];
  pd.forEach(m=>rmM(m));pd=[];
  if(pa&&sel)pa.forEach((q,i)=>{if(i%2)return;const m=SP(.07,0x38bdf8,GL(0x38bdf8));m.scale.x=1/XK;m.position.set(cellX(q.x,q.y),BH-cellY(q.y),.1);Sc.add(m);pd.push(m)});
  if(insp&&view===0){const t=insp.t,w=t.bp.id==='wall';ib.style.display='flex';
-  setH(ib,`<span>${t.bp.ic} <b>${tName(t)}</b>${w?'':' '+'🥚'.repeat(t.lv)+(t.bp.cctv?' · 감지 '+t.r.toFixed(1)+'칸':' · 공격 '+t.d)}${t.bp.x?' · '+t.bp.x:''}${typeof shtTip==='function'?shtTip(t.bp):''}</span><span>${w?'':`<button class="up${t.lv>=4?' mx':me.gold<upc(t,me)?' no':''}" onclick="upg0()"><i>${t.lv>=4?'👑':'⬆️'}</i><span>${t.lv>=4?'MAX':'Lv.'+t.lv+' → '+(t.lv+1)}<small>${t.lv>=4?'최대 강화':'💰 '+upc(t,me)+'G'}</small></span></button> `}<button class="rm" onclick="dem0()"><i>🔨</i><span>철거<small>💰 +${Math.floor(t.inv*refR(me))}G</small></span></button> <button onclick="insp=null;ui()">✕</button></span>`)}
+  setH(ib,`<span>${t.bp.ic} <b>${tName(t)}</b>${w?'':' '+'🥚'.repeat(t.lv)+(t.bp.cctv?' · 감지 '+t.r.toFixed(1)+'칸':' · 공격 '+t.d)}${(q=>q?`<span class="mst2w">${q}</span>`:(t.bp.x?' · '+t.bp.x:'')+(typeof shtTip==='function'?shtTip(t.bp):''))(S.stg&&typeof MS2!=='undefined'&&MS2.now?MS2.now(t,insp.x,insp.y):'')}</span><span>${w?'':`<button class="up${t.lv>=4?' mx':me.gold<upc(t,me)?' no':''}" onclick="upg0()"><i>${t.lv>=4?'👑':'⬆️'}</i><span>${t.lv>=4?'MAX':'Lv.'+t.lv+' → '+(t.lv+1)}<small>${t.lv>=4?'최대 강화':'💰 '+upc(t,me)+'G'}</small></span></button> `}<button class="rm" onclick="dem0()"><i>🔨</i><span>철거<small>💰 +${Math.floor(t.inv*refR(me))}G</small></span></button> <button onclick="insp=null;ui()">✕</button></span>`)}
  else ib.style.display='none';
  const sb=$('sb');sb.style.display='none';
  st('t1',`🏹 타워 ${tIcons(me)}`+(me.tech2?'':' · 🔮속성 '+(me.tech?'+1':'선택')));
