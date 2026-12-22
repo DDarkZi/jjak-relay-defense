@@ -19,7 +19,7 @@ const NET=(()=>{
  const local=/[?&]net=local/.test(location.search);
  /* 🖥 v31.5 게임 서버(사용자 12-21 '서버도 만들자'): SRV가 있으면 서버가 방장 노릇(모두 손님). 방장 폰이 꺼져도 게임이 계속됨.
     주소: ?srv=wss://… (시험) > localStorage jjj_srv > NET_SRV(배포 후 넣기). ?srv=0 이면 예전 PeerJS */
- const NET_SRV='';
+ const NET_SRV='wss://jjak-server.onrender.com';
  const SRV=(()=>{try{const q=new URLSearchParams(location.search).get('srv');if(q==='0')return'';if(q){try{localStorage.setItem('jjj_srv',q)}catch(e){}return q}return localStorage.getItem('jjj_srv')||NET_SRV}catch(e){return NET_SRV}})().replace(/\/$/,'');
  const devId=()=>{try{let d=localStorage.getItem('jjj_dev');if(!d){d=Math.random().toString(36).slice(2,12);localStorage.setItem('jjj_dev',d)}return d}catch(e){return'x'}};
  function wsT(q,h){let ws=null,open=false,closed=false;const o={send:d=>{if(ws&&open)try{ws.send(JSON.stringify(d))}catch(e){}},close:()=>{closed=true;try{ws&&ws.close()}catch(e){}}};
