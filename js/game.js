@@ -92,7 +92,7 @@ const U=[
 {id:'voltbat',mat:'elec',combo:['thunder','dark'],n:'전기 박쥐',c:750,hp:1145,sp:1.9,t:'A',dm:3,inc:45,drain:3,zap:1,ic:'🔌',col:0x5f8f1f,x:'타워 마비 · 라이프 흡수 3'},
 {id:'ghostcrow',mat:'ghost',combo:['wind','dark'],n:'유령 까마귀',c:700,hp:745,sp:2.2,t:'A',dm:3,inc:42,stealth:.7,imm:['kb'],ic:'👻',col:0x94a3b8,x:'진영 70%까지 은신 · 넉백 면역'},
 // 🥚 수상한 알 연구소: 부화 병아리(상점에 없음, hidden) + 전설의 새(누적 100알 해금, secret)
-{id:'hatch_chick',hidden:1,n:'갓깬 삐약이',c:60,hp:200,sp:1.7,t:'G',dm:1,inc:0,ic:'🐣',col:0xfde68a,x:'알에서 막 깨어났어요'},
+{id:'hatch_chick',hidden:1,n:'갓깬 삐약이',c:60,hp:200,sp:1.7,t:'G',dm:1,inc:0,ic:'🐣',col:0xffc400,x:'알에서 막 깨어났어요'},
 {id:'hatch_fire',hidden:1,n:'맥반석 병아리',c:60,hp:260,sp:2,t:'G',dm:1,inc:0,imm:['burn'],ic:'🍳',col:0xfb923c,x:'화상 면역 · 빠름'},
 {id:'hatch_ice',hidden:1,n:'아이스 병아리',c:60,hp:300,sp:1.6,t:'G',dm:1,inc:0,imm:['slow'],ic:'🍦',col:0xbae6fd,x:'감속 면역'},
 {id:'hatch_thunder',hidden:1,n:'정전기 병아리',c:60,hp:260,sp:2.4,t:'G',dm:1,inc:0,imm:['stun'],ic:'🔋',col:0xfef08a,x:'기절 면역 · 번개처럼 빨라요'},
@@ -1097,8 +1097,8 @@ function step(dt){const D=DIFF[diff];S.t+=dt;S.inc+=dt;recTick();if(S.stg&&typeo
  if(over&&S.net==='host'&&typeof NET!=='undefined')NET.over(al[0]?al[0].id:-1)}
 // 🏁 게임 결과 표: 등수(살아남은 순 → 늦게 탈락한 순), 인컴, 상대에게 준 라이프 피해, 막은 새, 버틴 시간
 function resultUI(){const e=$('eres');if(!e||!S||S.sim)return;const L=S.pl.slice().sort((a,b)=>(b.alive-a.alive)||(b.alive?b.life-a.life:(b.dieT||0)-(a.dieT||0)));
- const md=['🥇','🥈','🥉'],nm=p=>p.name.replace(/^(\d+번) /,'$1 ');let h='<table><tr><th>등수</th><th>진영</th><th>인컴</th><th>💰 총 획득</th><th>준 피해</th><th>막은 새</th><th>버틴 시간</th></tr>';
- L.forEach((p,i)=>{const n=document.createElement('span');n.textContent=nm(p);h+=`<tr class="${p.id===0?'me':''}${p.alive?' win':''}"><td>${md[i]||i+1}</td><td class="nm">${n.innerHTML}</td><td>+${p.income}</td><td>${Math.round(p.earn||0).toLocaleString()}G</td><td>${Math.round(p.dealt||0)}</td><td>${p.kills||0}</td><td>${p.alive?'끝까지':fmt(p.dieT||S.t)}</td></tr>`});
+ /* v31.14 이모티콘 메달 3개가 모두 같은 아이콘으로 바뀌던 것 → 금·은·동 숫자 */const md=[1,2,3].map(n=>`<i class="rk r${n}">${n}</i>`),nm=p=>p.name.replace(/^(\d+번) /,'$1 ');let h='<table><tr><th>등수</th><th>진영</th><th>인컴</th><th>준 피해</th><th>막은 새</th><th>버틴 시간</th></tr>';
+ L.forEach((p,i)=>{const n=document.createElement('span');n.textContent=nm(p);h+=`<tr class="${p.id===0?'me':''}${p.alive?' win':''}"><td>${md[i]||i+1}</td><td class="nm">${n.innerHTML}</td><td>+${p.income}</td><td>${Math.round(p.dealt||0)}</td><td>${p.kills||0}</td><td>${p.alive?'끝까지':fmt(p.dieT||S.t)}</td></tr>`});
  e.innerHTML=h+'</table>'}
 function finish(win){over=true;sfx(win?'win':'lose');sfx('bgm_stop');$('eT').textContent=win?'🏆':'💀';$('eH').textContent=win?'최종 우승!':'탈락…';
  $('eP').textContent=`생존 시간 ${fmt(S.t)} · 처치 ${S.kills} · 가한 피해 ${S.dealt} · 💰 총 획득 ${Math.round(S.pl[0].earn||0).toLocaleString()}G`;try{recEnd();recBtn()}catch(e){}try{rewardUI(win)}catch(e){}try{resultUI()}catch(e){}try{aiEnd(win)}catch(e){}
@@ -2472,7 +2472,7 @@ const ART=(()=>{
 
   const TOA=(t,arc)=>new THREE.TorusGeometry(1,t,6,18,arc||PI*2),dirE=(b0,d)=>{const q=new THREE.Quaternion().setFromUnitVectors(b0,d.clone().normalize()),e=new THREE.Euler().setFromQuaternion(q);return[e.x,e.y,e.z]},
    str=(x1,y1,z1,x2,y2,z2,col)=>{const d=V3(x2-x1,y2-y1,z2-z1),L=d.length();P.push([BG(),(x1+x2)/2,(y1+y2)/2,(z1+z2)/2,.006,.006,L,...dirE(V3(0,0,1),d),col])};
-  if(id==='hatch_chick'){hat();cup();// 갓깬: 머리 위 물음표 + 식은땀
+  if(id==='hatch_chick'){if(typeof TOPS==='undefined'||!TOPS.on)hat();/* v31.14 흰 모자가 얼굴을 덮어서 TOPS 껍데기로 대신 */cup();// 갓깬: 머리 위 물음표 + 식은땀
    G.push([TOA(.22,PI*1.3),ox+.17,oy,oz+.2,.045,.045,.045,PI/2,0,-.6,0xfde047]);G.push([BG(),ox+.165,oy,oz+.12,.018,.018,.04,0,0,0,0xfde047]);G.push([SG(),ox+.165,oy,oz+.075,.016,.016,.016,0,0,0,0xfde047]);
    G.push([SG(),-.19,H.hy-.02,H.hz+.08,.022,.022,.035,0,0,0,0x7dd3fc])}
   else if(id==='hatch_fire'){cup(0xa0612b);// 맥반석: 구운 껍데기 + 찜질방 양머리 수건 + 김

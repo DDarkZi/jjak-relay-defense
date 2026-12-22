@@ -7,7 +7,7 @@ const BFX={on:!/[?&]bfx=0/.test(location.search),D:{},
  dot:.05};
 Object.assign(BFX.D,{heron:{p:{propStamp:1}},
  /* 회의 고칠 목록(v31.2): 너무 커진 모자는 줄이고, 상징 소품은 더 크게 */
- demcrane:{p:{propHat:1.2}},pcondor:{p:{propHat:1,propBrk:1.8}},eggchief:{p:{propHat:1.2}},turkey:{p:{propHat:1.25}},
+ demcrane:{p:{propHat:1.2}},pcondor:{p:{propHat:1,propBrk:1.8}},eggchief:{p:{propHat:1.2}},turkey:{p:{propHat:.85}},
  smpigeon:{p:{propPhone:2}},auroraowl:{p:{propLs:1.9}},burowl:{p:{propBag:1.8}},crane:{p:{propTowel:1.8}},magpie:{p:{propCard:2,propCard2:1.7}},uswal:{p:{propRev:1.7}},
  penguin:{p:{propScarf:1.3}},b_astro:{p:{propScarf:1.3}},
  woodpecker:{acc:[[0,-.19,.72,.16,1.7,[0xdc2626,0xb91c1c,0xef4444]]]},
@@ -123,7 +123,9 @@ Object.assign(TOPS.D,{
  hatch_dark:{f:(a,o)=>{const z=o.top-.02;a('sph',0xa855f7,[0,.27,z],[.18,.17,.15]);a('sph',0xc084fc,[.17,.2,z],[.12,.12,.1]);a('sph',0xc084fc,[-.16,.23,z],[.13,.12,.11]);a('sph',0xe9d5ff,[-.04,.23,z+.13],[.07,.07,.05],null,1)}},
  archaeo_g:{f:(a,o)=>{const z=o.top+.03;a('cyl',0xf4e4bc,[0,.08,z],[.24,.24,.11]);for(let i=0;i<26;i++){const q=i*.5,r=.2-i*.0068;a('sph',i%3?0x8a5a2b:0x6b4220,[Math.cos(q)*r,.08+Math.sin(q)*r,z+.055],[.034-i*.0006,.034-i*.0006,.02],null,1)}a('horn',0xf4e4bc,[.19,.19,z],[.1,.1,.2],[Math.PI/2,0,.6])}},
  hatch_thunder:{f:(a,o)=>{const z=o.top+.07,r=[Math.PI/2,0,0];a('cyl',0x1f2430,[0,.13,z],[.1,.1,.24],r);a('cyl',0xf08a24,[0,-.03,z],[.103,.103,.12],r);a('cyl',0xe5e7eb,[0,-.11,z],[.045,.045,.05],r);a('box',0xffe14a,[.0,.13,z+.1],[.04,.13,.02],null,1);a('box',0xffe14a,[.0,.13,z+.1],[.13,.04,.02],null,1)}},
- /* 갓깬 삐약이: 깨진 알껍데기를 아직 입고 있음(위에서 보면 하얀 톱니) */hatch_chick:{f:(a,o)=>{const z=o.top-.15,r=Math.max(o.bx,.2)+.09;a('cyl',0xfffaf0,[0,.1,z],[r,r*1.12,.12]);for(let i=0;i<10;i++){const q=i*Math.PI/5;a('box',0xfffaf0,[Math.cos(q)*r*.97,.1+Math.sin(q)*r*1.08,z+.04],[.13,.13,.1],[0,0,q+Math.PI/4])}a('cyl',0xffe08a,[0,.1,z+.07],[r*.82,r*.95,.02],null,1);[[.22,.2],[-.2,.28],[.05,.42]].forEach(([x,y])=>a('sph',0xffb35c,[x,y,z+.1],[.035,.035,.02],null,1))}},
+ /* 갓깬 삐약이(v31.14 다시): 노란 몸 + 머리에 금 간 껍데기 모자(톱니 테두리) */hatch_chick:{f:(a,o)=>{const H=o.H,r=H.hr*.95,y=H.hy+.05,z=H.hz+H.hr*.52;a('hemi',0xe8d8b8,[0,y,z],[r,r,r*.9],[-.35,0,0]);for(let i=0;i<8;i++){const q=i*Math.PI/4;a('box',0xe8d8b8,[Math.cos(q)*r*.93,y+Math.sin(q)*r*.88,z+.01+Math.sin(q)*-.055],[.075,.075,.05],[-.35,0,q+Math.PI/4])}
+   [[-.03,.08,.8],[.025,.02,-.8],[-.03,-.04,.8]].forEach(([x,q,w])=>a('box',0x4a3b2c,[x,y+q,z+r*.93],[.024,.09,.02],[-.35-q*2,0,w],1))}},
+ /* 탈주 칠면조: 몸값(금화) 자루를 메고 도망 */turkey:{f:(a,o)=>{const z=o.top+.06;a('sph',0xc98500,[.02,.12,z],[.22,.23,.15]);a('cyl',0xc98500,[.02,-.12,z+.04],[.07,.07,.09],[.9,0,0]);a('ring',0x5a2408,[.02,-.09,z+.03],[.078,.078,.1],[.9,0,0],1);a('cyl',0x5a2408,[.02,.13,z+.14],[.14,.14,.03]);a('cyl',0xffc400,[.02,.13,z+.16],[.115,.115,.02],null,1);a('box',0x5a2408,[.02,.13,z+.175],[.035,.13,.012],null,1)}},
  frostpeng:{f:(a,o)=>{const z=o.top+.06;a('box',0xff3d6e,[0,.12,z],[.25,.34,.13]);a('box',0xffffff,[0,.0,z+.01],[.265,.13,.14]);a('box',0xe8b878,[0,.34,z],[.07,.15,.045])}},
  /* 눈보라 갈매기(눈사람 콘셉트): 당근 코 */blizgull:{f:(a,o)=>{const z=o.top+.08;a('cone',0xff7a1a,[0,.02,z],[.12,.12,.44],[Math.PI/2,0,0]);[-.6,0,.6].forEach(r=>a('leaf',0x65c21e,[0,.22,z],[.11,.22,.05],[0,0,r]));[-.02,.1].forEach(y=>a('box',0xc2500c,[.03,y,z+.075],[.09,.018,.012],null,1))}},
  falcon:{f:(a,o)=>{const z=o.top+.05,B=(x,y,w,h)=>a('box',0x111318,[x,.08+y,z+.035],[w,h,.02],null,1);a('cyl',0xffffff,[0,.08,z],[.23,.23,.05]);a('ring',0xe11d2e,[0,.08,z+.02],[.2,.2,.2],null,1);
