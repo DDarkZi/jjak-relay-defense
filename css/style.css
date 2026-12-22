@@ -781,3 +781,12 @@ body:has(#tut) #aug{visibility:hidden}
 .labbox .stghd{position:relative;justify-content:center}.labbox .stghd>button{position:absolute;right:0;top:50%;transform:translateY(-50%)}
 .augc em s{display:block;text-decoration:none;font-size:11px;color:#fde047;margin:0;min-height:0}
 @media (max-height:700px){#aug .augc em s{display:none}#aug .augc s{min-height:0}#aug .augc em.cb::before{content:"조합 "}}
+
+/* v32.2 회의: 일시정지 줄(아이콘·이름·값 또는 스위치) · 광장 이름표와 버튼 */
+#pm .pmb:not(#pmx){display:flex;align-items:center;gap:10px;text-align:left;padding:0 12px}#pm .pmb i{flex:none;width:26px;display:flex;justify-content:center}#pm .pmb i .si{width:22px;height:22px;margin:0}#pm .pmb b{flex:1;font-weight:700}
+#pm .pmb em{font-style:normal;font-weight:800;color:#fde047;background:#14123a;border-radius:8px;padding:4px 10px;min-width:52px;text-align:center}
+#pm .pmb em.sw{position:relative;width:48px;min-width:48px;height:26px;padding:0;border-radius:13px;border:2px solid #000;background:#475569}#pm .pmb em.sw u{position:absolute;left:2px;top:2px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .15s}#pm .pmb em.sw.on{background:#22c55e}#pm .pmb em.sw.on u{left:24px}
+.srl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.pn{background:#0b0a24b8;border-radius:7px;padding:1px 6px}
+.pzh button{min-height:40px}.pzh #pzx{font-weight:800}
+#pmx .si,#pmx .si *{stroke:#fff}

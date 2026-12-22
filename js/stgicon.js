@@ -68,6 +68,7 @@ const SI={
  check:`<path d="M4.5 12.5l5 5 10-11" fill="none" stroke="#1f2937" stroke-width="3.4"/>`,
  play:`<path d="M7 4.2v15.6L19.5 12z" fill="#FFD23F"/>`,
  book:`<path d="M3 5.2c3-1.4 6-1.4 9 .6v14.4c-3-2-6-2-9-.6z" fill="#60A5FA"/><path d="M21 5.2c-3-1.4-6-1.4-9 .6v14.4c3-2 6-2 9-.6z" fill="#93C5FD"/>`,
+ vib:`<rect x='7.5' y='3' width='9' height='18' rx='2.2' fill='#A5B4FC'/><rect x='9.3' y='5.6' width='5.4' height='10.4' rx='.8' fill='#1E1B4B'/><circle cx='12' cy='18.5' r='1' fill='#fff' stroke='none'/><path d='M4.6 8.5v7M1.9 10.3v3.4M19.4 8.5v7M22.1 10.3v3.4' fill='none' stroke='#FFD23F' stroke-width='1.9' stroke-linecap='round'/>`,
  sound:`<path d="M3.5 9h4l5-4.5v15l-5-4.5h-4z" fill="#FFD23F"/><path d="M15.6 8.6a5 5 0 0 1 0 6.8M18.2 6a8.6 8.6 0 0 1 0 12" fill="none" stroke-width="2"/>`,
  mute:`<path d="M3.5 9h4l5-4.5v15l-5-4.5h-4z" fill="#94A3B8"/><path d="M15.5 9l5 6M20.5 9l-5 6" fill="none" stroke="#EF4444" stroke-width="2.4"/>`,
  pause:`<rect x="5.5" y="4.5" width="4.6" height="15" rx="1.2" fill="#fff"/><rect x="13.9" y="4.5" width="4.6" height="15" rx="1.2" fill="#fff"/>`,
