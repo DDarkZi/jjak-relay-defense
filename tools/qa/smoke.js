@@ -88,6 +88,15 @@ const T={
   for(let i=0;i<2000&&!over&&NEST.on<3;i++){S.stg.wi=Math.max(S.stg.wi,3);step(.1)}r.open=NEST.on===3;over=true;
   STG.pend=null;S.stg=null;start();r.back=COLS===7&&ROWS===16&&!NEST&&S.pl[0].grid.length===16;over=true;NESTD.on=on0;STG.auto=0;return r});
   const ok=Object.values(o).every(Boolean);return ok?['PASS','11×11 둥근 판 · 입구 4곳(처음 2곳) · 둥지·입구 칸 못 지음 · 길 안 막힘 · 새가 남쪽 입구에서 와서 둥지에 닿으면 목숨 감소 · 하늘 새는 둥지로 · 4웨이브에 입구 3곳 · 끝나면 7×16']:['FAIL',JSON.stringify(o)]}},
+ sht:{n:'꽁꽁 깨기(v31.12): 스테이지에서 언 새를 강타 타워로 때리면 추가 피해, 보스는 적게, 8인 대전·끔에선 없음',f:async(p)=>{const o=await p.evaluate(()=>{const r={};diff='M';over=false;
+  const mk=(P,id,x,y,h)=>{spawnAt(P,UB[id],1,h,x,y,{mig:1,mh:h});return P.units[P.units.length-1]},hv=T.find(t=>t.heavy&&!t.slow&&!t.self),fr=T.find(t=>t.freeze);
+  STG.auto=1;STG.pend=stgMake(1,1);start();S.cdn=0;let P=S.pl[0];P.units=[];const u=mk(P,'turkey',2,3,4000),v=mk(P,'chick',2.5,3,4000),t={bp:hv,d:100,lv:1,cd:0};
+  let h=u.hp;msHit(P,t,hv,u,[u],0,0);r.need=u.hp===h;u.stun=1;shtIce(P,u,1);msHit(P,{bp:fr,d:100,lv:1},fr,u,[u],0,0);r.ice=u.hp===h&&u.stun>0;
+  h=u.hp;const h2=v.hp;msHit(P,t,hv,u,[u],0,0);r.dmg=h-u.hp;r.side=h2-v.hp;r.free=u.stun===0;h=u.hp;u.stun=1;shtIce(P,u,1);msHit(P,t,hv,u,[u],0,0);r.cd=u.hp===h;
+  const w=mk(P,'pigeon',5,7,4000);w.bp=Object.assign({},w.bp,{boss:1});w.stun=1;shtIce(P,w,1);h=w.hp;msHit(P,t,hv,w,[w],0,0);r.boss=h-w.hp;
+  const k=SHT.on;SHT.on=false;w.shU=0;w.stun=1;w.fzT=S.t+1;h=w.hp;msHit(P,t,hv,w,[w],0,0);r.off=w.hp===h;SHT.on=k;
+  over=true;STG.pend=null;S.stg=null;over=false;start();P=S.pl[0];const z=mk(P,'turkey',2,3,4000);z.stun=1;shtIce(P,z,1);h=z.hp;msHit(P,t,hv,z,[z],0,0);r.vs=z.hp===h&&!z.fzT;over=true;return r});
+  return o.need&&o.ice&&o.dmg>150&&o.side>50&&o.side<o.dmg&&o.free&&o.cd&&o.boss<o.dmg&&o.boss>0&&o.off&&o.vs?['PASS',`추가 피해 ${Math.round(o.dmg)} · 파편 ${Math.round(o.side)} · 보스 ${Math.round(o.boss)} · 연속 깨기 막힘 · 8인 대전 없음`]:['FAIL',JSON.stringify(o)]}},
  tns:{n:'스테이지 기습 새 떼(v30.5): 가끔 한 번만, 얼리기·경고는 꺼짐, 8인 대전엔 없음',f:async(p)=>{const o=await p.evaluate(()=>{const r={};diff='M';over=false;
   let k=0;for(let i=0;i<200;i++){STG.pend=stgMake(0,1);start();try{augClose()}catch(e){}if(S.stg.tn)k++;over=true}r.pr=k/200;
   STG.pend=stgMake(0,0);start();r.no11=!S.stg.tn;over=true;
