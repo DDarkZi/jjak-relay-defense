@@ -80,7 +80,11 @@ shopUI=function(){const box=$('shopl');if(!box)return;$('shopn').textContent=SV.
  ['tipx','dexx'].forEach(i=>{const b=$(i);if(b){b.textContent='✕';b.classList.add('x30');b.setAttribute('aria-label','닫기')}});
  /* 설명: 처음 하는 사람용 3줄 + 8인 대전 규칙은 접기 + 개인정보처리방침 */
  const tb=document.querySelector('#tipm .tipb');if(tb){const cs=[...tb.querySelectorAll(':scope>.card')].filter(c=>/기본 설명|새 능력|깃털|타워 성격|모드/.test((c.querySelector('b')||{}).textContent||''));
-  const q=document.createElement('div');q.className='card tipq';q.innerHTML=`<b>${si('tip')} 처음이라면 이것만</b><ol><li>메인에서 <b>스테이지</b>를 눌러 1-1부터 시작해요. 새가 길을 따라 걸어와요.</li><li>빈 칸을 눌러 타워를 지어요. 벽으로 길을 길게 만들수록 타워가 오래 때려요.</li><li>웨이브를 막으면 카드 1장을 골라요. 별을 모으면 깃털을 받아 연구소와 숙련도에 써요.</li></ol><small class="m">8인 대전은 AI 7명과 새를 주고받는 대결이에요. 규칙은 아래에서 펼쳐 보세요.</small>`;
+  const q=document.createElement('div');q.className='card tipq';q.innerHTML=`<b>${si('tip')} 처음이라면 이것만</b><ol><li>메인에서 <b>스테이지</b>를 눌러 1-1부터 시작해요. 새가 길을 따라 걸어와요.</li><li>빈 칸을 눌러 타워를 지어요. 벽으로 길을 길게 만들수록 타워가 오래 때려요.</li><li>웨이브를 막으면 카드 1장을 골라요. 별을 모으면 깃털을 받아 연구소와 숙련도에 써요.</li></ol><small class="m">8인 대전은 AI 7명과 새를 주고받는 대결이에요. 규칙은 위의 '대전 규칙' 탭에 있어요.</small>`;
   if(cs.length){const d=document.createElement('details');d.className='card tipdet';d.innerHTML='<summary><b>8인 대전 자세한 규칙</b> <small class="m">(눌러서 펼치기)</small></summary>';cs[0].before(d);cs.forEach(c=>d.append(c));d.before(q)}else tb.prepend(q);
-  const pv=document.createElement('p');pv.className='tippv';pv.innerHTML='<a href="privacy.html" target="_blank" rel="noopener">개인정보처리방침</a>';tb.append(pv)}
+  const pv=document.createElement('p');pv.className='tippv';pv.innerHTML='<a href="privacy.html" target="_blank" rel="noopener">개인정보처리방침</a>';tb.append(pv);
+  /* 📑 v31.11 설명 화면 탭(제미나이+Claude 회의): 줄글 한 장 → 처음·모드·규칙·소식 */
+  const G=[['처음','tip',[]],['모드','map',[]],['대전 규칙','cup',[]],['소식','time',[]]];let g=0;[...tb.children].forEach(e=>{if(e===pv)return;const t=e.textContent;if(e.tagName==='H3')g=/모드/.test(t)?1:/규칙/.test(t)?2:3;const k=e.classList.contains('tipdet')?2:e.tagName==='H3'||g?g:0;G[k][2].push(e)});
+  const bar=document.createElement('div');bar.className='tiptab';const go=k=>{G.forEach(([,,L],i)=>L.forEach(e=>e.classList.toggle('tiph',i!==k)));[...bar.children].forEach((b,i)=>b.classList.toggle('on',i===k));tb.scrollTop=0};
+  G.forEach(([n,,],i)=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>{try{sfx('click')}catch(e){}go(i)};bar.append(b)});tb.prepend(bar);const rs=tb.querySelector('.tutrs');if(rs)tb.insertBefore(rs,pv);go(0)}
 }catch(e){console.error(e)}})();
