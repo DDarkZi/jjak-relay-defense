@@ -1499,7 +1499,7 @@ let talkN=0;function sync3(dt){try{prevUpd()}catch(e){}try{guideUpd()}catch(e){}
    let pp=m.getObjectByName('poop');const on=t.poop>S.t;if(on&&!pp){pp=new THREE.Group();pp.name='poop';[[0,0,0,.17],[.11,.07,.02,.09],[-.09,.08,.03,.07],[.03,-.1,.01,.06]].forEach(([x,y,z,r])=>{const q=new THREE.Mesh(new THREE.SphereGeometry(r,10,6),new THREE.MeshStandardMaterial({color:0xffffff,roughness:.5}));q.scale.z=.35;q.position.set(x,y,z);pp.add(q)});pp.position.z=1.05;m.add(pp)}if(pp)pp.visible=on}/* 💩 똥 얼룩 */
   if(t.bp.cctv){const r=t.r/s,a=m.getObjectByName('scan'),w=m.getObjectByName('scanw');if(a){a.scale.set(r,r,1);w.scale.set(r,r,1);w.rotation.z=S.t*1.6}}
   if(t.bp.id!=='wall'&&m.userData.lv!==t.lv){const old=m.getObjectByName('lvE');if(old){m.remove(old);old.traverse(o=>{if(o.material)o.material.dispose()})}const eg=new THREE.Group();eg.name='lvE';
-   if(t.lv>=2){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:starTex(t.lv),transparent:true,depthWrite:false}));sp.geometry.userData.cached=1;sp.scale.set(.5,.5,1);sp.position.set(.32,-.25,1.25);sp.renderOrder=6;eg.add(sp)}m.add(eg);m.userData.lv=t.lv}
+   if(t.lv>=2){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:starTex(t.lv),transparent:true,depthWrite:false}));sp.geometry.userData.cached=1;sp.scale.set(.4,.4,1);sp.position.set(.42,-.4,1.1)/* v31.10 별이 타워 얼굴을 가리지 않게 */;sp.renderOrder=6;eg.add(sp)}m.add(eg);m.userData.lv=t.lv}
   (m.userData.sp||[]).forEach(o=>o.rotation.z+=dt*o.userData.v*(t.dis>0?0:1))}));
  tm.forEach((m,k)=>{if(!seen.has(k)){rmM(m);tm.delete(k)}});craneCone(null);
  const us=new Set();
@@ -2004,17 +2004,20 @@ const ART=(()=>{
  // ---------- 파티클 시스템 (Points 1개 = 드로우콜 1, 풀 고정) ----------
  const VS='attribute vec4 aCol;attribute vec3 aP;uniform float uS;varying vec4 vC;varying vec2 vR;varying float vS;void main(){vC=aCol;vR=vec2(cos(aP.y),sin(aP.y));vS=aP.z;vec4 mv=modelViewMatrix*vec4(position,1.);gl_PointSize=aP.x*uS/-mv.z;gl_Position=projectionMatrix*mv;}';
  const FS='uniform sampler2D uT;varying vec4 vC;varying vec2 vR;varying float vS;void main(){if(vC.a<.003)discard;vec2 p=gl_PointCoord-.5;p=vec2(vR.x*p.x-vR.y*p.y,vR.y*p.x+vR.x*p.y)*1.12+.5;if(p.x<0.||p.y<0.||p.x>1.||p.y>1.)discard;float c=mod(vS,4.),r=floor(vS/4.+.01);vec4 t=texture2D(uT,vec2((c+p.x)*.25,1.-(r+p.y)*.5));gl_FragColor=vec4(vC.rgb*t.rgb,vC.a*t.a);}';
+ /* 💥 v31.10 이펙트 잘 보이게(사용자 12-22): 밝은 바닥에서 '더하기' 빛이 하얗게 날아가 안 보이던 것 → 색을 덮어 그리고 진한 테두리·밝은 심. 끄기 ?fx=0 */
+ const FXB=!(typeof location!=='undefined'&&/[?&]fx=0/.test(location.search));
+ const FS2=FS.replace('gl_FragColor=vec4(vC.rgb*t.rgb,vC.a*t.a);','float e=smoothstep(.12,.55,t.a);vec3 k=mix(vC.rgb*.42,vC.rgb,e);k=mix(k,vec3(1.),smoothstep(.82,1.,t.a)*uG);float A=min(1.,t.a*1.55)*vC.a;gl_FragColor=vec4(k*A,A*mix(1.,.86,uG));').replace('uniform sampler2D uT;','uniform sampler2D uT;uniform float uG;');
  const PU={uS:{value:600},uT:{value:null}};
  function mkSys(N,blend,ro){const g=new THREE.BufferGeometry(),P=new Float32Array(N*3),C=new Float32Array(N*4),Q=new Float32Array(N*3);
   const ap=new THREE.BufferAttribute(P,3),ac=new THREE.BufferAttribute(C,4),aq=new THREE.BufferAttribute(Q,3);[ap,ac,aq].forEach(a=>a.setUsage(THREE.DynamicDrawUsage));
   g.setAttribute('position',ap);g.setAttribute('aCol',ac);g.setAttribute('aP',aq);g.userData.cached=1;
-  const m=new THREE.ShaderMaterial({uniforms:PU,vertexShader:VS,fragmentShader:FS,transparent:true,depthWrite:false,blending:blend});
+  const m=FXB?new THREE.ShaderMaterial({uniforms:{uS:PU.uS,uT:PU.uT,uG:{value:blend===THREE.AdditiveBlending?.55:0}},vertexShader:VS,fragmentShader:FS2,transparent:true,depthWrite:false,blending:THREE.CustomBlending,blendSrc:THREE.OneFactor,blendDst:THREE.OneMinusSrcAlphaFactor}):new THREE.ShaderMaterial({uniforms:PU,vertexShader:VS,fragmentShader:FS,transparent:true,depthWrite:false,blending:blend});
   const o=new THREE.Points(g,m);o.frustumCulled=false;o.renderOrder=ro;
   return{N,o,P,C,Q,ap,ac,aq,V:new Float32Array(N*3),L:new Float32Array(N),ML:new Float32Array(N),S0:new Float32Array(N),S1:new Float32Array(N),A0:new Float32Array(N),RV:new Float32Array(N),G:new Float32Array(N),D:new Float32Array(N),W:new Float32Array(N),F:new Uint8Array(N),cur:0,live:0,dirty:false}}
  let PA=null,PN=null;// PA: 더하기 블렌딩(불꽃·별·스파크), PN: 일반(깃털·거품·파편·연기)
  // 하나 내보내기 (shape: 0빛 1별 2깃털 3거품 4파편 5스파크 6연기 7하트)
  function E(s,sh,x,y,z,vx,vy,vz,life,s0,s1,col,al,gr,dr,w,fl){if(!s)return;let i=s.cur,n=0;while(s.L[i]>0&&n<s.N){i=(i+1)%s.N;n++}// 빈 칸 찾기, 없으면 가장 오래된 칸 덮어쓰기
-  s.cur=(i+1)%s.N;const j=i*3,k=i*4;s.P[j]=x;s.P[j+1]=y;s.P[j+2]=z;s.V[j]=vx;s.V[j+1]=vy;s.V[j+2]=vz;s.L[i]=s.ML[i]=life;s.S0[i]=s0;s.S1[i]=s1;s.A0[i]=al;
+  s.cur=(i+1)%s.N;const j=i*3,k=i*4;s.P[j]=x;s.P[j+1]=y;s.P[j+2]=z;s.V[j]=vx;s.V[j+1]=vy;s.V[j+2]=vz;s.L[i]=s.ML[i]=life;if(FXB){const q=sh===6?1.1:1.38;s0*=q;s1*=q}s.S0[i]=s0;s.S1[i]=s1;s.A0[i]=al;
   s.C[k]=((col>>16)&255)/255;s.C[k+1]=((col>>8)&255)/255;s.C[k+2]=(col&255)/255;s.C[k+3]=0;s.Q[j]=s0;s.Q[j+1]=rnd()*6.28;s.Q[j+2]=sh;s.RV[i]=(rnd()-.5)*(fl&6?6:2);s.G[i]=gr;s.D[i]=dr;s.W[i]=w;s.F[i]=fl;s.dirty=true}
  function stepSys(s,dt){if(!s.dirty)return;let live=0;const t=clock;
   for(let i=0;i<s.N;i++){if(s.L[i]<=0)continue;s.L[i]-=dt;const j=i*3,k=i*4;if(s.L[i]<=0){s.C[k+3]=0;s.Q[j]=0;continue}live++;
@@ -2030,8 +2033,8 @@ const ART=(()=>{
 
  // ---------- 메시 풀: 링 파동, 불기둥, 비네트 ----------
  const RINGS=[],PIL=[];let VG=null,vgL=0,vgM=1,vgA=0;
- function mkPools(){const rg=gk('ring',()=>new THREE.RingGeometry(.82,1,40));
-  for(let i=0;i<12;i++){const m=new THREE.Mesh(rg,keep(basic(0xffffff,{transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide})));m.visible=false;m.renderOrder=12;m.userData.L=0;root.add(m);RINGS.push(m)}
+ function mkPools(){const rg=gk('ring',()=>{if(!FXB)return new THREE.RingGeometry(.82,1,40);const g=new THREE.RingGeometry(.76,1.03,40,3),a=g.attributes.position,C=[];for(let i=0;i<a.count;i++){const r=Math.hypot(a.getX(i),a.getY(i)),v=r<.78||r>1.01?.3:1.15;C.push(v,v,v)}g.setAttribute('color',new THREE.Float32BufferAttribute(C,3));return g});
+  for(let i=0;i<12;i++){const m=new THREE.Mesh(rg,keep(basic(0xffffff,FXB?{vertexColors:true,transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide}:{transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide})));m.visible=false;m.renderOrder=12;m.userData.L=0;root.add(m);RINGS.push(m)}
   const cg=gk('pillar',()=>{const g=new THREE.CylinderGeometry(1,.7,1,16,1,true);g.rotateX(Math.PI/2);g.translate(0,0,.5);return g});
   for(let i=0;i<3;i++){const m=new THREE.Mesh(cg,keep(basic(0xff9a3c,{transparent:true,opacity:0,alphaMap:vgrad(),depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide})));m.visible=false;m.renderOrder=12;m.userData.L=0;root.add(m);PIL.push(m)}
   VG=new THREE.Mesh(gk('plane1',()=>new THREE.PlaneGeometry(1,1)),keep(basic(0xff0000,{transparent:true,opacity:0,alphaMap:vign(),depthWrite:false,depthTest:false})));VG.visible=false;VG.renderOrder=30;root.add(VG)}
@@ -3963,7 +3966,7 @@ let FURT=null;function furTex(){if(FURT)return FURT;const c=document.createEleme
   orb:(g)=>{dsk(g,8,8,5,5,'#ffffff');dsk(g,8,8,3,3,'#ffffff')}};
  function px1(g,x,y,c){g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),1,1)}
  function dsk(g,cx,cy,rx,ry,c){g.fillStyle=c;for(let y=-ry;y<=ry;y++){const w=Math.round(rx*Math.sqrt(Math.max(0,1-(y/ry)**2)));g.fillRect(cx-w,cy+y,w*2+1,1)}}
- function pjMat(k,tint){const key=k+(tint??'');if(PJS[key])return PJS[key];if(!PJT[k]){const cv=document.createElement('canvas');cv.width=cv.height=16;PJD[k](cv.getContext('2d'));const tx=new THREE.CanvasTexture(cv);tx.magFilter=tx.minFilter=THREE.NearestFilter;tx.generateMipmaps=false;PJT[k]=tx}
+ function pjMat(k,tint){const key=k+(tint??'');if(PJS[key])return PJS[key];if(!PJT[k]){const cv=document.createElement('canvas');cv.width=cv.height=16;PJD[k](cv.getContext('2d'));let cc=cv;if(FXB&&k!=='net'){cc=document.createElement('canvas');cc.width=cc.height=18;const g=cc.getContext('2d');[[0,1],[2,1],[1,0],[1,2]].forEach(([a,b])=>g.drawImage(cv,a,b));g.globalCompositeOperation='source-in';g.fillStyle='#15131f';g.fillRect(0,0,18,18);g.globalCompositeOperation='source-over';g.drawImage(cv,1,1)}const tx=new THREE.CanvasTexture(cc);tx.magFilter=tx.minFilter=THREE.NearestFilter;tx.generateMipmaps=false;PJT[k]=tx}
   return PJS[key]=new THREE.SpriteMaterial({map:PJT[k],color:tint??0xffffff,transparent:true,depthWrite:false})}
  // 타워 → [모양, 궤적(dart 곧게/lob 포물선/float 둥실/zap 번개/sky 하늘번개/beam 광선), 크기, 색칠(orb·zap용)]
  const PSTY={egg:['egg','lob',.32],air:['feather','dart',.36],acorn:['acorn','lob',.4],snack:['crumb','spray',.22],pylon:[0,'zap',0,0x7dd3fc],net:['net','lob',.5],
@@ -3974,8 +3977,8 @@ let FURT=null;function furTex(){if(FURT)return FURT;const c=document.createEleme
  const ZG=new THREE.CylinderGeometry(1,1,1,5),ZM={},UP3=new THREE.Vector3(0,1,0);ZG.userData.cached=1;
  function zmat(c){return ZM[c]||(ZM[c]=new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:.95,depthWrite:false}))}
  // 굵은 번개·광선: 짧은 막대 여러 개를 지그재그로 이어요(1픽셀 선보다 휴대폰에서 잘 보임). 시간이 지나면 가늘어지며 사라짐
- function zline(x0,y0,z0,x1,y1,z1,col,n,amp,life,th){const pts=[];th=th||.05;for(let i=0;i<=n;i++){const t=i/n,j=i&&i<n?amp:0;pts.push(new THREE.Vector3(x0+(x1-x0)*t+(rnd()-.5)*j,y0+(y1-y0)*t+(rnd()-.5)*j,z0+(z1-z0)*t+(rnd()-.5)*j*.6))}
-  const g=new THREE.Group();g.renderOrder=35;for(let i=0;i<n;i++){const a=pts[i],b=pts[i+1],d=b.clone().sub(a),L=d.length();if(L<1e-4)continue;const m=new THREE.Mesh(ZG,zmat(col));m.renderOrder=35;m.position.copy(a).addScaledVector(d,.5);m.quaternion.setFromUnitVectors(UP3,d.normalize());m.scale.set(th,L,th);g.add(m)}
+ function zline(x0,y0,z0,x1,y1,z1,col,n,amp,life,th){const pts=[];th=th||.05;if(FXB){th*=th>.08?.95:1.45;life*=1.5}const cs=FXB&&col!==0xffffff&&PZL.length<26;for(let i=0;i<=n;i++){const t=i/n,j=i&&i<n?amp:0;pts.push(new THREE.Vector3(x0+(x1-x0)*t+(rnd()-.5)*j,y0+(y1-y0)*t+(rnd()-.5)*j,z0+(z1-z0)*t+(rnd()-.5)*j*.6))}
+  const g=new THREE.Group();g.renderOrder=35;for(let i=0;i<n;i++){const a=pts[i],b=pts[i+1],d=b.clone().sub(a),L=d.length();if(L<1e-4)continue;const m=new THREE.Mesh(ZG,zmat(col));m.renderOrder=35;m.position.copy(a).addScaledVector(d,.5);m.quaternion.setFromUnitVectors(UP3,d.normalize());m.scale.set(th,L,th);g.add(m);if(cs){const c=new THREE.Mesh(ZG,zmat(0x1b1733));c.renderOrder=33;c.position.copy(m.position);c.quaternion.copy(m.quaternion);{const w=(th+.028)/th;c.scale.set(th*w,L*1.02,th*w);c.userData.k=w}g.add(c)}}
   root.add(g);PZL.push({g,t:0,life,th})}
  function fire(tower,b,x,y,tx,ty,z,col,onHit){const st=PSTY[tower]||[ 'orb','dart',.28,b.col??col],sty=st[1];
   if(sty==='none'){onHit();return}
@@ -3983,12 +3986,12 @@ let FURT=null;function furTex(){if(FURT)return FURT;const c=document.createEleme
   if(sty==='sky'){zline(tx+(rnd()-.5)*.4,ty+.6,4.2,tx,ty,z,st[3],9,.45,.18,.09);zline(tx,ty+.6,4.2,tx,ty,z,0xffffff,9,.15,.12,.035);onHit();return}
   if(sty==='beam'){zline(x,y,1.1,tx,ty,z,st[3],1,0,.2,.11);zline(x,y,1.1,tx,ty,z,0xffffff,1,0,.14,.045);onHit();return}
   const n=sty==='spray'?3:1,d=Math.hypot(tx-x,ty-y),dur=sty==='dart'?Math.max(.08,d/16):sty==='float'?Math.max(.25,d/5):Math.max(.22,d/8),arc=sty==='lob'?.5+d*.12:sty==='spray'?.35:sty==='float'?.15:0;
-  for(let i=0;i<n;i++){const sp=new THREE.Sprite(pjMat(st[0],st[3]));sp.scale.set(st[2]*1.7,st[2]*1.7,1);sp.renderOrder=34;root.add(sp);const jx=n>1?(rnd()-.5)*.5:0,jy=n>1?(rnd()-.5)*.5:0;
+  for(let i=0;i<n;i++){const sp=new THREE.Sprite(pjMat(st[0],st[3]));sp.scale.set(st[2]*(FXB?2.35:1.7),st[2]*(FXB?2.35:1.7),1);sp.renderOrder=34;root.add(sp);const jx=n>1?(rnd()-.5)*.5:0,jy=n>1?(rnd()-.5)*.5:0;
    PJ.push({sp,x0:x,y0:y,z0:.9,x1:tx+jx,y1:ty+jy,z1:z,t:0,dur:dur*(1+i*.15),arc,spin:sty==='lob'?(rnd()<.5?-8:8):0,rot:Math.atan2(ty-y,tx-x),sty,on:i===0?onHit:null,trail:sty==='dart'?col:null})}}
  function pjUpdate(dt){for(let i=PJ.length-1;i>=0;i--){const p=PJ[i];p.t+=dt/p.dur;if(p.t>=1){root.remove(p.sp);PJ.splice(i,1);if(p.on)p.on();continue}const t=p.t;
    p.sp.position.set(p.x0+(p.x1-p.x0)*t,p.y0+(p.y1-p.y0)*t+(p.sty==='float'?Math.sin(t*12)*.08:0),p.z0+(p.z1-p.z0)*t+p.arc*4*t*(1-t));
    p.sp.material.rotation=p.spin?p.t*p.spin:(p.sty==='dart'?p.rot-Math.PI/4:0);if(p.trail!=null&&rnd()<.5)E(PA,0,p.sp.position.x,p.sp.position.y,p.sp.position.z,0,0,0,.18,.12,.03,p.trail,.7,0,0,0,0)}
-  for(let i=PZL.length-1;i>=0;i--){const z=PZL[i];z.t+=dt;const k=Math.max(0,1-z.t/z.life);z.g.children.forEach(m=>{m.scale.x=m.scale.z=z.th*k});if(z.t>=z.life){root.remove(z.g);PZL.splice(i,1)}}}
+  for(let i=PZL.length-1;i>=0;i--){const z=PZL[i];z.t+=dt;const k=Math.max(0,1-z.t/z.life);z.g.children.forEach(m=>{m.scale.x=m.scale.z=z.th*k*(m.userData.k||1)});if(z.t>=z.life){root.remove(z.g);PZL.splice(i,1)}}}
  A.shoot=({tower,x,y,tx,ty,air,col,b,big})=>{if(!PA||!b)return;const z=air?1.4:.4;
   const kind=elemOf(b)||(tower==='egg'?'egg':tower==='air'?'air':'dust');const k=kind==='dark'&&tower==='bat'?'dark':kind;
   // 발사구 반짝
