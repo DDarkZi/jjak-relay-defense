@@ -140,9 +140,11 @@
     그림은 45도 위에서 내려다본 자리에 맞춰 놓았는데, 큰 새는 거의 옆에서 찍어 들고 있는 소품이 눈을 가렸음(사용자가 고른 심쿵 삐약이 화면에서 발견).
     BP.low(m, 숙임): 몸 묶음(userData.t)을 앞으로 숙이고 가장 낮은 곳이 받침대에, 몸 가운데가 받침대 가운데에 오게 옮김. 예전 그림(NB.KO·?nb=0·3D 모델)은 그대로 */
  BP.TILT={lobby:.34,plaza:0,board:.13};
- BP.low=(m,x)=>{const u=m&&m.userData;if(!BP.on||!u||!u.nb||!u.t)return m;const q=u.nb,t=u.t,s=t.scale.x,c=Math.cos(x),n=Math.sin(x),K='lo'+x;let lo=q[K];
-  if(lo==null){lo=9;const f=(g,py,pz)=>{if(!g)return;const p=g.attributes.position;for(let i=0;i<p.count;i++){const z=(p.getY(i)+py)*n+(p.getZ(i)+pz)*c;if(z<lo)lo=z}};f(q.b.l,0,0);q.S.forEach(a=>f(a.g.l,0,0));q[K]=lo}
-  t.rotation.x=x;u.bz=-lo*s+.012;t.position.set(0,.34*n*s,u.bz);return m};
+ /* 몸을 z축으로 r만큼 돌린 뒤 x만큼 숙였을 때 가장 낮은 곳 */const low=(q,x,r)=>{const K='lo'+x+'_'+r;if(q[K]!=null)return q[K];let lo=9;const c=Math.cos(x),n=Math.sin(x),cr=Math.cos(r),sr=Math.sin(r),f=g=>{if(!g)return;const p=g.attributes.position;for(let i=0;i<p.count;i++){const z=(p.getX(i)*sr+p.getY(i)*cr)*n+p.getZ(i)*c;if(z<lo)lo=z}};f(q.b.l);q.S.forEach(a=>f(a.g.l));return q[K]=lo};
+ const ZA=new THREE.Vector3(0,0,1),XA=new THREE.Vector3(1,0,0),Q1=new THREE.Quaternion(),Q2=new THREE.Quaternion();
+ BP.low=(m,x)=>{const u=m&&m.userData;if(!BP.on||!u||!u.nb||!u.t)return m;const q=u.nb,t=u.t,s=t.scale.x,y=.34*Math.sin(x)*s,z0=-low(q,x,0)*s+.012;
+  t.rotation.set(x,0,0);u.bz=z0;t.position.set(0,y,z0);
+  /* 받침대에서 좌우로 돌 때도 늘 카메라 쪽으로 숙임(옆으로 쓰러지는 것처럼 보이지 않게) */if(!u.an0)u.an0=u.an;u.an=x<.2?u.an0:(tm,g)=>{const r=g.rotation.z,k=Math.min(1,Math.abs(r)/.55),e=low(q,x,r<0?-.55:.55);u.bz=z0+(-e*s+.012-z0)*k;u.an0(tm,g);t.quaternion.setFromAxisAngle(ZA,-r).multiply(Q1.setFromAxisAngle(XA,x)).multiply(Q2.setFromAxisAngle(ZA,r));t.position.x=y*-Math.sin(-r);t.position.y=y*Math.cos(r)};return m};
  if(typeof heroMesh==='function'){const _h=heroMesh;heroMesh=function(){return BP.low(_h.apply(this,arguments),BP.TILT.lobby)}}
  if(typeof pzBird==='function'){const _p=pzBird;pzBird=function(){const r=_p.apply(this,arguments);BP.low(r.m,BP.TILT.plaza);return r}}
  if(!/[?&]bp3=0/.test(location.search))BP.set(1);
