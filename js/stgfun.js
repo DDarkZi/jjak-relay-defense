@@ -58,7 +58,7 @@ function funInit(st){const p=S.pl[0],q=FUN.force||FUN.CH[st.d.c],k=Array.isArray
  const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
  if(k==='hay'){f.x=R(1,COLS-2);f.y=ROWS-1;f.on=1}
  else if(k==='keg')f.L=[];
- else if(k==='rod'||k==='sun'){for(let i=0;i<40;i++){const x=k==='rod'?R(2,COLS-3):(Math.random()<.5?0:COLS-1),y=k==='rod'?R(5,ROWS-7):R(5,ROWS-6);if(!p.grid[y][x]&&funSolid(p,k,x,y,v)){f.x=x;f.y=y;break}}
+ else if(k==='rod'||k==='sun'){for(let i=0;i<40;i++){const x=k==='rod'?R(2,COLS-3):(Math.random()<.5?0:COLS-1),y=k==='rod'?R(5,ROWS-7):R(5,ROWS-6);if(Math.hypot(cellX(x,y)-cellX(COLS>>1,ROWS>>1),cellY(y)-cellY(ROWS>>1))<1.2)continue;/* 영웅이 처음 서는 자리는 비움 */if(!p.grid[y][x]&&funSolid(p,k,x,y,v)){f.x=x;f.y=y;break}}
   if(f.x==null){st.fn.k=null;return}
   if(k==='rod')f.ch=.35;else{f.dir=f.x?3:0;f.an=null;funBeam(st,p)}}}
 /* 보물새: 한 판에 많아야 1번, 안 나온 판이 이어지면 조금씩 잘 나옴 */
@@ -263,10 +263,13 @@ function funGold(id){const m=birdMesh3(UB[id]||UB.pigeon,0xfacc15),G0=new THREE.
  /* 화약통 자리에 지으면 통이 옆 길로 옮겨 감 */
  const _b=actBuild;actBuild=function(pid,x,y,...a){const r=_b.call(this,pid,x,y,...a);try{const st=funSt();if(st&&!pid&&st.fn.k==='keg'&&S.pl[0].grid[y]&&S.pl[0].grid[y][x])for(const o of st.fn.L)if(o.x===x&&o.y===y&&!funKegPut(S.pl[0],st.fn,o))o.x_=1}catch(e){}return r};
  /* 판 누르기: 보물새 → 장치 → 원래(타워 짓기·고르기) */
- $('cv').addEventListener('pointerdown',e=>{const st=funSt();if(!st||over||paused||st.cOpen||S.cdn>0||!Cam||view!==0)return;const rc=$('cv').getBoundingClientRect(),px=e.clientX-rc.left,py=e.clientY-rc.top,b=st.tb;
+ $('cv').addEventListener('pointerdown',e=>{const st=funSt();if(!st||over||paused||st.cOpen||S.cdn>0||!Cam||view!==0)return;const rc=$('cv').getBoundingClientRect(),hr=typeof HR!=='undefined'&&st.hr?st.hr:null,px=e.clientX-rc.left,py=e.clientY-rc.top,b=st.tb;
   const at=(x,y,z)=>{const v=new THREE.Vector3(x,BH-y,z).applyMatrix4(Sc.matrixWorld).project(Cam);return Math.hypot((v.x*.5+.5)*rc.width-px,(-v.y*.5+.5)*rc.height-py)};
+  if(hr&&HR.aim)return;/* 영웅을 보낼 칸을 고르는 중이면 영웅이 먼저 */
   if(b&&b.t!=null&&!b.done&&b.x!=null&&at(b.x,b.y,1.7)<34){FUN.pet();e.stopImmediatePropagation();e.preventDefault();return}
-  if(!st.fn.k)return;ray.setFromCamera({x:px/rc.width*2-1,y:-(py/rc.height)*2+1},Cam);const p=new THREE.Vector3();if(!ray.ray.intersectPlane(pln,p))return;const c=nearCell(p.x/XK,BH-p.y);if(c.d<.62&&funTap(c.x,c.y)){e.stopImmediatePropagation();e.preventDefault()}},true);
+  if(!st.fn.k)return;ray.setFromCamera({x:px/rc.width*2-1,y:-(py/rc.height)*2+1},Cam);const p=new THREE.Vector3();if(!ray.ray.intersectPlane(pln,p))return;const c=nearCell(p.x/XK,BH-p.y);if(hr&&hr.koT<=0){const B=hrBoss();if(B&&B[1].some(q=>q.x===c.x&&q.y===c.y))return}/* 보스 예고 칸도 영웅이 먼저 */
+  {/* 누를 수 있는 장치는 폰에서 48px 넓이로 받음 */const f=st.fn,O=f.k==='keg'?f.L.filter(o=>o.hot):f.hot||f.k==='sun'?[f]:[],o=sel?null:O.find(o=>at(cellX(o.x,o.y),cellY(o.y),0)<24);if(o){c.x=o.x;c.y=o.y;c.d=0}}
+  if(c.d<.62&&funTap(c.x,c.y)){e.stopImmediatePropagation();e.preventDefault()}},true);
  /* 스테이지 정보 창: 이 챕터의 장치 한 줄 */
  const _n=stgInfo;stgInfo=function(c,...a){const r=_n.call(this,c,...a);try{const q=FUN.CH[c],D=FUN.on&&FUN.D[Array.isArray(q)?q[1]:q],e=document.querySelector('#stgP .stgpb');if(D&&e)e.insertAdjacentHTML('afterend',`<div class="stgpm funi">${si(D.i)} 장치 <b>${D.n}</b>: ${D.x}</div>`)}catch(e){}return r};
  if(typeof SFX!=='undefined'&&SFX.add){const A=(n,f)=>SFX.add(n,f);
