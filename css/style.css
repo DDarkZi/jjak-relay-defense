@@ -872,3 +872,6 @@ body:has(#tut) #aug{visibility:hidden}
 .cdc b{word-break:keep-all;overflow-wrap:anywhere}
 @media (max-width:430px){#ib .up.mx small{display:none}#ib>span:first-child:has(.mst2w) .si{width:12px;height:12px;margin:0}}
 .mscb button{min-height:36px}
+/* v32.6 작은 폰: 마법 버튼이 오른쪽 열을, 안내가 '다음 웨이브' 버튼을 가리지 않게 */
+#game.stgm #msAW{max-width:calc(100% - 126px)}#game.stgm #toast{pointer-events:none}
+@media (max-height:700px){#game.stgm #toast{top:58px!important;max-height:104px;overflow:hidden}}
