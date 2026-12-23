@@ -351,4 +351,7 @@ const NB=(function(){
  /* 켜고 끄기: 이미 나온 새·사진을 다시 만듦 */
  NB.set=v=>{NB.force=null;SV.nb=v?1:0;svSave();try{um.forEach(m=>rmM(m));um.clear()}catch(e){}Object.keys(DXC).forEach(k=>{if(/^(s_)?u_/.test(k)||k==='done_u'||k==='run_u')delete DXC[k]});SHQd=0;SHQ.length=0;try{LHK=''}catch(e){}};
  const pb=$('pmv');if(pb){const e=document.createElement('button');e.id='pmnb';e.className='pmb';pb.after(e);const ui=()=>pmRow('pmnb','bird','새로 그린 새','',NB.on());const _u=pmUI;pmUI=function(){_u();ui()};e.onclick=()=>{NB.set(!NB.on());ui();toast(NB.on()?'새로 그린 새를 켰어요':'예전 새 그림으로 돌아왔어요')}}
+ /* 🪶 v34.8 비싼 새는 처음 만들 때 조각 줄이기에 0.1~0.3초가 들어 판에서 멈칫할 수 있음 → 메인 화면에서 3초 넘게 손을 안 대면 하나씩 미리 만들어 둠(판이 시작되면 멈춤) */
+ if(NB.LITE.on&&typeof requestIdleCallback==='function'){let L=null,tc=performance.now();const hit=()=>{tc=performance.now()};['pointerdown','pointermove','wheel','keydown'].forEach(e=>addEventListener(e,hit,{passive:true,capture:true}));
+  const go=()=>{if(!L)L=Object.keys(KO).concat(Object.keys(NB.FU?NB.FU.D:{})).filter(id=>UB[id]);if(!L.length)return;setTimeout(()=>requestIdleCallback(()=>{const t0=performance.now();if(NB.on()&&(!S||over)&&!document.hidden&&t0-tc>3000){const id=L.shift();try{const m=birdMesh3(UB[id],0x60a5fa);if(m.userData.ko)artFx('bird',{m,b:UB[id]});NB.warm=(NB.warm||0)+1}catch(e){}}go()},{timeout:4000}),900)};setTimeout(go,5000)}
 })();
