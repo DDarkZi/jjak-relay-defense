@@ -72,6 +72,9 @@ const BFM=(function(){
  add('arrow',g=>{pa(g,[[0,-.85],[.75,0],[.32,0],[.32,.8],[-.32,.8],[-.32,0],[-.75,0]],'#fff',.18)});
  add('mound',g=>{pa(g,[[-.95,.6],[-.75,-.1,-.4,-.3],[0,-.62,.4,-.3],[.75,-.1,.95,.6],[0,.95,-.95,.6]],'#a9764a',.16);ln(g,[[-.35,-.05],[-.1,.12],[-.22,.35]],INK,.07);ln(g,[[.3,0],[.42,.25]],INK,.07);ci(g,-.55,.45,.1,'#7a4f2b',0);ci(g,.6,.5,.12,'#7a4f2b',0);ci(g,.08,-.2,.09,'#d6a878',0)});
  add('drum',g=>{ln(g,[[-.1,.15],[-.7,.75]],INK,.42);ln(g,[[-.1,.15],[-.66,.7]],'#fff',.2);pa(g,[[-.25,.3],[-.35,-.6,.35,-.8],[1.05,-.75,.75,0],[.5,.6,-.25,.3]],'#d97706',.17);ci(g,.25,-.35,.16,'#fcd34d',0,.1)});
+ add('band',g=>{const G=g.createLinearGradient(0,-1.1,0,1.1);G.addColorStop(0,'rgba(255,255,255,0)');G.addColorStop(.35,'rgba(255,255,255,1)');G.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=G;g.fillRect(-1.16,-1.1,2.32,2.2)});
+ add('glow',g=>{const G=g.createRadialGradient(0,0,0,0,0,1.05);G.addColorStop(0,'rgba(255,255,255,1)');G.addColorStop(.5,'rgba(255,255,255,.55)');G.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=G;g.fillRect(-1.1,-1.1,2.2,2.2)});
+ add('thin',g=>{for(const[w,c]of[[.11,INK],[.065,'#fff']]){g.lineWidth=w;g.strokeStyle=c;g.beginPath();g.arc(0,0,.92,0,7);g.stroke()}});
  X.C=C;
  let TX=null;function atlas(){if(TX)return TX;const S1=128,cv=document.createElement('canvas');cv.width=cv.height=S1*8;const g=cv.getContext('2d');LS.forEach((f,i)=>{g.save();g.beginPath();g.rect((i%8)*S1,(i>>3)*S1,S1,S1);g.clip();g.translate((i%8+.5)*S1,((i>>3)+.5)*S1);const k=i===C.beam?S1/2:S1*.43;g.scale(k,k);g.lineJoin='round';g.lineCap='round';try{f(g)}catch(e){}g.restore()});TX=new THREE.CanvasTexture(cv);TX.anisotropy=2;return TX}
 
@@ -88,7 +91,7 @@ const BFM=(function(){
  function stepS(s,dt){const L=s.L;let n=0;const a=s.A[0].array,b=s.A[1].array,c=s.A[2].array;
   for(let i=0;i<L.length;i++){const e=L[i];e.t+=dt;if(e.t>=e.l){if(e.on)try{e.on(e)}catch(q){}continue}L[n++]=e}L.length=n;let k=0;
   for(let i=0;i<n;i++){const e=L[i];if(e.t<0)continue;const u=e.t/e.l;let x,y,z,r=e.r+(e.vr||0)*e.t;
-   if(e.to){const v=e.ez?1-(1-u)*(1-u):u;x=e.x0+(e.to[0]-e.x0)*v;y=e.y0+(e.to[1]-e.y0)*v;z=e.z0+(e.to[2]-e.z0)*v+(e.arc||0)*4*u*(1-u);if(e.arc&&!e.f)y+=(e.arc||0)*1.1*4*u*(1-u)*.45}
+   if(e.pf){const q=e.pf(u,e);x=q[0];y=q[1];z=q[2]==null?e.z0:q[2]}else if(e.to){const v=e.ez?1-(1-u)*(1-u):u;x=e.x0+(e.to[0]-e.x0)*v;y=e.y0+(e.to[1]-e.y0)*v;z=e.z0+(e.to[2]-e.z0)*v+(e.arc||0)*4*u*(1-u);if(e.arc&&!e.f)y+=(e.arc||0)*1.1*4*u*(1-u)*.45}
    else{const t=e.t,D=e.dr?(1-Math.exp(-e.dr*t))/e.dr:t;x=e.x0+(e.vx||0)*D;y=e.y0+(e.vy||0)*D;z=e.z0+(e.vz||0)*D-(e.g||0)*t*t*.5;if(e.g&&!e.f){y+=(e.vz||0)*D*.35-(e.g||0)*t*t*.18}if(z<.06&&e.g)z=.06;
     if(e.u){if(e.u.hp>0||e.k){e.lx=e.u.x;e.ly=BH-e.u.y}const dx=(e.lx??x)-e.ux,dy=(e.ly??y)-e.uy;if(e.ux==null){e.ux=e.u.x;e.uy=BH-e.u.y}else{x+=dx;y+=dy}}
     if(e.orb){const q=e.t*(e.os||5)+(e.oa||0);x+=Math.cos(q)*e.orb/XK;y+=Math.sin(q)*e.orb*.45;z+=Math.sin(q)*.02}}
