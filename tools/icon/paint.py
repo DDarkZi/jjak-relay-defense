@@ -55,7 +55,7 @@ def ink0(ls,mk):
     return unlab(np.array([[.13,c*np.cos(h),c*np.sin(h)]]))[0]
 def paint(ls,mk,small=False):
     im=np.zeros((N,N,3));A=np.zeros((N,N));sil=np.zeros((N,N));back=[];par=None;ids={}
-    INK=ink0(ls,mk);ow=(5.2 if small else 2.3)*U;front=[]
+    INK=ink0(ls,mk);ow=(3.9 if small else 2.3)*U;front=[]
     for i,l in enumerate(ls):
         if l.get('sm')==9 or small and l.get('sm')==0:continue
         if not small and l.get('sm')==1:continue

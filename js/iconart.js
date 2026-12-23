@@ -12,7 +12,7 @@ const IA={on:!/[?&]ico=0/.test(location.search),rdy:false,n:10,nb:101,K:/*KEYS*/
  const old={crow:'chick'};Object.keys(K).forEach(k=>{if(!SI[k])SI[k]=SI[old[k]]||''});
  [['steam','fire'],['plasma','bolt'],['firestorm','fire'],['pyre','fire'],['aurora','bolt'],['whiteout','ice'],['frostbane','ice'],['tempest','bolt'],['venomvolt','poison'],['miasma','wind']].forEach(([k,o])=>{SI['cb_'+k]=SI[o]});
  if(typeof EMAP!=='undefined'){EMAP['☠']='poison'}
- const D='assets/ui/icons/',V='?v=88a1f400',st=document.createElement('style');st.id='iaCss';
+ const D='assets/ui/icons/',V='?v=f1fc9b9b',st=document.createElement('style');st.id='iaCss';
 /* contain:layout: 숙련 나무처럼 .si를 position:static으로 바꾸는 곳에서도 그림이 제 칸 안에 머묾 */
  st.textContent=`ic-a.ia{display:inline-block;container-type:size;contain:layout;position:relative}ic-a.ia>ic-b{display:none;position:absolute;inset:-3%;background:url(${D}small.webp${V}) var(--x) var(--y)/${IA.n*100}% ${IA.rows[1]*100}% no-repeat}
 @container (min-width:27.5px){ic-a.ia:not(.is)>ic-b{background:url(${D}big.webp${V}) var(--x) var(--Y)/${IA.n*100}% ${IA.rows[0]*100}% no-repeat}}
