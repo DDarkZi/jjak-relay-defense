@@ -246,7 +246,7 @@ const NB=(function(){
  if(q0!=null)NB.force=+q0;
  NB.on=()=>NB.force!=null?!!NB.force:(typeof SV==='undefined'||SV.nb!==0);
  /* 부품 그룹 → 색 한 덩이 + 외곽선 한 덩이. 외곽선은 같은 자리 꼭짓점의 법선을 평균내 모서리가 갈라지지 않게 */
- /* 비싼 새(NB.SHD): 화면을 보는 면은 밝게, 옆으로 도는 면·아래쪽은 어둡고 살짝 푸르게 색에 미리 칠해 둠 → 밝은 조명에서 납작하게 날아가지 않고 도톰해 보임(그리기 비용 0) */const shd=(x,y,z)=>{const v=Math.max(0,-.581*y+.814*z),u=.814*y+.581*z;return Math.min(1,.56+.34*Math.pow(v,.8)+.14*u)};
+ /* 비싼 새(NB.SHD): 화면을 보는 면은 밝게, 옆으로 도는 면·아래쪽은 어둡고 살짝 푸르게 색에 미리 칠해 둠 → 밝은 조명에서 납작하게 날아가지 않고 도톰해 보임(그리기 비용 0) */const shd=(x,y,z)=>{const v=Math.max(0,-.581*y+.814*z),u=.814*y+.581*z;return NB.SHD===2?Math.min(1,.67+.29*Math.pow(v,.8)+.11*u):Math.min(1,.56+.34*Math.pow(v,.8)+.14*u)};/* 2=싼 새는 색이 안 죽게 옅게 */
  function merge(root,skip){const SD=NB.SHD;root.updateMatrixWorld(true);const inv=new THREE.Matrix4().copy(root.matrixWorld).invert(),P=[],N=[],Cc=[],OP=[],M=new THREE.Matrix4(),col=new THREE.Color(),v=new THREE.Vector3(),NM=new THREE.Matrix3();
   root.traverse(o=>{const g=o.userData.g;if(!g)return;for(let q=o;q;q=q.parent)if(skip&&skip.has(q)&&q!==root)return;
    const ge=g.index?(g.userData.ni||(g.userData.ni=g.toNonIndexed())):g,p=ge.attributes.position,n=ge.attributes.normal,ct=p.count;M.multiplyMatrices(inv,o.matrixWorld);if(o.userData.mir){const S=new THREE.Matrix4().makeScale(-1,1,1);M.multiply(S)}const fl=M.determinant()<0;NM.getNormalMatrix(M);col.setHex(o.userData.c||0);const vc=ge.attributes.color;const w=o.userData.w,A=new Float32Array(ct*3),Q=new Float32Array(ct*3);
@@ -256,7 +256,7 @@ const NB=(function(){
     for(let i=0;i<ct;i++){const j=od(i),a=mp.get(K[j]),l=Math.hypot(a[0],a[1],a[2])||1,W=w*(a[3].length>1&&a[3].length<5?1.25:1);OP.push(A[j*3]+a[0]/l*W,A[j*3+1]+a[1]/l*W,A[j*3+2]+a[2]/l*W)}}});
   const mk=(p,n,c)=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));if(n)g.setAttribute('normal',new THREE.Float32BufferAttribute(n,3));if(c)g.setAttribute('color',new THREE.Float32BufferAttribute(c,3));g.computeBoundingSphere();g.computeBoundingBox();g.userData.cached=1;return g};
   return{l:P.length?mk(P,N,Cc):null,o:OP.length?mk(OP):null}}
- function make(id,air){const key=id+(air?'A':'G')+(NB.HQ.q>1?'H':'');if(CA[key])return CA[key];const fu=NB.FU&&NB.FU.v5&&NB.FU.on&&NB.FU.D[id],FN=(fu||NB.BP3&&NB.BP3.on)&&!NB.SHD;if(FN){const q0=NB.HQ.q;NB.SHD=1;if(q0===1)NB.HQ.q=NB.D[id][0].q||(fu?1.4:1);try{return make2(id,air,key)}finally{NB.SHD=0;NB.HQ.q=q0}}return make2(id,air,key)}/* 비싼 새는 공을 더 촘촘히(q)·음영 굽기(v33.5, 끄기 ?fu5=0) · 음영은 v34.3부터 모든 새(끄기 ?bp3=0) */
+ function make(id,air){const key=id+(air?'A':'G')+(NB.HQ.q>1?'H':'');if(CA[key])return CA[key];const fu=NB.FU&&NB.FU.v5&&NB.FU.on&&NB.FU.D[id],FN=(fu||NB.BP3&&NB.BP3.on)&&!NB.SHD;if(FN){const q0=NB.HQ.q;NB.SHD=fu?1:2;if(q0===1)NB.HQ.q=NB.D[id][0].q||(fu?1.4:1);try{return make2(id,air,key)}finally{NB.SHD=0;NB.HQ.q=q0}}return make2(id,air,key)}/* 비싼 새는 공을 더 촘촘히(q)·음영 굽기(v33.5, 끄기 ?fu5=0) · 음영은 v34.3부터 모든 새(끄기 ?bp3=0) */
  function make2(id,air,key){const d=NB.D[id],r=NB.base(d[0],air);d[1]&&d[1](r.h,r.hd,r.k);const W=r.W.map(w=>({p:w.position.clone(),g:merge(w)}));
   const S=r.k.S.map(s=>({n:s[0],g:merge(s[1])}));const b=merge(r.h);let hi=0;if(b.l)hi=b.l.boundingBox.max.z;return CA[key]={b,W,S,z0:r.k.z0,hi,hz:r.hd.position.z,R:r.k.R,one:!!d[0].one}}
  NB.make=make;NB.CA=CA;
