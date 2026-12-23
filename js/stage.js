@@ -107,7 +107,7 @@ const END0={};function stgResUI(win){const E=$('end'),H=$('home'),A=$('again');i
  let ib=$('eInfo');if(!ib){ib=document.createElement('button');ib.id='eInfo';ib.setAttribute('aria-label','자세히');E.firstElementChild.prepend(ib);ib.onclick=()=>E.classList.toggle('det')}ib.innerHTML=si('tip');
  H.innerHTML=`${si('map')} 지도`;A.innerHTML='다시하기'}
 {const _f=finish;finish=function(...a){try{const E=$('end');E.classList.remove('stgr','lose','det');if(END0.h){$('home').innerHTML=END0.h;$('again').innerHTML=END0.a}}catch(e){}return _f.apply(this,a)}}
-function stgHint(d){const C=STG_CH[d.c];return d.boss?`보스: ${C.bt||'체력이 아주 많아요'}. 표시된 칸을 보고 벽·타워로 길을 다시 짜요`:C.A.length&&d.s>=1?'공중 새는 알 새총·깃털 대공·그물포로 막아요':'벽 둥지로 길을 길게 만들면 타워가 더 오래 때려요'}
+function stgHint(d){const C=STG_CH[d.c];return d.boss?`보스: ${C.bt||'체력이 아주 많아요'}. 표시된 칸을 보고 벽·타워로 길을 다시 짜요`:C.A.length&&d.s>=1?'공중 새는 알까기 새총·택배 미사일·그물포로 막아요':'벽 둥지로 길을 길게 만들면 타워가 더 오래 때려요'}
 /* 로비 버튼에 모은 별 수 표시 */
 function stgBtn(){const b=$('stgb');if(!b)return;const n=Object.entries(stgSV()).reduce((a,[k,v])=>a+(k[0]==='H'?0:v),0);b.innerHTML=`<i>${si('map')}</i><span>스테이지</span>${n?`<small>${si('star')}${n}</small>`:'<small>NEW</small>'}`}
 /* 🗺️ v26.1 스테이지 지도(사용자 12-14 '땅에서 나무를 올라가거나 하늘로 올라가게'): 아래 풀밭에서 출발해 꼬불꼬불 길을 따라 위로 올라가 하늘 위 빙하 꼭대기까지.
@@ -174,7 +174,7 @@ function stgInfo(c,s,h){const d=stgMake(c,s,h),C=STG_CH[c],n=stgSV()[d.key]||0,i
   <div class="stgpb">${ids.map(i=>`<span title="${UB[i].n}">${stgBI(i)}<small>${UB[i].sn||UB[i].n}</small>${stgRSw(i)}</span>`).join('')}</div>
   <div class="stgpm">${si('goal')} 도전: ${si(d.ms.i)}${d.ms.n} ${stgMsSV()[d.key]?si('win'):`<small>(+${STG_MSG}${si('feather')})</small>`}</div>
   ${d.boss?`<div class="stgpk">${si('boss')} 보스: <b>${C.bn}</b><br><small>${C.bk}</small>${C.bt?`<br><small>${si('tip')} ${C.bt}</small>`:''}<br><small>${si('unlock')} ${!h&&!bo?'깨면 이 보스가 정찰새로 열려요!':'보스 정찰새 해금 완료'}</small></div>`:''}
-  <p class="m">${air?`${si('air')} 공중 새가 나와요(알 새총·깃털 대공·그물포)`:`${si('m_wall')} 지상 새만 나와요 · 벽으로 길을 늘려요`}${stl?' · 숨는 새는 부엉이 CCTV':''}</p>
+  <p class="m">${air?`${si('air')} 공중 새가 나와요(알까기 새총·택배 미사일·그물포)`:`${si('nest')} 지상 새만 나와요 · 벽으로 길을 늘려요`}${stl?' · 숨는 새는 부엉이 CCTV':''}</p>
   <div class="stgpbtn"><button id="stgPx">닫기</button><button id="stgPg">▶ 시작</button></div></div>`;
  e.style.display='flex';$('stgPx').onclick=()=>{e.style.display='none'};$('stgPg').onclick=()=>{e.style.display='none';stgStart(c,s,h)}}
 /* 보스 왕관: 머리 위 금관(모든 새 공통, 머리 위치는 birdMesh2 기본값 기준) */

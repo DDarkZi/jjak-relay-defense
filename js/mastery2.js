@@ -240,7 +240,7 @@ const _hit=msHit;msHit=function(p,t,b,tg,hits,cx,cy){const st=S.stg&&S.stg.ms;if
  if(T){const c=ctx(st,p,t,b,cx,cy);c.tg=tg;c.hits=hits;for(const x of T){const f=fn(x);if(f&&f.hit)try{run(c,x,f,'hit',T)}catch(e){if(!MS2.er){MS2.er=x.n+' '+e;console.error(e)}}}
   for(const h of hits)if(h.hp>0)mu(h).lh={t,s:S.t};
   if(st.ech&&st.ech.id===b.id&&st.ech.u>S.t)bonus(c,1)}
- if(!MS_PASS(b)&&tg.hp>0)for(const o of adjT(ctx(st,p,t,b,cx,cy))){const X=st.T[o.bp.id];if(!X||!X.some(q=>q.k==='lend'))continue;const q=xy({p,cx,cy},o),c=ctx(st,p,o,o.bp,q.x,q.y);st.cur=o;try{G2.lend[3].join(c,tg)}catch(e){}}
+ if(!MS_PASS(b)&&tg.hp>0)for(const o of adj(ctx(st,p,t,b,cx,cy)))/* 🐛 adjT는 벽을 빼서 월세 둥지의 합동 사격이 안 나갔음 → adj */{const X=st.T[o.bp.id];if(!X||!X.some(q=>q.k==='lend'))continue;const q=xy({p,cx,cy},o),c=ctx(st,p,o,o.bp,q.x,q.y);st.cur=o;try{G2.lend[3].join(c,tg)}catch(e){}}
  st.cur=pv};
 const _st=msStart;msStart=function(){_st();if(S&&S.stg&&S.stg.ms){Object.assign(S.stg.ms,{dead:[],en:[],wT:0});MS2.h.length=0}};
 const _w=stgWaveGo;stgWaveGo=function(){const r=_w.apply(this,arguments);if(S.stg&&S.stg.ms)S.stg.ms.wT=S.t;return r};

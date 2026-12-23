@@ -89,6 +89,8 @@ function msGain(win){const st=S.stg&&S.stg.ms;if(!st)return[];const sv=msSV(),ou
  const _t=stgTick;stgTick=function(dt){const r=_t(dt);try{if(S&&S.stg&&!S.stg.done&&!(S.cdn>0))msTick(dt)}catch(e){console.error(e)}return r};
  const _e=stgEnd;stgEnd=function(win){if(over)return;let G=[];try{G=msGain(win);msClean()}catch(e){console.error(e)}const r=_e(win);
   try{if(G.length){const ups=G.filter(g=>g.l1>g.l0);const el=$('ew');if(el)el.insertAdjacentHTML('beforeend',`<div class="rw msrw"><b>${si('lab')} 숙련도</b>${G.slice(0,4).map(g=>`<span>${TB[g.id].n} +${g.g}${g.l1>g.l0?` <em>Lv${g.l1}!</em>`:''}</span>`).join('')}${ups.some(g=>MS_FK.includes(g.l1)||g.l1===MS_MAX)?'<small>새 특성이 열렸어요! 연구소 → 숙련도</small>':''}</div>`);if(ups.length)msSfx('ms_lvup')}}catch(e){console.error(e)}return r};
+ /* 🐛 판 중간에 나가거나 바로 새 판을 열면 장판·알·선풍기 바람·깃발·마법 버튼이 다음 판(8인 대전 포함)에 남던 것 → 나갈 때·시작할 때도 치움 */const _s=start;start=function(...a){try{msClean()}catch(e){}return _s.apply(this,a)};
+ const hm=$('home');if(hm&&hm.onclick){const o=hm.onclick;hm.onclick=(...a)=>{try{msClean()}catch(e){}return o(...a)}}
  const _d=dmgU;dmgU=function(u,d,...a){if(S&&S.stg&&u&&u.msm>S.t&&d>0)d*=1+(u.msk||0);return _d(u,d,...a)};
 })();
 
