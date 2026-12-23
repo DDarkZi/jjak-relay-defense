@@ -23,7 +23,7 @@ function emoHtml(s){let hit=0,out='',i=0;const E=t=>t.replace(/[&<>]/g,c=>({'&':
 
 /* ---------- 메인 화면 ---------- */
 /* 🖼 모드 카드 그림: 사용자가 assets/ui/mode/{stage,vs8,egg,inf}.webp 를 넣으면 여기에 이름을 적기(없는 그림을 부르면 404 오류) */
-const MODE_ART=['stage','vs8','egg','inf'];/* ⚔ 2인 대전 그림 assets/ui/mode/duo.webp(512x768)를 넣으면 여기에 'duo'를 더하기(그 전엔 색 바탕+아이콘) *//* v30.1 사용자가 만든 그림 4장 */
+const MODE_ART=['stage','vs8','duo','egg','inf'].filter(k=>k!=='duo'||!/[?&]lob=0/.test(location.search));/* ⚔ v34.1 duo.webp는 게임 3D 새로 만든 임시 그림(512x768). 사용자 그림이 오면 같은 이름으로 덮어쓰면 됨 *//* v30.1 사용자가 만든 그림 4장 */
 function lobModes(){try{const H=SV.hero||{},ic=$('lhic');if(ic&&ic._id!==H.id){ic._id=H.id;ic.innerHTML=si('scope')}
  const sv=SV.stg||{},n=Object.entries(sv).reduce((a,[k,v])=>a+(k[0]==='H'?0:v),0),cur=typeof stgCur==='function'?stgCur(0):[0,0];
  const S1=$('mStgS');if(S1)S1.innerHTML=`${si('star')} ${n}/${STG_CH.length*STG_N*3}`;const B=$('mStgB');if(B)B.innerHTML=n?`${si('play')} ${cur[0]+1}-${cur[1]+1} 이어하기`:`${si('play')} 1-1 시작`;
@@ -54,6 +54,7 @@ const SHOP2={free:1,dk:.6,packs:[{sku:'feather_30',f:30,p:'₩1,200',n:'깃털 �
 function shopDay(){const t=new Date().toDateString();SV.shp=SV.shp||{};if(SV.shp.d!==t)SV.shp={d:t,fr:0,dl:{}};return SV.shp}
 function shopDeals(){const ids=typeof mscIds==='function'?mscIds():[];if(!ids.length)return[];const d=new Date(),k=d.getFullYear()*400+d.getMonth()*31+d.getDate();let s=k*9301+49297;const R=()=>{s=(s*16807)%2147483647;return s/2147483647};const a=ids.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,3)}/* 날짜로 정해지는 3칸(누구나 같은 날 같은 3개, 무작위 뽑기 아님) */
 let SHOPT='f';
+/* 수상한 알이 '준비 중'이면 안내에서 뺌 */const shEgg=()=>MODES.soon&&MODES.soon.egg?'':'·수상한 알';
 shopUI=function(){const box=$('shopl');if(!box)return;$('shopn').textContent=SV.coins;const sd=shopDay(),C=(typeof MSC!=='undefined'&&MSC.on&&typeof mscIds==='function');
  const hd=document.querySelector('#shopm .mhd');if(hd)hd.innerHTML=`${si('shop')} 상점`;
  const tb=`<div class="shtab"><button data-t="f" class="${SHOPT==='f'?'on':''}">${si('feather')} 깃털</button>${C?`<button data-t="c" class="${SHOPT==='c'?'on':''}">${si('cards')} 숙련도 카드</button>`:''}</div>`;
@@ -62,14 +63,14 @@ shopUI=function(){const box=$('shopl');if(!box)return;$('shopn').textContent=SV.
   if(SHOP_OPEN)h+=SHOP2.packs.map((p,i)=>`<div class="shpk"><span class="shpi">${si('feather','sib')}${i?si('feather','sib'):''}${i>1?si('feather','sib'):''}</span><div><b>${p.n}</b><em>${si('feather')} ${p.f}${!SV.fb1?` <i class="fb">첫 구매 2배 → ${p.f*2}</i>`:p.b?` <i>${p.b}</i>`:''}</em></div><button data-sku="${p.sku}" ${SHOP_OPEN&&DGS?'':'disabled'}>${SHOP_OPEN?(DGP[p.sku]||p.p):'준비 중'}</button></div>`).join('');
   const mk=null/* v30.3 영웅 제작권 판매 중단(사용자 12-19) */;if(mk)h+=`<details class="shmk"><summary>${si('scope')} 영웅 제작권</summary><p class="m">${deEmo(mk.d)} · <a href="hero_make.html" target="_blank">만드는 법 · 약관</a></p></details>`}
  else{const dl=shopDeals(),row=(id,deal)=>{const L=msLv(id),n=mscCnt(id),mx=L>=MS_MAX,pr=deal?Math.round(MSC.pkF*SHOP2.dk):MSC.pkF,used=deal&&sd.dl[id],img=typeof msShotT==='function'?msShotT(id):'';
-   return `<div class="shcd${deal?' deal':''}"><span class="shci">${img?`<img src="${img}" alt="">`:si('tower')}</span><div><b>${TB[id].n}</b><small>Lv${L} · ${si('card')} ${mx?'최대':`${n}/${msNeed(L+1)}`}</small></div><button data-id="${id}" data-d="${deal?1:0}"${mx||used||SV.coins<pr?' disabled':''}>${mx?'최대':used?'오늘 삼':`${si('cards')}${MSC.pk}장 ${si('feather')}${pr}`}</button></div>`};
-  h+=`<p class="m shsub">${si('tip')} 원하는 타워 카드를 골라서 사요(뽑기 없음). 숙련도는 스테이지·수상한 알·무한 모드에서만 힘을 써요</p><div class="shh">${si('time')} 오늘의 할인 (${Math.round((1-SHOP2.dk)*100)}%, 하루 한 번씩)</div>`+dl.map(id=>row(id,1)).join('')+`<div class="shh">${si('tower')} 모든 타워</div>`+mscIds().map(id=>row(id,0)).join('')}
+   return `<div class="shcd${deal?' deal':''}"><span class="shci">${img?`<img src="${img}" alt="">`:si('tower')}</span><div><b>${TB[id].n}</b><small>Lv${L} · ${si('card')} ${mx?'최대':`${n}/${msNeed(L+1)}`}${deal?`<i class="sdk">-${Math.round((1-SHOP2.dk)*100)}%</i>`:''}</small></div><button data-id="${id}" data-d="${deal?1:0}"${mx||used||SV.coins<pr?' disabled':''}>${mx?'최대':used?'오늘 삼':`${si('cards')}${MSC.pk}장 ${si('feather')}${deal?`<s>${MSC.pkF}</s>`:''}${pr}`}</button></div>`};
+  h+=`<p class="m shsub">${si('tip')} 원하는 타워 카드를 골라서 사요(뽑기 없음). 숙련도는 스테이지${shEgg()}·무한 모드에서만 힘을 써요</p><div class="shh">${si('time')} 오늘의 할인 (${Math.round((1-SHOP2.dk)*100)}%, 하루 한 번씩)</div>`+dl.map(id=>row(id,1)).join('')+`<div class="shh">${si('tower')} 모든 타워</div>`+mscIds().map(id=>row(id,0)).join('')}
  box.innerHTML=tb+h;
  box.querySelectorAll('.shtab button').forEach(b=>b.onclick=()=>{SHOPT=b.dataset.t;shopUI()});
  const fr=$('shFr');if(fr)fr.onclick=()=>{const s=shopDay();if(s.fr)return;s.fr=1;SV.coins+=SHOP2.free;svSave();try{sfx('buy')}catch(e){}try{lobUI();renderTitle()}catch(e){}shopUI()};
  box.querySelectorAll('.shcd button').forEach(b=>b.onclick=()=>{const id=b.dataset.id,deal=b.dataset.d==='1',s=shopDay(),pr=deal?Math.round(MSC.pkF*SHOP2.dk):MSC.pkF;if(SV.coins<pr||msLv(id)>=MS_MAX||(deal&&s.dl[id]))return;SV.coins-=pr;if(deal)s.dl[id]=1;const q=mscAdd(id,MSC.pk);svSave();
   try{if(q.l1>q.l0)msSfx('ms_lvup');else sfx('buy')}catch(e){}$('shopmsg').innerHTML=`${si('cards')} ${TB[id].n} 카드 +${MSC.pk}${q.l1>q.l0?` · Lv${q.l1}!`:''}`;try{lobUI();renderTitle()}catch(e){}shopUI()});
- const nt=document.querySelector('#shopm .shopnote');if(nt)nt.textContent=SHOP_OPEN?'8인 대전은 돈으로 강해지지 않아요(숙련도는 혼자 하는 모드에서만 효과). 확률형 뽑기는 없어요. 구매한 깃털은 이 기기에 저장돼요(앱을 지우면 사라질 수 있어요).':'깃털은 스테이지·수상한 알에서 모으고, 숙련도 카드는 원하는 타워를 골라서 사요. 확률형 뽑기는 없어요.';
+ const nt=document.querySelector('#shopm .shopnote');if(nt)nt.textContent=SHOP_OPEN?'8인 대전은 돈으로 강해지지 않아요(숙련도는 혼자 하는 모드에서만 효과). 확률형 뽑기는 없어요. 구매한 깃털은 이 기기에 저장돼요(앱을 지우면 사라질 수 있어요).':'깃털은 스테이지'+shEgg()+'에서 모으고, 숙련도 카드는 원하는 타워를 골라서 사요. 확률형 뽑기는 없어요.';
  const tp=document.querySelector('#shopm .mbox>p.m');if(tp&&!tp.classList.contains('shsub'))tp.innerHTML=`${si('feather')} 보유 <b id="shopn">${SV.coins}</b>`};
 
 /* ---------- 🧹 v30.3 출시 정리(사용자 12-19 출시 점검 회의 docs/meetings/2026-12-19-출시점검회의.md) ---------- */
