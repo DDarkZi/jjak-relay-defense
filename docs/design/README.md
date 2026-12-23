@@ -36,6 +36,32 @@
 | `ui_small_v32.6.jpg` | 전(왼)→후(오): 작은 폰 스테이지 지도 닫기 버튼 줄바꿈, 메인 모드 카드 제목 글꼴 |
 | `hero_candidates_20261223.jpg` · `hero_candidates_board_20261223.jpg` | 스테이지 영웅 후보 3명(허수아비·고양이 로봇청소기·춤추는 풍선 인형), 모양은 js/herokit.js(아직 게임에서 안 부름). 필살기 장면은 연출 그림 |
 | `bird_newstyle_test_20261223.jpg` · `bird_newstyle_board_20261223.jpg` | 전(왼)→후(오): 영웅과 같은 방식으로 다시 만든 새 4종 시험(삐약이·튜브 오리·펭귄·닭둘기). 게임엔 아직 안 넣음, js/herokit.js `HEROM.bird(id)` |
+| `birds_v33.1_before_after_20261223.jpg` · `birds_v33.1_all1_20261223.jpg` · `birds_v33.1_all2_20261223.jpg` | v33.1 새 그림 다듬기(왼쪽 v33.0 → 오른쪽 v33.1). 눈을 얼굴 곡면에 맞춰 크고 동그랗게, 날개 두 가지 색, 소품 1.1~1.2배, 펭귄 삼형제·찌르레기 투구·시조새·태풍 등 30여 종 소품 새로. 회의록 docs/meetings/2026-12-23-디자인회의_새v33.1.md |
+| `birds_v33.2_before_after_20261223.jpg` · `mastery_tree_v33.2_before_after_20261223.jpg` | v33.2 새 8종 소품(위 v33.0, 아래 v33.2) · 숙련 나무(위 예전 파란 판, 아래 진짜 가지). 회의록 docs/meetings/2026-12-23-디자인회의_숙련나무·새v33.2.md |
+| `birds_fusion_v33.3_20261223.jpg` · `birds_fusion_ingame_v33.3_20261223.jpg` | v33.3 비싼 새 20종 합성(왼쪽 원본, 가운데 새 그림, 오른쪽 합성)·게임판 모습. 코드 js/birdfusion.js, 끄기 ?fu=0. 회의록 docs/meetings/2026-12-23-디자인회의_원본합성v33.3.md |
+| `starling_v33.4_20261223.jpg` | v33.4 찌르봇(왼쪽 원본 눕힘, 가운데 v33.3, 오른쪽 v33.4, 아래 게임판). 원본 로봇 비율로 되돌림 |
+| `hero_v33.5_20261223.jpg` | v33.5 스테이지 영웅 셋(고르기 창·필살기 장면). 모양 js/herokit.js, 동작 js/hero.js |
+| `airbirds_vote_20261223.jpg` | 공중 새 예전·예전 세우기·지금 비교(회의용, 사용자 고르기 전) |
+| `airbirds_old7_v33.6_20261223.jpg` | v33.6 공중 새 7종 예전 그림으로(실제 게임 화면 전·후). 표 `NB.KO`(js/newbirds.js) |
+| `mastery_v33.5_20261223.jpg` | v33.7 숙련 나무 새 화면 전·후(js/mastery4.js, 끄기 ?ms4=0) |
+| `birds_v33.5_20261223.jpg` | v33.8 비싼 새 19종 다듬기 전·후(js/birdfusion.js, 끄기 ?fu5=0) |
+| `stage_fun_v33.5_20261223.jpg` | v33.9 스테이지 장치·보물새(js/stgfun.js, 끄기 ?fun=0) |
+| `duo_v33.7_20261223.jpg` | v34.0 2인 대전 화면(js/duo.js, ?duo=0) |
+| `vs8_v33.7_20261223.jpg` | v34.0 8인 대전 전후(js/vs8.js, ?vs8=0) |
+| `ui_unify_v33.7_20261223.jpg` | v34.0 화면 통일 전후(css/unify.css, ?uni=0, 규칙 ui_rules.md) |
+| `hero_flag_v34.0_20261223.jpg` | v34.0 영웅 응원 깃발(js/hero.js) |
+| `lobby_v34.1_20261223.jpg` | v34.1 메인 화면 큰 새·2인 대전 카드·상점 할인 전후(js/lobby2.js, ?lob=0) |
+| `birds2_v34.1_20261223.jpg` | v34.1 싼·중간 새 10종 전후(js/birdpolish.js, ?bp2=0) |
+| `night_ui_20261224.jpg` | v34.3 화면 다듬기 전후: 스테이지 창·웨이브 카드·타워 정보 줄·숙련도 안내(js/uipol.js, ?up=0) |
+| `night_new24_20261224.jpg` | v34.4 신작 새 3종(등쪼기새·저어새·뻐꾸기)+새끼, 타워 2종(엄마 슬리퍼·인형뽑기) 1~4성과 게임 장면(js/new24.js, ?n24=0). 옛 새와의 짝 비교는 짐 → 2차 다듬는 중 |
+| `night_tower_20261224.jpg` | v34.5 타워 모양·쏘기/맞기·숙련 특기 전후(js/towerfx.js, ?tfx=0) |
+| `night_busy_20261224.jpg` | v34.6 붐비는 판에서 특기 그림을 줄여 새 얼굴·체력 줄이 보이게(찍힌 순간의 새 수가 전 60·후 26이라 그 차이도 섞임) |
+| `night_birds_20261224.jpg` | v34.6 새 54종 전후와 메인 화면(낮은 각도) 전후(js/birdpolish2.js, ?bp3=0) |
+| `night_fx_20261224.jpg` | v34.6 조합 스킬 10종·네 겹 분해·새 능력 순간·걸음 전후(js/birdfx.js·skillfx.js, ?bfx2=0) |
+| `night_hero_20261224.jpg` | v34.6 영웅 필살기 전후·소풍 도시락(js/hero2.js ?hr2=0, js/picnic.js ?pic=0) |
+| `night_vs_20261224.jpg` | v34.6 2인 황금알·KO·결과창, 8인 결과표(윗줄 전, 아랫줄 후) |
+| `night_icons_20261224.jpg` | v34.6 아이콘(홈 아이콘·사용자 그림·우리 그림·화면 전후, js/iconart.js, ?ico=0) |
+| `hero_stage_mock3_20261223.jpg` · `hero_stage_mock_boss_20261223.jpg` | 스테이지 영웅 시안(게임에 아직 없음). 허수아비·냥냥 청소기·춤추는 풍선, 보스 예고 칸을 막는 장면. 조사 docs/meetings/2026-12-23-리서치_스테이지영웅.md |
 | `birds_v33_board_20261223.jpg` · `birds_v33_all1_20261223.jpg` · `birds_v33_all2_20261223.jpg` | v33.0 새 109종 전체를 새로 그림. board = 같은 판을 끄기(예전)·켜기(새 그림)로 비교, all1·all2 = 전체 목록(게임 카메라 각도). 코드 js/newbirds.js `NB.D`, 끄기 `?nb=0` |
 | `mastery_tree_v32.6.jpg` | 숙련도 화면 전(맨 왼쪽, 별 9개)→후(대포·새총 Lv8·코일, 별 19개 나무) |
 | `towers5_v32.5.jpg` | 그물포·아이스크림·낙뢰 예보기·방귀 선풍기·달걀 전(위)→후(아래) |

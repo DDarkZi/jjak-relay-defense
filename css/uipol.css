@@ -1,0 +1,49 @@
+/* 🪟 화면 다듬기 3차(js/uipol.js, 끄기 ?up=0). 색·모서리는 unify.css 변수만 */
+/* 타워 정보 줄 */
+.uip #ib{height:66px}
+.uip #ib>.upi{display:flex!important;flex-direction:column;justify-content:center;gap:2px;line-height:1.25;max-height:none;overflow:hidden;cursor:pointer}
+.uip .upi>span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.uip .upi .upn{display:flex;align-items:center;gap:6px;font-size:var(--u-t4,15px);font-weight:800;color:#fff}
+.uip .upn s{display:flex;gap:2px;text-decoration:none;flex:none}.uip .upn u{width:7px;height:7px;border-radius:2px;background:#57536F;border:1px solid #000}.uip .upn u.on{background:var(--u-yl,#FFD23F)}
+.uip .upi .upv{font-size:var(--u-t3,13px);color:var(--u-sub,#CBD5E1)}.uip #ib .upv b{font-size:var(--u-t3,13px);color:#fff}.uip .upv i{font-style:normal;font-weight:800;color:#4ADE80}
+.uip .upi .upx{font-size:var(--u-t2,12px);color:var(--u-sub,#CBD5E1)}.uip .upx em{font-style:normal;color:#86EFAC}
+.uip .upx em:before{content:'다음: ';color:var(--u-sub,#CBD5E1)}
+/* 스테이지 정보 창 */
+.uip .stgpc{padding-top:0;gap:9px}
+.uip .uphd{margin:0 -14px;padding:58px 14px 8px;background-size:cover;background-position:50% 55%;border-bottom:var(--u-b,3px solid #000);border-radius:17px 17px 0 0;text-shadow:0 2px 0 #000,0 0 6px #000}
+.uip .uphd .stgpt{font-size:var(--u-t6,22px)}.uip .uphd .stgps{font-size:var(--u-t3,13px);color:#fff}
+.uip .stgpb{display:flex;flex-wrap:nowrap;gap:5px}
+.uip .stgpb span{flex:1;min-width:0;padding:3px 0;position:relative;cursor:pointer;border-width:2px}.uip .stgpb span .sbi{width:100%;max-width:44px;height:auto;aspect-ratio:1;object-fit:contain}
+.uip .stgpb span small,.uip .stgpb span .sbrs{display:none}
+.uip .stgpb span.on{border-color:var(--u-yl,#FFD23F);background:var(--u-btn,#3D3958)}
+.uip .stgpb span.air:after{content:'';position:absolute;right:3px;top:3px;width:8px;height:8px;border-radius:50%;background:#38BDF8;border:1.5px solid #000}
+.uip .stgpb.many{flex-wrap:wrap}.uip .stgpb.many .sbi{max-width:38px}.uip .stgpb.many span{flex:0 0 calc((100% - 25px)/6)}.uip .stgpb.many:has(span:nth-child(8):last-child) span{flex-basis:calc((100% - 35px)/8)}
+.uip .upbn{display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-height:24px;font-size:var(--u-t3,13px)}.uip .upbn b{font-size:var(--u-t4,15px)}.uip .upbn small{color:#7DD3FC;font-size:var(--u-t2,12px)}
+.uip .upbn .sbrs{display:flex;gap:5px;margin:0}
+.uip .stgpm.funi{font-size:var(--u-t3,13px)}
+.uip .stghr{margin:0;padding-top:0;border-top:0}.uip .stghr button img{width:54px;height:54px}
+.uip .stgpbtn button{flex:1}.uip .stgpbtn #stgPg{flex:2.2}
+/* 웨이브 카드 */
+.uip #aug .stgcd .augl{gap:9px;padding:0 4px;align-items:stretch}
+.uip #aug .stgcd .augc{min-height:214px;padding:28px 6px 10px;background:linear-gradient(#3D3958,#2A2740);overflow:hidden}
+.uip #aug .stgcd .augc.r2{background:linear-gradient(#1E4E7A,#1f2647)}.uip #aug .stgcd .augc.r3{background:linear-gradient(#8A5A0A,#3a2410)}
+.uip #aug .stgcd .augc>i{position:relative;width:76px;height:76px;margin:0 auto;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#1D1B2C;border:var(--u-b,3px solid #000);box-shadow:inset 0 0 0 3px var(--c)}
+.uip #aug .stgcd .augc>i .si{width:46px;height:46px;margin:0}
+.uip #aug .stgcd .augc>*{position:relative;z-index:1}.uip #aug .stgcd .augc>u{position:absolute}
+.uip #aug .stgcd .augc.r3:before{content:'';position:absolute;left:50%;top:69px;width:250px;height:250px;margin:-125px 0 0 -125px;z-index:0;background:repeating-conic-gradient(#facc1540 0 12deg,#0000 12deg 30deg);border-radius:50%;animation:upRay 9s linear infinite}@keyframes upRay{to{transform:rotate(360deg)}}
+.uip #aug .stgcd .augc s{flex:1}
+.uip .upnx{display:block;margin:0 -2px;padding:4px 2px;border-radius:8px;background:#121020;font-size:var(--u-t2,12px);font-weight:700;color:var(--u-sub,#CBD5E1);white-space:nowrap}.uip #aug .stgcd .upnx b{display:inline;font-size:var(--u-t4,15px);color:#4ADE80}
+@media (prefers-reduced-motion:reduce){.up #aug .stgcd .augc.r3:before{animation:none}}
+/* 숙련도 안내 */
+.labn:has(.upst){display:block}.upst{display:flex;align-items:center;gap:4px;width:100%}.upst>span{flex:1;display:grid;grid-template-columns:24px 1fr;column-gap:5px;align-items:center;background:#121020;border-radius:10px;padding:6px 7px;min-width:0}.upst>span .si{width:22px!important;height:22px!important;grid-row:1/3;margin:0}.upst b{font-size:12px;color:#fff;white-space:nowrap}.upst small{font-size:11px;color:#CBD5E1;white-space:nowrap}.upst>i{font-style:normal;color:#FFD23F;font-weight:800}
+/* 일시정지: 검은 선 그림이 어두운 바탕에 묻히던 것 */
+.uip #pm .pmb:not(#pmx) i{width:34px;height:34px;align-items:center;background:#CBD5E1;border:2px solid #000;border-radius:9px;box-sizing:border-box}
+@media (max-width:380px){.uip .upi .upv,.uip #ib .upv b{font-size:var(--u-t2,12px)}.uip #ib .up{padding:4px 5px 4px 2px}}
+/* 새·타워 단추: 이름 줄 수가 달라도 값이 한 줄로 나란히 */
+.uip .sh button{justify-content:flex-start}.uip .sh button>span{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center}.uip .sh button>span.l3{justify-content:flex-start}
+.upea .shci .si{width:30px;height:30px;margin:0}.upea u{display:block;height:7px;border-radius:4px;background:#121020;overflow:hidden;margin-top:2px}.upea u i{display:block;height:100%;background:var(--u-yl,#FFD23F)}.upea .shcd button{display:flex;align-items:center;justify-content:center;gap:3px}
+/* 실패 화면 진행 칸 */
+.upls{margin:0 0 12px;text-align:center}.upls b{display:block;font-size:var(--u-t5,18px);color:#fff}.upls>span{display:flex;gap:4px;margin:8px 6px 6px}.upls>span i{flex:1;height:12px;border-radius:4px;background:#3D3958;border:2px solid #000}.upls>span i.on{background:var(--u-yl,#FFD23F)}.upls>span i.now{background:#FF4D4D}.upls>span i.best{border-color:var(--u-yl,#FFD23F)}.upls small{font-size:var(--u-t3,13px);color:var(--u-sub,#CBD5E1)}
+.uip .stghn,.uip .upea small{text-wrap:balance;word-break:keep-all}
+/* 연구소 막대: 안 한 칸은 빈칸으로 보이게(눈가림 심사: 보라 칸이 이미 3단계로 읽힘) */
+.uip .labp u{background:var(--u-in,#121020);border:1.5px solid var(--u-sub,#CBD5E1)}.uip .labp u.on{background:var(--u-yl,#FFD23F);border-color:#000}.uip .labp u.cl{border:1.5px dashed var(--u-btn,#3D3958);background:none}

@@ -15,7 +15,7 @@
 - 디자인(날개·꼬리·소품)을 바꾸면 `docs/design/README.md` 표 + 전후 비교 그림 추가.
 - 알파고 학습·검증을 하면 `docs/alphago_training.md` 학습 이력·총 판 수와 `DIFF.A.d`('지금까지 N판 학습', 지금 31,366) 갱신. 검증 판은 안 셈.
 - 출시 질문은 `assets/store/RELEASE_CHECKLIST.md`의 '📍 지금 어디까지'·'🧸 쉽게 이해하기'(도장 비유)로 쉽게 설명하고 표 갱신.
-- 🩺 (12-14) **main 올리기 전 `node tools/qa/smoke.js`**(스킬 `jjak-phonecheck`, FAIL이면 안 올림, 바꾼 기능 시험은 smoke.js `T`에 추가). 사람 플레이 소감은 `jjak-playtest`(docs/playtests/), 수치 조정 전엔 `jjak-balance`(목표 대비 표, 데이터 없으면 '확인 못 함'). 아이디어 출처 Claude-Code-Game-Studios(MIT, 설치 안 함·읽기만).
+- 🩺 (12-14) **main 올리기 전 `node tools/qa/smoke.js`**(8123이 이미 켜져 있으면 그 폴더를 시험함 → 다른 폴더에선 `QA_PORT=다른번호`)(스킬 `jjak-phonecheck`, FAIL이면 안 올림, 바꾼 기능 시험은 smoke.js `T`에 추가). 사람 플레이 소감은 `jjak-playtest`(docs/playtests/), 수치 조정 전엔 `jjak-balance`(목표 대비 표, 데이터 없으면 '확인 못 함'). 아이디어 출처 Claude-Code-Game-Studios(MIT, 설치 안 함·읽기만).
 - 회의가 필요하면 `.claude/skills/jjak-meeting`(A 도입 결정·B 알파고 연구·C 디자인 팀). 결정할 때만 열기(비용) **회의엔 제미나이도 항상 포함(사용자 12-16).** **(사용자 12-22) 디자인·UI·타워 작업은 항상 회의하며 진행: 바꾼 그림을 Claude와 제미나이가 각자 점수 매김 → 서로의 평가를 다시 평가 → 합의한 것만 고치고 다시 채점. 회의록 docs/meetings/.**
 - 🔒 보안: 서명 키(signing.keystore)·비밀번호는 받지도 요청하지도 않기. 사용자 이메일 등 개인정보는 외부·문서에 넣지 않기. MCP·플러그인은 공식 저장소 것만. 커밋 메시지에 모델 이름 넣지 않기.
 
@@ -51,6 +51,7 @@
 - 🌟 v26.5 숙련도(스테이지 전용): 데이터 `MS_D`(js/mastery_data.js), 엔진 js/mastery.js(stage.js 다음 로드, stgInit/stgTick/stgEnd를 감쌈, 저장 `SV.ms{xp,pk}`). game.js 타워 명중 훅 `msHit`(S.stg && p.id 0만). 판 안 시간 지연은 setTimeout 말고 `msLater`(게임 시간 큐). 합성 효과음은 `SFX.add(이름,f)`.
 - 🌟 v32.0 숙련도 특성은 js/mastery2.js(mastery.js 다음, 끄기 ?ms2=0, 옛 표는 mastery_data.js). `U2[id]`=Lv3 타워별 특기(겹치면 안 됨), `G2`=공용 효과(같은 효과=같은 이름, 한 효과 최대 8타워), `TBL`=타워별 Lv6·9·12·각성(한 마법 최대 3타워). 새 특성은 **행동이 바뀌게**(숫자만 올리기·확률 금지, 사용자 12-22 '너무 똑같다'), 피해는 `c.D`로 계산. 한도·발동은 smoke ms2.
 - 🌳 v32.6 숙련 나무는 js/mastery3.js(mastery2 다음, 끄기 ?ms3=0): `EV[id]`=굵은 가지 2개마다 [진화1,진화2,완성형], `TR[id]`=잔가지·마무리 공용 효과(한 효과 최대 8타워), 선택 저장 `SV.ms.br`(옛 `pk`도 보존). 그림은 표 `IE[id]`(특기·진화·완성형)·`GI`(공용), 한 가지 안에서 겹치면 smoke FAIL. 두 진화는 꼬리표가 달라야 하고 숫자만 올리기 금지. 새 특기는 `tools/sim/ms3test.js id`로 발동 확인, smoke ms3.
+- 🌲 v33.7 숙련 나무 화면은 js/mastery4.js(mastery3 다음, 끄기 ?ms4=0): 속성별 풍경·맨 위 '지금 할 일'·설명 옆 작은 장면, 바꾼 특기 12개도 여기. smoke ms4.
 - 💗 v27.5 하트·숙련도 카드는 js/heartcard.js(mastery.js 다음). 하트 `HRT`(5개·20분·깃털 15 가득, 시작 때 빼고 이기면 돌려줌, `SV.hrt`), 시험은 `STG.auto`면 안 씀. 숙련도 `SV.ms.xp`는 이제 **카드 장수**(v:2, `msNeed`=`MSC.need`), 판 끝 3장 중 1장(`mscRoll`·`SV.ms.pend`), 깃털 구매는 골라 사기만(무작위 뽑기 금지 — 깃털 판매 예정이라 확률형이 됨). 🛟 v29.4 카드를 뺄 땐 heartcard.js를 지우지 말고 `MSC.on=false`(저장을 예전 경험치로 되돌림, smoke cardsafe). **하트는 꺼 둠 `HRT.open=false`(사용자 12-15 '카드만 먼저').** (12-15 회의 docs/meetings/2026-12-15-도입회의_하트카드_main.md → v29.4 안전장치 뒤 main 반영, 하트는 꺼짐. 사람 플레이 데이터는 아직.)
 - 🎖️ v29.5 스테이지 강화 딱지 js/stgbadge.js(stgbirds.js 다음 로드): `BDG` 표·`bdgRate(c,s)`·`bdgApply`, stgMake·stgWaveGo·stgTick·dmgU를 감쌈(S.stg일 때만), 소품은 game.js A.bird 'propBdg'(b.tg). 최대 체력은 `u._bmh`(u.mh는 처치 보상에 쓰이니 건드리지 말 것). `bSc`는 함수 안이라 전역에서 못 부름. 끄기 ?bdg=0, smoke bdg. 날쌘이 소품은 비행 고글(`BDG_FV='gog'`, 사용자 12-16) — 바람개비 모자·목도리·계주 바통·머리띠는 **새 디자인 소품 후보로 보관**(?bf=, 그림 docs/design/stage_fast_candidates_v29.7.png).
 - 🎁 v29.9 (사용자 12-16) **스테이지는 깨고 나면 끝나는 이야기**(반복 도전 아님 → 영구 성장은 세게 주지 않아도 됨). 챕터 별 15개를 다 모으면 별 선물 한 번(`STG_GF`·`SV.stgG`·`stgChS`, 옛 저장은 `stgGiftOld`), smoke gift.
@@ -67,7 +68,25 @@
 - 💥 v31.10 이펙트는 `FXB`(끄기 ?fx=0): 밝은 바닥에서 AdditiveBlending은 하얗게 날아가 안 보임 → 새 이펙트도 덮어 그리기+진한 테두리로.
 - 🤖 v27.7 GPT 새 시험장 js/gpt/gptbirds.js(`GPTB[id]`, `?gpt=1`일 때만). GPT 코드를 붙일 땐 함수 끝에 `;` 꼭(뒤 IIFE와 붙음). 프롬프트 docs/design/gpt_bird_prompts.md.
 - 🐦 v27.8 새 몸통은 `bodyDeform`으로 다듬은 공(`SPB`, 기본·tall만). 몸통 외곽선도 같은 변형을 씀 — 몸 모양을 바꾸면 둘 다 바꿀 것. `?body=0`이면 예전 공.
-- 🐥 **v33.0 새 그림은 js/newbirds.js(`NB.D[id]=[몸 설정, 소품 함수]`, birdfix 다음)**: 켜고 끄기 `SV.nb`(일시정지 '새로 그린 새')·`?nb=0/1`, 예전 그림은 `NB.old`(birdfix·TOPS·CUTE 등은 끈 때만 보임). 규칙: 몸을 .62 눕혀 **얼굴이 화면을 봄 · 소품은 얼굴 밖 큰 것 하나 · 굵은 외곽선**. 종류마다 몸·외곽선 2덩이로 합쳐 같이 씀(재질만 따로). 새를 추가하면 `NB.D`에도 넣기(없으면 예전 그림), 상태 색 `userData.nk`, 따로 켜고 끌 부품 `k.sep(이름,…)`. smoke nb.
+- 🐥 **v33.0 새 그림은 js/newbirds.js(`NB.D[id]=[몸 설정, 소품 함수]`, birdfix 다음)**: 켜고 끄기 `SV.nb`(일시정지 '새로 그린 새')·`?nb=0/1`, 예전 그림은 `NB.old`(birdfix·TOPS·CUTE 등은 끈 때만 보임). 규칙: 몸을 .62 눕혀 **얼굴이 화면을 봄 · 소품은 얼굴 밖 큰 것 하나 · 굵은 외곽선**. 종류마다 몸·외곽선 2덩이로 합쳐 같이 씀(재질만 따로). 새를 추가하면 `NB.D`에도 넣기(없으면 예전 그림), 상태 색 `userData.nk`, 따로 켜고 끌 부품 `k.sep(이름,…)`. smoke nb. 얼굴에 붙이는 것은 `eyeG`(곡면 방향), 날개 무늬색은 `wt`(안쪽 깃). **그림 평가는 점수 말고 숨김 짝 비교**(좌우 섞고 자리 바꿔 두 번 — 작은 제미나이 점수는 ±1 흔들림).
+- 🧬 v33.3 합성 새 js/birdfusion.js(newbirds 다음, 끄기 ?fu=0): 비싼 새는 새 그림 얼굴 + **원본 소품을 떼어 붙임** `org(부모,새,고르기,x,y,z,배율,{…})`. 원본 부품 이름은 propTop·propHat·propRobo 등. 화면을 똑바로 보는 자리는 `SG(h,화면x,화면y,깊이)`(땅 새는 깊이 .05 아래면 땅에 묻힘). 새를 추가하면 `SZ`(원본 크기)도 넣을 것, 얇은 고리는 `NS` 0. **비싼 새를 고칠 땐 원본의 대표 소품을 없애지 말 것(사용자 12-23).** 몸 전체가 원본인 새(찌르봇)는 **원본 비율을 그대로**(머리만 키우면 얼굴·몸통이 가려짐, 사용자 '너무 이상해'), 크게 확대해서도 볼 것. smoke fu.
+- 🕊 v33.6 공중 새 7종은 예전 그림을 씀(사용자 12-23): `NB.KO`(js/newbirds.js, 값=앞으로 세우는 각도). 이 새들을 새 그림으로 되돌리지 말 것. 전부 새 그림으로 비교는 ?nb=1.
+- 🌾 v33.5 스테이지 영웅 js/hero.js(shatter·herokit 다음, 끄기 ?hero=0, 고르기 `SV.hrK`): `HRK` 표(허수아비·청소기·풍선), 판 상태 `S.stg.hr`, 1-1 첫 판·모드 판·8인 대전엔 없음. **주역은 타워(영웅 피해 15% 아래)·돈으로 강화 안 팖·길 안 막음.** 가만히 두면 순찰, 보스 예고 칸은 사람이 직접. 하늘 새는 바닥 그림자(newbirds `gsh`)가 있어야 떠 보임. smoke hero.
+- 🎳 v33.9 스테이지 장치·보물새 js/stgfun.js(끄기 ?fun=0): 1챕터 건초·2 화약통·3 번개탑·4 거울, 5챕터부터 변형. 영웅 '보내기'·보스 예고 칸이 먼저. smoke fun. ⚠️ `setH(e,…)`는 예전 글을 `e._h`에 기억함 → 같은 창에 innerHTML을 직접 쓰면 `e._h=null` 할 것.
+- 🚩 v34.0 영웅 응원 깃발(js/hero.js `HR.fl`·`HR.fR`): 보낸 자리 `h.hx,hy`(칸 `hcx,hcy`) 둘레 타워가 25% 빨리. 순찰·보스 막기(`hrGo(x,y,1)`)·쓰러짐엔 깃발 그대로, 끌어다 놓기 `hrDrag`. smoke hrflag.
+- ⚔ v34.0 2인 대전 js/duo.js(끄기 ?duo=0): 8칸 중 0번·4번만 살림 `S.duo`, 수치는 `DUO.bal`(step 동안만 BAL을 바꿔 끼움, 8인에 안 샘), REC=null. 8인 화면 js/vs8.js(끄기 ?vs8=0)는 `VS8.ok()`일 때만(스테이지·2인·시뮬·서버 제외). smoke duo·vs8.
+- 🎨 v34.0 화면 색·모서리·글자 크기는 css/unify.css 변수(`--u-*`)만 쓰고 새 색을 만들지 말 것(끄기 ?uni=0, 규칙 docs/design/ui_rules.md). smoke uni.
+- 🏠 v34.1 메인 화면 큰 새 자리는 js/lobby2.js가 재서 맞춤(끄기 ?lob=0, 카드 높이를 바꾸면 저절로 따라옴). 싼 새 10종 그림은 js/birdpolish.js(`NB.BP`, 끄기 ?bp2=0)가 NB.D를 덮어씀. smoke lobby·bp2.
+- 📈 v34.2 스테이지 난이도는 js/curve.js `CRV.w`(챕터별 새 체력 배율, 처치 보상은 반대로 맞춤, 끄기 ?crv=0) 한곳에서 조절, 다시 재기 tools/sim/crvlab.js. ⚠️ 새의 보호막·회복 같은 고정값은 8인 대전 기준이라 스테이지에선 `crvBird`가 줄여 줌 → 새 고정값 능력을 만들면 스테이지 체력에 맞는지 볼 것. smoke crv.
+- 🪟 v34.3 타워 정보 줄(지금→다음)·스테이지 정보 창·웨이브 카드 안내는 js/uipol.js(css/uipol.css, body.uip, 끄기 ?up=0). 새 웨이브 카드를 만들면 `UPL.now`에 '지금→다음'도 넣기. smoke uip.
+- 🧺 v34.4 신작 새 3종·타워 2종은 js/new24.js(스테이지·무한만, 끄기 ?n24=0, 8인 시험 ?n24=vs — 알파고가 안 배워서 8인엔 기본 꺼짐). 새는 `N24.CH` 챕터에만, 타워는 홀짝 챕터 `N24.TW`, 숙련도 표엔 없음. smoke n24. 디자인 채점은 docs/design/design_review.md 심사표로(만든 사람이 최종 점수를 매기지 않기).
+- 🎯 v34.5 타워 모양·탄·명중·처치·숙련 특기 그림은 js/towerfx.js(`TFX`, 끄기 ?tfx=0, 그림만 바꿈·수치 그대로, 8인 대전에도 보임). 탄·파편은 한 묶음(그리기 1번)이라 새 이펙트도 여기 표 `K[id]`에 넣을 것, 난수는 게임 것 말고 `rnd`. smoke tfx.
+- 🎨 v34.6 아이콘은 js/iconart.js(끄기 ?ico=0): `si('키')`가 assets/ui/icons/{big,small}.webp 그림을 씀(22px 이상 얼굴 있는 큰 판, 작으면 간단판, 못 읽으면 옛 SVG). 원본 tools/icon, 만드는 법 스킬 `jjak-icon`. **사용자 12-24: 받은 그림을 그대로 쓰지 말고 우리만의 특성(우리 새 눈·부리·성격 눈썹)을 살릴 것.** smoke ico.
+- 🐤 v34.6 새 54종 그림·표정은 js/birdpolish2.js(`NB.BP3`, 끄기 ?bp3=0), 메인·정찰새 고르기·광장처럼 카메라가 낮은 곳은 앞으로 숙여 얼굴을 보임 → 소품을 바꾸면 smoke low(두 눈이 안 가림)로 확인. **헤어롤 병아리는 사용자가 고른 그림이라 바꾸지 말 것.** smoke bp3·low.
+- ✨ v34.6 새 움직임·능력 순간은 js/birdfx.js, 조합 스킬·보스 기술 연출은 js/skillfx.js(둘 다 끄기 ?bfx2=0, 그림만·게임 난수 안 씀). 큰 순간은 네 겹 틀 `X.four`(바닥 문양→감아 도는 궤적→떠오르는 알갱이→솟는 모양, 사용자 참고 그림), 자주 터지는 것은 1~2겹만. smoke bfx2.
+- 🦸 v34.6 영웅 단추 하나·필살기 3단계는 js/hero2.js(끄기 ?hr2=0), 소풍 도시락 js/picnic.js(?pic=0). smoke hr2·picnic.
+- 🥚 v34.6 2인 대전 황금알 쟁탈 js/duoegg.js(끄기 ?degg=0). 8인 작은 철새 떼 js/flock8.js는 **기본 꺼짐**(?flk=1, 켜려면 알파고 재학습). smoke degg·flk.
+- 🏷️ v34.7 js·css 주소엔 버전 꼬리(`?v=`)가 붙음(업데이트 직후 옛 파일과 섞이지 않게): 업데이트 내역에 새 버전을 쓴 뒤 **`python3 tools/ver.py`** 한 번 실행(안 하면 smoke boot FAIL). 1-1엔 건초만, 1-2엔 영웅만(기습은 예전대로), 보물새 1-3부터·도시락 1-4부터 — 새 요소를 1챕터 앞쪽에 더 얹지 말 것.
 - 🎭 v28.7 얼굴 표 `FACE`는 꺼져 있음(`FACE_ON=false`) → 새 얼굴 부품은 `FACE2[id]`에 넣을 것(sw 흰자·dc 다크서클·pp 졸린 눈동자·lid 'brow'·bl:'none' 볼터치 끔). 그림으로 꼭 전후 비교(v28.2 때 안 붙었는데 붙었다고 잘못 말함).
 - 🏁 v29.2 스테이지 결과창은 `stgResUI`(#end.stgr): 큰 것만 보이고 상세는 #eInfo로 펼침. 결과창에 새 줄을 넣을 땐 펼침(#eres)에 넣거나 `.stgr` 규칙에 맞출 것(남색 #1D1B2C·검은 3px 테두리·아래 그림자 버튼, 안내 문구 대신 연출).
 - 🦸 영웅 아이디어 모음 docs/hero_ideas.md(적용 결정 전, 사용자 "최대한 모아서 최종 판단").

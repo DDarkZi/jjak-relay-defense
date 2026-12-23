@@ -4,7 +4,7 @@
    - 빠른 대전: 빈 공개 방에 자동으로 들어가고, 30초 뒤(또는 8명이 차면) 시작해요.
    - 랭킹: 판이 끝나면 사람 자리의 등수로 점수를 더해 data/rank.json에 저장해요(개인정보 없음: 닉네임 + 기기 무작위 번호).
    실행: cd server && npm install && npm start  (PORT 환경변수, 기본 8080)
-   주소: ws(s)://주소/ws?new=1 | ?room=CODE | ?quick=1 , GET /rank , GET /health */
+   주소: ws(s)://주소/ws?new=1 | ?new=1&duo=1(2인 방) | ?room=CODE | ?quick=1 , GET /rank , GET /health */
 const http=require('http'),fs=require('fs'),path=require('path');
 const {WebSocketServer}=require('ws');
 const {JSDOM,VirtualConsole}=require('jsdom');
@@ -19,7 +19,7 @@ const CODE_CH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const log=(...a)=>console.log(new Date().toISOString().slice(11,19),...a);
 
 /* ---------- 게임 코드 준비 ---------- */
-const SCRIPTS=['js/pfx_sheets.js','js/game.js','js/stgicon.js','js/stage.js','js/stgbirds.js','js/stgbadge.js','js/mastery_data.js','js/mastery.js','js/mastery2.js','js/heartcard.js','js/modes.js','js/tension.js','js/bigwarn.js','js/revstg.js','js/birdfix.js','js/net.js'];
+const SCRIPTS=['js/pfx_sheets.js','js/game.js','js/stgicon.js','js/stage.js','js/stgbirds.js','js/stgbadge.js','js/mastery_data.js','js/mastery.js','js/mastery2.js','js/heartcard.js','js/modes.js','js/tension.js','js/bigwarn.js','js/revstg.js','js/birdfix.js','js/duo.js','js/duoegg.js','js/flock8.js','js/net.js'];
 const HTML=fs.readFileSync(path.join(ROOT,'index.html'),'utf8').replace(/<script[^>]*src="[^"]*"[^>]*><\/script>/g,'');
 const SRC=SCRIPTS.map(f=>fs.readFileSync(path.join(ROOT,f),'utf8'));
 const STUB="const __mk=()=>new Proxy(function(){},{get:(t,p)=>p===Symbol.toPrimitive?(()=>0):__mk(),apply:()=>__mk(),construct:()=>__mk(),set:()=>true});window.THREE=__mk();window.__mk=__mk;"+
@@ -53,12 +53,12 @@ const rooms=new Map();let cidN=0;
 /* 서버 게임 버전 지문(net.js uvSig와 같은 계산) */
 const UVS=(()=>{const g=makeGame(),v=g.w.eval("(function(){let h=0;const t=U.map(u=>u.id).join(',');for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;return (h>>>0).toString(36)+'.'+U.length})()");try{g.w.close()}catch(e){}return v})();
 function newCode(){for(;;){const c=Array.from({length:5},()=>CODE_CH[Math.floor(Math.random()*CODE_CH.length)]).join('');if(!rooms.has(c))return c}}
-function createRoom(quick){
+function createRoom(quick,duo){/* duo: 2인 방(?new=1&duo=1), 자리 2개·AI 없음·랭킹 점수 없음 */
  if(rooms.size>=MAX_ROOMS)return null;
  const code=newCode(),g=makeGame(),conns=new Map();
  const tr={send:(cid,d)=>{const ws=conns.get(cid);if(ws&&ws.readyState===1)try{ws.send(JSON.stringify(d))}catch(e){}},close:()=>{}};
  const room={code,quick,g,conns,made:Date.now(),empty:0,started:false,ended:0,qs:quick?QUICK_WAIT:0};
- room.h=g.w.__G.NET.srvHost(code,tr,{quick,qs:room.qs,diff:'M',onOver:(list,diff)=>{room.ended=Date.now();addResult(list,diff)}});
+ room.h=g.w.__G.NET.srvHost(code,tr,{quick,qs:room.qs,diff:'M',duo,onOver:(list,diff,duo)=>{room.ended=Date.now();if(!duo)addResult(list,diff)}});
  /* 게임 시계: 판이 시작되면 TICK마다 진행(늦어지면 따라잡되 한 번에 최대 0.5초) */
  let last=Date.now(),acc=0;
  room.iv=setInterval(()=>{const now=Date.now();acc+=Math.min(.5,(now-last)/1000);last=now;
@@ -73,7 +73,7 @@ function startRoom(room){if(room.started)return;try{room.h.start()}catch(e){log(
 function syncStarted(room){if(!room.started&&room.g.w.__G.S&&room.g.w.__G.S.net==='host'){room.started=true;room.startT=Date.now()}}
 function closeRoom(room,why){clearInterval(room.iv);for(const ws of room.conns.values())try{ws.close()}catch(e){}try{room.g.w.close()}catch(e){}rooms.delete(room.code);log('room -',room.code,why,`rooms=${rooms.size}`)}
 /* 청소: 빈 대기방 60초, 게임 중 사람 0명 2분, 끝난 방 30초, 한 판 최대 40분 */
-setInterval(()=>{const now=Date.now();for(const r of rooms.values()){syncStarted(r);
+setInterval(()=>{const now=Date.now();for(const r of rooms.values()){syncStarted(r);if(r.ended&&r.g.w.__G.S&&!r.g.w.__G.over){r.ended=0;r.startT=now}/* 2인 방 '한 판 더' */
  if(r.conns.size===0){r.empty=r.empty||now}else r.empty=0;
  if(r.ended&&now-r.ended>30000)closeRoom(r,'ended');
  else if(!r.started&&r.empty&&now-r.empty>60000)closeRoom(r,'empty lobby');
@@ -98,7 +98,7 @@ wss.on('connection',(ws,req)=>{
  ws.on('message',buf=>{if(++n>60){if(Date.now()-t0<1000)return;n=0;t0=Date.now()}/* 1초 60개 넘으면 버림 */
   let d;try{d=JSON.parse(buf)}catch(e){return}if(!d||typeof d!=='object')return;
   if(!room){if(d.t!=='hello')return;if(d.uv!==UVS)return fail('게임 버전이 서버와 달라요. 앱을 껐다 켜거나 새로고침한 뒤 다시 해 주세요');
-   try{room=q.get('quick')?([...rooms.values()].find(r=>r.quick&&!r.started&&r.h.humans()<8)||createRoom(true)):createRoom(false)}catch(e){log('room error',e.stack);return fail('서버 오류예요. 잠시 뒤 다시 해 보세요')}
+   try{room=q.get('quick')?([...rooms.values()].find(r=>r.quick&&!r.started&&r.h.humans()<8)||createRoom(true)):createRoom(false,q.get('duo')==='1')}catch(e){log('room error',e.stack);return fail('서버 오류예요. 잠시 뒤 다시 해 보세요')}
    if(!room)return fail('서버가 꽉 찼어요. 잠시 뒤 다시 해 보세요');attach()}
   try{room.h.msg(cid,d)}catch(e){log('msg error',room.code,e.message)}syncStarted(room)});
  ws.on('pong',()=>{ws.isAlive=true});

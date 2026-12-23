@@ -20,12 +20,13 @@ const bonus=(c,f)=>{if(f>0)c.hits.forEach((h,i)=>{if(h.hp>0)hurt(c,h,c.D*f*(c.b.
 const every=(c,k,s)=>{const m=mt(c);if(m[k]==null){m[k]=S.t;return false}if(S.t-m[k]<s)return false;m[k]=S.t;return true};
 const cnt=(c,k,n)=>{const m=mt(c);m[k]=(m[k]||0)+1;if(m[k]<n)return false;m[k]=0;return true};
 const once=(u,k,s)=>{const m=mu(u);if(m[k]>S.t)return false;m[k]=S.t+s;return true};
-const say=(u,s)=>{if(msV()&&S.t-(MS2.sT||-9)>.35){MS2.sT=S.t;popTxt(u,s)}},at=(c)=>({x:c.cx,y:c.cy,bp:{t:'G'}});
+const cv=u=>{if(MS2.cv&&u&&u.bp&&u.id!=null)MS2.cv.add(u)};/* 특기가 건드린 새(js/towerfx.js 특기 그림용) */
+const say=(u,s)=>{cv(u);if(msV()&&S.t-(MS2.sT||-9)>.35){MS2.sT=S.t;popTxt(u,s)}},at=(c)=>({x:c.cx,y:c.cy,bp:{t:'G'}});
 const ring=(x,y,r,k)=>{if(msV())artFx(k||'pulse',{x,y:BH-y,r})},beam=(a,b,col,life)=>{/* 1픽셀 줄은 폰에서 안 보여서(v32.0) 어두운 테두리 + 밝은 띠로 */if(!msV()||!Sc||fx.length>120)return;const dx=b.x-a.x,dy=a.y-b.y,l=H(dx,dy);if(l<.1)return;const za=u=>u.bp&&isA(u)?1.4:.45,z=(za(a)+za(b))/2+.1,an=Math.atan2(dy,dx);[[.17,0x1b1526,.75,0],[.09,col||0xffffff,1,.02]].forEach(([w,k,o,dz])=>{const m=new THREE.Mesh(GC('msbm',()=>new THREE.PlaneGeometry(1,1)),new THREE.MeshBasicMaterial({color:k,transparent:true,opacity:o,depthTest:false,side:THREE.DoubleSide}));m.scale.set(l,w,1);m.rotation.z=an;m.position.set((a.x+b.x)/2,BH-(a.y+b.y)/2,z+dz);m.renderOrder=dz?9:8;Sc.add(m);fx.push([m,life||.17])})};
-const stun=(u,s)=>{if(!im(u,'stun'))u.stun=Math.max(u.stun||0,boss(u)?s*.4:s)};
-const frz=(c,u,s)=>{if(im(u,'stun'))return;s=boss(u)?s*.4:s;u.stun=Math.max(u.stun||0,s);if(typeof shtIce==='function')shtIce(c.p,u,s)};
-const slow=(u,s)=>{if(!im(u,'slow'))u.slow=Math.max(u.slow||0,s)},cnf=(u,s)=>{if(!im(u,'kb')&&!(u.fl>0))u.cnf=Math.max(u.cnf||0,boss(u)?s*.3:s)};
-const mark=(u,k,s)=>{u.msk=Math.max(u.msm>S.t?u.msk||0:0,k);u.msm=Math.max(u.msm||0,S.t+s)};
+const stun=(u,s)=>{cv(u);if(!im(u,'stun'))u.stun=Math.max(u.stun||0,boss(u)?s*.4:s)};
+const frz=(c,u,s)=>{cv(u);if(im(u,'stun'))return;s=boss(u)?s*.4:s;u.stun=Math.max(u.stun||0,s);if(typeof shtIce==='function')shtIce(c.p,u,s)};
+const slow=(u,s)=>{cv(u);if(!im(u,'slow'))u.slow=Math.max(u.slow||0,s)},cnf=(u,s)=>{cv(u);if(!im(u,'kb')&&!(u.fl>0))u.cnf=Math.max(u.cnf||0,boss(u)?s*.3:s)};
+const mark=(u,k,s)=>{cv(u);u.msk=Math.max(u.msm>S.t?u.msk||0:0,k);u.msm=Math.max(u.msm||0,S.t+s)};
 const path=(st,p)=>{if(!st.pth||S.t-st.pthT>1){st.pthT=S.t;st.pth=(bfs(p.grid,COLS>>1,0)||[]).map(q=>({x:cellX(q.x,q.y),y:cellY(q.y)}))}return st.pth};
 const pathIn=c=>path(c.st,c.p).filter(q=>H(q.x-c.cx,q.y-c.cy)<=(trng(c.t)||2));
 /* 새를 다른 자리로 옮기기: 땅 새는 자기 길에서 가장 가까운 칸으로(벽 속에 안 박히게) */
@@ -40,7 +41,7 @@ const goal=(u,n)=>NEST?prg(u)>-n:EY-u.y<n*HH;
 const zone=(c,x,y,o)=>{const el=o.el||'fire',r=o.r||.85;{const i=c.st.pt.findIndex(q=>q.z&&H(q.x-x,q.y-y)<.45);if(i>=0)msKill(c.st.pt.splice(i,1)[0].m)}/* 겹친 장판은 새것만 */c.st.pt.push({x,y,r,el,life:o.life||4,src:c.b.id,z:1,dps:o.dps!=null?o.dps:c.D/c.b.cd*(o.k||.7),hpk:o.hpk||0,m:msPatchMesh(x,y,r,el)});while(c.st.pt.length>18)msKill(c.st.pt.shift().m)};
 /* 움직이는·기다리는 것(굴러가는 알, 지뢰, 얼음 조각상) */
 const ent=(c,o)=>{o.life=o.life||6;o.hit=new Set();o.c=c;if(msV()&&Sc){try{const m=new THREE.Group(),k=o.size||.26,g=o.geo==='box'?new THREE.BoxGeometry(k*1.5,k*1.5,k*2):new THREE.SphereGeometry(k,14,10),a=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:o.col||0xffffff,roughness:.6})),e=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:0x1b1526,side:THREE.BackSide}));e.scale.setScalar(1.14);m.add(e,a);if(o.egg){m.scale.set(1,1.25,1);[[0,0,1],[.7,.3,.65],[-.6,.5,.6],[.2,-.75,.62],[-.5,-.5,-.7],[.5,.6,-.6]].forEach(([x,y,z])=>{const q=new THREE.Mesh(GC('msdt',()=>new THREE.SphereGeometry(.055,8,6)),new THREE.MeshBasicMaterial({color:0x8a4b1f}));q.position.set(x*k*.97,y*k*.97,z*k*.97);m.add(q)})}m.position.set(o.x,BH-o.y,k);Sc.add(m);o.m=m;c.st.om.push(m)}catch(e){}}
- o.m2k=()=>{if(o.m){try{Sc.remove(o.m);o.m.children[0].geometry.dispose();o.m.children.forEach(q=>q.material.dispose())}catch(e){}o.m=null}};(c.st.en=c.st.en||[]).push(o);if(c.st.en.length>14){c.st.en.shift().m2k()}return o};
+ o.m2k=()=>{if(o.m){try{Sc.remove(o.m);o.m.children[0].geometry.dispose();o.m.children.forEach(q=>q.material.dispose())}catch(e){}o.m=null}};if(MS2.fe&&o.m)try{MS2.fe(c,o)}catch(e){console.error('msfx',e)}(c.st.en=c.st.en||[]).push(o);if(c.st.en.length>14){c.st.en.shift().m2k()}return o};
 /* 길을 거꾸로 굴러가기 */
 const roll=(c,o)=>{const P=path(c.st,c.p);if(P.length<3)return;let i=P.length-1;if(o.from){let bd=9;P.forEach((q,k)=>{const d=H(q.x-o.from.x,q.y-o.from.y);if(d<bd){bd=d;i=k}});i=Math.min(P.length-1,i+1)}
  ent(c,{x:P[i].x,y:P[i].y,life:o.life||4,col:o.col,size:o.size||.28,egg:o.egg,r:o.r||.6,touch:o.f,step(e,dt){let s=(o.sp||3.2)*dt;while(s>0&&i>0){const n=P[i-1],d=H(n.x-e.x,n.y-e.y);if(d<=s){e.x=n.x;e.y=n.y;s-=d;i--}else{e.x+=(n.x-e.x)/d*s;e.y+=(n.y-e.y)/d*s;s=0}}if(i<=0)e.life=0;if(e.m){e.m.rotation.x-=dt*9;e.m.rotation.y+=dt*3}if(o.trail)o.trail(e,dt)}})};
@@ -72,7 +73,7 @@ ember:[['육즙 폭발','연쇄','8번 구우면 육즙이 펑! 둘레 새에게
 lava:[['분화 주기','모으기','12초마다 분화! 사거리 안 길 5곳에 용암이 떨어져요',{tick(c){const Q=pathIn(c);if(Q.length&&rng(c).length&&every(c,'er',12)){use(c,'lava0');for(let i=0;i<5;i++){const q=Q[Math.floor(i*Q.length/5)];zone(c,q.x,q.y,{el:'fire',life:4,k:1.5,r:.75})}ring(c.cx,c.cy,trng(c.t),'fring');msSfx('ms_boom')}}}],
  ['용암 굳히기','짝꿍','얼거나 느려진 새가 맞으면 용암이 굳어 1초 멈추고 3.5배 피해',{hit(c){for(const u of c.hits)if(u.hp>0&&frozen(u)&&once(u,'hd',5)){use(c,'lava1');stun(u,1);hurt(c,u,c.D*2.5);say(u,'굳었다!')}}}]],
 sun:[['일직선 화상','자리','등대와 맞은 새 사이의 새도 모두 타요. 직선 길에 좋아요',{hit(c){const a={x:c.cx,y:c.cy};let n=0;for(const u of live(c.p))if(u!==c.tg&&segD(u,a,c.tg)<.5){n++;hurt(c,u,c.D*.7)}if(n){use(c,'sun0');beam(a,c.tg,0xffb020)}}}],
- ['낮과 밤','위험','낮 10초는 피해 2배, 밤 7초는 절반 속도로 쏴요',{tick(c){const d=S.t%17<10;if(mt(c).dn!==d){mt(c).dn=d;say(at(c),d?'낮이다!':'밤이다…')}if(!d&&c.t.cd>0)c.t.cd+=.1},hit(c){if(S.t%17<10){use(c,'sun1');bonus(c,1)}}}]],
+ ['낮과 밤','위험','낮 10초는 피해 2배, 밤 7초는 절반 속도로 쏴요',{tick(c){const d=S.t%17<10;if(mt(c).dn!==d){mt(c).dn=d;say(at(c),d?'낮이다!':'밤이다…');if(MS2.fx&&msV())MS2.fx(c,d?'day':'night',[])}if(!d&&c.t.cd>0)c.t.cd+=.1},hit(c){if(S.t%17<10){use(c,'sun1');bonus(c,1)}}}]],
 firework:[['피날레','모으기','6번째 발사마다 4마리에게 펑펑! 불똥이 떨어져 땅 새도 타요',{hit(c){if(!cnt(c,'fn',6))return;use(c,'firework0');rng(c).sort((a,b)=>prg(b)-prg(a)).slice(0,4).forEach((u,i)=>msLater(c.st,()=>{for(const o of near(c,.9,u))hurt(c,o,c.D*.6);hurt(c,u,c.D*1.1);ring(u.x,u.y,.9);zone(c,u.x,u.y+.3,{el:'fire',life:3,r:.6,k:.7});msSfx('ms_pop')},i*.12))}}],
  ['불꽃 구경','조종','폭죽이 터지면 아래 땅 새들이 구경하느라 멈춰요',{hit(c){for(const u of near(c,1.8,c.tg))if(u.bp.t==='G'&&once(u,'fw',5)){use(c,'firework1');stun(u,.9);say(u,'우와~')}}}]],
 ice:[['미끄덩','조종','3번 맞은 새는 노른자에 미끄러져 뒤로 두 칸 쭉 밀려요',{hit(c){for(const u of c.hits)if(u.hp>0){const m=mu(u);m.sl=(m.sl||0)+1;if(m.sl>=3&&!(u.kbt>0)){m.sl=0;use(c,'ice0');kbU(u,2);say(u,'미끄덩')}}}}],
@@ -228,7 +229,7 @@ const one=(k,id)=>{const[a,el]=k.split(':'),g=G2[a],sl=TB[id]&&TB[id].d&&TB[id].
 for(const id in TBL){if(!MS_D[id])continue;const r=TBL[id];MS_D[id]={t:r[0],f:[U2[id].map((u,j)=>({n:u[0],p:'u',id,j,g:u[1],d:u[2],v:{}}))].concat([1,2,3].map(i=>r[i].split(',').map(k=>one(k,id)))),aw:{n:r[4],k:r[5],v:r[6]}}}
 const D0=msDesc;msDesc=o=>o.d||D0(o);const A0=msAwDesc;msAwDesc=a=>AWD[a.k]?AWD[a.k](a.v||{}):A0(a);
 /* 특기가 발동하면(use) 진화·완성형의 on(c, 맞은 새들, 쓰러진 새)을 이어서 부름 (v32.6 js/mastery3.js) */
-const run=(c,q,f,k,T,D)=>{if(q.p!=='u'){f[k](c,D);return}c.fn=0;c.vs=[];c.sg=1;try{f[k](c,D)}finally{c.sg=0}const n=c.fn,vs=c.vs;c.vs=null;c.fn=0;if(n)for(const x of T)if(x.h&&x.h.on)x.h.on(c,[...new Set(vs)].filter(u=>u.hp>0),D)};
+const run=(c,q,f,k,T,D)=>{if(q.p!=='u'){f[k](c,D);return}c.fn=0;c.vs=[];c.sg=1;const V=MS2.fx&&msV()?MS2.cv=new Set():null;try{f[k](c,D)}finally{c.sg=0;MS2.cv=null}const n=c.fn,vs=c.vs;if(n&&V)try{for(const u of vs)V.add(u);MS2.fx(c,q.id+q.j,[...V],D,k)}catch(e){console.error('msfx',e)}c.vs=null;c.fn=0;if(n)for(const x of T)if(x.h&&x.h.on)x.h.on(c,[...new Set(vs)].filter(u=>u.hp>0),D)};
 const fn=x=>x.h?x.h:x.p==='u'?U2[x.id][x.j][3]:x.p==='g'?G2[x.k][3]:null;
 const ctx=(st,p,t,b,cx,cy)=>{const y=Math.round(cy/HH-.5);return{st,p,t,b,D:t.d*DK(b),cx,cy,y,x:Math.round(cx-.5-(y&1?.5:0)),hits:[],tg:null}};
 MS_P.u=MS_P.g=MS_P.e=()=>{};
