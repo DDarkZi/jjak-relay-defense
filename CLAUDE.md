@@ -67,6 +67,7 @@
 - 💥 v31.10 이펙트는 `FXB`(끄기 ?fx=0): 밝은 바닥에서 AdditiveBlending은 하얗게 날아가 안 보임 → 새 이펙트도 덮어 그리기+진한 테두리로.
 - 🤖 v27.7 GPT 새 시험장 js/gpt/gptbirds.js(`GPTB[id]`, `?gpt=1`일 때만). GPT 코드를 붙일 땐 함수 끝에 `;` 꼭(뒤 IIFE와 붙음). 프롬프트 docs/design/gpt_bird_prompts.md.
 - 🐦 v27.8 새 몸통은 `bodyDeform`으로 다듬은 공(`SPB`, 기본·tall만). 몸통 외곽선도 같은 변형을 씀 — 몸 모양을 바꾸면 둘 다 바꿀 것. `?body=0`이면 예전 공.
+- 🐥 **v33.0 새 그림은 js/newbirds.js(`NB.D[id]=[몸 설정, 소품 함수]`, birdfix 다음)**: 켜고 끄기 `SV.nb`(일시정지 '새로 그린 새')·`?nb=0/1`, 예전 그림은 `NB.old`(birdfix·TOPS·CUTE 등은 끈 때만 보임). 규칙: 몸을 .62 눕혀 **얼굴이 화면을 봄 · 소품은 얼굴 밖 큰 것 하나 · 굵은 외곽선**. 종류마다 몸·외곽선 2덩이로 합쳐 같이 씀(재질만 따로). 새를 추가하면 `NB.D`에도 넣기(없으면 예전 그림), 상태 색 `userData.nk`, 따로 켜고 끌 부품 `k.sep(이름,…)`. smoke nb.
 - 🎭 v28.7 얼굴 표 `FACE`는 꺼져 있음(`FACE_ON=false`) → 새 얼굴 부품은 `FACE2[id]`에 넣을 것(sw 흰자·dc 다크서클·pp 졸린 눈동자·lid 'brow'·bl:'none' 볼터치 끔). 그림으로 꼭 전후 비교(v28.2 때 안 붙었는데 붙었다고 잘못 말함).
 - 🏁 v29.2 스테이지 결과창은 `stgResUI`(#end.stgr): 큰 것만 보이고 상세는 #eInfo로 펼침. 결과창에 새 줄을 넣을 땐 펼침(#eres)에 넣거나 `.stgr` 규칙에 맞출 것(남색 #1D1B2C·검은 3px 테두리·아래 그림자 버튼, 안내 문구 대신 연출).
 - 🦸 영웅 아이디어 모음 docs/hero_ideas.md(적용 결정 전, 사용자 "최대한 모아서 최종 판단").

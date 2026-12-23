@@ -36,6 +36,7 @@
 | `ui_small_v32.6.jpg` | 전(왼)→후(오): 작은 폰 스테이지 지도 닫기 버튼 줄바꿈, 메인 모드 카드 제목 글꼴 |
 | `hero_candidates_20261223.jpg` · `hero_candidates_board_20261223.jpg` | 스테이지 영웅 후보 3명(허수아비·고양이 로봇청소기·춤추는 풍선 인형), 모양은 js/herokit.js(아직 게임에서 안 부름). 필살기 장면은 연출 그림 |
 | `bird_newstyle_test_20261223.jpg` · `bird_newstyle_board_20261223.jpg` | 전(왼)→후(오): 영웅과 같은 방식으로 다시 만든 새 4종 시험(삐약이·튜브 오리·펭귄·닭둘기). 게임엔 아직 안 넣음, js/herokit.js `HEROM.bird(id)` |
+| `birds_v33_board_20261223.jpg` · `birds_v33_all1_20261223.jpg` · `birds_v33_all2_20261223.jpg` | v33.0 새 109종 전체를 새로 그림. board = 같은 판을 끄기(예전)·켜기(새 그림)로 비교, all1·all2 = 전체 목록(게임 카메라 각도). 코드 js/newbirds.js `NB.D`, 끄기 `?nb=0` |
 | `mastery_tree_v32.6.jpg` | 숙련도 화면 전(맨 왼쪽, 별 9개)→후(대포·새총 Lv8·코일, 별 19개 나무) |
 | `towers5_v32.5.jpg` | 그물포·아이스크림·낙뢰 예보기·방귀 선풍기·달걀 전(위)→후(아래) |
 | `stagebirds8_v32.5.jpg` | 스테이지 새 8종 큰 소품 전후 |
