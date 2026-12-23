@@ -39,7 +39,7 @@ const HEROM=(function(){
   pt.al=arm(-1,ps.sk?-.75:.2);pt.ar=arm(1,ps.sk?-.95:-.45);
   /* 빗자루 */
   const br=new THREE.Group();br.position.set(.4,-.06,0);add(br,C(.028,.028,.95),0xa16207,[0,0,.1]);add(br,C(.075,.06,.09),0xdc2626,[0,0,.6]);
-  for(let i=0;i<7;i++){const q=new THREE.Group();q.position.set(0,0,.62);q.rotation.y=(i-3)*.2;add(q,K(.05,.36,7),i%2?0xfbbf24:0xeab308,[0,0,.14],{r:[Math.PI,0,0],ol:.011});br.add(q)}
+  /* 갈래갈래 벌어진 싸리 빗자루(v34.3: 매끈한 노란 깔때기라 나팔로 보인다는 답 → 어두운 가지 섞고 끝을 들쭉날쭉) */for(let i=0;i<11;i++){const q=new THREE.Group();q.position.set(0,i%2?-.035:.03,.6);q.rotation.y=(i-5)*.11;const L=.4+[.02,.1,0,.12,.05,.14,.03,.11,.01,.09,.02][i];add(q,C(.044,.03,L,6),[0xa16207,0xfcd34d,0xca8a04][i%3],[0,0,L/2-.02],{ol:.01});br.add(q)}add(br,C(.15,.13,.045),0xdc2626,[0,0,.78],{ol:.01,s:[1,.6,1]});
   br.rotation.y=ps.sk?.9:.25;pt.ar.add(br);pt.br=br;
   /* 머리: 삼베 자루 */
   const hd=new THREE.Group();hd.position.set(0,-.02,1.14);h.add(hd);pt.hd=hd;
