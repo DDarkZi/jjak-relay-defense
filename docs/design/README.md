@@ -61,6 +61,7 @@
 | `night_hero_20261224.jpg` | v34.6 영웅 필살기 전후·소풍 도시락(js/hero2.js ?hr2=0, js/picnic.js ?pic=0) |
 | `night_vs_20261224.jpg` | v34.6 2인 황금알·KO·결과창, 8인 결과표(윗줄 전, 아랫줄 후) |
 | `night_icons_20261224.jpg` | v34.6 아이콘(홈 아이콘·사용자 그림·우리 그림·화면 전후, js/iconart.js, ?ico=0) |
+| `icons_r2_20261224.jpg` | v34.8 아이콘 2차 전후(작은 판·과녁·그물·숙련 나무) |
 | `hero_stage_mock3_20261223.jpg` · `hero_stage_mock_boss_20261223.jpg` | 스테이지 영웅 시안(게임에 아직 없음). 허수아비·냥냥 청소기·춤추는 풍선, 보스 예고 칸을 막는 장면. 조사 docs/meetings/2026-12-23-리서치_스테이지영웅.md |
 | `birds_v33_board_20261223.jpg` · `birds_v33_all1_20261223.jpg` · `birds_v33_all2_20261223.jpg` | v33.0 새 109종 전체를 새로 그림. board = 같은 판을 끄기(예전)·켜기(새 그림)로 비교, all1·all2 = 전체 목록(게임 카메라 각도). 코드 js/newbirds.js `NB.D`, 끄기 `?nb=0` |
 | `mastery_tree_v32.6.jpg` | 숙련도 화면 전(맨 왼쪽, 별 9개)→후(대포·새총 Lv8·코일, 별 19개 나무) |

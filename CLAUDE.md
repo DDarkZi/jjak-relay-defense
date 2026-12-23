@@ -81,7 +81,7 @@
 - 🪟 v34.3 타워 정보 줄(지금→다음)·스테이지 정보 창·웨이브 카드 안내는 js/uipol.js(css/uipol.css, body.uip, 끄기 ?up=0). 새 웨이브 카드를 만들면 `UPL.now`에 '지금→다음'도 넣기. smoke uip.
 - 🧺 v34.4 신작 새 3종·타워 2종은 js/new24.js(스테이지·무한만, 끄기 ?n24=0, 8인 시험 ?n24=vs — 알파고가 안 배워서 8인엔 기본 꺼짐). 새는 `N24.CH` 챕터에만, 타워는 홀짝 챕터 `N24.TW`, 숙련도 표엔 없음. smoke n24. 디자인 채점은 docs/design/design_review.md 심사표로(만든 사람이 최종 점수를 매기지 않기).
 - 🎯 v34.5 타워 모양·탄·명중·처치·숙련 특기 그림은 js/towerfx.js(`TFX`, 끄기 ?tfx=0, 그림만 바꿈·수치 그대로, 8인 대전에도 보임). 탄·파편은 한 묶음(그리기 1번)이라 새 이펙트도 여기 표 `K[id]`에 넣을 것, 난수는 게임 것 말고 `rnd`. smoke tfx.
-- 🎨 v34.6 아이콘은 js/iconart.js(끄기 ?ico=0): `si('키')`가 assets/ui/icons/{big,small}.webp 그림을 씀(22px 이상 얼굴 있는 큰 판, 작으면 간단판, 못 읽으면 옛 SVG). 원본 tools/icon, 만드는 법 스킬 `jjak-icon`. **사용자 12-24: 받은 그림을 그대로 쓰지 말고 우리만의 특성(우리 새 눈·부리·성격 눈썹)을 살릴 것.** smoke ico.
+- 🎨 v34.6 아이콘은 js/iconart.js(끄기 ?ico=0): `si('키')`가 assets/ui/icons/{big,small}.webp 그림을 씀(28px 이상 큰 판, 작으면 따로 그린 간단판, 얼굴은 속성·조합·카드·주인공만, 못 읽으면 옛 SVG). 원본 tools/icon, 만드는 법 스킬 `jjak-icon`. **사용자 12-24: 받은 그림을 그대로 쓰지 말고 우리만의 특성(우리 새 눈·부리·성격 눈썹)을 살릴 것.** smoke ico.
 - 🐤 v34.6 새 54종 그림·표정은 js/birdpolish2.js(`NB.BP3`, 끄기 ?bp3=0), 메인·정찰새 고르기·광장처럼 카메라가 낮은 곳은 앞으로 숙여 얼굴을 보임 → 소품을 바꾸면 smoke low(두 눈이 안 가림)로 확인. **헤어롤 병아리는 사용자가 고른 그림이라 바꾸지 말 것.** smoke bp3·low.
 - ✨ v34.6 새 움직임·능력 순간은 js/birdfx.js, 조합 스킬·보스 기술 연출은 js/skillfx.js(둘 다 끄기 ?bfx2=0, 그림만·게임 난수 안 씀). 큰 순간은 네 겹 틀 `X.four`(바닥 문양→감아 도는 궤적→떠오르는 알갱이→솟는 모양, 사용자 참고 그림), 자주 터지는 것은 1~2겹만. smoke bfx2.
 - 🦸 v34.6 영웅 단추 하나·필살기 3단계는 js/hero2.js(끄기 ?hr2=0), 소풍 도시락 js/picnic.js(?pic=0). smoke hr2·picnic.
