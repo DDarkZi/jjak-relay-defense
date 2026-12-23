@@ -47,21 +47,21 @@ combo:['상태 터뜨리기','연쇄','불·독·느림·기절 중 2개가 겹�
 
 /* ================= 가지마다 [진화 1, 진화 2, 완성형] ================= */
 const EV=MS3.E={
-wall:[[['월세 독촉','조종','월세를 처음 내는 새는 지갑 찾느라 1초 멈춰요',{on(c){const u=near(c,1.3).find(q=>once(q,'rq',1e9));if(u){stun(u,1);say(u,'지갑이…')}}}],
+wall:[[['관리비 폭탄','자리','월세 낸 새가 다른 벽 옆을 지날 때마다 관리비로 체력 2%를 내요',{tick(c){for(const u of near(c,1.3)){const m=mu(u);if(!m.rent)continue;const o=m.wl||(m.wl=new Set());if(!o.has(c.t)&&o.size<12){o.add(c.t);if(o.size>1)pct(c,u,.02)}}}}],
   ['적금 붓기','모으기','월세 12번을 모으면 만기! 30G를 한 번에 받아요',{on(c){if(cnt(c,'sv',12))gold(c,30)}}],
-  ['보증금','돈','월세 낸 새가 어디서든 쓰러지면 보증금 3G도 챙겨요',{die(c,D){if(D.u.m2&&D.u.m2.rent&&!D.dep){D.dep=1;gold(c,3,D)}}}]],
- [['발망치','연쇄','놀란 새 둘레 새들도 같이 깜짝 놀라요',{on(c){const u=near(c,1.5).find(q=>q.stun>0);if(u)for(const o of near(c,1.2,u).slice(0,4))stun(o,.6)}}],
+  ['두고 간 이삿짐','함정','월세 낸 새가 쓰러지면 이삿짐이 남아 지나는 새 3마리의 발을 걸어요',{die(c,D){if(!D.u.m2||!D.u.m2.rent||D.dep)return;D.dep=1;let n=0;ent(c,{x:D.x,y:D.y,life:6,geo:'box',col:0xd6a56a,size:.17,r:.5,gnd:1,touch:(u,e)=>{stun(u,.9);say(u,'웬 짐이…');if(++n>=3)e.life=0}})}}]],
+ [['민원 접수','짝꿍','놀라서 멈춘 새를 둘레 타워들이 다 같이 노려봐요',{on(c){const u=near(c,1.5).find(q=>q.stun>0);if(u){for(const t of round(c,3))if(t.bp.d){t.foc={o:u,u:S.t+2};A()}hit(c,u,2);say(u,'신고합니다!')}}}],
   ['항의 방문','조종','놀란 새가 따지러 두 칸 되돌아가요',{on(c){const u=near(c,1.5).find(q=>q.stun>0);if(u){kb(u,2);say(u,'너무하네!')}}}],
   ['윗집 파티','모으기','5번 놀라게 하면 파티 시작! 2.5칸 안 새가 모두 멈춰요',{on(c){if(cnt(c,'pt',5)){for(const u of near(c,2.5)){stun(u,1.2);hit(c,u,3)}ring(c.cx,c.cy,2.5);say(at(c),'둠칫둠칫')}}}]]],
-egg:[[['쌍둥이 알','연쇄','작은 알이 하나 더 뒤따라 굴러가요',{on(c){const q=f1(c);if(!q)return;const g={x:q.x,y:q.y};late(c,.6,()=>roll(c,{from:g,col:0xfff3d6,size:.2,egg:1,sp:3.8,f:u=>hit(c,u,1.3)}))}}],
-  ['노른자 길','함정','알이 출발한 자리에 노른자가 깔려 새들이 미끄러워해요',{on(c){const q=f1(c);if(q)zone(c,q,'ice',4,1.1,.6)}}],
+egg:[[['깨지는 알','연쇄','굴러간 알이 처음 부딪힌 새에게서 깨져 4마리에게 파편이 튀어요',{on(c){let f=0;wrap(c,(u,e)=>{if(f)return;f=1;near(c,1.8,u).slice(0,4).forEach(o=>{hit(c,o,1.2);beam(u,o,0xfff3d6)});ring(u.x,u.y,1.2)})}}],
+  ['삐약이 부화','함정','알이 떠난 자리에 삐약이가 나와 5초 동안 콕콕 쪼아요',{on(c){const q=f1(c);if(!q)return;let z=0;ent(c,{x:q.x,y:q.y,life:5,col:0xffe14d,size:.17,r:0,step(e,dt){z+=dt;if(z<.5)return;z=0;const u=near(c,1.1,e)[0];if(u){hit(c,u,.55);say(u,'콕!')}}})}}],
   ['왕란','한방','4번 굴리면 왕란! 닿는 새를 모두 뒤로 밀며 굴러요',{on(c){const q=f1(c);if(q&&cnt(c,'kg',4)){say(at(c),'왕란이다!');roll(c,{from:q,col:0xffd27a,size:.5,r:.85,egg:1,sp:2.6,f:u=>{hit(c,u,5);kb(u,1.5)}})}}}]],
  [['노른자 조준','한방','4번 이어 맞히면 노른자가 터져 5배, 처음부터 다시 쌓아요',{hit(c){const m=mt(c);if(m.yn>=3){m.yn=0;hit(c,c.tg,4);say(c.tg,'노른자!');ring(c.tg.x,c.tg.y,.6)}}}],
   ['이어달리기','연쇄','쏘던 새가 쓰러지면 쌓은 만큼 다음 새로 이어져요',{die(c,D){const m=mt(c);if(D.u===m.yu){m.kp=m.yn;A()}},hit(c){const m=mt(c);if(m.kp&&!m.yn){m.yn=m.kp;m.kp=0}}}],
   ['쌍안경','조준','쌓이는 동안 가장 튼튼한 다른 새도 같이 쏴요',{on(c){const u=top(rng(c).filter(q=>q!==c.tg),q=>q.hp);if(u){hit(c,u,.6);beam(tw(c),u,c.b.col)}}}]]],
 air:[[['착불 반송','돈','새를 반송할 때마다 배송비 8G를 받아요',{on(c){gold(c,8)}}],
-  ['묶음 반송','조종','반송할 때 가장 앞선 하늘 새 2마리도 3칸 되돌려요',{on(c){rng(c).filter(isA).sort((a,b)=>prg(b)-prg(a)).slice(0,2).forEach(u=>{kb(u,3,true);say(u,'너도!')})}}],
-  ['블랙리스트','조준','한 번 반송된 새는 다시 오면 맞을 때마다 3배',{hit(c){for(const u of c.hits)if(u.m2&&u.m2.rtn)hit(c,u,2)}}]],
+  ['폭탄 소포','연쇄','반송되는 새 손에 소포를 들려 보내 입구에서 펑! 새로 온 새들도 맞아요',{on(c){const u=c.hits.find(q=>q.m2&&q.m2.rtn===S.t+1e9);if(u)late(c,.9,()=>{boom(c,{x:u.x,y:u.y},1.7,2.2);msSfx('ms_blast')})}}],
+  ['문전 박대','조종','반송됐던 새가 다시 오면 문이 쾅! 뒤따르던 새까지 1.5초 멈춰요',{tick(c){for(const u of rng(c))if(u.m2&&u.m2.rtn&&u.m2.rtn<S.t+1e9-2&&!boss(u)&&once(u,'dor',12)){for(const o of near(c,1.1,u).slice(0,5)){stun(o,1.5);hit(c,o,1.5)}ring(u.x,u.y,1.1);say(u,'쾅!')}}}]],
  [['문 앞 대기','모으기','새로 들어온 하늘 새마다 환영 미사일 3발을 더 쏴요',{hit(c){for(const u of c.hits)if(u.hp>0&&u.y<BH/3&&once(u,'dw',1e9))for(let i=1;i<4;i++)late(c,i*.13,()=>{hit(c,u,.7);ring(u.x,u.y,.4)})}}],
   ['총알 배송','연쇄','입구 쪽에서 새가 쓰러지면 곧바로 다음 새에게 날아가요',{die(c,D){if(D.mine&&D.y<BH/3){c.t.cd=Math.min(c.t.cd,.05);A();const u=toNext(c,D,3);if(u&&isA(u)){hit(c,u,.8);beam(D,u,c.b.col)}}}}],
   ['당일 도착','자리','8초마다 입구 쪽 하늘 새 전부에게 한 발씩 배달',{tick(c){const L=live(c.p).filter(u=>isA(u)&&u.y<BH/3);if(L.length&&every(c,'dd',8))L.slice(0,8).forEach((u,i)=>late(c,i*.07,()=>{hit(c,u,1.6);ring(u.x,u.y,.5)}))}}]]],
@@ -69,13 +69,13 @@ acorn:[[['볼주머니 쏟기','연쇄','모아 둔 도토리가 맞은 새 둘�
   ['몰래 저장','모으기','쏘는 중에도 4발마다 도토리 2개를 몰래 저장해요',{hit(c){if(cnt(c,'sn',4)){mt(c).ac=Math.min(8,(mt(c).ac||0)+2);A()}}}],
   ['곳간 털기','한방','8개를 꽉 채워 쏘면 사거리 안 모두에게 도토리 비!',{tick(c){const m=mt(c);if(m.ac>=8)m.af=1},on(c){const m=mt(c);if(m.af){m.af=0;for(const u of rng(c))hit(c,u,2.2);ring(c.cx,c.cy,trng(c.t),'fring');say(at(c),'곳간 개방!')}}}]],
  [['줄줄이 지뢰','연쇄','지뢰가 터지면 3칸 안의 다른 지뢰도 따라 터져요',{on(c){wrap(c,(u,e)=>{for(const o of c.st.en)if(o!==e&&o.mine===c.t&&o.life>0&&!o.ch&&H(o.x-e.x,o.y-e.y)<3){o.ch=1;late(c,.25,()=>{if(o.life>0)o.touch(u,o)})}})}}],
-  ['송진 지뢰','조종','밟으면 송진이 튀어 둘레 새가 끈적하게 붙잡혀요',{on(c){wrap(c,(u,e)=>{for(const o of near(c,1.1,e)){stun(o,.7);slow(o,2.5)}})}}],
+  ['로켓 지뢰','조준','밟으면 위로도 솟구쳐요. 땅만 쏘던 대포가 하늘 새도 맞혀요!',{on(c){wrap(c,(u,e)=>{near(c,2,e).filter(isA).slice(0,4).forEach(o=>{hit(c,o,2);beam(e,o,0xfb923c)})})}}],
   ['도토리 밭','함정','웨이브가 시작될 때 길에 큰 지뢰 4개를 미리 묻어요',{tick(c){if(wave(c,'wf'))spots(c,4).forEach(q=>mine(c,q,2.4,{size:.22,life:40}))}}]]],
 snack:[[['화장실 급해','조종','배탈 난 새는 땅에서 1.5초 더 못 날아가요',{on(c){for(const u of live(c.p))if(air(u)&&u.gr>0&&once(u,'to',6)){u.gr+=1.5;A();say(u,'잠깐만…')}}}],
   ['배탈 폭탄','연쇄','배탈 난 새가 쓰러지면 펑! 둘레 새도 아파요',{die(c,D){if(D.u.m2&&D.u.m2.bt&&!D.bf){D.bf=1;for(const u of near(c,1.4,D))pct(c,u,.12);ring(D.x,D.y,1.4)}}}],
   ['식중독 주의보','짝꿍','배탈 난 새는 모든 타워에게 35% 더 아파요',{on(c){for(const u of live(c.p))if(air(u)&&u.gr>0)mark(u,.35,1.5)}}]],
  [['매운 부스러기','연쇄','주워 먹은 새가 매워서 입에서 불이 나요',{on(c){for(const u of near(c,1.6))if(u.stun>0&&once(u,'hb',6)){burn(c,u);say(u,'매워!')}}}],
-  ['맛집 소문','조종','먹는 새를 보고 둘레 새들도 1초 동안 멈춰 기웃거려요',{on(c){const u=near(c,1.6).find(q=>q.stun>0);if(u)for(const o of near(c,1.5,u).slice(0,4))if(!(o.stun>0))stun(o,1)}}],
+  ['단골손님','조종','먹고 간 새가 맛을 못 잊어 4초 뒤 이 자리로 되돌아와요(1번)',{on(c){const u=near(c,1.6).find(q=>q.m2&&q.m2.crb>S.t+5.7&&!boss(q));if(u&&once(u,'rgl',1e9)){const q={x:u.x,y:u.y};late(c,4,()=>{if(u.hp>0&&u.y>q.y){move(u,q.x,q.y);say(u,'또 왔어요!')}})}}}],
   ['과식','한방','네 마리째마다 봉지를 통째로 먹고 배가 터질 듯! 체력 20%',{on(c){const u=near(c,1.6).find(q=>q.m2&&q.m2.crb>S.t+5.7);if(u&&cnt(c,'ea',4)){pct(c,u,.2);say(u,'꺼억…')}}}]]],
 pylon:[[['멀티 콘센트','자리','옆에 붙은 타워 둘레까지 감전이 퍼져요',{on(c){for(const t of adjT(c)){const q=xy(c,t);for(const u of near(c,1.4,q))stun(u,.7);ring(q.x,q.y,1.2)}}}],
   ['재가동','짝꿍','감전 뒤 3초 동안 옆 타워가 30% 빨리 쏴요',{on(c){mt(c).re=S.t+3},tick(c){if(mt(c).re>S.t)for(const t of adjT(c))lend(t,.3)}}],
@@ -84,9 +84,9 @@ pylon:[[['멀티 콘센트','자리','옆에 붙은 타워 둘레까지 감전�
   ['참새 모임','조종','앉은 새를 따라 둘레 하늘 새 2마리도 내려앉아요',{on(c){near(c,2.8).filter(u=>isA(u)&&!boss(u)).slice(0,2).forEach(u=>{u.gr=1.4;A();say(u,'나도 끼워 줘')})}}],
   ['만석입니다','모으기','6마리가 앉으면 전깃줄이 출렁! 모두 4칸 뒤로 튕겨요',{on(c){if(cnt(c,'fu',6)){for(const u of near(c,2.4)){kb(u,4,true);hit(c,u,3)}ring(c.cx,c.cy,2.2);say(at(c),'만석이요!')}}}]]],
 cctv:[[['공범 수배','연쇄','수배된 새 둘레 3마리도 공범으로 25% 더 아파요',{on(c){const u=tough(c);if(u)for(const o of near(c,1.8,u).slice(0,3)){mark(o,.25,5);beam(u,o,0xf87171)}}}],
-  ['긴급 체포','조종','수배된 새는 그 자리에서 1.5초 동안 꼼짝 못 해요',{on(c){const u=tough(c);if(u){stun(u,1.5);say(u,'손 들어!')}}}],
+  ['출동 명령','짝꿍','수배가 뜨는 순간 2.5칸 안 타워들이 바로 그 새에게 한 발씩 쏴요',{on(c){const u=tough(c);if(u)for(const t of round(c,2.6))if(t.bp.d){t.cd=0;t.foc={o:u,u:S.t+2};A()}}}],
   ['포상 휴가','짝꿍','수배범을 잡으면 5초 동안 내 타워 모두 25% 빨라져요',{on(c){const u=tough(c);if(u)mu(u).wz=1},die(c,D){if(D.u.m2&&D.u.m2.wz){D.u.m2.wz=0;mt(c).ho=S.t+5;say(D,'검거 완료!')}},tick(c){if(mt(c).ho>S.t)c.p.grid.forEach(r=>r.forEach(t=>{if(t&&t.bp&&t.bp.d)lend(t,.25)}))}}]],
- [['눈부신 레이저','조종','2.5초마다 찍힌 새가 눈이 부셔 멈칫해요',{tick(c){const u=mt(c).lp;if(u&&u.hp>0&&every(c,'dz',2.5)){stun(u,.6);say(u,'눈부셔!')}}}],
+ [['레이저 쫓는 고양이','함정','3초마다 고양이가 레이저를 쫓아 달려들어 둘레 새까지 할퀴어요',{tick(c){const u=mt(c).lp;if(u&&u.hp>0&&every(c,'cat',3)){for(const o of near(c,1.1,u).slice(0,4))hit(c,o,2);hit(c,u,3);ring(u.x,u.y,.9);say(u,'야옹!')}}}],
   ['다음 용의자','연쇄','찍힌 새가 쓰러지면 옆 새가 놀라 체력 8%를 잃어요',{die(c,D){if(D.u===mt(c).lz){const u=toNext(c,D,2.5);if(u){pct(c,u,.08);mt(c).lp=u;say(u,'나 아냐!')}}},tick(c){mt(c).lz=mt(c).lp}}],
   ['위성 빔','한방','같은 새를 4초 동안 찍으면 하늘에서 큰 빛이 떨어져요',{tick(c){const m=mt(c),u=m.lp;if(m.lk!==u){m.lk=u;m.lt=0}if(!(u&&u.hp>0))return;m.lt+=.2;if(m.lt>=4){m.lt=0;pct(c,u,.12);for(const o of near(c,1.1,u))pct(c,o,.06);ring(u.x,u.y,1.1,'fring');say(u,'포착!')}}}]]],
 net:[[['조이는 그물','조종','엮인 새들이 한가운데로 꽉 끌려와요',{on(c){for(const u of c.hits)if(u!==c.tg&&u.hp>0)move(u,u.x+(c.tg.x-u.x)*.7,u.y+(c.tg.y-u.y)*.7)}}],
@@ -96,12 +96,12 @@ net:[[['조이는 그물','조종','엮인 새들이 한가운데로 꽉 끌려�
   ['방학 숙제','돈','처음 담아 보는 종류의 새마다 용돈 20G',{on(c){const u=c.hits.find(q=>q.gr>1.9),b=c.st.bk||(c.st.bk=new Set());if(u&&!b.has(u.bp.id)){b.add(u.bp.id);gold(c,20,u);say(u,'새 친구다!')}}}],
   ['통 뒤집기','조종','담은 새를 입구 쪽 3칸 뒤에 쏟아 놓아요',{on(c){const u=c.hits.find(q=>q.gr>1.9);if(u){kb(u,3,true);for(const o of near(c,1.2,u))if(isA(o)&&!boss(o)){o.gr=1.2;A()}}}}]]],
 ember:[[['겉바속촉','짝꿍','육즙이 터진 새는 3초 동안 모든 타워에게 40% 더 아파요',{on(c,L){if(L[0])mark(L[0],.4,3)}}],
-  ['매캐한 연기','조종','펑 터진 연기에 둘레 새가 콜록대며 1초 뒤로 걸어요',{on(c,L){for(const u of L.slice(0,6))cnf(u,1)}}],
+  ['뚝뚝 육즙','함정','육즙이 터진 새가 3초 동안 걸으며 불붙은 기름을 흘려요',{on(c,L){if(L[0])mu(L[0]).oil3=S.t+3},tick(c){if(!every(c,'olt',.6))return;const u=live(c.p).find(q=>q.m2&&q.m2.oil3>S.t);if(u)zone(c,u,'fire',2.4,.6,2.4)}}],
   ['통구이','한방','육즙이 두 번 터진 새는 통구이! 체력 20%',{on(c,L){const u=L[0];if(!u)return;const m=mu(u);m.rk=(m.rk||0)+1;if(m.rk>=2){m.rk=0;pct(c,u,.2);say(u,'통구이!')}}}]],
  [['튀는 기름','연쇄','불바다가 생길 때 둘레 3마리에게 기름이 튀어 불붙어요',{on(c,L,D){for(const u of near(c,2,D).slice(0,3)){burn(c,u);hit(c,u,3);beam(D,u,0xfb923c)}}}],
-  ['치킨 장사','돈','불바다 위에서 쓰러진 새는 치킨! +3G',{die(c,D){if(!D.ck&&inZ(c,D,'ember')){D.ck=1;gold(c,3,D)}}}],
+  ['시식 코너','조종','불바다에서 쓰러진 새는 치킨이 돼, 뒤에 오는 새들이 멈춰서 맛봐요',{die(c,D){if(D.ck||!inZ(c,D,'ember'))return;D.ck=1;let n=0;ent(c,{x:D.x,y:D.y,life:6,col:0xd97706,size:.17,r:.55,gnd:1,touch:(u,e)=>{stun(u,1.2);say(u,'냠!');if(++n>=3)e.life=0}})}}],
   ['가마솥 엎기','모으기','불바다 4번째마다 가까운 길 3곳이 한꺼번에 불바다',{on(c){if(cnt(c,'pt4',4)){spots(c,3).forEach(q=>zone(c,q,'fire',4,.95,2.4));say(at(c),'가마솥!')}}}]]],
-lava:[[['여진','조종','분화 2초 뒤 땅이 흔들려 땅 새가 모두 휘청해요',{on(c){late(c,2,()=>{for(const u of rng(c))if(!isA(u))stun(u,.9);ring(c.cx,c.cy,trng(c.t))})}}],
+lava:[[['간헐천','조종','분화 3초 뒤 새가 가장 많은 곳에서 뜨거운 물이 솟아 3칸 뒤로 날려요',{on(c){late(c,3,()=>{const u=top(rng(c),q=>near(c,1,q).length);if(!u)return;const q={x:u.x,y:u.y};for(const o of near(c,1,q)){hit(c,o,2);kb(o,3,true)}ring(q.x,q.y,1,'fring');say(q.bp?q:u,'푸슈욱!')})}}],
   ['화산재','조준','분화하면 하늘 새도 재를 뒤집어써 2초 동안 땅으로 내려와요',{on(c){for(const u of near(c,trng(c.t)))if(isA(u)&&!boss(u)){u.gr=2;A();say(u,'에취!')}}}],
   ['대분화','한방','세 번째 분화엔 앞선 새 3마리에게 불덩이가 떨어져요',{on(c){if(cnt(c,'be',3))rng(c).sort((a,b)=>prg(b)-prg(a)).slice(0,3).forEach((u,i)=>late(c,.3+i*.2,()=>{boom(c,{x:u.x,y:u.y},1.1,4);msSfx('ms_boom')}))}}]],
  [['돌 파편','연쇄','굳은 새 겉돌이 깨져 둘레 새에게 튀어요',{on(c,L){if(L[0])boom(c,L[0],1.3,1.4,L[0])}}],
@@ -111,7 +111,7 @@ sun:[[['돋보기','조준','줄에 선 새가 딱 한 마리면 빛이 모여 2
   ['긴 햇살','자리','빛이 맞은 새 뒤로도 4칸을 더 뻗어 태워요',{hit(c){const a=tw(c),d=H(c.tg.x-a.x,c.tg.y-a.y)||1,q={x:c.tg.x+(c.tg.x-a.x)/d*4,y:c.tg.y+(c.tg.y-a.y)/d*4};let n=0;for(const u of live(c.p))if(u!==c.tg&&n<5&&segD(u,c.tg,q)<.5){n++;hit(c,u,.6)}if(n)beam(c.tg,q,0xffb020)}}],
   ['등대 회전','모으기','4번 줄을 세우면 빛이 한 바퀴 돌며 모두 훑어요',{on(c){if(!cnt(c,'lh4',4))return;rng(c).sort((a,b)=>Math.atan2(a.y-c.cy,a.x-c.cx)-Math.atan2(b.y-c.cy,b.x-c.cx)).slice(0,14).forEach((u,i)=>late(c,i*.05,()=>{hit(c,u,1.2);beam(tw(c),u,0xffe066)}))}}]],
  [['한낮 땡볕','함정','낮에 맞은 자리는 아스팔트가 녹아 2.5초 동안 뜨거워요',{on(c){if(every(c,'as',2))zone(c,c.tg,'fire',2.5,.9,.7)}}],
-  ['달빛','조종','밤에 맞은 새는 졸려서 1초 동안 꾸벅 멈춰요',{hit(c){if(S.t%17>=10)for(const u of c.hits)if(u.hp>0&&once(u,'mn',4)){stun(u,1);say(u,'쿨쿨')}}}],
+  ['꿀잠','조종','밤에 맞은 새는 2.5초 잠들어요. 자는 새의 첫 한 방은 1.8배!',{hit(c){if(S.t%17>=10)for(const u of c.hits)if(u.hp>0&&once(u,'mn',7)){stun(u,2.5);mu(u).dip=S.t+2.6;say(u,'쿨쿨')}}}],
   ['일출','한방','밤이 끝나는 순간 해가 떠올라 사거리 안 모두에게 2.5배',{tick(c){const m=mt(c),d=S.t%17<10;if(d&&m.dz===false){for(const u of rng(c))hit(c,u,1.5);ring(c.cx,c.cy,trng(c.t),'fring')}m.dz=d}}]]],
 firework:[[['불꽃 꼬리','연쇄','피날레 1초 뒤 살아남은 하늘 새 2마리를 쫓아가 또 터져요',{on(c){late(c,1,()=>rng(c).slice(-2).forEach(u=>{hit(c,u,1.2);ring(u.x,u.y,.7);beam(tw(c),u,0xfde047)}))}}],
   ['하늘 글씨','조종','피날레가 글씨를 써서 하늘 새 모두 1.2초 동안 읽느라 멈춰요',{on(c){for(const u of rng(c))if(isA(u))stun(u,1.2);say(at(c),'생일 축하!')}}],
@@ -120,10 +120,10 @@ firework:[[['불꽃 꼬리','연쇄','피날레 1초 뒤 살아남은 하늘 새
   ['불똥 주의','연쇄','구경하던 새 머리에 불똥이 떨어져 불붙어요',{on(c){for(const u of near(c,1.9,c.tg))if(!isA(u)&&u.stun>0){burn(c,u);hit(c,u,.6)}}}],
   ['자릿세','돈','구경 온 땅 새마다 자릿세 2G씩 받아요',{on(c){const n=near(c,1.9,c.tg).filter(u=>!isA(u)&&u.stun>0&&once(u,'tk',5)).length;if(n)gold(c,2*Math.min(5,n))}}]]],
 ice:[[['볼링 스트라이크','연쇄','미끄러진 새가 뒤의 새들과 부딪혀 같이 넘어져요',{on(c){const u=c.hits.find(q=>q.kbt>6.8);if(u)for(const o of near(c,1.8,u).slice(0,5)){hit(c,o,1);stun(o,.6)}}}],
-  ['젖은 양말','조종','미끄러진 새는 양말이 젖어 4초 동안 질척질척 느려요',{on(c){for(const u of c.hits)if(u.kbt>6.8)slow(u,4)}}],
+  ['젖은 양말','짝꿍','미끄러져 발이 젖은 새가 5초 안에 다른 얼음 타워에 맞으면 동상! 체력 12%',{on(c){for(const u of c.hits)if(u.kbt>6.8)mu(u).sock=S.t+5},tick(c){for(const u of live(c.p)){const m=u.m2,l=m&&m.lh;if(m&&m.sock>S.t&&l&&l.t!==c.t&&S.t-l.s<.25&&elOf(l.t.bp).includes('ice')){m.sock=0;pct(c,u,.12);say(u,'발 시려!')}}}}],
   ['미끄럼틀','한방','같은 새가 또 미끄러지면 이번엔 단번에 6칸 뒤로!',{on(c){for(const u of c.hits)if(u.kbt>6.8){const m=mu(u);m.s3=(m.s3||0)+1;if(m.s3>=2){m.s3=0;kb(u,4,true);say(u,'슈우웅~')}}}}]],
  [['껍데기 파편','연쇄','반숙이 터질 때 껍데기가 튀어 둘레 새가 아파요',{on(c,L,D){boom(c,D,1.3,1.8)}}],
-  ['급랭 반숙','조종','반숙이 터지는 순간 둘레 새가 0.8초 얼어붙어요',{on(c,L,D){for(const u of near(c,1.2,D).slice(0,5))frz(c,u,.8)}}],
+  ['점점 큰 후라이','모으기','연달아 터질수록 후라이가 커져 빙판이 길을 덮어요(최대 2배)',{on(c,L,D){const m=mt(c);m.fn=S.t-(m.fT||-9)<4?Math.min(6,(m.fn||0)+1):0;m.fT=S.t;zone(c,D,'ice',5,1.1+.18*m.fn,1);if(m.fn>2)say(D,'왕후라이!')}}],
   ['계란 한 판','모으기','4번 터지면 길 4곳이 한꺼번에 빙판이 되고 모두 얼어요',{on(c){if(cnt(c,'eb',4)){spots(c,4).forEach(q=>zone(c,q,'ice',5,1.1,1));for(const u of rng(c))frz(c,u,1);say(at(c),'한 판이요!')}}}]]],
 frost:[[['얼음 이어달리기','연쇄','얼음이 옮아간 새는 그 충격으로 1.5배 피해도 입어요',{on(c){for(const u of rng(c))if(u.fzT>S.t&&once(u,'ie',6))hit(c,u,1.5)}}],
   ['꽁꽁 묶음','조종','언 새들이 가장 뒤에 있는 언 새 옆으로 끌려가요',{on(c){const L=rng(c).filter(u=>u.stun>0&&!boss(u)).sort((a,b)=>prg(a)-prg(b));for(const u of L.slice(1,5))if(once(u,'tie',6))move(u,L[0].x,L[0].y)}}],
@@ -132,18 +132,18 @@ frost:[[['얼음 이어달리기','연쇄','얼음이 옮아간 새는 그 충�
   ['다시 술래','조종','땡 한 새는 2초 뒤 다시 1초 동안 얼어요',{on(c,L){for(const u of L.slice(0,3))if(once(u,'ag',7))late(c,2,()=>{if(u.hp>0){frz(c,u,1);say(u,'또 얼음?')}})}}],
   ['눈치 게임','한방','땡을 6번 하면 얼거나 느린 새 모두 체력 8%를 잃어요',{on(c){if(cnt(c,'ng',6))for(const u of live(c.p))if(frozen(u))pct(c,u,.08)}}]]],
 bliz:[[['콧물 빙판','함정','냉방병 걸린 새가 3초마다 콧물을 흘려 바닥이 얼어요',{on(c){const u=rng(c).find(q=>q.m2&&q.m2.cl>=4);if(u&&every(c,'nz',3))zone(c,u,'ice',3,.8,1)}}],
-  ['조퇴','조종','냉방병에 걸리는 순간 집에 가려고 3칸 돌아가요(1번)',{on(c){for(const u of rng(c))if(u.m2&&u.m2.cl>=4&&once(u,'gohome',1e9)){kb(u,3,true);say(u,'조퇴할게요')}}}],
+  ['온기 나누기','조종','냉방병에 걸린 새 곁으로 앞선 새들이 되돌아와 한 덩어리로 웅크려요',{on(c){for(const u of rng(c))if(u.m2&&u.m2.cl>=4&&once(u,'gohome',1e9)){let n=0;for(const o of near(c,2.4,u))if(o!==u&&!boss(o)&&prg(o)>prg(u)&&n<5){n++;move(o,u.x+(n%3-1)*.15,u.y)}for(const o of near(c,.8,u))slow(o,2);say(u,'추워…')}}}],
   ['단체 감기','연쇄','냉방병 새가 쓰러지면 둘레 새도 바로 냉방병에 걸려요',{die(c,D){if(D.u.m2&&D.u.m2.cl>=4)for(const u of near(c,1.8,D)){mu(u).cl=4;hit(c,u,1.5)}}}]],
- [['얼음 바람','조종','강풍에 밀린 새들이 1초 동안 얼어요',{on(c){for(const u of rng(c))frz(c,u,1)}}],
+ [['갑자기 온풍','한방','강풍 3초 뒤 온풍으로 바뀌어, 얼거나 느린 새가 온도차로 체력 8%',{on(c){for(const u of rng(c))slow(u,3.4);late(c,3,()=>{for(const u of near(c,trng(c.t)+1))if(frozen(u))pct(c,u,.08);say(at(c),'온풍!')})}}],
   ['리모컨 연타','모으기','강풍 뒤 쉬지 않고, 오히려 3초 동안 두 배로 쏴요',{on(c){c.t.cd=Math.min(c.t.cd,.1);hx(c.t,3)}}],
   ['온 동네 강풍','한방','세 번째 강풍은 판 위의 새를 모두 2칸 밀어내요',{on(c){if(cnt(c,'gw',3)){for(const u of live(c.p)){kb(u,2);hit(c,u,2)}say(at(c),'강풍 주의!')}}}]]],
 cryo:[[['와장창','연쇄','조각상에 부딪히면 깨진 조각이 둘레 새에게 튀어요',{on(c){wrap(c,(u,e)=>boom(c,{x:e.x,y:e.y},1.4,4,u))}}],
   ['얼음 전시회','함정','조각상이 두 배 오래 서 있고 더 넓게 길을 막아요',{on(c){const e=c.st.en[c.st.en.length-1];if(e){e.life=13;e.r=.85;A()}}}],
   ['얼음 바위','모으기','조각상 4개마다 큰 얼음이 길을 거꾸로 굴러가며 얼려요',{on(c,L,D){if(cnt(c,'ib',4))roll(c,{from:D,col:0x9fe3ff,size:.4,r:.75,sp:2.8,f:u=>{frz(c,u,1);hit(c,u,5)}})}}]],
- [['냉동 택배','조종','꽁 언 새를 두 칸 뒤로 돌려보내요',{on(c,L){for(const u of L.slice(0,2))if(once(u,'ib2',6)){kb(u,2,true);say(u,'반품!')}}}],
+ [['빙수 깎기','짝꿍','언 새를 다른 타워가 때릴 때마다 얼음이 깎여 둘레로 튀어요',{on(){},tick(c){for(const u of rng(c)){const l=u.m2&&u.m2.lh;if(u.stun>0&&l&&l.t!==c.t&&S.t-l.s<.25&&once(u,'shv',.45)){hit(c,u,1.5);for(const o of near(c,1.2,u).slice(0,3))hit(c,o,2.5);ring(u.x,u.y,.6)}}}}],
   ['성에 폭발','연쇄','언 채로 쓰러진 새가 터져 둘레 새도 0.8초 얼어요',{die(c,D){if((D.u.stun>0||D.u.frU>S.t)&&!D.sf){D.sf=1;for(const u of near(c,1.4,D)){frz(c,u,.8);hit(c,u,3)}ring(D.x,D.y,1.4)}}}],
   ['영하 196도','모으기','5번 얼리면 3초 동안 닿는 새가 모두 바로 얼어요',{on(c){if(cnt(c,'ln',5)){mt(c).az=S.t+3;say(at(c),'영하 196도!')}},hit(c){if(mt(c).az>S.t)for(const u of c.hits)if(u.hp>0&&once(u,'az',3))frz(c,u,1)}}]]],
-static:[[['삐죽 머리','조종','정전기가 터진 새는 머리가 삐죽 서서 0.6초 멈춰요',{on(c,L){for(const u of L)if(once(u,'hr',4))stun(u,.6)}}],
+static:[[['피뢰침 머리','짝꿍','정전기 터진 새는 5초 동안 피뢰침! 다른 타워가 때리면 번개가 또 쳐요',{on(c,L){for(const u of L)mu(u).rod=S.t+5},tick(c){for(const u of live(c.p)){const m=u.m2,l=m&&m.lh;if(m&&m.rod>S.t&&l&&l.t!==c.t&&S.t-l.s<.25&&once(u,'rdh',1)){hit(c,u,1.1);if(msV())artFx('bolt',{x:u.x,y:BH-u.y,z:.3})}}}}],
   ['옮는 정전기','연쇄','정전기가 터질 때 둘레 새에게도 2초어치가 옮아요',{on(c,L){for(const u of L.slice(0,3))for(const o of near(c,1.6,u).slice(0,3))if(!L.includes(o)){mu(o).st=Math.min(6,(mu(o).st||0)+2);hit(c,o,.3)}}}],
   ['니트 벗기','모으기','사거리 안 정전기를 모두 합쳐 10이 넘으면 한꺼번에 파바박!',{tick(c){const L=rng(c);if(L.reduce((n,u)=>n+(u.m2&&u.m2.st||0),0)<10||!every(c,'ko',3))return;for(const u of L){hit(c,u,.45*(mu(u).st||0));u.m2.st=0}ring(c.cx,c.cy,trng(c.t));msSfx('ms_zap')}}]],
  [['덕지덕지','조종','둘레 새 2마리가 더 달라붙어 한 덩어리가 돼요',{on(c){near(c,2.2,c.tg).filter(u=>!boss(u)&&!(u.stun>0)).slice(0,2).forEach(u=>{move(u,c.tg.x,c.tg.y);stun(u,.8)})}}],
@@ -152,10 +152,10 @@ static:[[['삐죽 머리','조종','정전기가 터진 새는 머리가 삐죽 
 thunder:[[['벼락 웅덩이','함정','벼락 떨어진 자리에 찌릿한 물웅덩이가 4초 남아요',{on(c){const u=top(live(c.p),prg);if(!u)return;const n=u.path&&u.path[Math.min(u.path.length-1,u.pi+1)],q=n&&!air(u)?{x:cellX(n.x,n.y),y:cellY(n.y)}:{x:u.x,y:u.y+1};late(c,2.1,()=>zone(c,q,'zap',4,1.1,2))}}],
   ['정정 보도','조준','벼락 1초 뒤 가장 튼튼한 새에게 한 번 더 떨어져요',{on(c){late(c,3,()=>{const u=top(live(c.p),q=>q.hp);if(u){bolt(c,{x:u.x,y:u.y},.6,2.2);say(u,'정정합니다')}})}}],
   ['호우 특보','한방','세 번째 예보는 앞선 새 4마리 머리 위에 모두 떨어져요',{on(c){if(cnt(c,'hr3',3))late(c,2.2,()=>live(c.p).sort((a,b)=>prg(b)-prg(a)).slice(0,4).forEach((u,i)=>late(c,.05+i*.15,()=>bolt(c,{x:u.x,y:u.y},.9,2,.4))))}}]],
- [['사과 방송','조종','만회할 때 맞은 새들이 방송 듣느라 1초 멈춰요',{on(c){if(c.hits.length>2)for(const u of c.hits)stun(u,1)}}],
+ [['오늘은 맑음','모으기','만회에 성공하면 날이 개어 다음 예보가 3배 빨리 나와요',{on(c){if(c.hits.length>2&&c.t.cd>0){c.t.cd*=.33;A();say(at(c),'맑음!')}}}],
   ['오보 수당','돈','오보를 낼 때마다 위로금 3G를 받아요',{on(c){if(c.hits.length<=2)gold(c,3)}}],
   ['긴급 특보','한방','오보가 4번 꽉 차면 그 새에게 바로 4배 벼락',{on(c){const m=mt(c);if(c.hits.length<=2&&m.ob>=4&&c.tg.hp>0){m.ob=0;hit(c,c.tg,3);say(c.tg,'긴급 특보!');if(msV())artFx('bolt',{x:c.tg.x,y:BH-c.tg.y,z:.3,big:1})}}}]]],
-storm:[[['병가','조종','하품한 새는 집으로 두 칸 돌아가요',{on(c){for(const u of live(c.p))if(u.slow>2.7&&once(u,'sk9',10)){kb(u,2);say(u,'병가 낼래')}}}],
+storm:[[['일 떠넘기기','연쇄','하품한 새가 옆 새와 일을 나눠, 둘의 체력이 똑같아져요(튼튼한 새 손해)',{on(c){const u=live(c.p).find(q=>q.slow>2.7&&!boss(q)&&once(q,'sk9',5));if(!u)return;const o=top(near(c,2.2,u).filter(q=>!boss(q)),q=>Math.abs(q.hp-u.hp));if(!o)return;const v=(u.hp+o.hp)/2;for(const q of[u,o]){if(q.hp>v)hurt(c,q,q.hp-v);else q.hp=Math.min(mh(q),v)}beam(u,o,0xc4b5fd);say(o,'이것 좀 해 줘')}}],
   ['지각비','돈','새가 하품할 때마다 지각비 2G를 걷어요',{on(c){gold(c,2)}}],
   ['하품은 옮는다','연쇄','하품이 둘레 3마리에게 옮아 느려지고 25% 더 아파요',{on(c){const u=live(c.p).find(q=>q.slow>2.7);if(u)for(const o of near(c,1.8,u).slice(0,3)){slow(o,2.5);mark(o,.25,3)}}}]],
  [['야식 나누기','짝꿍','15초 넘게 야근하면 옆 타워도 야식 먹고 18% 빨라져요',{tick(c){const m=mt(c);if(m.ws!=null&&S.t-m.ws>=15)for(const t of adjT(c))lend(t,.18)}}],
@@ -172,7 +172,7 @@ breeze:[[['먼지 바람','짝꿍','바람 맞은 새는 눈에 먼지가 들어
   ['회전 3단','모으기','한 바퀴 돌 때마다 사거리 안 새를 모두 한 칸 밀어내요',{tick(c){if(rng(c).length&&every(c,'r3',6)){for(const u of rng(c)){kb(u,1);hit(c,u,1.2)}ring(c.cx,c.cy,trng(c.t),'fring')}}}]],
  [['벽 무너짐','연쇄','쿵 부딪힌 벽이 무너져 둘레 새도 깔려요',{on(c,L){if(L[0])boom(c,L[0],1.4,1.8,L[0])}}],
   ['별이 빙글빙글','조준','벽쿵 당한 새는 어질어질, 4초 동안 35% 더 아파요',{on(c,L){for(const u of L)mark(u,.35,4)}}],
-  ['진짜 벽','자리','옆에 붙은 벽 하나마다 벽쿵이 1.5배씩 더 아파요',{on(c,L){const n=Math.min(4,adj(c).filter(isW).length);if(n&&L[0]){hit(c,L[0],1.5*n);say(L[0],'진짜 벽!')}}}]]],
+  ['핀볼','자리','둘레에 벽이 있으면 벽쿵한 새가 벽 사이를 튕기며 부딪힌 새까지 쳐요',{on(c,L){const u=L[0],W=round(c,3.2).filter(isW).slice(0,4);if(!u||!W.length)return;let a={x:u.x,y:u.y};W.forEach((t,i)=>{const q=xy(c,t),z=a;a=q;late(c,.12*(i+1),()=>{beam(z,q,0x5eead4);hit(c,u,1.4);for(const o of near(c,.8,q))hit(c,o,1.4);say(at(c),'띠용!')})})}}]]],
 wind:[[['비눗물 폭탄','연쇄','합체 방울이 터지며 아래 땅 새들에게 비눗물이 쏟아져요',{on(c){for(const u of near(c,1.7,c.tg))if(!(u.fl>0)){hit(c,u,.9);slow(u,2)}}}],
   ['오래 가는 방울','조종','합체한 새들은 1초 더 둥둥 떠 있어요',{on(c,L){for(const u of L)if(u.fl>0&&once(u,'lf',5)){u.fl+=1;A()}}}],
   ['방울 잔치','모으기','3번 합체하면 가까운 땅 새 4마리도 방울에 태워요',{on(c){if(cnt(c,'bp4',3))rng(c).filter(u=>!isA(u)&&!(u.fl>0)&&!boss(u)&&!im(u,'kb')).slice(0,4).forEach(u=>{u.fl=1.2;u.fsrc='wind';A();say(u,'둥실~')})}}]],
@@ -180,19 +180,19 @@ wind:[[['비눗물 폭탄','연쇄','합체 방울이 터지며 아래 땅 새�
   ['엉뚱한 주소','조종','맨 뒤에 있는 새 옆에 잘못 내려놓아요',{on(c){const z=top(live(c.p),q=>-prg(q));for(const u of live(c.p))if(z&&u!==z&&u.kbt>6.7&&u.m2&&u.m2.fw===0&&once(u,'wa',6)){move(u,z.x,z.y);say(u,'여기 어디?')}}}],
   ['배달 사고','연쇄','내려놓은 자리의 새들과 부딪혀 다 같이 넘어져요',{on(c){const u=live(c.p).find(q=>q.kbt>6.7&&q.m2&&q.m2.fw===0);if(u&&every(c,'cr',1))for(const o of near(c,1.4,u).slice(0,5)){hit(c,o,1.5);stun(o,.7)}}}]]],
 twister:[[['바사삭','연쇄','모인 새가 많을수록 다 같이 더 크게 바사삭',{on(c){const L=near(c,1.3,c.tg).slice(0,6);for(const u of L.concat(c.tg))hit(c,u,.18*L.length)}}],
-  ['소금 톡톡','조종','모인 새들이 짜서 2초 동안 느려져요',{on(c){for(const u of near(c,1.3,c.tg))slow(u,2)}}],
+  ['기름 범벅','짝꿍','모인 새들은 6초 동안 기름 범벅! 불이 닿으면 화르륵 체력 10%',{on(c){for(const u of near(c,1.3,c.tg))mu(u).grs=S.t+6;if(cnt(c,'grc',3))burn(c,c.tg)},tick(c){for(const u of live(c.p))if(u.m2&&u.m2.grs>S.t&&u.bn>0){u.m2.grs=0;pct(c,u,.1);for(const o of near(c,.9,u))hit(c,o,.4);ring(u.x,u.y,.9,'fring')}}}],
   ['감자 통째로','한방','4번째로 모을 땐 모인 하늘 새가 모두 땅으로 뚝!',{on(c){if(cnt(c,'pt5',4))for(const u of near(c,1.6,c.tg).concat(c.tg))if(isA(u)&&!boss(u)){u.gr=2;A();hit(c,u,.6)}}}]],
  [['케첩 튀기','연쇄','둘레 하늘 새 2마리에게도 케첩이 튀어요',{on(c){for(const u of near(c,1.8,c.tg).filter(isA).slice(0,2)){mark(u,.35,5);beam(c.tg,u,0xef4444)}}}],
-  ['감튀엔 케첩','조준','케첩 묻은 새는 이 타워가 60% 더 세게 때려요',{hit(c){for(const u of c.hits)if(u.hp>0&&u.msm>S.t)hit(c,u,.6)}}],
+  ['케첩 찍먹','조종','케첩 묻은 새를 감자로 콕 찍어 사거리 맨 위로 끌고 가요',{hit(c){for(const u of c.hits)if(u.hp>0&&u.msm>S.t&&isA(u)&&!boss(u)&&once(u,'dpk',8)){const y=c.cy-trng(c.t)*.85;if(u.y>y){move(u,u.x,y);hit(c,u,.5);say(u,'콕!')}}}}],
   ['케첩 리필','모으기','케첩 묻은 새가 쓰러지면 가장 튼튼한 새에게 다시 짜요',{die(c,D){if(D.u.msm>S.t){const u=top(live(c.p).filter(isA),q=>q.hp);if(u){mark(u,.35,5);hit(c,u,.8);say(u,'찍!')}}}}]]],
 tornado:[[['길 잃은 새','조종','사거리 끝에서 맞은 새는 길을 잃고 1초 뒤로 걸어요',{on(c){for(const u of c.hits)if(u.hp>0&&H(u.x-c.cx,u.y-c.cy)>trng(c.t)*.6&&once(u,'ls',5)){cnf(u,1);say(u,'여기 어디?')}}}],
   ['향수병','함정','맞은 새가 사거리를 벗어나면 집 생각에 체력 7%를 잃어요',{on(c){for(const u of c.hits)mu(u).hs=c.t},tick(c){for(const u of live(c.p))if(u.m2&&u.m2.hs===c.t&&H(u.x-c.cx,u.y-c.cy)>trng(c.t)+.2){u.m2.hs=null;pct(c,u,.07);say(u,'집에 갈래…')}}}],
-  ['세계 일주','모으기','웨이브마다 사거리가 조금씩 넓어져요(최대 +1.5칸)',{tick(c){const m=mt(c);if((m.wd||0)<10&&wave(c,'ww')){m.wd=(m.wd||0)+1;c.t.r+=.15;A()}}}]],
+  ['세계 일주','함정','웨이브마다 길 끝에 작은 소용돌이를 남겨요(3마리까지 5칸 뒤로)',{tick(c){if(!wave(c,'ww'))return;const Q=pathIn(c),q=Q[Q.length-1];if(!q)return;let n=0;ent(c,{x:q.x,y:q.y,life:60,col:0x9ae6e6,size:.2,r:.55,touch:(u,e)=>{if(boss(u))return;kb(u,5,true);say(u,'다시 처음부터?');if(++n>=3)e.life=0}})}}]],
  [['깨진 그릇','함정','쏟은 자리에 깨진 그릇 3개가 남아 밟으면 아파요',{on(c,L){const q=L[0];if(q)for(let i=0;i<3;i++)mine(c,{x:q.x+(i-1)*.4,y:q.y+.5},1.2,{col:0xe2e8f0,size:.12,life:12})}}],
-  ['포장 이사','조종','옮긴 새들은 상자에 갇혀 1.3초 동안 못 나와요',{on(c,L){for(const u of L)stun(u,1.3)}}],
+  ['한 상자 이사','연쇄','옮긴 새들은 한 상자! 6초 동안 하나가 맞으면 나머지도 30% 아파요',{on(c,L){const g=L.slice(0,6);if(g.length>1)g.forEach((u,i)=>{mu(u).lk={g,u:S.t+6,k:.3};A();if(i)beam(g[i-1],u,0xd6a56a)})}}],
   ['온 가족 이사','한방','세 번째 이사 땐 사거리 안 새가 모두 이사 가요',{on(c){if(!cnt(c,'mv3',3))return;const L=rng(c).filter(u=>!boss(u)).sort((a,b)=>prg(a)-prg(b)),a=L[0];if(a)for(const u of L.slice(1,12)){move(u,a.x,a.y);hit(c,u,.8)}}}]]],
 flu:[[['슈퍼 전파자','연쇄','독이 3번 쌓인 새는 둘레 모두에게 한꺼번에 옮겨요',{on(c){const u=rng(c).find(q=>q.pst>=3&&q.ps>0);if(u){for(const o of near(c,1.6,u).slice(0,6))pois(c,o);say(u,'에에취!')}}}],
-  ['몸살','조종','기침할 때마다 독 걸린 새들이 0.5초 끙끙 멈춰요',{on(c){for(const u of rng(c))if(u.ps>0&&once(u,'ms5',4))stun(u,.5)}}],
+  ['약값','돈','독 걸린 새가 기침할 때마다 약값 1G씩 받아요(한 번에 최대 4G)',{on(c){const n=rng(c).filter(u=>u.ps>0).length;if(n)gold(c,Math.min(4,n))}}],
   ['대유행','모으기','사거리 안 5마리가 독에 걸리면 모두 체력 6%를 잃어요',{tick(c){const L=rng(c).filter(u=>u.ps>0);if(L.length>=5&&every(c,'pd',7)){for(const u of L)pct(c,u,.06);ring(c.cx,c.cy,trng(c.t));say(at(c),'대유행!')}}}]],
  [['좀비 떼','연쇄','좀비가 두 마리씩 나와요',{on(c,L,D){const pv=D.u.pv||8;late(c,.7,()=>roll(c,{from:D,col:0x5fae2a,size:.2,sp:1.7,life:5,f:u=>{hit(c,u,2);if(!im(u,'poison'))addPois(u,pv,'flu')}}))}}],
   ['으악 좀비다','조종','좀비와 마주친 새는 놀라서 1.5초 뒤로 도망가요',{on(c){wrap(c,u=>{cnf(u,1.5);say(u,'으악!')})}}],
@@ -203,23 +203,23 @@ flytrap:[[['꺼억 트림','조종','삼키고 1초 뒤 트림! 둘레 새가 �
  [['혀 채찍','연쇄','혀가 세 번 자랄 때마다 앞선 땅 새 4마리를 훑어 때려요',{on(c){if(cnt(c,'wh',3))rng(c).sort((a,b)=>prg(b)-prg(a)).slice(0,4).forEach(u=>{hit(c,u,1.6);beam(tw(c),u,0xf472b6)})}}],
   ['끈적한 혀','조종','멀리서 맞은 새를 혀로 감아 두 칸 뒤로 던져요',{hit(c){const u=c.tg;if(u.hp>0&&H(u.x-c.cx,u.y-c.cy)>1.7&&once(u,'tg2',6)){kb(u,2);say(u,'으에엑')}}}],
   ['두 갈래 혀','모으기','혀가 5번 자라면 그때부터 늘 두 마리를 때려요',{hit(c){if((mt(c).tn||0)<5)return;const u=top(rng(c).filter(q=>q!==c.tg),prg);if(u){hit(c,u,.85);beam(tw(c),u,0xf472b6)}}}]]],
-acid:[[['눈물 쏙','조종','초장 묻은 새가 매워서 0.6초 눈물을 닦아요',{on(c){for(const u of c.hits)if(u.hp>0&&u.m2&&u.m2.dip>S.t+3.9)stun(u,.6)}}],
+acid:[[['스며든 초장','한방','4초 동안 아무도 큰 한 방을 안 먹이면 초장이 스며들어 체력 11%',{on(c){for(const u of c.hits){const m=u.m2;if(u.hp>0&&m&&m.dip>S.t+3.9)late(c,3.8,()=>{if(u.hp>0&&m.dip>0){m.dip=0;pct(c,u,.11);say(u,'새콤해…')}})}}}],
   ['초장 돌려 먹기','연쇄','둘레 새 3마리에게도 초장이 묻어요',{on(c){for(const u of near(c,2,c.tg).filter(q=>!c.hits.includes(q)).slice(0,3)){mu(u).dip=S.t+4;hit(c,u,.4)}}}],
   ['초장 한 통','모으기','10번 찍으면 통째로! 사거리 안 모두 초장 범벅',{on(c){if(cnt(c,'dt',8)){for(const u of rng(c)){hit(c,u,1.2);mu(u).dip=S.t+4}ring(c.cx,c.cy,trng(c.t));say(at(c),'한 통 다!')}}}]],
  [['끈적한 초장','조종','부은 순간 둘레 새 발이 달라붙어 멈추고 느려져요',{on(c){for(const u of near(c,1.5,c.tg).concat(c.tg)){stun(u,.6);slow(u,2.5)}}}],
   ['넘친 초장','함정','1.5초 뒤 초장이 넘쳐 새가 가는 앞길에도 늪이 생겨요',{on(c){const u=c.tg;late(c,1.5,()=>{const n=u.path&&u.path[Math.min(u.path.length-1,(u.pi||0)+2)];zone(c,n&&u.hp>0?{x:cellX(n.x,n.y),y:cellY(n.y)}:{x:u.x,y:u.y},'poison',4,1.1,1)})}}],
   ['초장 온천','연쇄','늪 위에서 새가 쓰러지면 그 자리에 늪이 또 생겨요',{die(c,D){if(!D.hs&&inZ(c,D,'acid')&&every(c,'on',.8)){D.hs=1;zone(c,D,'poison',4,1.2,1);for(const u of near(c,1.2,D))hit(c,u,.8)}}}]]],
 skunk:[[['지독한 향','짝꿍','냄새 길을 밟은 새는 모든 타워에게 25% 더 아파요',{on(c){for(const u of live(c.p))if(!isA(u)&&inZ(c,u,'skunk'))mark(u,.25,2)}}],
-  ['코 막기','조종','냄새 길을 밟은 새는 코를 막느라 0.6초 멈춰요',{on(c){for(const u of live(c.p))if(!isA(u)&&inZ(c,u,'skunk')&&once(u,'ns6',5)){stun(u,.6);say(u,'윽 냄새')}}}],
+  ['파리 떼','연쇄','냄새 밴 새에게 파리가 꼬여 둘레 새들까지 3초 동안 괴롭혀요',{on(c){const u=live(c.p).find(q=>q.m2&&q.m2.trl>S.t&&once(q,'fly',6));if(u){say(u,'윙윙~');for(let i=1;i<6;i++)late(c,i*.6,()=>{if(u.hp>0)for(const o of near(c,1.1,u).concat(u).slice(0,5))hit(c,o,.55)})}}}],
   ['동네 소문','연쇄','냄새 밴 새 곁의 새들에게도 냄새가 옮아 길을 남겨요',{on(c){const u=live(c.p).find(q=>q.m2&&q.m2.trl>S.t);if(u)for(const o of near(c,1.3,u).slice(0,2))if(once(o,'rm',7)){mu(o).trl=S.t+2.5;pois(c,o)}}}]],
  [['우당탕','연쇄','부딪힌 자리 둘레 새들까지 같이 아야!',{on(c,L){if(L[0])boom(c,L[0],1.2,1.2,L[0])}}],
   ['정신 못 차림','조종','부딪힌 새들은 1초 더 헷갈려서 뒤로 걸어요',{on(c,L){for(const u of L)if(once(u,'dzz',4))cnf(u,1.2)}}],
   ['대소동','모으기','8번 부딪히면 대소동! 사거리 안 모두 1.5초 뒤로',{on(c){if(cnt(c,'bz',8)){for(const u of rng(c)){cnf(u,1.5);hit(c,u,1.5)}say(at(c),'난리 났네!')}}}]]],
-steam:[[['김 서림','조종','폭발 뒤 뿌연 김에 앞이 안 보여 1초 뒤로 걸어요',{on(c,L){for(const u of L)cnf(u,1)}}],
+steam:[[['뚜껑 발사','조준','폭발 때 뚜껑이 날아가 사거리 밖 가장 튼튼한 새 머리에 쾅!',{on(c){const u=top(live(c.p),q=>q.hp);if(u){beam(tw(c),u,0xe2e8f0);late(c,.35,()=>{hit(c,u,4);stun(u,.5);ring(u.x,u.y,.7);say(u,'땡그랑!')})}}}],
   ['눌어붙은 누룽지','함정','폭발하면 가까운 길 3곳이 4초 동안 뜨거워져요',{on(c){spots(c,3).forEach(q=>zone(c,q,'fire',4,.95,1.1))}}],
   ['두 번 끓이기','한방','두 번째 폭발마다 0.7초 뒤 한 번 더 터져요',{on(c){if(cnt(c,'tw2',2))late(c,.7,()=>{for(const u of rng(c))hit(c,u,2);ring(c.cx,c.cy,trng(c.t),'fring');msSfx('ms_blast')})}}]],
- [['냉탕 풍덩','조종','3발마다 맞은 새들이 0.8초 얼어붙어요',{on(c){if(cnt(c,'cb',3))for(const u of c.hits)if(u.hp>0)frz(c,u,.8)}}],
-  ['온탕 풍덩','연쇄','3발마다 맞은 새와 둘레 새에게 불이 붙어요',{on(c){if(cnt(c,'hb3',3))for(const u of near(c,1.8,c.tg).concat(c.tg)){burn(c,u);hit(c,u,.4)}}}],
+ [['냉탕 풍덩','조종','바닥이 두 번 바뀔 때마다 맞은 새들이 0.8초 얼어붙어요',{on(c){if(cnt(c,'cb',2))for(const u of c.hits)if(u.hp>0)frz(c,u,.8)}}],
+  ['온탕 풍덩','연쇄','바닥이 두 번 바뀔 때마다 맞은 새와 둘레 새에게 불이 붙어요',{on(c){if(cnt(c,'hb3',2))for(const u of near(c,1.8,c.tg).concat(c.tg)){burn(c,u);hit(c,u,.4)}}}],
   ['때 밀기','한방','얼거나 느린 새에게 불까지 붙어 있으면 체력 10%',{hit(c){for(const u of c.hits)if(u.hp>0&&frozen(u)&&u.bn>0&&once(u,'sc',5)){pct(c,u,.1);say(u,'시원하다!')}}}]]],
 plasma:[[['팝콘','연쇄','문이 열려 있는 동안 팝콘이 멀리 있는 새에게도 튀어요',{tick(c){if(mt(c).op>S.t&&every(c,'pc',.5)){const u=top(near(c,5),q=>H(q.x-c.cx,q.y-c.cy));if(u){hit(c,u,.8);beam(tw(c),u,0xfef3c7);say(u,'톡!')}}}}],
   ['찬밥 데우기','짝꿍','문이 열린 동안 옆 타워가 따뜻해져 40% 빨리 쏴요',{tick(c){if(mt(c).op>S.t)for(const t of adjT(c))lend(t,.4)}}],
@@ -227,13 +227,13 @@ plasma:[[['팝콘','연쇄','문이 열려 있는 동안 팝콘이 멀리 있는
  [['녹은 물 튀기','연쇄','녹은 얼음물이 튀어 둘레 새에게 1.2배 피해',{on(c,L){if(L[0])boom(c,L[0],1.4,1.2,L[0])}}],
   ['속은 아직 꽁꽁','조종','해동 1초 뒤 속이 덜 녹아 다시 0.9초 얼어요',{on(c,L){for(const u of L.slice(0,3))if(once(u,'rf',4))late(c,1,()=>{if(u.hp>0){frz(c,u,.9);say(u,'덜 녹았네')}})}}],
   ['완벽 해동','모으기','해동 3번째 새는 속까지 익어 체력 15%를 잃어요',{on(c,L){if(L[0]&&cnt(c,'pd5',3)){pct(c,L[0],.15);say(L[0],'잘 익었다!')}}}]]],
-firestorm:[[['등 떠밀기','조종','불회오리에 닿은 새들이 한 칸 반씩 떠밀려요',{on(c){wrap(c,u=>kb(u,1.5))}}],
+firestorm:[[['눈덩이 불덩이','모으기','불회오리가 새를 태울 때마다 점점 커져 길을 가득 채워요',{on(c){let n=0;wrap(c,(u,e)=>{n=Math.min(8,n+1);e.r=.6+n*.09;hit(c,u,.5*n);if(e.m)e.m.scale.setScalar(1+n*.16)})}}],
   ['모닥불','함정','산책을 떠날 때 가까운 길 2곳에 모닥불을 7초 피워요',{on(c){spots(c,2).forEach(q=>zone(c,q,'fire',7,.85,1.2))}}],
   ['불꽃 행진','한방','두 번째 산책마다 불회오리 세 개가 줄지어 걸어요',{on(c){if(cnt(c,'pr',2))for(let i=1;i<3;i++)late(c,i*.5,()=>roll(c,{from:tw(c),col:0xffb020,size:.24,sp:2.2,life:5,f:u=>hit(c,u,2.2)}))}}]],
- [['불 옮겨붙기','연쇄','3발마다 2칸 안 불 타워 둘레 새에게도 불이 붙어요',{on(c){if(cnt(c,'fs',3))for(const t of E(c,'fire').slice(0,4)){const q=xy(c,t),u=near(c,trng(t)||2,q)[0];if(u){burn(c,u);hit(c,u,1);beam(q,u,0xfb923c)}}}}],
+ [['번지는 불','연쇄','불똥 맞은 새가 이미 불타고 있으면 둘레로 확 번져요',{on(c,L){for(const u of L)if(u.bn>0&&once(u,'spr',1.5)){for(const o of near(c,1.2,u).slice(0,4)){burn(c,o);hit(c,o,.9)}ring(u.x,u.y,1.1)}else burn(c,u)}}],
   ['화력 양보','짝꿍','2칸 안의 불 타워들이 15% 빨리 쏴요',{tick(c){if(rng(c).length)for(const t of E(c,'fire'))lend(t,.15)}}],
-  ['합동 불쇼','모으기','10발마다 불 타워 수만큼 앞선 새들에게 불기둥이 솟아요',{on(c){if(cnt(c,'fj',10)){const n=Math.min(5,E(c,'fire').length+1);rng(c).sort((a,b)=>prg(b)-prg(a)).slice(0,n).forEach((u,i)=>late(c,i*.12,()=>boom(c,{x:u.x,y:u.y},.9,3)))}}}]]],
-pyre:[[['땀 뻘뻘','조종','맵기 2단계부터 맞은 새가 땀 흘리며 느려져요',{hit(c){if(mt(c).hv>=2)for(const u of c.hits)slow(u,1.5)}}],
+  ['합동 불쇼','모으기','8발마다 불 타워 수만큼 앞선 새들에게 불기둥이 솟아요',{on(c){if(cnt(c,'fj',4)){const n=Math.min(5,E(c,'fire').length+1);rng(c).sort((a,b)=>prg(b)-prg(a)).slice(0,n).forEach((u,i)=>late(c,i*.12,()=>boom(c,{x:u.x,y:u.y},.9,3)))}}}]]],
+pyre:[[['우유 장사','돈','맵기 3단계부터 맞은 새에게 우유를 2G에 팔아요(새마다 1번)',{hit(c){if(mt(c).hv>=3)for(const u of c.hits)if(u.hp>0&&once(u,'mlk',1e9)){gold(c,2,u)}}}],
   ['맛집 옆집','짝꿍','맵기 4단계부터 손님이 넘쳐 옆 타워도 20% 빨라져요',{tick(c){if(mt(c).hv>=4&&rng(c).length)for(const t of adjT(c))lend(t,.2)}}],
   ['지옥맛','한방','맵기 5단계에서 6번 맞히면 냄비 엎기! 다시 순한맛부터',{hit(c){const m=mt(c);if(m.hv>=5&&cnt(c,'hl',6)){m.hv=0;m.hk=0;for(const u of rng(c)){hit(c,u,3.5);burn(c,u)}ring(c.cx,c.cy,trng(c.t),'fring');say(at(c),'지옥맛!');msSfx('ms_boom')}}}]],
  [['혀 깨물기','한방','얼얼해서 혀를 깨물어 체력 7%를 잃어요',{on(c){for(const u of c.hits)if(u.cnf>.9&&once(u,'bt7',5))pct(c,u,.07)}}],
@@ -242,7 +242,7 @@ pyre:[[['땀 뻘뻘','조종','맵기 2단계부터 맞은 새가 땀 흘리며 
 aurora:[[['2인용 장판','함정','장판을 두 장 깔아요. 앞길에 하나 더!',{tick(c){const Q=pathIn(c);if(Q.length&&rng(c).length&&every(c,'z2',3)){const q=Q[Math.floor(Q.length*.8)];zone(c,q,mt(c).ph?'zap':'ice',3,.95,.5)}}}],
   ['뜨끈해서 못 일어나','조종','장판에 두 번 걸린 새는 드러누워 1.6초 쉬어요',{on(c){for(const u of rng(c))if(u.m2&&u.m2.pa>S.t+4.7){u.m2.pl=(u.m2.pl||0)+1;if(u.m2.pl>=2){u.m2.pl=0;stun(u,1.6);say(u,'5분만 더…')}}}}],
   ['합선 장판','한방','얼음과 감전이 바뀌는 순간 장판 둘레가 펑!',{tick(c){const m=mt(c);if(m.pz!=null&&m.pz!==m.ph){const Q=path(c.st,c.p),q=Q.length&&Q.reduce((a,b)=>H(a.x-c.cx,a.y-c.cy)<=H(b.x-c.cx,b.y-c.cy)?a:b);if(q&&near(c,1.3,q).length)boom(c,q,1.3,1.3)}m.pz=m.ph}}]],
- [['번쩍 얼음','조종','전기가 튄 새도 0.7초 얼어붙어요',{on(c,L){for(const u of L)if(once(u,'bi',4))frz(c,u,.7)}}],
+ [['얼음 거울','조준','튄 전기가 거울처럼 되돌아와, 튄 수만큼 맞은 새가 또 맞아요',{on(c,L){for(const u of L.slice(0,4))beam(u,c.tg,0xa5f3fc);if(c.tg.hp>0)hit(c,c.tg,.45*L.length)}}],
   ['전하 모으기','모으기','5번 튈 때마다 가장 튼튼한 새에게 3.5배로 몰아 쳐요',{on(c){if(cnt(c,'qe',5)){const u=tough(c);if(u){hit(c,u,3.5);beam(tw(c),u,0xa5f3fc);say(u,'찌릿!')}}}}],
   ['북극 번개','연쇄','튄 전기가 거기서 새 2마리에게 한 번 더 튀어요',{on(c,L){const a=L[L.length-1];if(a)for(const u of near(c,2.4,a).filter(q=>!L.includes(q)&&!c.hits.includes(q)).slice(0,2)){hit(c,u,.6);beam(a,u,0xa5f3fc)}}}]]],
 whiteout:[[['얼음 부스러기','함정','자리를 바꾼 두 곳에 얼음이 흩어져 바닥이 얼어요',{on(c){const L=rng(c).sort((a,b)=>prg(b)-prg(a));if(L.length>1){zone(c,L[0],'ice',4,1,1);zone(c,L[L.length-1],'ice',4,1,1)}}}],
@@ -258,18 +258,18 @@ frostbane:[[['옆자리도 상함','연쇄','도장 찍힌 새가 먼저 쓰러�
   ['녹은 국물','함정','녹은 뒤에는 4발마다 끈적한 국물 웅덩이가 생겨요',{hit(c){if(S.t-Math.max(mt(c).wz||0,c.st.wT||0)>13&&cnt(c,'ml',4))zone(c,c.tg,'poison',4,1.1,1)}}],
   ['새 콘 주세요','모으기','새 8마리가 쓰러질 때마다 새 콘으로! 다시 꽁꽁 세져요',{die(c,D){if(inR(c,D)&&cnt(c,'nc',8)){mt(c).wz=S.t;A();say(at(c),'새 콘!')}}}]]],
 tempest:[[['대피 훈련','한방','돌려보낸 새는 뛰느라 지쳐 체력 9%를 잃어요',{on(c){for(const u of near(c,trng(c.t)+3))if(u.kbt>6.7&&once(u,'dt9',9))pct(c,u,.09)}}],
-  ['안내 방송','조종','대피할 때 출구 앞 새들이 모두 1.2초 멈춰 들어요',{on(c){for(const u of live(c.p))if(goal(u,5))stun(u,1.2);say(at(c),'안내 말씀 드립니다')}}],
+  ['가짜 출구','함정','대피한 새 앞에 가짜 출구 표지판! 다음 새 3마리가 속아 되돌아가요',{on(c){if(!every(c,'fx',3))return;const Q=pathIn(c),q=Q[Math.max(0,Q.length-3)];if(!q)return;let n=0;ent(c,{x:q.x,y:q.y,life:8,geo:'box',col:0x22c55e,size:.16,r:.5,touch:(u,e)=>{cnf(u,1.6);say(u,'어? 저쪽인가');if(++n>=3)e.life=0}})}}],
   ['두 번째 대피','자리','출구에 다시 온 새를 한 번 더, 이번엔 4칸 돌려보내요',{tick(c){for(const u of near(c,trng(c.t)))if(goal(u,1.6)&&!boss(u)&&u.m2&&u.m2.ev&&!(u.kbt>6)&&once(u,'ev2',1e9)){kb(u,4,true);say(u,'또 대피!')}}}]],
- [['실시간 속보','조준','보스나 큰 새에게 3초마다 번개 속보를 날려요',{on(c){if(every(c,'nw',3)){const u=top(live(c.p).filter(q=>boss(q)||mh(q)>=2500),prg);if(u){bolt(c,{x:u.x,y:u.y},.7,3);say(u,'속보!')}}}}],
+ [['실시간 속보','조준','알림이 울릴 때마다 보스나 큰 새에게 번개 속보도 떨어뜨려요',{on(c){{const u=top(live(c.p).filter(q=>boss(q)||mh(q)>=2500),prg);if(u){bolt(c,{x:u.x,y:u.y},.7,3);say(u,'속보!')}}}}],
   ['재난 지원금','돈','덩치 큰 새가 쓰러지면 지원금 20G가 나와요',{die(c,D){if(mh(D.u)>=2500&&!D.aid){D.aid=1;gold(c,20,D)}}}],
   ['전국 동시 알림','짝꿍','큰 새가 나타나면 8초 동안 모든 타워가 30% 더 아프게',{tick(c){for(const u of live(c.p))if((boss(u)||mh(u)>=2500)&&once(u,'sr',1e9)){mark(u,.3,8);say(u,'삐-!')}}}]]],
 venomvolt:[[['연장선','자리','옆에 붙은 타워 곁을 지나는 새도 찌릿해요',{hit(c){if(cnt(c,'ex',2))for(const t of adjT(c)){const q=xy(c,t),u=near(c,1.5,q)[0];if(u){hit(c,u,.7);beam(q,u,0xc084fc)}}}}],
   ['과전류','짝꿍','8발마다 붙은 타워 모두가 바로 한 번 더 쏴요',{on(c){if(cnt(c,'oc',8))for(const t of adjT(c))if(t.cd>0){t.cd=0;A()}}}],
   ['문어 다리','한방','4자리가 꽂히면 7발마다 사거리 안 모두에게 찌릿!',{on(c){if(adjT(c).length>=4&&cnt(c,'oct',7)){for(const u of rng(c)){hit(c,u,1.5);beam(tw(c),u,0xc084fc)}say(at(c),'문어발!')}}}]],
- [['젖은 손','조종','독이 넘어간 새는 찌릿해서 0.8초 멈춰요',{on(c,L,D){for(const u of near(c,2,D).filter(q=>q.ps>0).slice(0,2))stun(u,.8)}}],
+ [['벽 타고 찌릿','자리','누전이 가까운 벽을 타고 흘러 벽 곁의 새들도 찌릿해요',{on(c){for(const t of round(c,3).filter(isW).slice(0,5)){const q=xy(c,t);for(const u of near(c,1.2,q).slice(0,2)){hit(c,u,.9);beam(q,u,0xa3e635)}}}}],
   ['스파크','연쇄','누전된 자리가 터져 둘레 새에게 2배 피해',{on(c,L,D){boom(c,D,1.3,2)}}],
   ['전기세 폭탄','모으기','누전 5번마다 독 걸린 새가 모두 체력 7%를 잃어요',{on(c){if(cnt(c,'eb5',5)){for(const u of live(c.p))if(u.ps>0)pct(c,u,.07);say(at(c),'전기세 폭탄!')}}}]]],
-miasma:[[['어질어질','조종','독가스를 마신 새가 1초 동안 비틀비틀 뒤로 걸어요',{on(c){for(const u of near(c,1.1,c.tg).concat(c.tg))if(once(u,'dy',5))cnf(u,1)}}],
+miasma:[[['창문 활짝','모으기','독가스가 3번 고이면 창문을 열어 사거리 안에 한꺼번에 뿜어요',{on(c){if(cnt(c,'win',3)){for(const u of rng(c)){pois(c,u,2);hit(c,u,3)}ring(c.cx,c.cy,trng(c.t));say(at(c),'환기!')}}}],
   ['가스 불 조심','짝꿍','불붙은 새가 독가스에 들어가면 펑! 크게 터져요',{tick(c){for(const u of live(c.p))if(u.bn>0&&!isA(u)&&inZ(c,u,'miasma')&&once(u,'gx',3)){boom(c,{x:u.x,y:u.y},1.2,4);say(u,'펑!')}}}],
   ['밀폐된 방','자리','5칸 넘게 막히면 독가스가 길 2곳에 더 차올라요',{on(c){if(adj(c).length>=5)spots(c,2).forEach(q=>zone(c,q,'poison',6,1,1.6))}}]],
  [['코 막고 도망','조종','방귀 뀐 새 곁의 새들이 3초마다 한 칸 물러나요',{on(c,L){if(L.length&&every(c,'aw',3))for(const u of L.slice(0,5)){kb(u,1);say(u,'으악')}}}],
@@ -285,7 +285,7 @@ acorn:'solo,big,rest|kill,bomb;path,swarm,corner|pierce,rope',
 snack:'front,air,rich|gold,combo;lend,swarm,lead|pull,ghost',
 pylon:'edge,ctrl,cross|patch:zap,wave;wallb,fast,rear|charge,rewind',
 cctv:'goalk,last,hurry|charge,spot;path,big,cross|pull,spurt',
-net:'twin,swarm,cross|burst,over;solo,fast,only|exec,rewind',
+net:'twin,swarm,rest|burst,over;solo,fast,only|exec,rewind',
 ember:'mix,ctrl,cross|exec,combo;path,small,back|patch:fire,over',
 lava:'pack,swarm,rest|echo,rope;goalk,big,lead|orbit,combo',
 sun:'edge,fresh,rear|pierce,ghost;solo,lone,rest|charge,wave',
@@ -327,38 +327,34 @@ const br=MS3.br=id=>{const sv=msSV(),D=MS_D[id];sv.br=sv.br||{};const b=sv.br[id
 MS3.pick=(id,row,s,j)=>{const b=br(id).map(q=>Array.isArray(q)?q.slice():q);b[0]=s;if(row>0)b[1+s][row-1]=j;SV.ms.br=SV.ms.br||{};SV.ms.br[id]=b;const o=(msSV().pk[id]||[0,0,0,0]).slice();o[0]=s;SV.ms.pk[id]=o;svSave()};
 MS3.sel=(id,row)=>{const b=br(id);return row?b[1+b[0]][row-1]:b[0]};
 msTraits=function(id){const D=MS_D[id];if(!D||!D.tr)return[];const L=msLv(id),b=br(id),t=D.tr[b[0]],o=[];if(L>=3)o.push(t.s);[6,9,12].forEach((lv,i)=>{if(L>=lv)o.push(t.r[i][b[1+b[0]][i]]||t.r[i][0])});return o};
-MS3.HD=['어느 굵은 가지로 자랄까?','특기를 어떻게 진화시킬까?','잔가지: 언제 더 세질까?','마무리: 마지막 한 방은?'];
 })();
 
 /* ================= 나무 화면: 아래에서 위로 자람. 고른 굵은 가지는 넓게, 다른 가지는 옆에 접힘(360px 폰에서도 글자가 읽히게) ================= */
 (function(){if(!MS3.on)return;
-const IC={자리:'home',짝꿍:'heart',조준:'target',모으기:'battery',함정:'warn',조종:'tornado',연쇄:'bolt',돈:'gold',위험:'skull',한방:'boom'},HT=356,Y=[294,224,154,86],LV=[3,6,9,12],LAST=4;
+const IC={자리:'home',짝꿍:'heart',조준:'target',모으기:'battery',함정:'warn',조종:'tornado',연쇄:'bolt',돈:'gold',위험:'skull',한방:'boom'},HT=404,Y=[292,222,152,84],TOP=26,LV=[3,6,9,12],LAST=4;
 const md=(o,c)=>`<i class="m3i${c||''}" style="--tg:${MS_TAG[o.g]||'#a5b4fc'}">${si(IC[o.g]||'star')}</i>`;
-const cur=(x1,y1,x2,y2,c)=>`<path d="M${x1} ${y1}C${x1} ${(y1+y2)/2} ${x2} ${(y1+y2)/2} ${x2} ${y2}" class="${c}"/>`;
-MS3.sky=function(id,L,row,fresh){const D=MS_D[id],b=MS3.br(id),s=b[0],my=b[1+s],t=D.tr[s],ot=D.tr[1-s],fl=x=>s?100-x:x,EX=[20,58],BX=[12.5,39,65.5],rows=[null,EX,BX,BX];
- let bg='',fg='',nd='';const L3=L>=3;
- /* 줄기·가지 */
- bg+=cur(50,HT,fl(39),Y[0],'m3b'+(L3?' on':''));bg+=cur(50,HT,fl(90),Y[0],'m3b o');
- let px=fl(39);[1,2,3].forEach(r=>{const X=rows[r].map(fl),k=my[r-1];X.forEach((x,j)=>{const on=L>=LV[r]&&j===k;const q=cur(px,Y[r-1],x,Y[r],'m3b'+(on?' on':j===k?' nx':''));on?fg+=q:bg+=q});px=X[k]});
- (L>=MS_MAX?0:1)?bg+=cur(px,Y[3],50,28,'m3b nx'):fg+=cur(px,Y[3],50,28,'m3b on');
- [[90],[85,95],[82,90,98],[82,90,98]].forEach((X,r)=>{if(r)X.forEach(x=>{bg+=cur(fl(90),Y[r-1],fl(x),Y[r]+8,'m3b o')})});
- /* 고른 굵은 가지 */
- const node=(o,r,j,x)=>{const lk=L<LV[r],pk=!lk&&(r?my[r-1]===j:true);return`<button class="m3n${pk?' pk':''}${lk?' lk':''}${row===r?' cur':''}${r===0?' stm':''}${o.fin?' fin':''}" style="left:${x}%;top:${Y[r]}px;--tg:${MS_TAG[o.g]}" data-r="${r}" data-j="${j}">${md(o)}${lk?`<b class="mslc">${si('lock')}</b>`:''}<span>${o.n}</span></button>`};
- nd+=node(t.s,0,s,fl(39));[1,2,3].forEach(r=>t.r[r-1].forEach((o,j)=>nd+=node(o,r,j,fl(rows[r][j]))));
- /* 접힌 다른 가지 */
- [[85,95],[82,90,98],[82,90,98]].forEach((X,r)=>X.forEach((x,j)=>{const o=ot.r[r][j];nd+=`<i class="m3d" style="left:${fl(x)}%;top:${Y[r+1]+8}px;--tg:${MS_TAG[o.g]}"></i>`}));
- nd+=`<button class="m3s" style="${s?'left':'right'}:0" data-s="${1-s}" aria-label="${ot.s.n} 가지로 바꾸기"><span>${md(ot.s)}<b>${ot.s.n}</b><small>${L3?'갈아타기':'다른 가지'}</small></span></button>`;
- nd+=`<button class="m3n aw${L>=MS_MAX?' pk':' lk'}${row===LAST?' cur':''}" style="left:50%;top:26px;--tg:#fbbf24" data-r="4"><i class="m3i">${si('crown')}</i><span>${D.aw.n}</span></button>`;
- LV.forEach((l,r)=>nd+=`<em class="m3l${L>=l?' on':''}" style="${s?'left':'right'}:22%;top:${Y[r]-28}px">Lv${l}</em>`);nd+=`<em class="m3l${L>=15?' on':''}" style="left:50%;top:2px;margin-left:26px">Lv15</em>`;
- /* 설명 카드 */
- let dt='';const lk=row<LAST&&L<LV[row],lkT=lk||(row===LAST&&L<MS_MAX)?`<small class="mslk">${si('lock')} Lv${row===LAST?15:LV[row]}에 열려요 (지금 Lv${L}) · 미리 보기예요</small>`:'';
- const card=(o,r,j,on,ex)=>`<button class="m3c${on?' on':''}" style="--tg:${MS_TAG[o.g]||'#fbbf24'}" data-r="${r}" data-j="${j}"${lk?' disabled':''}>${md(o)}<div><b>${o.n}${o.fin?`<u>완성형</u>`:''}</b><small>${msDesc(o)}</small>${ex||''}</div></button>`;
- if(row===LAST)dt=`<div class="mshd">꼭대기: 각성 마법</div>${lkT}<div class="m3c on" style="--tg:#fbbf24"><i class="m3i">${si('crown')}</i><div><b>${D.aw.n}</b><small>${msAwDesc(D.aw)}</small><small class="m3x">어느 가지로 자라도 여기로 모여요</small></div></div>`;
- else dt=`<div class="mshd">${MS3.HD[row]}</div>${lkT}`+(row===0?D.tr.map((q,j)=>card(q.s,0,j,!lk&&j===s,`<small class="m3x">${q.r[0].map(e=>e.n).join(' · ')} → <b>${q.r[2][0].n}</b></small>`)):t.r[row-1].map((o,j)=>card(o,row,j,!lk&&my[row-1]===j))).join('');
- const big=msShotT(id,1),col=TB[id].col!=null?'#'+TB[id].col.toString(16).padStart(6,'0'):'#a78bfa';
- return`<div class="msf m2 m3" style="--tw:${col}"><div class="msky m3t${fresh?' anim':''}${L>=MS_MAX?' full':''}" style="height:${HT}px">${big?`<img class="msbig" src="${big}" alt="">`:''}<svg viewBox="0 0 100 ${HT}" preserveAspectRatio="none">${bg}${fg}</svg>${nd}</div><div class="msdt m3dt">${dt}</div><small class="mshn">${si('tip')} 바꾸는 건 언제나 무료! 다른 굵은 가지에서 고른 것도 기억해 둬요</small></div>`};
-msSky=function(id,L,sel,fresh){return MS3.sky(id,L,sel==null?0:sel,fresh)};
+const P=(x1,y1,x2,y2)=>`M${x1} ${y1}C${x1} ${(y1+y2)/2} ${x2} ${(y1+y2)/2} ${x2} ${y2}`;
+MS3.sky=function(id,L,row,fresh,pv){const D=MS_D[id],b=MS3.br(id),s=b[0],my=b[1+s],t=D.tr[s],ot=D.tr[1-s],fl=x=>s?100-x:x,EX=[21,57],BX=[13,39,65],rows=[null,EX,BX,BX],CX=39,OX=89;
+ /* 가지: [경로, 상태] 상태 on=고름, op=고를 수 있음, lk=잠김, o=접힌 다른 가지. 모두 검은 테두리 위에 색 */
+ const br=[];let nd='',lf='';const B=(x1,y1,x2,y2,k)=>{br.push([P(x1,y1,x2,y2),k]);if(k==='on')[.36,.66].forEach((q,i)=>{const u=1-q,ym=(y1+y2)/2,bx=u*u*u*x1+3*u*u*q*x1+3*u*q*q*x2+q*q*q*x2,by=u*u*u*y1+3*u*u*q*ym+3*u*q*q*ym+q*q*q*y2;lf+=`<i class="m3f" style="left:${bx}%;top:${by}px;--r:${i?-55:125}deg"></i>`})};
+ const st=(r,j)=>L<LV[r]?'lk':j===(r?my[r-1]:s)?'on':'op',base=HT-58;
+ B(fl(CX),base,fl(OX),Y[0]+6,'o');[[84,94],[82,89,96],[82,89,96]].forEach((X,r)=>X.forEach(x=>B(fl(OX),r?Y[r]:Y[0]-20,fl(x),Y[r+1]+10,'o')));
+ let px=fl(CX);const seg=[];[1,2,3].forEach(r=>{const X=rows[r].map(fl),k=my[r-1];X.forEach((x,j)=>seg.push([px,Y[r-1],x,Y[r],st(r,j)]));px=X[k]});
+ seg.sort((a,b)=>(a[4]==='on')-(b[4]==='on'));B(fl(CX),base,fl(CX),Y[0],L>=3?'on':'lk');seg.forEach(q=>B(...q));B(px,Y[3],50,TOP+8,L>=MS_MAX?'on':'lk');
+ const nx=LV.find(l=>L<l),node=(o,r,j,x)=>{const lk=L<LV[r],pk=!lk&&(r?my[r-1]===j:true);return`<button class="m3n${pk?' pk':''}${lk?' lk':''}${lk&&LV[r]===nx?' nxt':''}${row===r&&(pv==null?(r?my[r-1]:s):pv)===j?' cur':''}${r===0?' stm':''}${o.fin?' fin':''}" style="left:${x}%;top:${Y[r]}px;--tg:${MS_TAG[o.g]}" data-r="${r}" data-j="${j}">${md(o)}${lk?`<b class="mslc">${si('lock')}</b>`:''}<span>${o.n}</span></button>`};
+ nd+=node(t.s,0,s,fl(CX));[1,2,3].forEach(r=>t.r[r-1].forEach((o,j)=>nd+=node(o,r,j,fl(rows[r][j]))));
+ [[84,94],[82,89,96],[82,89,96]].forEach((X,r)=>X.forEach((x,j)=>{nd+=`<i class="m3d" style="left:${fl(x)}%;top:${Y[r+1]+10}px;--tg:${MS_TAG[ot.r[r][j].g]}"></i>`}));
+ nd+=`<button class="m3s" style="${s?'left':'right'}:3px" data-s="${1-s}" aria-label="${ot.s.n} 가지로 바꾸기">${md(ot.s)}<b>${ot.s.n}</b><small>${L>=3?'갈아타기':'구경하기'}</small></button>`;
+ nd+=`<button class="m3n aw${L>=MS_MAX?' pk':' lk'}${row===LAST?' cur':''}" style="left:50%;top:${TOP}px;--tg:#fbbf24" data-r="4"><i class="m3i">${si('crown')}</i><span>각성: ${D.aw.n}</span></button>`;
+ /* 단계 눈금 */
+ nd+=`<div class="m3r" style="${s?'left':'right'}:22.4%;top:${Y[3]}px;height:${Y[0]-Y[3]}px"><u style="height:${Math.max(0,Math.min(100,(L-3)/9*100))}%"></u></div>`;LV.forEach((l,r)=>nd+=`<em class="m3l${L>=l?' on':''}" style="${s?'left':'right'}:22.4%;top:${Y[r]}px">${l}</em>`);
+ /* 설명은 카드 한 장: 누른 별 */
+ const j=row?(pv==null?my[row-1]:pv):pv==null?s:pv,o=row===LAST?null:row?t.r[row-1][j]:D.tr[j].s,lk=row===LAST?L<MS_MAX:L<LV[row],need=row===LAST?15:LV[row],TL=['굵은 가지','진화','잔가지','마무리','꼭대기'][row];
+ const dt=`<div class="m3c${lk?' lk':' on'}" style="--tg:${o?MS_TAG[o.g]:'#fbbf24'}">${o?md(o):`<i class="m3i">${si('crown')}</i>`}<div><b>${o?o.n:D.aw.n}<u>${o&&o.fin?'완성형':TL}</u>${o?`<u class="tg">${o.g}</u>`:''}</b><small>${o?msDesc(o):msAwDesc(D.aw)}</small>${lk?`<small class="mslk">${si('lock')} Lv${need}에 열려요 (지금 Lv${L})</small>`:''}</div></div>`;
+ const col=TB[id].col!=null?'#'+TB[id].col.toString(16).padStart(6,'0'):'#a78bfa',img=msShotT(id,1)||msShotT(id),K=['o','lk','op','on'],svg=K.map(k=>br.filter(q=>q[1]===k).map(q=>`<path d="${q[0]}" class="m3o ${k}"/>`).join('')+br.filter(q=>q[1]===k).map(q=>`<path d="${q[0]}" class="m3b ${k}"/>`).join('')).join('');
+ return`<div class="msf m2 m3" style="--tw:${col}"><div class="msky m3t${fresh?' anim':''}${L>=MS_MAX?' full':''}" style="height:${HT}px"><i class="m3g"></i><svg viewBox="0 0 100 ${HT}" preserveAspectRatio="none">${svg}</svg>${lf}${img?`<img class="m3p" src="${img}" alt="" style="left:${fl(CX)}%">`:''}${nd}</div><div class="msdt m3dt">${dt}<small class="mshn">${si('tip')} 별을 누르면 바로 바뀌어요. 언제나 무료!</small></div></div>`};
+let PV=null;msSky=function(id,L,sel,fresh){return MS3.sky(id,L,sel==null?0:sel,fresh,PV)};
 const _t=msTab;msTab=function(box,open,sel){const r=_t(box,open,sel),pop=(id,row)=>{const n=box.querySelector(`.msc[data-id="${id}"] .m3n.pk[data-r="${row}"]`);if(n){for(let k=0;k<8;k++){const q=document.createElement('b');q.className='msbu';q.style.setProperty('--a',k*45+'deg');n.append(q)}setTimeout(()=>n.querySelectorAll('.msbu').forEach(q=>q.remove()),700)}};
- const go=(id,row,j)=>{const L=msLv(id),s=MS3.br(id)[0];if(row<4&&L>=LV[row]){MS3.pick(id,row,row?s:j,j);try{sfx('buy')}catch(e){}msTab(box,id,row);pop(id,row)}else msTab(box,id,row);const n=box.querySelector('.m3n.cur:last-of-type')||box.querySelector('.m3n.cur'),d=box.querySelector('.m3dt');if(n&&d){const o=n.getBoundingClientRect().bottom-d.getBoundingClientRect().top;if(o>0)box.scrollTop+=o+4}};
- box.querySelectorAll('.m3 button').forEach(b=>b.onclick=e=>{e.stopPropagation();const id=b.closest('.msc').dataset.id;if(b.dataset.s!=null){if(msLv(id)>=3)go(id,0,+b.dataset.s);else msTab(box,id,0);return}go(id,+b.dataset.r,+b.dataset.j)});if(open&&sel==null){const k=box.querySelector('.m3t');if(k)setTimeout(()=>{try{box.scrollTop+=k.getBoundingClientRect().top-box.getBoundingClientRect().top-4}catch(e){}},30)}return r}
+ const go=(id,row,j)=>{const L=msLv(id),s=MS3.br(id)[0],ok=row<4&&L>=LV[row];if(ok){MS3.pick(id,row,row?s:j,j);try{sfx('buy')}catch(e){}}PV=ok||row===4?null:j;try{msTab(box,id,row)}finally{PV=null}if(ok)pop(id,row)};
+ box.querySelectorAll('.m3 button').forEach(b=>b.onclick=e=>{e.stopPropagation();const id=b.closest('.msc').dataset.id;if(b.dataset.s!=null){MS3.pick(id,0,+b.dataset.s,+b.dataset.s);go(id,0,+b.dataset.s);return}go(id,+b.dataset.r,+b.dataset.j)});if(open&&sel==null){const k=box.querySelector('.m3t');if(k)setTimeout(()=>{try{box.scrollTop+=k.getBoundingClientRect().top-box.getBoundingClientRect().top-4}catch(e){}},30)}return r}
 })();
