@@ -1,0 +1,20 @@
+/* 스테이지 난이도 곡선 재기(v34.1): 영웅+장치+딱지+기습을 모두 켠 채 보통 AI로.
+   실행(이 폴더 서버를 PORT로 켠 뒤): THREE_JS=... PORT=8139 node tools/sim/crvlab.js 장부.jsonl 이름 "1-3,1-5" z,g 판수 초 [주소 덧붙임]
+   z 숙련도·연구 0 · g 그 챕터쯤의 숙련도(타워마다 카드 25×앞 챕터 수÷6장)·연구 · h 그 절반. 같은 판 번호 = 같은 씨앗. 장부에 이어 적고 이미 잰 판은 건너뜀. 표: node tools/sim/crvlab.js 장부.jsonl */
+const fs=require('fs'),[,,F,NM,SS,PF,N,SEC,Q]=process.argv,rd=()=>fs.existsSync(F)?fs.readFileSync(F,'utf8').trim().split('\n').filter(Boolean).map(JSON.parse):[];
+const A=a=>a.reduce((x,y)=>x+y,0)/(a.length||1);
+function table(L){const K=[...new Set(L.map(o=>o.nm+'|'+o.pf+'|'+o.st))].sort((a,b)=>{const f=s=>{const q=s.split('|'),w=q[2].split('-');return q[1]+q[0]+String(w[0]).padStart(3,0)+w[1]};return f(a)<f(b)?-1:1});for(const k of K){const q=L.filter(o=>o.nm+'|'+o.pf+'|'+o.st===k),l=q.map(o=>o.life/o.l0*100),m=A(l),se=Math.sqrt(A(l.map(x=>(x-m)**2))/q.length);console.log(k.padEnd(14),'승',q.filter(o=>o.win).length+'/'+q.length,'목숨',m.toFixed(0)+'±'+se.toFixed(0)+'%','길이',(A(q.map(o=>o.t))/60).toFixed(1)+'분','쓰러짐',A(q.map(o=>o.ko)).toFixed(1),'진 곳',A(q.filter(o=>!o.win).map(o=>o.w)).toFixed(2),q.some(o=>!o.over)?'안끝남':'')}}
+if(!NM){table(rd());process.exit()}
+const {chromium}=require('playwright');(async()=>{const have=new Set(rd().map(o=>[o.nm,o.st,o.pf,o.k].join())),jobs=[],er=new Set(),T0=Date.now();
+ for(let k=0;k<+N;k++)for(const s of SS.split(','))for(const pf of PF.split(','))if(!have.has([NM,s,pf,k].join()))jobs.push([s,pf,k]);
+ const b=await chromium.launch(),c=await b.newContext({viewport:{width:200,height:400},serviceWorkers:'block'});await c.route('**/three.min.js',r=>r.fulfill({path:process.env.THREE_JS,contentType:'application/javascript'}));await c.route('**/*.{webp,jpg,glb,ogg,mp3}',r=>r.abort());
+ await Promise.all([0,1].map(async()=>{const p=await c.newPage();p.on('pageerror',e=>er.add(String(e)));p.on('console',m=>{if(m.type()==='error'&&!/Failed to load|favicon/.test(m.text()))er.add(m.text().slice(0,300))});
+  await p.goto(`http://localhost:${process.env.PORT||8139}/index.html?nb=0${Q||''}`);await p.waitForTimeout(800);await p.evaluate(()=>{window.requestAnimationFrame=()=>0});
+  while(jobs.length&&Date.now()-T0<+SEC*1000){const [s,pf,k]=jobs.shift();const o=await p.evaluate(([s,pf,k])=>{const [cc,ss]=s.split('-').map(v=>v-1);let z=1000+k*77+cc*13+ss*5;Math.random=()=>{z|=0;z=z+0x6D2B79F5|0;let t=Math.imul(z^z>>>15,1|z);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+   SV.tut=1;SV.stg={'1-1':3};SV.stgC={};for(let i=0;i<cc;i++)SV.stgC[i]=1;SV.hrK=['crow','vac','tube'][k%Math.min(3,cc+1)];
+   SV.ms={v:2,xp:{},pk:{}};SV.lab={};if(pf!=='z'&&cc){const H=pf==='h'?.5:1,n=Math.floor(25*cc/6*H);Object.keys(MS_D).forEach((id,i)=>{SV.ms.xp[id]=n;SV.ms.pk[id]=[0,1,2,3].map(j=>(i+j+k)%2);const q=[(i+k)%2,(i*3+k*5)%3,(i*2+k*7+1)%3];(SV.ms.br=SV.ms.br||{})[id]=[(i+k+1)%2,q,q.slice()]});SV.lab={atk:Math.floor(Math.min(5,Math.ceil(cc/2))*H),gold:Math.floor(Math.min(4,cc/2.5)*H),life:Math.floor(Math.min(4,cc/2.5)*H)}}
+   FUN.bot=1;diff='M';over=false;STG.auto=1;STG.pend=stgMake(cc,ss);start();S.sim=1;try{augClose()}catch(e){}S.cdn=0;paused=false;const P=S.pl[0],q=AIP.filter(a=>!a.alpha&&!a.hell&&!a.aonly)[k%5];P.cfg=aiLearn({...q.g,fav:q.fav,fl:q.fl},DIFF.M.learn||0,q.n);
+   const E=[['ice','fire'],['thunder','wind'],['dark','ice'],['fire','dark'],['wind','thunder'],['thunder','fire']][k%6];P.tech=E[0];P.tech2plan=E[1];const st=S.stg,w0=Date.now();
+   for(let i=0;i<20000&&!over;i++){step(.1);P.aiT=(P.aiT||0)+.1;if(P.aiT>=DIFF.M.tick){P.aiT=0;try{aiTick(P)}catch(e){}}}
+   const r={over,win:over&&P.alive&&P.life>0,life:Math.max(0,P.life),l0:st.l0,t:S.t,ko:st.hr?st.hr.kN:0,w:(st.wi+1)/st.d.W.length,ms:Date.now()-w0};$('end').style.display='none';return r},[s,pf,k]);fs.appendFileSync(F,JSON.stringify({nm:NM,st:s,pf,k,...o})+'\n')}}));
+ await b.close();const L=rd().filter(o=>o.nm===NM);console.log(NM,'잰 판',L.length,'남은 판',jobs.length,'평균 계산',A(L.map(o=>o.ms)).toFixed(0)+'ms','오류',[...er]);if(process.env.TB)table(L)})()
