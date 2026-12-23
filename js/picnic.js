@@ -26,7 +26,7 @@ function picDraw(){const st=picSt(),k=st&&st.pk,V=PCV;if(!k||k.t==null||view!==0
  const a=S.t-k.t,D=1.3,q=Math.min(1,a/D),g=V.g,m=V.m;g.visible=true;g.position.set(cellX(k.x,k.y),BH-cellY(k.y),0);const by=S.t-(k.by??-9),e=k.end?(S.t-k.end)/.35:0;m.position.z=.06+(1-q)*(1-q*.4)*5;m.rotation.z=(1-q)*Math.sin(a*6)*.35+(by<.4?Math.sin(by*50)*.12:0);m.rotation.x=.25;m.scale.setScalar((1.35+(a>D&&a<D+.25?-.25*Math.sin((a-D)/.25*Math.PI):0))*(1-e));m.userData.P.visible=q<1;m.userData.F.forEach((f,i)=>f.visible=k.left>i*PIC.n/3);
  const pu=.5+.5*Math.sin(S.t*6),on=q>=1&&!k.end,sp=Math.max(0,Math.min(1,(a-D)/.2))*(1-e);V.s.visible=sp>0;V.s.scale.setScalar(sp||.01);V.r.visible=V.r0.visible=on;V.r.scale.set((1+.07*pu)/XK,1+.07*pu,1);V.r.material.color.setHex(k.go?0xfacc15:0xffffff);
  }
-function picFat(){if(!picSt())return;for(const u of S.pl[0].units)if(u.pkF&&u.slow>0){const w=um.get(u.id);if(w){const o=w.userData.f0||(w.userData.f0=w.scale.clone());w.scale.set(o.x*1.4,o.y*1.25,o.z*1.15);w.rotation.z+=Math.sin(S.t*9)*.2}}}
+function picFat(){if(!picSt())return;for(const u of S.pl[0].units)if(u.pkF&&u.slow>0){const w=um.get(u.id);if(w){const o=w.userData.f0||(w.userData.f0=w.scale.clone());w.scale.set(o.x*1.4,o.y*1.25,o.z*1.15);hr2Rot(w,Math.sin(S.t*9)*.2)}}}
 (function(){if(!PIC.on||typeof FUN==='undefined'||typeof hr2M==='undefined')return;
  const _i=stgInit;stgInit=function(...a){const r=_i.apply(this,a);try{if(S&&S.stg)picInit(S.stg)}catch(e){console.error(e)}return r};
  const _t=stgTick;stgTick=function(dt,...a){const r=_t.call(this,dt,...a);try{const st=picSt();if(st&&!st.cOpen&&!over&&!(S.cdn>0))picTick(st,dt)}catch(e){console.error(e)}return r};
