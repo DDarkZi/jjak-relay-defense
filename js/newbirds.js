@@ -256,7 +256,7 @@ const NB=(function(){
     for(let i=0;i<ct;i++){const j=od(i),a=mp.get(K[j]),l=Math.hypot(a[0],a[1],a[2])||1,W=w*(a[3].length>1&&a[3].length<5?1.25:1);OP.push(A[j*3]+a[0]/l*W,A[j*3+1]+a[1]/l*W,A[j*3+2]+a[2]/l*W)}}});
   const mk=(p,n,c)=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));if(n)g.setAttribute('normal',new THREE.Float32BufferAttribute(n,3));if(c)g.setAttribute('color',new THREE.Float32BufferAttribute(c,3));g.computeBoundingSphere();g.computeBoundingBox();g.userData.cached=1;return g};
   return{l:P.length?mk(P,N,Cc):null,o:OP.length?mk(OP):null}}
- function make(id,air){const key=id+(air?'A':'G')+(NB.HQ.q>1?'H':'');if(CA[key])return CA[key];const FN=NB.FU&&NB.FU.v5&&NB.FU.on&&NB.FU.D[id]&&!NB.SHD;if(FN){const q0=NB.HQ.q;NB.SHD=1;if(q0===1)NB.HQ.q=NB.D[id][0].q||1.4;try{return make2(id,air,key)}finally{NB.SHD=0;NB.HQ.q=q0}}return make2(id,air,key)}/* 비싼 새는 공을 더 촘촘히(q)·음영 굽기(v33.5, 끄기 ?fu5=0) */
+ function make(id,air){const key=id+(air?'A':'G')+(NB.HQ.q>1?'H':'');if(CA[key])return CA[key];const fu=NB.FU&&NB.FU.v5&&NB.FU.on&&NB.FU.D[id],FN=(fu||NB.BP3&&NB.BP3.on)&&!NB.SHD;if(FN){const q0=NB.HQ.q;NB.SHD=1;if(q0===1)NB.HQ.q=NB.D[id][0].q||(fu?1.4:1);try{return make2(id,air,key)}finally{NB.SHD=0;NB.HQ.q=q0}}return make2(id,air,key)}/* 비싼 새는 공을 더 촘촘히(q)·음영 굽기(v33.5, 끄기 ?fu5=0) · 음영은 v34.3부터 모든 새(끄기 ?bp3=0) */
  function make2(id,air,key){const d=NB.D[id],r=NB.base(d[0],air);d[1]&&d[1](r.h,r.hd,r.k);const W=r.W.map(w=>({p:w.position.clone(),g:merge(w)}));
   const S=r.k.S.map(s=>({n:s[0],g:merge(s[1])}));const b=merge(r.h);let hi=0;if(b.l)hi=b.l.boundingBox.max.z;return CA[key]={b,W,S,z0:r.k.z0,hi,hz:r.hd.position.z,R:r.k.R,one:!!d[0].one}}
  NB.make=make;NB.CA=CA;
