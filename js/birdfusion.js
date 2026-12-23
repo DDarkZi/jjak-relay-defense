@@ -22,12 +22,14 @@
   const L2=[A.filter(a=>!a.dbl&&Math.max(...a.s)*s>(o.m||.11)),A.filter(a=>a.dbl||Math.max(...a.s)*s<=(o.m||.11))],bx=new THREE.Box3();const R=L2.map(Q=>{const P=[],N=[],C2=[];Q.forEach(a=>{for(let i=0;i<a.pos.length;i+=9){if(o.tri&&!o.tri((a.pos[i]+a.pos[i+3]+a.pos[i+6])/3,(a.pos[i+1]+a.pos[i+4]+a.pos[i+7])/3,(a.pos[i+2]+a.pos[i+5]+a.pos[i+8])/3,a.hex))continue;for(let j=0;j<9;j++){P.push(a.pos[i+j]);N.push(a.nor[i+j]);C2.push(a.col[i+j])}}});return[P,N,C2]});
   R.forEach(q=>q[0].length&&bx.union(new THREE.Box3().setFromArray(q[0])));const c=o.c?new THREE.Vector3(...o.c):bx.getCenter(new THREE.Vector3());if(o.b)c.z=bx.min.z;
   R.forEach((q,i)=>{if(!q[0].length)return;const e=new THREE.BufferGeometry();e.setAttribute('position',new THREE.Float32BufferAttribute(q[0],3));e.setAttribute('normal',new THREE.Float32BufferAttribute(q[1],3));e.setAttribute('color',new THREE.Float32BufferAttribute(o.hue==null?q[2]:q[2].map((v,k)=>[(o.hue>>16&255)/255,(o.hue>>8&255)/255,(o.hue&255)/255][k%3]),3));const m=new THREE.Object3D();m.position.set(-c.x,-c.y,-c.z);m.userData.g=e;m.userData.c=0;m.userData.w=i?0:(o.w==null?.018:o.w);g.add(m)});return g}
+ FU.org=org;
  const SG=(h,x,y,d,rz)=>G(h,x,.814*y-.581*d,.581*y+.814*d,.62,0,rz||0),hold=(h,k,z)=>G(h,0,k.o.one?-.44:-.42,k.z0-.2+(z||0));
  const D=FU.D,Fu=(id,o,f,keep)=>{D[id]=[o,f,keep]};
  /* ---- 몸 전체가 원본인 새 ---- */
- Fu('starling',{raw:{y:-.07,z:1.02,R:.32},er:.115,ex:.115,ez:-.05,wg:'-',c:0xe8433a},(h,hd,k)=>{const R=a=>a.path.startsWith('propRobo'),hdP=a=>/^propRobo\/3\//.test(a.path);
-  org(h,'starling',a=>R(a)&&!hdP(a)&&a.hex!=='fb923c',0,0,.02,.6,{m:.24,c:[0,0,-.4]});org(h,'starling',a=>hdP(a)&&!/141420|ff8fa3/.test(a.hex)&&!(a.hex==='ffffff'&&a.s[0]<.2),0,-.02,.8,.86,{m:.24,c:[0,0,1.1]});
-  [-1,1].forEach(q=>{K(h,0xfb923c,q*.12,0,-.06,.07,.18,{r:[PI,0,0],o:.012});K(h,0xfde047,q*.12,-.01,-.04,.04,.13,{r:[PI,0,0],o:0})})});
+ /* 찌르봇(사용자 12-23 '너무 이상해'): 머리를 키우면 헬멧이 얼굴·몸통을 덮음 → 원본 비율 그대로 두고 .3 더 세워 가슴 별·다리까지 보이게, 눈만 새로 */
+ Fu('starling',{raw:{y:.0,z:.9,R:.2},ey:'0',wg:'-',c:0xe8433a},(h,hd,k)=>{const s=.54,R=a=>/^propRobo\/\d/.test(a.path)&&a.hex!=='fb923c',hp=a=>/^propRobo\/3\//.test(a.path),fc=a=>/141420|ff8fa3/.test(a.hex)||a.hex==='ffffff'&&a.s[0]<.2,g=G(h,0,-.2,.05,-.3);
+  const lg=a=>/^propRobo\/0\//.test(a.path);org(g,'starling',a=>R(a)&&!hp(a)&&!lg(a),0,0,0,s,{m:.24,c:[0,0,-.4]});org(g,'starling',a=>R(a)&&lg(a),0,0,0,s,{m:.2,c:[0,0,-.4]}).scale.set(s*1.3,s*1.25,s);const q=G(g,0,-.02,s*1.5);org(q,'starling',a=>hp(a)&&!fc(a),0,0,0,s*1.2,{m:.24,c:[0,0,1.1]});
+  NB.eyes(G(q,0,0,s*.3),{R:.4*s*1.2,hc:0xe8433a},{er:.072,ex:.09,ez:.005});[-1,1].forEach(q=>{K(g,0xfb923c,q*.14,0,-.05,.06,.15,{r:[PI,0,0],o:.012});K(g,0xfde047,q*.14,-.01,-.03,.035,.11,{r:[PI,0,0],o:0})})});
  Fu('crocbird',{},(h,hd,k)=>{E(hd,0x4d9e3f,0,-.42,.02,.24,.27,.09);E(hd,0xf87171,0,-.4,-.06,.19,.23,.03,{o:0});E(hd,0x4d9e3f,0,-.38,-.12,.21,.24,.06);[-1,1].forEach(q=>{for(let i=0;i<4;i++)K(hd,W0,q*(.195-i*.027),-.33-i*.1,-.05,.032,.09,{r:[PI,0,0],o:.01});E(hd,INK,q*.06,-.65,.07,.02,.02,.015,{o:0})});
   org(SG(h,-.42,.3,.05,1.15),'crocbird',a=>a.path==='artAcc',0,0,0,.62,{c:[0,.75,.2],tri:(x,y,z)=>y>.42&&z<.62});
   mini(h,0x9ca3af,0,.2,k.z0+.5,.86,g=>{E(g,W0,0,-.13,-.12,.21,.19,.19,{o:0});T(g,W0,0,-.02,.2,.23,.03,{r:[-.3,0,0],o:.012});C(g,0xe2e8f0,0,-.24,.24,.1,.1,.03,{f:1});C(g,0x7dd3fc,0,-.262,.24,.06,.06,.012,{f:1,o:0});[-1,1].forEach(q=>E(g,0x64748b,q*.29,.0,-.05,.07,.12,.17,{r:[0,-q*.4,0],o:.018}))},{be:W0,bc:DK});

@@ -39,6 +39,7 @@
 | `birds_v33.1_before_after_20261223.jpg` · `birds_v33.1_all1_20261223.jpg` · `birds_v33.1_all2_20261223.jpg` | v33.1 새 그림 다듬기(왼쪽 v33.0 → 오른쪽 v33.1). 눈을 얼굴 곡면에 맞춰 크고 동그랗게, 날개 두 가지 색, 소품 1.1~1.2배, 펭귄 삼형제·찌르레기 투구·시조새·태풍 등 30여 종 소품 새로. 회의록 docs/meetings/2026-12-23-디자인회의_새v33.1.md |
 | `birds_v33.2_before_after_20261223.jpg` · `mastery_tree_v33.2_before_after_20261223.jpg` | v33.2 새 8종 소품(위 v33.0, 아래 v33.2) · 숙련 나무(위 예전 파란 판, 아래 진짜 가지). 회의록 docs/meetings/2026-12-23-디자인회의_숙련나무·새v33.2.md |
 | `birds_fusion_v33.3_20261223.jpg` · `birds_fusion_ingame_v33.3_20261223.jpg` | v33.3 비싼 새 20종 합성(왼쪽 원본, 가운데 새 그림, 오른쪽 합성)·게임판 모습. 코드 js/birdfusion.js, 끄기 ?fu=0. 회의록 docs/meetings/2026-12-23-디자인회의_원본합성v33.3.md |
+| `starling_v33.4_20261223.jpg` | v33.4 찌르봇(왼쪽 원본 눕힘, 가운데 v33.3, 오른쪽 v33.4, 아래 게임판). 원본 로봇 비율로 되돌림 |
 | `hero_stage_mock3_20261223.jpg` · `hero_stage_mock_boss_20261223.jpg` | 스테이지 영웅 시안(게임에 아직 없음). 허수아비·냥냥 청소기·춤추는 풍선, 보스 예고 칸을 막는 장면. 조사 docs/meetings/2026-12-23-리서치_스테이지영웅.md |
 | `birds_v33_board_20261223.jpg` · `birds_v33_all1_20261223.jpg` · `birds_v33_all2_20261223.jpg` | v33.0 새 109종 전체를 새로 그림. board = 같은 판을 끄기(예전)·켜기(새 그림)로 비교, all1·all2 = 전체 목록(게임 카메라 각도). 코드 js/newbirds.js `NB.D`, 끄기 `?nb=0` |
 | `mastery_tree_v32.6.jpg` | 숙련도 화면 전(맨 왼쪽, 별 9개)→후(대포·새총 Lv8·코일, 별 19개 나무) |
