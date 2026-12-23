@@ -116,6 +116,10 @@ const T={
   let bad=[];['helm','fast','heal','split','cap'].forEach(k=>{const bb=bdgApply(UB.chick,[k],100),m=birdMesh3(bb,0x60a5fa);artFx('bird',{m,b:bb});if(!m.getObjectByName('propBdg'))bad.push(k)});r.bad=bad;
   S.stg=null;STG.pend=null;start();try{augClose()}catch(e){}S.cdn=0;paused=false;for(let i=0;i<600;i++)step(.1);r.mp=S.pl.some(q=>q.units.some(u=>u.bp.tg));return r});
   return o.r[0]===0&&o.r[1]>0&&o.r[2]>o.r[1]&&o.tg&&o.sp===2&&!o.bad.length&&!o.mp?['PASS',`비율 ${o.r.join('/')} · 딱지 새 등장 · 분열 2마리 · 소품 OK · 대전엔 없음`]:['FAIL',JSON.stringify(o)]}},
+ pic:{n:'카드 그림(v32.4): 모든 타워·유닛 카드가 3D 사진, 화면 갱신 뒤에도 그대로',f:async(p)=>{const o=await p.evaluate(()=>{const r={};over=false;STG.pend=null;start();try{augClose()}catch(e){}S.cdn=0;for(let i=0;i<900;i++)shopThumbTick();const c=TB.cctv.el;
+  S.pl[0].sawSt=0;ui();ui();r.lk=c.classList.contains('lkd')&&!!c.querySelector('i img');S.pl[0].sawSt=1;S.pl[0].gold=9999;ui();ui();r.op=!c.classList.contains('lkd')&&!!c.querySelector('i img');
+  r.bad=T.concat(U.filter(u=>!u.hidden)).filter(x=>!x.el.querySelector('i img')).map(x=>x.id);over=true;return r});
+  return o.lk&&o.op&&!o.bad.length?['PASS','사진 없는 카드 0장 · CCTV 잠김/열림 모두 사진']:['FAIL',JSON.stringify(o)]}},
  map:{n:'스테이지 지도 12챕터',f:async(p)=>{const r=await p.evaluate(()=>{stgMenu();return{n:document.querySelectorAll('.stgn').length,ch:STG_CH.length}});await p.waitForTimeout(800);await p.screenshot({path:OUT+'/map.png'});await p.evaluate(()=>{try{$('stgx').click()}catch(e){}});return r.n===r.ch*5?['PASS',`챕터 ${r.ch}개 · 노드 ${r.n}개`]:['FAIL',JSON.stringify(r)]}}};
 (async()=>{let srv=null;if(!await up()){srv=cp.spawn('python3',['-m','http.server','8123'],{cwd:ROOT,stdio:'ignore'});for(let i=0;i<20&&!await up();i++)await new Promise(r=>setTimeout(r,300))}
  let pw;try{pw=require('playwright')}catch(e){console.log('NOT RUN 전체: playwright 없음');process.exit(2)}
