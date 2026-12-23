@@ -137,10 +137,10 @@
  Z('parrot',{tl:0},(h,hd,k)=>{fan(h,[0x2563eb,0xef4444,0x2563eb],{a:.42,l:.84,w:.09});/* 욕 말풍선: 번개·해골·별·느낌표 */const g=SG(h,.46,.5,.7,.05);E(g,W0,0,0,0,.33,.2,.05,{o:.024});X(g,W0,-.2,-.13,-.02,[[-.02,.06],[.12,.02],[-.08,-.13]],.04,{o:.018});X(g,0xef4444,-.2,.0,.052,SH.bolt(.09),.012,{o:0});ball(g,INK,-.045,.025,.05,.05,{o:0});B(g,INK,-.045,-.03,.056,.05,.04,.02,{o:0});[-1,1].forEach(q=>ball(g,W0,-.045+q*.02,.02,.095,.012,{o:0}));X(g,0x7c3aed,.1,.0,.052,SH.star(.075),.012,{o:0});B(g,0xef4444,.21,.025,.055,.035,.1,.012,{o:0});ball(g,0xef4444,.21,-.06,.05,.02,{o:0})});
  /* ---- 😐 표정(끄기 ?bf=0): 이름에 맞는 표정. 눈동자는 키우지 않고(숨김 비교에서 짐) 눈꺼풀·눈썹·보는 쪽·눈물로만 성격을 냄 ----
     [종류, {덧쓸 값}] l 눈꺼풀이 덮는 정도(0~1), la 눈꺼풀 기울기(+ 안쪽이 내려감), p 눈동자 크기, x·z 보는 쪽(-1~1, x는 화면 기준), b 눈썹 기울기(+ 화남, - 슬픔), bz 눈썹 높이, bag 눈 밑 그늘, tear 눈물, sw 땀방울 */
- const FK={panic:{r:1.22,p:.44,b:-.45,bz:1.5,sw:1},tired:{l:.27,z:-.3,p:.52,bag:0x8b7aa8},smug:{l:.28,la:.18,x:.42,z:-.12,p:.55,b2:1},scorn:{l:.34,la:.12,z:-.36,p:.5,b:.12,bz:1.12},teary:{r:1.12,p:.66,z:.12,b:-.5,bz:1.42,tear:1},derp:{dv:.36,p:.52,r:1.2},shy:{x:-.45,z:.1,p:.5,b:-.3,bz:1.45},star:{r:1.3,star:0xfacc15},squint:{sq:1},wink:{wk:1,p:.62,r:1.2}};
+ const FK={panic:{r:1.22,p:.44,b:-.45,bz:1.5,sw:1},tired:{l:.27,z:-.3,p:.52,bag:0x8b7aa8},smug:{l:.28,la:.18,x:.42,z:-.12,p:.55,b2:1},teary:{r:1.12,p:.66,z:.12,b:-.5,bz:1.42,tear:1},derp:{dv:.36,p:.52,r:1.2},star:{r:1.3,star:0xfacc15},wink:{wk:1,p:.62,r:1.2},mad:{b:.42,p:.42,r:1.12,z:-.12},joy:{hp:1}};
  const face=(hd,k,kind,o)=>{const a=Object.assign({},FK[kind],o||{}),O=k.o0||k.o,R=(O.er||.085)*(a.r||1),ex=O.ex||.105,ez=O.ez==null?.04:O.ez,bc=a.bc==null?INK:a.bc;
   [-1,1].forEach(q=>{let g=eyeG(hd,k,q*ex,ez);const r=R*(a.dv&&q>0?.82:1);if(O.mk!=null){E(g,O.mk,0,.012,0,r*1.55,r*.5,r*1.6,{o:0});g=G(g,0,-r*.42,0)}
-   if(a.sq){/* > < */[-1,1].forEach(s=>B(g,a.ic==null?INK:a.ic,0,-.016,s*r*.34,r*1.45,.024,.032,{r:[0,q*s*.5,0],o:0}));return}
+   if(a.hp){T(g,INK,0,-.014,-r*.3,r*.8,.026,{f:1,arc:PI,o:0});return}
    if(a.wk&&q>0){T(g,INK,0,-.016,-r*.35,r*.86,.03,{f:1,arc:PI,o:0});[-.5,.1].forEach(t=>B(g,INK,r*(1+t*.2),-.016,r*(.1+t*.5),r*.5,.02,.02,{r:[0,-.4-t*.5,0],o:0}));return}
    C(g,INK,0,-.006,-.004,r*1.18,r*1.18,.01,{f:1,o:0});E(g,O.ew||W0,0,-.006,0,r,r*.32,r,{o:0,n:14});
    if(a.star!=null)X(g,a.star,0,-r*.34,0,SH.star(r*.78),.02,{f:1,o:.012});else{const px=a.dv?q*a.dv:a.x!=null?a.x:-q*.12,pz=a.z==null?-.05:a.z,ps=a.p||.6,sy=Math.sqrt(Math.max(.2,1-px*px-pz*pz));
@@ -150,9 +150,10 @@
    const b=a.b2?(q>0?-.3:.12):a.b;if(b!=null)B(g,bc,q*r*.05,-r*.42,r*(a.bz||1.2)+(a.b2&&q>0?r*.42:0),r*1.75,.03,r*.36,{r:[0,-q*b,0],o:0});
    if(a.tear)E(g,0x60a5fa,q*r*.72,-r*.4,-r*.92,r*.36,r*.24,r*.5,{o:.011})});
   if(a.sw){const g=eyeG(hd,k,ex+R*1.35,ez+R*1.25,1.04);E(g,0x7dd3fc,0,0,0,R*.42,R*.3,R*.5,{o:.012});K(g,0x7dd3fc,0,0,R*.62,R*.3,R*.6,{o:.012})}
+  if(a.mo){/* 크게 벌린 부리: 윗부리·입속·혀·아랫부리 */const c=O.bc==null?0xf59e0b:O.bc,z=(O.bz==null?-k.R*.26:O.bz)-.01,w=a.mo,g=G(hd,0,NB.onS(k,0,z)+.01,z,-.62);E(g,c,0,-.05,w*.8,w*1.02,.085,w*.3,{o:.014});E(g,0x7f1d1d,0,-.03,0,w*.86,.055,w*.8,{o:.012});E(g,0xfb7185,0,-.05,-w*.36,w*.5,.045,w*.3,{o:0});E(g,c,0,-.055,-w*.82,w*.78,.085,w*.24,{o:.014})}
   if(O.ck)[-1,1].forEach(q=>{const g=eyeG(hd,k,q*(ex+(O.er||.085)*.72),ez-(O.er||.085)*1.15,.985),r=O.er||.085;E(g,O.ck,0,0,0,r*.6,r*.14,r*.4,{o:0})})};
- const FC={jay:['star'],quail:['tired',{l:.16,p:.58,r:1.1}],pigeon:['derp'],hatch_gold:['smug'],hatch_thunder:['panic',{sw:0}],hatch_ice:['teary'],m_ibis:['teary'],m_andes:['wink'],auroraowl:['star',{star:0xf472b6}],peacock:['wink'],m_pitohui:['smug'],s_hoatzin:['teary'],rooster:['tired',{bag:0x9f7aea,z:-.2}],b_astro:['derp']};
- if(!/[?&]bf=0/.test(location.search))Object.keys(FC).forEach(id=>{const b=D[id]||NB.D[id];if(!b||NB.KO[id]!=null)return;const o0=b[0];D[id]=[Object.assign({},o0,{ey:'0'}),(h,hd,k)=>{k.o0=o0;b[1]&&b[1](h,hd,k);face(hd,k,FC[id][0],FC[id][1])}]});
+ const FC={jay:['star'],quail:['tired',{l:.16,p:.58,r:1.1}],pigeon:['derp'],hatch_gold:['smug'],hatch_thunder:['panic',{sw:0}],hatch_ice:['teary'],m_ibis:['teary'],m_andes:['wink'],auroraowl:['star',{star:0xf472b6}],peacock:['wink'],m_pitohui:['smug'],s_hoatzin:['teary'],rooster:['tired',{bag:0x9f7aea,z:-.2}],b_astro:['derp'],parrot:['mad',{mo:.115}],turkey:['panic',{sw:0,p:.5,mo:.1}],frostpeng:['teary',{mo:.07}],m_macaw:['joy',{mo:.1}],pcondor:['mad',{mo:.09}],seagull:['joy',{mo:.08}]};
+ if(!/[?&]bf=0/.test(location.search))Object.keys(FC).forEach(id=>{const b=D[id]||NB.D[id];if(!b||NB.KO[id]!=null)return;const o0=b[0];D[id]=[Object.assign({},o0,{ey:'0'},(FC[id][1]||{}).mo?{bk:'0'}:null,id==='m_macaw'?{q:.9}:null),(h,hd,k)=>{k.o0=o0;b[1]&&b[1](h,hd,k);face(hd,k,FC[id][0],FC[id][1])}]});
  const BP=NB.BP3={on:false,D,base:{},shd:id=>BP.on,set(v){Object.keys(D).forEach(id=>{const b=BP.base[id]||(BP.base[id]=NB.D[id]);if(b)NB.D[id]=v?D[id]:b});BP.on=!!v;Object.keys(NB.CA).forEach(k=>{if(k!=='sh')delete NB.CA[k]})}};
  /* 📷 낮은 카메라(메인 화면·정찰새 고르기 7~14도, 광장 46도, 8인·2인 대전 정찰새)에서도 판에서 보던 얼굴이 보이게 새 전체를 숙임.
     그림은 45도 위에서 내려다본 자리에 맞춰 놓았는데, 큰 새는 거의 옆에서 찍어 들고 있는 소품이 눈을 가렸음(사용자가 고른 심쿵 삐약이 화면에서 발견).
