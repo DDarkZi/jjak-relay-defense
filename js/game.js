@@ -464,7 +464,7 @@ function tornTick(p,dt){if(!p.torns||!p.torns.length)return;p.torns=p.torns.filt
   for(const u of p.units){if(o.hit.has(u)||u.hp<=0||!unHid(p,u)||Math.hypot(u.x-o.x,u.y-o.y)>o.r)continue;o.hit.add(u);spHit(p,o.b,u,o.d);kbU(u,1);
    if(o.lift&&!im(u,'kb')&&!(u.fl>0)&&!(u.bbt>0)&&u.hp>0){u.fl=1;u.bbt=3;u.fpop=0;u.fsrc=o.b.id}}
   if(V){o.fx=(o.fx||0)-dt;if(o.fx<=0){o.fx=.06;artFx('torn',{x:o.x,y:BH-o.y,r:o.r})}}}}
-function kbU(u,n,force){if(!force&&(im(u,'kb')||u.kbt>0))return;if(u.bp.t==='G'&&u.pi>1)u.pi=Math.max(0,u.pi-2*n);else if(NEST){const dx=u.x-NEST.X,dy=u.y-NEST.Y,d=Math.hypot(dx,dy)||1,k=Math.min(1.1*n,Math.max(0,NEST.R-d));u.x+=dx/d*k;u.y+=dy/d*k}else u.y=Math.max(cellY(0),u.y-1.1*n);u.kbt=7+Math.random()*3}
+function kbU(u,n,force){if(!force&&(im(u,'kb')||u.kbt>0))return;if(u.bp.t==='G'&&u.pi>1)u.pi=Math.max(0,u.pi-Math.round(2*n)/* 소수 칸이면 길이 없어 게임이 멈춤(v32.6) */);else if(NEST){const dx=u.x-NEST.X,dy=u.y-NEST.Y,d=Math.hypot(dx,dy)||1,k=Math.min(1.1*n,Math.max(0,NEST.R-d));u.x+=dx/d*k;u.y+=dy/d*k}else u.y=Math.max(cellY(0),u.y-1.1*n);u.kbt=7+Math.random()*3}
 function addPois(u,pv,src){if(src==='miasma')u.hcT=S.t+BAL.pdur;u.pst=Math.min(BAL.pmax,(u.pst||0)+1);u.ps=BAL.pdur;if(pv>=(u.pv||0)){u.pv=pv;u.psrc=src}}
 /* 💃 칼군무: 뭉친 찌르레기(해체 안 한 5마리 이상)는 한 마리만 노린 공격을 똑같이 나눠 맞음 */
 const flockOf=(p,h)=>p.units.filter(o=>o.bp.flock&&!o.solo&&o.hp>0&&Math.hypot(o.x-h.x,o.y-h.y)<2.2);
