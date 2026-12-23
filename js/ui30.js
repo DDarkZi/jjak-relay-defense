@@ -23,14 +23,14 @@ function emoHtml(s){let hit=0,out='',i=0;const E=t=>t.replace(/[&<>]/g,c=>({'&':
 
 /* ---------- 메인 화면 ---------- */
 /* 🖼 모드 카드 그림: 사용자가 assets/ui/mode/{stage,vs8,egg,inf}.webp 를 넣으면 여기에 이름을 적기(없는 그림을 부르면 404 오류) */
-const MODE_ART=['stage','vs8','egg','inf'];/* v30.1 사용자가 만든 그림 4장 */
+const MODE_ART=['stage','vs8','egg','inf'];/* ⚔ 2인 대전 그림 assets/ui/mode/duo.webp(512x768)를 넣으면 여기에 'duo'를 더하기(그 전엔 색 바탕+아이콘) *//* v30.1 사용자가 만든 그림 4장 */
 function lobModes(){try{const H=SV.hero||{},ic=$('lhic');if(ic&&ic._id!==H.id){ic._id=H.id;ic.innerHTML=si('scope')}
  const sv=SV.stg||{},n=Object.entries(sv).reduce((a,[k,v])=>a+(k[0]==='H'?0:v),0),cur=typeof stgCur==='function'?stgCur(0):[0,0];
  const S1=$('mStgS');if(S1)S1.innerHTML=`${si('star')} ${n}/${STG_CH.length*STG_N*3}`;const B=$('mStgB');if(B)B.innerHTML=n?`${si('play')} ${cur[0]+1}-${cur[1]+1} 이어하기`:`${si('play')} 1-1 시작`;
  const vs=$('mVsS');if(vs)vs.textContent=`AI ${DIFF[diff].n.split(' ').pop()}`;
  const eg=$('mEgg'),es=$('mEggS');if(eg&&es&&MODES.soon&&MODES.soon.egg){eg.classList.add('lk','soon');es.innerHTML=`${si('time')} 준비 중`}else if(eg&&es){const o=modeOpen('egg'),d=eggSV();eg.classList.toggle('lk',!o);eg.classList.toggle('done',o&&d.g>=EGGD.cap);es.innerHTML=o?(d.g>=EGGD.cap?'오늘 보상 끝':`${si('feather')} 오늘 ${d.g}/${EGGD.cap}`):`${si('lock')} 1-5 깨면`}
  const inf=$('mInf'),is=$('mInfS');if(inf&&is){const o=modeOpen('inf'),sn=MODES.soon&&MODES.soon.inf;inf.classList.toggle('lk',!o);inf.classList.toggle('soon',!!sn);is.innerHTML=sn?`${si('time')} 준비 중`:o?(MODES.lab&&MODES.lab.inf?`${si('lab')} 실험 중${infSV().best?' · '+infSV().best:''}`:`최고 ${infSV().best}웨이브`):`${si('lock')} 1-5 깨면`}
- MODE_ART.forEach(k=>{const e=$({stage:'mStg',vs8:'mVs',egg:'mEgg',inf:'mInf'}[k]);if(e&&!e._art){e._art=1;e.classList.add('art');e.style.backgroundImage=`linear-gradient(0deg,#000c,#0000 62%),url(assets/ui/mode/${k}.webp)`}});const md=$('lmodes');if(md)md.style.display=MODES.on?'':'none';document.body.classList.toggle('lob30',MODES.on)}catch(e){console.error(e)}}
+ MODE_ART.forEach(k=>{const e=$({stage:'mStg',vs8:'mVs',duo:'mDuo',egg:'mEgg',inf:'mInf'}[k]);if(e&&!e._art){e._art=1;e.classList.add('art');e.style.backgroundImage=`linear-gradient(0deg,#000c,#0000 62%),url(assets/ui/mode/${k}.webp)`}});const md=$('lmodes');if(md)md.style.display=MODES.on?'':'none';document.body.classList.toggle('lob30',MODES.on)}catch(e){console.error(e)}}
 (function(){if(!MODES.on)return;const lb=document.querySelector('#title .lbot');if(!lb||$('lmodes'))return;
  lb.insertAdjacentHTML('afterbegin',`<div id="lmodes" class="lmodes">
   <button id="mStg" class="mc mstg"><span class="mci">${si('map')}</span><span class="mct"><b>스테이지</b><small id="mStgS"></small></span><em id="mStgB"></em></button>

@@ -41,7 +41,7 @@ const funMh=u=>u._bmh||u.mh||u.bp.hp;
 function funSay(t){try{stT(t);clearTimeout(toast.t);toast.t=setTimeout(()=>{$('toast').style.display='none'},4200)}catch(e){}}
 function funPop(x,y,z,t){x=Math.max(.8,Math.min(COLS-.6,x));try{popTxt({x,y,_z:z,bp:{t:'G'}},t,'hn')}catch(e){}}
 /* 크게 터지는 글자(1.4초): 몇 마리 맞혔는지 */
-function funBig(x,y,z,t,c){if(S.sim||!R||!Cam)return;try{let L=FV.L;if(!L){L=FV.L=[];FV.li=0;for(let i=0;i<3;i++){const e=document.createElement('div');e.className='funP';$('cv').parentNode.appendChild(e);L.push(e)}}const e=L[FV.li++%3],v=new THREE.Vector3(x,BH-y,z).applyMatrix4(Sc.matrixWorld).project(Cam),el=R.domElement,w=el.clientWidth;e.innerHTML=t;e.style.color=c||'#ffe14a';e.className='funP';e.style.left=Math.max(78,Math.min(w-190,(v.x*.5+.5)*w))+'px';e.style.top=Math.max(40,(-v.y*.5+.5)*el.clientHeight)+'px';void e.offsetWidth;e.className='funP on'}catch(e){}}
+function funBig(x,y,z,t,c){if(S.sim||!R||!Cam)return;try{let L=FV.L;if(!L){L=FV.L=[];FV.li=0;for(let i=0;i<3;i++){const e=document.createElement('div');e.className='funP';$('cv').parentNode.appendChild(e);L.push(e)}}const e=L[FV.li++%3],v=new THREE.Vector3(x,BH-y,z).applyMatrix4(Sc.matrixWorld).project(Cam),el=R.domElement,w=el.clientWidth;e.innerHTML=t;e.style.color=c||'#ffd23f';e.className='funP';e.style.left=Math.max(78,Math.min(w-190,(v.x*.5+.5)*w))+'px';e.style.top=Math.max(40,(-v.y*.5+.5)*el.clientHeight)+'px';void e.offsetWidth;e.className='funP on'}catch(e){}}
 function funSfx(k){if(!S.sim)try{sfx(k)}catch(e){}}
 /* 뼈대 k의 값에 모습 v의 값을 덮어쓴 것 */
 const funP=(f,q)=>{const v=FUN.P[f.v];return v&&v[q]!=null?v[q]:FUN[f.k][q]};

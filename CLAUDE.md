@@ -73,6 +73,9 @@
 - 🕊 v33.6 공중 새 7종은 예전 그림을 씀(사용자 12-23): `NB.KO`(js/newbirds.js, 값=앞으로 세우는 각도). 이 새들을 새 그림으로 되돌리지 말 것. 전부 새 그림으로 비교는 ?nb=1.
 - 🌾 v33.5 스테이지 영웅 js/hero.js(shatter·herokit 다음, 끄기 ?hero=0, 고르기 `SV.hrK`): `HRK` 표(허수아비·청소기·풍선), 판 상태 `S.stg.hr`, 1-1 첫 판·모드 판·8인 대전엔 없음. **주역은 타워(영웅 피해 15% 아래)·돈으로 강화 안 팖·길 안 막음.** 가만히 두면 순찰, 보스 예고 칸은 사람이 직접. 하늘 새는 바닥 그림자(newbirds `gsh`)가 있어야 떠 보임. smoke hero.
 - 🎳 v33.9 스테이지 장치·보물새 js/stgfun.js(끄기 ?fun=0): 1챕터 건초·2 화약통·3 번개탑·4 거울, 5챕터부터 변형. 영웅 '보내기'·보스 예고 칸이 먼저. smoke fun. ⚠️ `setH(e,…)`는 예전 글을 `e._h`에 기억함 → 같은 창에 innerHTML을 직접 쓰면 `e._h=null` 할 것.
+- 🚩 v34.0 영웅 응원 깃발(js/hero.js `HR.fl`·`HR.fR`): 보낸 자리 `h.hx,hy`(칸 `hcx,hcy`) 둘레 타워가 25% 빨리. 순찰·보스 막기(`hrGo(x,y,1)`)·쓰러짐엔 깃발 그대로, 끌어다 놓기 `hrDrag`. smoke hrflag.
+- ⚔ v34.0 2인 대전 js/duo.js(끄기 ?duo=0): 8칸 중 0번·4번만 살림 `S.duo`, 수치는 `DUO.bal`(step 동안만 BAL을 바꿔 끼움, 8인에 안 샘), REC=null. 8인 화면 js/vs8.js(끄기 ?vs8=0)는 `VS8.ok()`일 때만(스테이지·2인·시뮬·서버 제외). smoke duo·vs8.
+- 🎨 v34.0 화면 색·모서리·글자 크기는 css/unify.css 변수(`--u-*`)만 쓰고 새 색을 만들지 말 것(끄기 ?uni=0, 규칙 docs/design/ui_rules.md). smoke uni.
 - 🎭 v28.7 얼굴 표 `FACE`는 꺼져 있음(`FACE_ON=false`) → 새 얼굴 부품은 `FACE2[id]`에 넣을 것(sw 흰자·dc 다크서클·pp 졸린 눈동자·lid 'brow'·bl:'none' 볼터치 끔). 그림으로 꼭 전후 비교(v28.2 때 안 붙었는데 붙었다고 잘못 말함).
 - 🏁 v29.2 스테이지 결과창은 `stgResUI`(#end.stgr): 큰 것만 보이고 상세는 #eInfo로 펼침. 결과창에 새 줄을 넣을 땐 펼침(#eres)에 넣거나 `.stgr` 규칙에 맞출 것(남색 #1D1B2C·검은 3px 테두리·아래 그림자 버튼, 안내 문구 대신 연출).
 - 🦸 영웅 아이디어 모음 docs/hero_ideas.md(적용 결정 전, 사용자 "최대한 모아서 최종 판단").

@@ -41,10 +41,10 @@ VS8.draw=function(c,v,now){const x=c.getContext('2d'),K=c.width/96,cx=48,o=46.5,
   arc(a,n+.8,o-.8);x.lineWidth=view===i?2.8:1.4;x.strokeStyle=view===i?'#fff':'#000';x.stroke();
   /* 번호표는 지금 얽힌 사람만: 빨강=나를 공격 중(깜빡), 노랑=내 새가 가 있는 곳, 흰색=보고 있는 판. 나머지는 목숨만 크게(숫자가 바글바글하다는 회의 지적) */
   if(bd){let s=String(VS8.no(i)),nk=null;try{nk=S.net&&typeof NET!=='undefined'&&NET.nick?NET.nick(i):null}catch(e){}if(nk)s=Array.from(nk)[0];
-  const bx=cx+21.8*cs,by=cx+21.8*sn;x.beginPath();x.arc(bx,by,at?6.3+pu*1.2:6.3,0,7);x.fillStyle=!p.alive?'#2a2838':at?'#EF4444':my?'#FFE600':'#d9d6ee';x.fill();x.lineWidth=1.3;x.strokeStyle='#000';x.stroke();txt(s,bx,by+.6,11.6,!p.alive?'#6b6780':at?'#fff':'#1D1B2C',0)}
+  const bx=cx+21.8*cs,by=cx+21.8*sn;x.beginPath();x.arc(bx,by,at?6.3+pu*1.2:6.3,0,7);x.fillStyle=!p.alive?'#2a2838':at?'#EF4444':my?'#FFD23F':'#d9d6ee';x.fill();x.lineWidth=1.3;x.strokeStyle='#000';x.stroke();txt(s,bx,by+.6,11.6,!p.alive?'#6b6780':at?'#fff':'#1D1B2C',0)}
   if(!p.alive){x.strokeStyle='#6b6780';x.lineWidth=3;x.beginPath();x.moveTo(X-4,Y-4);x.lineTo(X+4,Y+4);x.moveTo(X+4,Y-4);x.lineTo(X-4,Y+4);x.stroke()}
-  else txt(i?Math.max(0,Math.round(p.life)):'나',X,Y+.6,bd?(p.life>=99.5?11.6:12):13.5,!i?'#FFE600':p.life<30?'#FF8A8A':'#fff')}
- x.beginPath();x.arc(cx,cx,n-1.2,0,7);x.fillStyle='#14123a';x.fill();if(view)txt('내 판',cx,cx+.6,11.6,'#7dd3fc');else txt(VS8.rank()+'등',cx,cx+.6,13.5,'#FFE600')};
+  else txt(i?Math.max(0,Math.round(p.life)):'나',X,Y+.6,bd?(p.life>=99.5?11.6:12):13.5,!i?'#FFD23F':p.life<30?'#FF8A8A':'#fff')}
+ x.beginPath();x.arc(cx,cx,n-1.2,0,7);x.fillStyle='#14123a';x.fill();if(view)txt('내 판',cx,cx+.6,11.6,'#7dd3fc');else txt(VS8.rank()+'등',cx,cx+.6,13.5,'#FFD23F')};
 /* 가운데(지름 32px)를 누르면 내 판으로: 예전엔 가운데 8px만 눌려서 엉뚱한 판이 열렸음 */
 {const c=$('mm');if(c)c.addEventListener('pointerdown',e=>{if(!VS8.ok())return;const r=c.getBoundingClientRect(),d=Math.hypot(e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2)/r.width*96;if(d>16)return;e.stopImmediatePropagation();if(!S.pl[0].alive)return toast('내 진영은 탈락했어요');view=0;sel=null;insp=null;ui()},true)}
 
