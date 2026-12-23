@@ -1,0 +1,115 @@
+/* 🎨 v33.7 화면 통일: 색·테두리·모서리·글자 단계를 변수로 모아 옛 화면(보라 그라데이션·청회색)을 남색 규칙에 맞춤.
+   style.css 다음에 읽음. 끄기 ?uni=0. 규칙 설명 docs/design/ui_rules.md. 새 화면은 여기 변수만 쓸 것(색 코드 새로 만들지 않기).
+   숙련 나무(.m3*·.ms*)·대전 알림(vs8)·장치(stgfun)·2인 대전(duo)은 담당 팀이 따로 맞춤 */
+:root{
+--u-win:#1D1B2C;--u-card:#2A2740;--u-btn:#3D3958;--u-in:#121020;--u-dim:#000000B3;
+--u-txt:#FFFFFF;--u-sub:#CBD5E1;--u-ink:#1C1917;
+--u-yl:#FFD23F;--u-gn:#4ADE80;--u-rd:#DC2626;
+--u-main:linear-gradient(#FFD23F,#F59E0B);--u-go:linear-gradient(#4ADE80,#16A34A);--u-bad:linear-gradient(#B91C1C,#7F1D1D);
+--u-b:3px solid #000;--u-b2:2px solid #000;
+--u-r1:20px;--u-r2:12px;--u-r3:8px;
+--u-s1:0 6px 0 #000;--u-s2:0 3px 0 #000;
+--u-t1:11px;--u-t2:12px;--u-t3:13px;--u-t4:15px;--u-t5:18px;--u-t6:22px;--u-t7:28px;
+--u-font:"Black Han Sans","Jua",system-ui,sans-serif}
+
+/* 1. 일시정지 창 · 8인 결과창: 스테이지 결과창과 같은 남색 창 */
+#pm,#end{background:var(--u-dim)}
+#pm>div,#end:not(.stgr)>div{background:var(--u-win);border:var(--u-b);border-radius:var(--u-r1);box-shadow:var(--u-s1)}
+#pm h2{font:400 var(--u-t6) var(--u-font);color:var(--u-yl);text-shadow:0 2px 0 #000}
+#pm .pmb,#pm .big{border:var(--u-b);border-radius:var(--u-r2);box-shadow:var(--u-s2)}
+#pm .pmb{background:var(--u-card);color:var(--u-txt)}#pm .pmb em{background:var(--u-in);color:var(--u-yl)}#pm .pmb em.sw{background:#57536F}#pm .pmb em.sw.on{background:#22C55E}
+#pm #pmx{background:var(--u-bad)!important;color:#fff;font-weight:800}
+#pm .big{background:var(--u-main)!important;color:var(--u-ink);font:400 var(--u-t6) var(--u-font)}
+#end:not(.stgr) .big,#end:not(.stgr) #home{border:var(--u-b)!important;border-radius:var(--u-r2)!important;box-shadow:var(--u-s2)}
+#end:not(.stgr) #again{background:var(--u-go)!important;color:var(--u-ink);text-shadow:none;font-size:var(--u-t6)}
+#end:not(.stgr) #home{background:var(--u-btn)!important;color:#fff;font:400 var(--u-t5) var(--u-font)}
+#end.stgr #stgN{background:var(--u-go)!important;color:var(--u-ink);box-shadow:var(--u-s2)!important;border-radius:var(--u-r2);font-size:var(--u-t6)}
+#end.stgr #home,#end.stgr #again{background:var(--u-btn)!important;border-radius:var(--u-r2);box-shadow:var(--u-s2)}
+#end.stgr.lose #again{background:var(--u-main)!important;color:var(--u-ink)!important}
+#end.stgr>div{border-radius:var(--u-r1)!important}#end.stgr #eH{color:var(--u-yl)}#end.stgr.lose #eH{color:#FF6B6B}
+#eH{color:var(--u-yl);font-size:var(--u-t7)}
+/* 결과 표: 갈색 줄 → 남색 칸, 버틴 사람은 노란 글자 */
+#eres th{color:var(--u-sub)}#eres td{background:var(--u-card)}
+#eres tr.win td{background:var(--u-card);color:var(--u-yl)}
+#eres tr.me td{background:var(--u-btn);box-shadow:inset 0 2px 0 var(--u-yl),inset 0 -2px 0 var(--u-yl)}
+#eres tr.me td:first-child{box-shadow:inset 2px 0 0 var(--u-yl),inset 0 2px 0 var(--u-yl),inset 0 -2px 0 var(--u-yl)}
+#eres tr.me td:last-child{box-shadow:inset -2px 0 0 var(--u-yl),inset 0 2px 0 var(--u-yl),inset 0 -2px 0 var(--u-yl)}
+
+/* 2. 탭은 한 가지: 남색 칸, 켠 것만 노랑 (지도·연구소·도감·설명·상점) */
+.stgtab button,.stgmap .stglab,.dext button,.tiptab button,.shtab button{background:var(--u-card)!important;color:var(--u-txt)!important;border:var(--u-b)!important;border-radius:var(--u-r2);box-shadow:var(--u-s2);font-weight:800;font-size:var(--u-t3);min-height:44px;white-space:nowrap}
+.stgtab button.on,.dext button.on,.tiptab button.on,.shtab button.on{background:var(--u-main)!important;color:var(--u-ink)!important}
+.stgtab button:active,.dext button:active{transform:translateY(2px);box-shadow:0 1px 0 #000}
+.stgtab{gap:6px;padding-bottom:3px}
+.dext{gap:6px;padding:0 10px 10px;grid-template-columns:repeat(3,1fr)}
+
+/* 3. 도감·설명: 남색 바탕, 카드는 검은 테두리 + 등급 색은 안쪽 줄로 */
+.dexm{background:var(--u-win)}.dexb,.tipb{border-top:var(--u-b)}.tiptab{background:var(--u-win)}
+.cd,.cd.lg{background:var(--u-card);border:var(--u-b);border-radius:var(--u-r2);box-shadow:var(--u-s2);padding:9px}
+.cd.rr,.cd.ep,.cd.lg{border-color:#000}
+.cd.rr{box-shadow:inset 0 0 0 2px #3B82F6,var(--u-s2)}.cd.ep{box-shadow:inset 0 0 0 2px #A855F7,var(--u-s2)}.cd.lg{box-shadow:inset 0 0 0 2px #F59E0B,var(--u-s2)}
+.cs span{background:var(--u-win)}.cn small{font-size:var(--u-t1)}
+.tipb .card,.tipb>ul.bs>li{background:var(--u-card);border:var(--u-b);border-radius:var(--u-r2);box-shadow:var(--u-s2)}
+.tutre{border:var(--u-b);border-radius:var(--u-r2);background:var(--u-main);box-shadow:var(--u-s2)}.tutrs{background:var(--u-btn)}
+.dexh b{font-size:var(--u-t6)}.dexh>b,.mhd{background:var(--u-in);color:var(--u-yl);border-radius:var(--u-r2)}
+
+/* 4. 광장·온라인 방·입력칸: 얇은 회색 단추를 같은 단추로 */
+.pz,.pzh,.pemo,.pchat{background:var(--u-win)}.pzh{border-bottom:var(--u-b)}
+.pzh button,#pzn button,.pemo button,.pchat button,#netm .card button:not(.lplay),.hrow button{border:var(--u-b);border-radius:var(--u-r2);box-shadow:var(--u-s2)}
+.pzh button,#pzn button,.pemo button,.hrow button,#netA #njoin{background:var(--u-btn);color:#fff}
+#netA #njoin{box-shadow:var(--u-s2)}
+#pzinv{background:var(--u-go)!important;color:var(--u-ink)!important}.pchat button{background:var(--u-main);color:var(--u-ink)}
+.pchat input,.hrow input,#netA #ncode{background:var(--u-in)!important;color:#fff;border:var(--u-b);border-radius:var(--u-r2)}
+.pchat input::placeholder,.hrow input::placeholder{color:#A8A3D0}
+.ndifw .row button{background:var(--u-btn);font-weight:700}.ndifw .row button.on{background:var(--u-main);color:var(--u-ink)}
+.nslot{background:var(--u-win)!important;border-radius:var(--u-r2)!important}.nslot.on{background:var(--u-btn)!important}.nslot.on b{color:#fff!important}.nslot.me{outline-color:var(--u-yl)!important;box-shadow:none}
+.nslot small{font-size:var(--u-t1)!important}
+
+/* 5. 게임 판 머리줄·아래 칸: 청보라 그라데이션 → 남색 */
+#game{background:var(--u-win)}
+header{background:var(--u-win);border-bottom:var(--u-b);box-shadow:none}#tm{background:var(--u-in);color:var(--u-yl)}
+header button{background:var(--u-btn)}
+footer{background:var(--u-win);border-top:var(--u-b)}.bar>span{background:var(--u-in);border:var(--u-b2)}
+.tabs button{background:var(--u-btn);border:var(--u-b)}.tabs button.on{background:var(--u-main);color:var(--u-ink)}
+.sh button.tr-cm{background:linear-gradient(#4A4568,var(--u-card))}.sh button.tr-rr{background:linear-gradient(#2F63D6,#24407F)}
+.st,#mm,.lane{background:#1D1B2CE6!important}.lt{font-size:var(--u-t1)}
+#stgI{background:#1D1B2CE6!important}
+
+/* 6. 타워 정보 칸: 단추에 검은 테두리, 빛 번짐 없음 */
+#ib{background:var(--u-card);border-top:var(--u-b2);border-bottom:var(--u-b2)}
+#ib>span:last-child>button{border:var(--u-b2);border-radius:10px;box-shadow:0 2px 0 #000}
+#ib>span:last-child>button:last-child:not(.up):not(.rm){background:var(--u-btn)}
+#ib .up:not(.no):not(.mx){background:var(--u-main);color:var(--u-ink)}#ib .up:not(.no):not(.mx) small{color:var(--u-ink)}#ib .rm{background:var(--u-bad)}
+
+/* 7. 연구소·정찰새 칸: 남색 칸, 고른 칸은 노란 테두리 하나로 */
+.labf{background:var(--u-in);border-radius:var(--u-r2);padding:6px 8px 6px 10px}.labf small{font-size:var(--u-t1)}
+#labr{background:var(--u-btn);border:var(--u-b);border-radius:var(--u-r2)}
+.labc{background:var(--u-card);border-radius:var(--u-r2);box-shadow:var(--u-s2)}
+.labc button:not(:disabled):not(.poor){background:var(--u-go)}
+.hopt button{background:var(--u-card);border:var(--u-b);border-radius:var(--u-r2)}
+.hopt .on{background:var(--u-btn);border-color:var(--u-yl)}
+.stghr button{background:var(--u-card)}.stghr button.on{background:var(--u-btn);border-color:var(--u-yl)}
+.stgpc{border-radius:var(--u-r1);box-shadow:var(--u-s1)}#stgPx{background:var(--u-btn)}.stgpb span{border-radius:var(--u-r2)}
+#mode .mcard{background:var(--u-card);border-radius:var(--u-r2)}.mbox .card{border:var(--u-b);border-radius:var(--u-r2)}
+
+.stghr p{text-wrap:balance}#hrG:not(.on):not(.ko):not(.call){background:var(--u-btn)}
+
+/* 8. 카드 고르기 아래 단추: 모양(알약)은 그대로, 테두리·색만 같은 규칙 */
+.augr,.augx{border:var(--u-b);background:var(--u-btn);font-weight:800;font-size:var(--u-t3)}
+.augw h2{color:var(--u-yl);font-size:var(--u-t7)}
+
+/* 닫기 X·시작 단추의 노랑을 한 색으로 */
+#stgx,#labx,.mbox>.mx,.dexh>button.x30{background:var(--u-yl);color:var(--u-ink);border-radius:var(--u-r2)}
+.lplay{background:var(--u-main);border-width:3px;border-radius:var(--u-r2)}.lplay.ngo{background:var(--u-go)!important;box-shadow:inset 0 -6px 0 #15803D,0 4px 0 #000!important}
+
+.skb.off{background:var(--u-card)}.skb{border:var(--u-b2);border-radius:var(--u-r2)}
+
+/* 글자 단계 7개(11·12·13·15·18·22·28)와 모서리 3개(20·12·8)로 모음. 로고만 예외 */
+.mhd,.nhd,.mok,.nbig,.lplay.ngo{font-size:var(--u-t6)!important}.nhd{color:var(--u-yl)}.ncd{font-size:var(--u-t7)!important}
+.lchip b,.llogo em,#lname,#dif .dk b,.augc b,#stgI .sw,.stgpbtn button,#stgPg,#hrU,.labf b,.tr-lg b{font-size:var(--u-t5)}
+#mStg em,.dexb h3,.labc button:not(:disabled),#tm,#end .rw{font-size:var(--u-t4)}
+#stgI button,#eres td:first-child,.cn,.stgcl b{font-size:var(--u-t3)}
+#toast,#game.stgm #toast{font-size:var(--u-t2)}
+#dif .dk .dm,.lt,.nslot small,.labc button:disabled small{font-size:var(--u-t1)}
+#stgx,#labx,.mbox>.mx,.dexh>button.x30{font-size:var(--u-t6)}
+#ncopy{background:var(--u-main)!important;color:var(--u-ink)!important}
+header button,#tm,.st,.sh button,#stgI button,#stgBB,.lplay,.mc,.hpv,.ndifw .row button,.shfree,.shpk,.shcd,.shmk,#modeH,#ib>span:last-child>button,.nring,.stggf{border-radius:var(--u-r2)}
