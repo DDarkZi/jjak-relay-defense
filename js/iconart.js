@@ -9,7 +9,7 @@ const IA={on:!/[?&]ico=0/.test(location.search),rdy:false,n:10,K:/*KEYS*/{fire:0
  IA.has=k=>K[IA.A[k]||k]!==undefined;
  si=function(k,c){const i=K[IA.A[k]||k];if(i===undefined)return IA.svg(k,c);return `<ic-a class="si ia${c?' '+c:''}" style="${pos(i)}" aria-hidden="true"><ic-b></ic-b>${IA.rdy?'':IA.svg(k)}</ic-a>`};
  /* 새 키의 옛 그림(못 읽었을 때) */
- const old={egg_:'egg'};Object.keys(K).forEach(k=>{if(!SI[k])SI[k]=SI[old[k]]||''});
+ const old={crow:'chick'};Object.keys(K).forEach(k=>{if(!SI[k])SI[k]=SI[old[k]]||''});
  [['steam','fire'],['plasma','bolt'],['firestorm','fire'],['pyre','fire'],['aurora','bolt'],['whiteout','ice'],['frostbane','ice'],['tempest','bolt'],['venomvolt','poison'],['miasma','wind']].forEach(([k,o])=>{SI['cb_'+k]=SI[o]});
  if(typeof EMAP!=='undefined'){EMAP['☠']='poison'}
  const D='assets/ui/icons/',V='?v=1',st=document.createElement('style');st.id='iaCss';

@@ -7,5 +7,5 @@ for f,s,q in(('big',120,q1),('small',48,q2)):
     c=Image.new('RGBA',(n*s,r*s))
     for i,k in enumerate(ks):
         m=Image.open(f'{d}/{f}/{k}.png').convert('RGBa').resize((s-2,s-2),Image.LANCZOS,box=None).convert('RGBA');c.paste(m,(i%n*s+1,i//n*s+1))
-    c.save(f'{O}/{f}.webp',quality=q,alpha_quality=40,method=6);z=os.path.getsize(f'{O}/{f}.webp');tot+=z;print(f,c.size,z//1024,'KB')
+    c.save(f'{O}/{f}.webp',quality=q,alpha_quality=75,method=6);z=os.path.getsize(f'{O}/{f}.webp');tot+=z;print(f,c.size,z//1024,'KB')
 p=R+'/js/iconart.js';t=open(p).read();t=re.sub(r'/\*KEYS\*/.*?/\*KEYSEND\*/',lambda m:'/*KEYS*/'+json.dumps({k:i for i,k in enumerate(ks)}).replace('"','').replace(' ','')+'/*KEYSEND*/',t);open(p,'w').write(t);print(len(ks),'개',tot//1024,'KB')
