@@ -137,11 +137,11 @@
  Z('parrot',{tl:0},(h,hd,k)=>{fan(h,[0x2563eb,0xef4444,0x2563eb],{a:.42,l:.84,w:.09});/* 욕 말풍선: 번개·해골·별·느낌표 */const g=SG(h,.46,.5,.7,.05);E(g,W0,0,0,0,.33,.2,.05,{o:.024});X(g,W0,-.2,-.13,-.02,[[-.02,.06],[.12,.02],[-.08,-.13]],.04,{o:.018});X(g,0xef4444,-.2,.0,.052,SH.bolt(.09),.012,{o:0});ball(g,INK,-.045,.025,.05,.05,{o:0});B(g,INK,-.045,-.03,.056,.05,.04,.02,{o:0});[-1,1].forEach(q=>ball(g,W0,-.045+q*.02,.02,.095,.012,{o:0}));X(g,0x7c3aed,.1,.0,.052,SH.star(.075),.012,{o:0});B(g,0xef4444,.21,.025,.055,.035,.1,.012,{o:0});ball(g,0xef4444,.21,-.06,.05,.02,{o:0})});
  /* ---- 😐 표정(끄기 ?bf=0): 이름에 맞는 표정. 눈동자는 키우지 않고(숨김 비교에서 짐) 눈꺼풀·눈썹·보는 쪽·눈물로만 성격을 냄 ----
     [종류, {덧쓸 값}] l 눈꺼풀이 덮는 정도(0~1), la 눈꺼풀 기울기(+ 안쪽이 내려감), p 눈동자 크기, x·z 보는 쪽(-1~1, x는 화면 기준), b 눈썹 기울기(+ 화남, - 슬픔), bz 눈썹 높이, bag 눈 밑 그늘, tear 눈물, sw 땀방울 */
- const FK={panic:{r:1.18,p:.34,b:-.45,bz:1.5,sw:1},tired:{l:.27,z:-.3,p:.52,bag:0x8b7aa8},smug:{l:.28,la:.18,x:.42,z:-.12,p:.55,b2:1},scorn:{l:.34,la:.12,z:-.36,p:.5,b:.12,bz:1.12},teary:{r:1.12,p:.66,z:.12,b:-.5,bz:1.42,tear:1},derp:{dv:.42,p:.42,r:1.08},shy:{x:-.45,z:.1,p:.5,b:-.3,bz:1.45},star:{r:1.15,star:0xfacc15},squint:{sq:1},wink:{wk:1,p:.6,r:1.08}};
+ const FK={panic:{r:1.22,p:.44,b:-.45,bz:1.5,sw:1},tired:{l:.27,z:-.3,p:.52,bag:0x8b7aa8},smug:{l:.28,la:.18,x:.42,z:-.12,p:.55,b2:1},scorn:{l:.34,la:.12,z:-.36,p:.5,b:.12,bz:1.12},teary:{r:1.12,p:.66,z:.12,b:-.5,bz:1.42,tear:1},derp:{dv:.36,p:.52,r:1.2},shy:{x:-.45,z:.1,p:.5,b:-.3,bz:1.45},star:{r:1.3,star:0xfacc15},squint:{sq:1},wink:{wk:1,p:.62,r:1.2}};
  const face=(hd,k,kind,o)=>{const a=Object.assign({},FK[kind],o||{}),O=k.o0||k.o,R=(O.er||.085)*(a.r||1),ex=O.ex||.105,ez=O.ez==null?.04:O.ez,bc=a.bc==null?INK:a.bc;
   [-1,1].forEach(q=>{let g=eyeG(hd,k,q*ex,ez);const r=R*(a.dv&&q>0?.82:1);if(O.mk!=null){E(g,O.mk,0,.012,0,r*1.55,r*.5,r*1.6,{o:0});g=G(g,0,-r*.42,0)}
    if(a.sq){/* > < */[-1,1].forEach(s=>B(g,a.ic==null?INK:a.ic,0,-.016,s*r*.34,r*1.45,.024,.032,{r:[0,q*s*.5,0],o:0}));return}
-   if(a.wk&&q>0){T(g,INK,0,-.016,-r*.35,r*.8,.022,{f:1,arc:PI,o:0});[-.5,.1].forEach(t=>B(g,INK,r*(1+t*.2),-.016,r*(.1+t*.5),r*.5,.02,.02,{r:[0,-.4-t*.5,0],o:0}));return}
+   if(a.wk&&q>0){T(g,INK,0,-.016,-r*.35,r*.86,.03,{f:1,arc:PI,o:0});[-.5,.1].forEach(t=>B(g,INK,r*(1+t*.2),-.016,r*(.1+t*.5),r*.5,.02,.02,{r:[0,-.4-t*.5,0],o:0}));return}
    C(g,INK,0,-.006,-.004,r*1.18,r*1.18,.01,{f:1,o:0});E(g,O.ew||W0,0,-.006,0,r,r*.32,r,{o:0,n:14});
    if(a.star!=null)X(g,a.star,0,-r*.34,0,SH.star(r*.78),.02,{f:1,o:.012});else{const px=a.dv?q*a.dv:a.x!=null?a.x:-q*.12,pz=a.z==null?-.05:a.z,ps=a.p||.6,sy=Math.sqrt(Math.max(.2,1-px*px-pz*pz));
     E(g,O.ec||INK,px*r,-r*.3*sy,pz*r,r*ps,r*.26,r*ps*1.05,{o:0,n:10});E(g,W0,px*r+r*ps*.32,-r*.56*sy,pz*r+r*ps*.4,r*ps*.33,r*.08,r*ps*.33,{o:0});if(a.tear)E(g,W0,px*r-r*ps*.35,-r*.56*sy,pz*r-r*ps*.42,r*ps*.22,r*.08,r*ps*.2,{o:0})}
@@ -151,19 +151,19 @@
    if(a.tear)E(g,0x60a5fa,q*r*.72,-r*.4,-r*.92,r*.36,r*.24,r*.5,{o:.011})});
   if(a.sw){const g=eyeG(hd,k,ex+R*1.35,ez+R*1.25,1.04);E(g,0x7dd3fc,0,0,0,R*.42,R*.3,R*.5,{o:.012});K(g,0x7dd3fc,0,0,R*.62,R*.3,R*.6,{o:.012})}
   if(O.ck)[-1,1].forEach(q=>{const g=eyeG(hd,k,q*(ex+(O.er||.085)*.72),ez-(O.er||.085)*1.15,.985),r=O.er||.085;E(g,O.ck,0,0,0,r*.6,r*.14,r*.4,{o:0})})};
- const FC={turkey:['panic'],jay:['star'],quail:['tired',{l:.24}],pigeon:['derp'],magpie:['smug',{lc:0x64748b,x:.4}],hatch_gold:['smug'],hatch_thunder:['panic',{sw:0}],hatch_ice:['teary'],frostpeng:['shy'],pelican:['squint'],m_ibis:['teary'],m_andes:['wink'],heron:['scorn'],auroraowl:['star',{star:0xf472b6}],peacock:['wink'],m_pitohui:['smug'],s_hoatzin:['teary'],eagle:['teary'],rooster:['tired',{bag:0x9f7aea,z:-.2}],starbro1:['scorn'],starbro2:['squint',{ic:W0}],starbro3:['smug'],starbro4:['wink'],duck:['wink'],b_astro:['derp']};
- if(!/[?&]bf=0/.test(location.search))Object.keys(FC).forEach(id=>{const b=D[id]||NB.D[id];if(!b||NB.KO[id]!=null)return;const o0=b[0];D[id]=[Object.assign({},o0,{ey:'0'},id==='pelican'?{q:1.1}:null),(h,hd,k)=>{k.o0=o0;b[1]&&b[1](h,hd,k);face(hd,k,FC[id][0],FC[id][1])}]});
+ const FC={jay:['star'],quail:['tired',{l:.16,p:.58,r:1.1}],pigeon:['derp'],hatch_gold:['smug'],hatch_thunder:['panic',{sw:0}],hatch_ice:['teary'],m_ibis:['teary'],m_andes:['wink'],auroraowl:['star',{star:0xf472b6}],peacock:['wink'],m_pitohui:['smug'],s_hoatzin:['teary'],rooster:['tired',{bag:0x9f7aea,z:-.2}],b_astro:['derp']};
+ if(!/[?&]bf=0/.test(location.search))Object.keys(FC).forEach(id=>{const b=D[id]||NB.D[id];if(!b||NB.KO[id]!=null)return;const o0=b[0];D[id]=[Object.assign({},o0,{ey:'0'}),(h,hd,k)=>{k.o0=o0;b[1]&&b[1](h,hd,k);face(hd,k,FC[id][0],FC[id][1])}]});
  const BP=NB.BP3={on:false,D,base:{},shd:id=>BP.on,set(v){Object.keys(D).forEach(id=>{const b=BP.base[id]||(BP.base[id]=NB.D[id]);if(b)NB.D[id]=v?D[id]:b});BP.on=!!v;Object.keys(NB.CA).forEach(k=>{if(k!=='sh')delete NB.CA[k]})}};
  /* 📷 낮은 카메라(메인 화면·정찰새 고르기 7~14도, 광장 46도, 8인·2인 대전 정찰새)에서도 판에서 보던 얼굴이 보이게 새 전체를 숙임.
     그림은 45도 위에서 내려다본 자리에 맞춰 놓았는데, 큰 새는 거의 옆에서 찍어 들고 있는 소품이 눈을 가렸음(사용자가 고른 심쿵 삐약이 화면에서 발견).
     BP.low(m, 숙임): 몸 묶음(userData.t)을 앞으로 숙이고 가장 낮은 곳이 받침대에, 몸 가운데가 받침대 가운데에 오게 옮김. 예전 그림(NB.KO·?nb=0·3D 모델)은 그대로 */
- BP.TILT={lobby:.34,plaza:0,board:.13};
+ BP.TILT={lobby:.34,plaza:0,board:.13};/* 앞에 든 것이 없는 새는 덜 숙임(많이 숙이면 얼굴이 아래로 처짐, 숨김 비교에서 짐). null=예전 자세 그대로 */BP.TI={kiwi:-.1,goose:.1,duck:.1,eagle:.1,owl:null,chick:null};
  /* 몸을 z축으로 r만큼 돌린 뒤 x만큼 숙였을 때 가장 낮은 곳 */const low=(q,x,r)=>{const K='lo'+x+'_'+r;if(q[K]!=null)return q[K];let lo=9;const c=Math.cos(x),n=Math.sin(x),cr=Math.cos(r),sr=Math.sin(r),f=g=>{if(!g)return;const p=g.attributes.position;for(let i=0;i<p.count;i++){const z=(p.getX(i)*sr+p.getY(i)*cr)*n+p.getZ(i)*c;if(z<lo)lo=z}};f(q.b.l);q.S.forEach(a=>f(a.g.l));return q[K]=lo};
  const ZA=new THREE.Vector3(0,0,1),XA=new THREE.Vector3(1,0,0),Q1=new THREE.Quaternion(),Q2=new THREE.Quaternion();
  BP.low=(m,x)=>{const u=m&&m.userData;if(!BP.on||!u||!u.nb||!u.t)return m;const q=u.nb,t=u.t,s=t.scale.x,y=.34*Math.sin(x)*s,z0=-low(q,x,0)*s+.012;
   t.rotation.set(x,0,0);u.bz=z0;t.position.set(0,y,z0);
   /* 받침대에서 좌우로 돌 때도 늘 카메라 쪽으로 숙임(옆으로 쓰러지는 것처럼 보이지 않게) */if(!u.an0)u.an0=u.an;u.an=x<.2?u.an0:(tm,g)=>{const r=g.rotation.z,k=Math.min(1,Math.abs(r)/.55),e=low(q,x,r<0?-.55:.55);u.bz=z0+(-e*s+.012-z0)*k;u.an0(tm,g);t.quaternion.setFromAxisAngle(ZA,-r).multiply(Q1.setFromAxisAngle(XA,x)).multiply(Q2.setFromAxisAngle(ZA,r));t.position.x=y*-Math.sin(-r);t.position.y=y*Math.cos(r)};return m};
- if(typeof heroMesh==='function'){const _h=heroMesh;heroMesh=function(){return BP.low(_h.apply(this,arguments),BP.TILT.lobby)}}
+ if(typeof heroMesh==='function'){const _h=heroMesh;heroMesh=function(c){const m=_h.apply(this,arguments),x=BP.TI[(c||{}).id];return x===null?m:BP.low(m,x===undefined?BP.TILT.lobby:x)}}
  if(typeof pzBird==='function'){const _p=pzBird;pzBird=function(){const r=_p.apply(this,arguments);BP.low(r.m,BP.TILT.plaza);return r}}
  if(!/[?&]bp3=0/.test(location.search))BP.set(1);
 })();
