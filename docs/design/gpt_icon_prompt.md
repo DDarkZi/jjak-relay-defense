@@ -36,26 +36,26 @@ Grid: 5 columns x 1 row, in this exact order from left to right.
 Grid: 5 columns x 2 rows, in this exact order, left to right, top row first. Each icon mixes two elements into ONE object with ONE face.
 1. FIRE + ICE: an ice cube with its top on fire, worried wide eyes, one sweat drop.
 2. FIRE + LIGHTNING: a magenta flame with a lightning bolt as its crest.
-3. FIRE + WIND: a red-hot tornado, wide at the top, narrow at the bottom, flames on top.
+3. FIRE + WIND: a flame whose lower half twists into a tornado, two separate orange bands and a thin tail below the face. No flat rim or bowl on top.
 4. FIRE + POISON: a green flame whose face is a pale bird skull with a long beak.
 5. ICE + LIGHTNING: a lightning bolt in front of a blue snowflake.
 6. ICE + WIND: a snowball bird wearing a red scarf blown sideways, white wind lines on the left.
-7. ICE + POISON: a cluster of pointed ice crystals, blue in the middle and green at the sides, standing in green slime.
-8. LIGHTNING + WIND: a dark purple storm cloud with a bolt below and a curl of wind on top.
+7. ICE + POISON: one big blue ice crystal with two smaller crystals leaning outward behind it, green slime dripping down from the tip. Not upright towers, not a castle.
+8. LIGHTNING + WIND: a dark purple storm cloud, its left side torn into ragged wind-swept tips, one big yellow bolt below. No separate lines or bars.
 9. LIGHTNING + POISON: a flask of yellow-green liquid with a lightning bolt for a cork.
-10. WIND + POISON: a puffy green toxic cloud with purple eyelids and a curl of wind below.
+10. WIND + POISON: a puffy green toxic cloud with purple eyelids, its lower left trailing off into one curled tail.
 ```
 
 ## 다. 웨이브 카드 13개
 ```
 Grid: 5 columns x 3 rows, in this exact order, left to right, top row first. The last two cells stay empty.
 1. A bulging brown money pouch, smiling with closed eyes, two gold coins on top.
-2. A yellow chick sitting in a twig nest with a gold coin on its head.
-3. A yellow bird head with a huge sharpened steel beak, a small whetstone beside it.
-4. A butterfly net seen from the front with a surprised yellow bird caught inside.
+2. A yellow chick sitting in a twig nest, one gold coin on each side of it inside the nest.
+3. A yellow bird head with a huge sharpened steel beak and one sparkle. No other object.
+4. A butterfly net with a long sagging mesh bag, a surprised yellow bird looking out of the hoop. It must not look like a magnifying glass.
 5. An open steel jaw trap with a small angry bird sitting in the middle.
 6. An egg wrapped in bandages with a small red heart at the upper right.
-7. A torn wanted poster showing an egg with a moustache, one gold coin in front.
+7. A torn wanted poster filled by one big egg with a moustache, one small gold coin at the lower right.
 8. A golden crown pierced by an arrow. No face.
 9. A nest holding an egg with a moustache, a red price tag hanging from the nest with no text on it.
 10. A green account book with a rising line on the cover and a gold coin with a feather on it. No face.
@@ -66,7 +66,7 @@ Grid: 5 columns x 3 rows, in this exact order, left to right, top row first. The
 
 ## 받은 그림 넣기
 1. 배경이 정말 투명한지 보기. 네모칸 무늬가 그려져 있으면 다시 받기(`clean.py`가 멈춤).
-2. 아이콘 101개를 전부 그려 둔 임시 폴더를 준비(스킬 `jjak-icon` 3번). 일부만 있는 폴더에서 묶으면 나머지가 사라져요.
+2. 아이콘을 전부 그려 둔 임시 폴더를 준비(스킬 `jjak-icon` 3번). 일부만 있는 폴더에서 묶으면 나머지가 사라져요.
 3. 자르기. 열쇠는 위 번호 순서 그대로, 버릴 칸은 `-`:
 ```
 가: python3 tools/icon/clean.py 받은그림.png 임시폴더 fire,ice,bolt,wind,poison
