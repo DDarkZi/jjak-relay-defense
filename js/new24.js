@@ -33,7 +33,7 @@ const N24=(()=>{const q=typeof location!=='undefined'?location.search:'';return{
   if(h){if(h.hp>0&&has.has(h)){u.x=h.x;u.y=h.y;u.bur=1;u.pois=u.ps=u.bn=u.slow=0;if(!(h.hsU>S.t&&h.hsP>0)){h.hsU=S.t+.2;h.hsP=-b.hop.sl}return}
    u.rd=null;u.bur=0;u.hopT=S.t+1.6;rePath(p,u);if(h.hp<=0){u.stun=Math.max(u.stun||0,.8);if(V(p)){say(u,'아이쿠!');artFx('smoke',{x:u.x,y:BH-u.y,r:.35,col:0xd6c3a5})}}return}
   if(S.t<(u.hopT||0)||stuck(u))return;let best=null,bd=b.hop.R;for(const o of p.units){if(o===u||o.hp<=0||o.bp.t!=='G'||o.bp.boss||o.bp.hop||o.bp.hp<=b.hp||o.bur>0||(o.rdB&&o.rdB.rd===o&&o.rdB.hp>0))continue;const d=Math.hypot(o.x-u.x,o.y-u.y);if(d<bd){bd=d;best=o}}
-  if(best){u.rd=best;best.rdB=u;u.rdT=S.t;stat('hop');if(V(p))say(u,(u.rdN=(u.rdN||0)+1)>1?'환승입니다~':'좀 탈게요~')}}
+  if(best){u.rd=best;u.bur=1;best.rdB=u;u.rdT=S.t;stat('hop');if(V(p))say(u,(u.rdN=(u.rdN||0)+1)>1?'환승입니다~':'좀 탈게요~')}}
  /* 🥄 맛집 줄 서기 */
  function queEnd(p,u,b,go){const q=u.qs;u.qs=null;u.qT=b.que.ev;q.t.n24q=0;if(go){stat('queGo');u.hsU=S.t+b.que.gd;u.hsP=b.que.go;if(V(p))say(u,'입장!')}else q.t.dis=0;free(u);rePath(p,u)}
  function queT(p,u,b,dt){const Q=b.que,q=u.qs;
@@ -53,8 +53,8 @@ const N24=(()=>{const q=typeof location!=='undefined'?location.search:'';return{
   /* 알이 있던 둥지를 철거하면 퇴거 */const K=p.n24E||[];for(const[t,x,y]of K)if(t.n24e&&p.grid[y][x]!==t&&!L.some(z=>z[0]===t)){t.n24e=null;stat('evict');if(V(p))try{popAt(cellX(x,y),cellY(y),.8,'퇴거 완료!','hn')}catch(e){}}p.n24E=L}
  /* ---------- 타워 ---------- */
  const TW=[
-  {id:'n_slip',n:'엄마 슬리퍼 둥지',c:180,d:26,r:3.3,cd:1.9,ic:'🩴',col:0xf472b6,lvn:['엄마 슬리퍼 둥지','왕슬리퍼 둥지','두 짝 슬리퍼 둥지','등짝 스매싱 둥지'],x:'슬리퍼가 곧게 날아갔다가 돌아와요 · 가는 길, 오는 길 두 번 맞아요 · 길게 곧은 길 끝에 두면 좋아요 · Lv.2 슬리퍼가 커짐 · Lv.3 두 짝을 던짐 · Lv.4 세 번째마다 초대형 등짝 스매싱',fl:'도망가 봐야 소용없어요. 엄마 슬리퍼는 돌아오니까.'},
-  {id:'n_claw',n:'인형뽑기 둥지',c:280,d:60,r:2.8,cd:6.5,ic:'🧸',col:0xfb7185,back:4,lvn:['인형뽑기 둥지','단골 인형뽑기','쌍집게 인형뽑기','뽑기왕 둥지'],x:'맨 앞 새를 집어 온 길로 4칸 되돌려 놓아요 · 세 번째마다 놓쳐요(대신 떨어져서 2.5배로 아파요) · 무거운 새와 밀리지 않는 새는 못 들고 떨어뜨리기만 해요 · Lv.2 5칸 · Lv.3 두 마리씩 · Lv.4 절대 안 놓치고 7칸',fl:'한 판만 더 하면 진짜 뽑을 것 같은데…'}];
+  {id:'n_slip',n:'엄마 슬리퍼 둥지',c:200,d:14,r:3.3,cd:2.2,ic:'🩴',col:0xf472b6,lvn:['엄마 슬리퍼 둥지','왕슬리퍼 둥지','두 짝 슬리퍼 둥지','등짝 스매싱 둥지'],x:'슬리퍼가 곧게 날아갔다가 돌아와요 · 가는 길, 오는 길 두 번 맞아요 · 길게 곧은 길 끝에 두면 좋아요 · Lv.2 슬리퍼가 커짐 · Lv.3 두 짝을 던짐 · Lv.4 세 번째마다 초대형 등짝 스매싱',fl:'도망가 봐야 소용없어요. 엄마 슬리퍼는 돌아오니까.'},
+  {id:'n_claw',n:'인형뽑기 둥지',c:260,d:70,r:2.8,cd:6.5,ic:'🧸',col:0xfb7185,back:4,lvn:['인형뽑기 둥지','단골 인형뽑기','쌍집게 인형뽑기','뽑기왕 둥지'],x:'맨 앞 새를 집어 온 길로 4칸 되돌려 놓아요 · 세 번째마다 놓쳐요(대신 떨어져서 2.5배로 아파요) · 무거운 새와 밀리지 않는 새는 못 들고 떨어뜨리기만 해요 · Lv.2 5칸 · Lv.3 두 마리씩 · Lv.4 절대 안 놓치고 7칸',fl:'한 판만 더 하면 진짜 뽑을 것 같은데…'}];
  TW.forEach(t=>{t.nox=1;t.n24=1;TB[t.id]=t;N24.T[t.id]=t;NM[t.id]=[t.n,t.fl,t.n];try{Object.assign(DXT,{n_slip:'splash',n_claw:'spec,kb'})}catch(e){}});
  N24.ok=id=>{if(!N24.on||!S||S.duo||S.net)return false;const d=S.stg&&S.stg.d;if(!d)return N24.vs;return d.mode==='egg'?false:d.mode?true:N24.TW[d.c%2]===id};
  function buildBtn(){if(N24._b||!TB.net||!TB.net.el||!TB.net.el.after)return;N24._b=1;let a=TB.net.el;TW.forEach(t=>{const e=document.createElement('button');e.classList.add('tr-'+tierOf(t.c));e.innerHTML=`<i>${t.ic}</i><span>${t.n}</span><u>${t.c}G</u>`;e.style.display='none';e.onclick=()=>{if(e._lp){e._lp=0;return}sel=sel===t?null:t;view=0;insp=null;ui()};lpBind(e,()=>infoTip(t,1));a.after(e);a=e;t.el=e})}
@@ -79,6 +79,13 @@ const N24=(()=>{const q=typeof location!=='undefined'?location.search:'';return{
  /* ---------- 스테이지 웨이브에 섞기: 한 판에 2번쯤, 섞은 만큼 원래 새를 줄임 ---------- */
  {const _k=stgMake;stgMake=function(c,s){const d=_k.apply(this,arguments);if(!N24.on||d.mode)return d;const L=N24.CH[c];if(!L||(c===0&&s<2)||(c>0&&s===0))return d;const id=L[0],nW=d.W.length,at=[2+(s%2),nW-2];at.forEach((w,i)=>{const W=d.W[w],g=W&&W.g.find(g=>g[0]!=='@boss'&&UB[g[0]]&&UB[g[0]].t==='G');if(!g||(i&&at[0]===w)||W.n24)return;const n=id==='n_oxp'?2+(s>2?1:0):1+(i&&s>1?1:0),cut=id==='n_cuck'?Math.ceil(n*1.6):n;g[1]=Math.max(3,g[1]-cut);W.n24=id;W.g.splice(W.g.indexOf(g)+1,0,[id,n,id==='n_oxp'?.7:1.4,g[3]*(id==='n_oxp'?.7:1),1])});return d}}
  {const _w=stgWaveGo;stgWaveGo=function(){const r=_w.apply(this,arguments);try{const st=S&&S.stg,w=st&&st.d.W[st.wi],id=w&&w.n24;if(id&&!S.sim&&!st.n24S){st.n24S=1;const m={n_oxp:'큰 새 머리에 올라타요. 태운 새를 먼저 잡아요',n_spoon:'비싼 타워 앞에 줄을 서요. 저어새부터 잡아요',n_cuck:'둥지에 알을 숨겨요. 7초 안에 그 둥지를 철거해요'};setTimeout(()=>{try{if(S&&S.stg===st&&!over)stT(`${UB[id].n}: ${m[id]}`)}catch(e){}},2600)}}catch(e){}return r}}
+ /* ---------- 도감: 새는 '스테이지 신작' 묶음(부화 병아리 목록엔 안 섞이게 잠깐 뺌), 타워는 맨 아래 묶음 ---------- */
+ {const _d=tDetail;tDetail=function(t){return t&&t.n24?`<div class="cdet"><div>⬆️ 레벨업마다 공격력 ×1.6 · 사거리 +0.25</div></div>`:_d.apply(this,arguments)}}
+ function shots(){TW.forEach(t=>{if(DXC['t_'+t.id])return;const s0=DXC['s_t_'+t.id];try{for(let l=1;l<5;l++){N24._lv=l;thumbOne('t_'+t.id);DXC['t_'+t.id+(l>1?'_'+l:'')]=DXC['s_t_'+t.id]}}catch(e){console.error('n24 thumb',e)}finally{N24._lv=0;if(s0)DXC['s_t_'+t.id]=s0}})}
+ {const _r=dxRender;dxRender=function(){const i0=U.indexOf(N[0]),cut=U.splice(i0,N.length);try{_r.apply(this,arguments)}finally{U.splice(i0,0,...cut)}
+  if(!N24.on||!(SV.stg&&Object.keys(SV.stg).length))return;const H=(t,s)=>`<h3>${t} <small>${s}</small></h3>`,b=$('dexb');
+  if(dxPage==='u')b.insertAdjacentHTML('beforeend',H('스테이지에서 만나는 새','챕터 웨이브에 가끔 섞여 나와요')+N.map(cardU).join(''));
+  else if(dxPage==='t'){try{shots()}catch(e){}b.insertAdjacentHTML('beforeend',H('스테이지·무한 전용 타워','스테이지는 챕터마다 하나씩, 무한은 둘 다 지을 수 있어요')+TW.map(cardT).join(''))}}}
  N24.upR=upR;
 })();
 /* ---------- 그림: 새는 NB.D 방식(얼굴이 화면을 봄·얼굴 밖 큰 소품 하나·굵은 외곽선), 타워·알·슬리퍼·집게도 같은 부품으로 ---------- */
@@ -132,7 +139,7 @@ const N24=(()=>{const q=typeof location!=='undefined'?location.search:'';return{
  const LM=()=>new THREE.MeshLambertMaterial({vertexColors:true}),OM=()=>new THREE.MeshBasicMaterial({color:INK,side:THREE.BackSide}),GC={},geo=(k,f)=>GC[k]||(GC[k]=(()=>{const g=new THREE.Group();f(g);return NB.merge(g)})()),put=(p,q)=>{if(q.l){const m=new THREE.Mesh(q.l,LM());m.castShadow=true;p.add(m)}if(q.o)p.add(new THREE.Mesh(q.o,OM()));return p};
  const mesh=(k,f)=>put(new THREE.Group(),geo(k,f));
  function tw(b,lv){lv=Math.max(1,Math.min(4,lv||1));const g=mesh(b.id+lv,q=>{const f=G(q,0,0,0);if(b.id==='n_claw')f.scale.setScalar(.94);TM[b.id](f,lv)});if(b.id==='n_claw'){for(let i=0;i<(lv>=3?2:1);i++){const c=mesh('claw0',q=>{claw(q,1);C(q,0x64748b,0,0,.24,.022,.022,.16,{o:.01})});c.scale.setScalar(lv>=3?.62:.72);c.position.set(lv>=3?(i?.17:-.17):0,.14,.88);c.name='n24c'+i;g.add(c)}}return g}
- {const _m=mkTowerMesh;mkTowerMesh=function(b,lv){return b&&b.n24&&TM[b.id]?tw(b,lv):_m.apply(this,arguments)};const _t=towerMesh3;towerMesh3=function(b){return b&&b.n24&&TM[b.id]?tw(b,1):_t.apply(this,arguments)}}
+ {const _m=mkTowerMesh;mkTowerMesh=function(b,lv){return b&&b.n24&&TM[b.id]?tw(b,lv):_m.apply(this,arguments)};const _t=towerMesh3;towerMesh3=function(b){return b&&b.n24&&TM[b.id]?tw(b,N24._lv||1):_t.apply(this,arguments)}}
  /* 글자 표(맛집·대기 번호): 한 번만 그려 같이 씀 */const TX={};function tag(s,c,w){const k=s+c;if(TX[k])return TX[k];const cv=document.createElement('canvas');cv.width=w?192:96;cv.height=96;const x=cv.getContext('2d'),W=cv.width;x.lineWidth=9;x.strokeStyle='#1a1626';x.fillStyle=c;x.beginPath();x.moveTo(24,8);x.arcTo(W-8,8,W-8,88,18);x.arcTo(W-8,88,8,88,18);x.arcTo(8,88,8,8,18);x.arcTo(8,8,W-8,8,18);x.closePath();x.fill();x.stroke();x.fillStyle=c==='#ffffff'?'#e11d48':'#ffffff';x.font='900 58px "Noto Sans KR",sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(s,W/2,52);const t=new THREE.CanvasTexture(cv);return TX[k]=t}
  const spr=(p,n,s,c,w,sc,z)=>{let q=p.getObjectByName(n);if(!q){q=new THREE.Sprite(new THREE.SpriteMaterial({map:tag(s,c,w),depthTest:false,transparent:true}));q.geometry.userData.cached=1;q.name=n;q.renderOrder=29;p.add(q)}const k=1/p.scale.y;q.scale.set(sc*(w?2:1)*k,sc*k,1);q.position.set(0,z*.35*k,z*k);return q},off=(p,n)=>{const q=p.getObjectByName(n);if(q)q.visible=false};
  const PL={},pool=(k,mk)=>{const a=PL[k]||(PL[k]={l:[],i:0});let m=a.l[a.i++];if(!m){m=mk();Sc.add(m);a.l.push(m)}m.visible=true;return m};
