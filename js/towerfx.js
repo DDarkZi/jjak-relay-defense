@@ -258,7 +258,7 @@ acorn0:[['b','acorn',W],['s','pow',0xffd23f,1.1]],snack0:[['h','swirl',0x9be815,
 pylon0:[['s','zap',W,.85],['L','',0xffd400]],pylon1:[['w','solid',0x1b1430,.9,1.3],['h','zz',W,.55,1.3]],cctv0:[['h0','scope',W,1.15,2.2]],cctv1:[['h0','scope',W,.8,.6]],
 net0:[['h','link',W,.62,.9]],net1:[['h0','net',W,1.25,1.8]],ember0:[['s','pow',0xff7a2a,1.05],['f','flame',W,.75],['r','',0xff7a2a,1.3]],lava1:[['s','rock',W,1],['b','rock',W]],
 sun0:[['s','flame',W,.6]],sun1:[['s','sun',W,.75]],day:[['T','sun',W,1.3,1.1]],night:[['T','moon',W,1.1,1.1]],firework1:[['h','star',0xffe45c,.6,.9]],
-ice0:[['g','yolk',W,.62,.9],['h','back',W,.6,.6]],frost0:[['s','crys',W,.95]],frost1:[['s','pow',0x46cdf5,1.1],['b','shard',W]],bliz0:[['h','flake',W,.62,1],['b','drop',0x8fd8ff]],bliz1:[['h','back',W,.65,.6]],
+ice0:[['g','yolk',W,.42,.7],['h','back',W,.6,.6]],frost0:[['s','crys',W,.95]],frost1:[['s','pow',0x46cdf5,1.1],['b','shard',W]],bliz0:[['h','flake',W,.62,1],['b','drop',0x8fd8ff]],bliz1:[['h','back',W,.65,.6]],
 cryo1:[['s','crys',W,1.05],['b','flake',W]],static0:[['s','zap',W,.95],['b','feather',0xfff0a0]],static1:[['h','link',W,.62,.8],['s','zap',W,.8]],
 thunder1:[['s','zap',W,1],['L','',0xffd400]],thunder1w:[['T','bolt',W,.6,.55]],storm0:[['h','zz',W,.72,1.6]],storm1:[['s','zap',W,.6]],tesla1:[['s','zap',W,.8],['L','',0xb58cff]],
 breeze0:[['h','swirl',0x8fe8dc,.55,.6]],breeze1:[['s','pow',W,1.15],['b','star',0xffe45c]],wind0:[['s','bubble',W,1.3]],wind1:[['h','back',W,.65,.6],['b','bubble',W]],
@@ -268,8 +268,11 @@ skunk1:[['h','star',0xffe45c,.6,.8],['s','pow',W,.9]],steam0:[['b','puff',W],['s
 firestorm1:[['s','flame',W,.7]],pyre0:[['T','chili',W,.9,.8],['b','drop',0xff4a1a]],pyre1:[['h','chili',W,.72,1.1],['h0','flame',W,.45,.7]],aurora1:[['s','zap',W,.8],['b','shard',W]],
 whiteout0:[['g','swirl',0xff9ad0,.9,.8],['h','bingsu',W,.65,.8]],whiteout1:[['s','flake',W,1],['b','flake',W]],frostbane0:[['h','date',W,.62,1.6]],frostbane1:[['s','cone',W,.8]],
 tempest0:[['h','back',W,.75,.8],['s','alert',W,.8]],tempest1:[['T','bell',W,1.35,1],['tr','',0xff2f3f,1.5]],venomvolt0:[['s','zap',0xc8ff6a,.7]],venomvolt1:[['h','drop',0x9be815,.6,.9],['b','drop',0x9be815]]};
-const TH=new WeakMap(),ok=(o,k,g)=>{let m=TH.get(o);if(!m)TH.set(o,m={});if(m[k]>S.t)return false;m[k]=S.t+g;return true};
-MS2.fx=(c,k,vs,D)=>{const X=c.cx,Y=BH-c.cy;if(k==='thunder1'&&!vs.length)k='thunder1w';const F=SG[k];if(!F||!TFX.ok())return;vs=vs.filter(u=>u&&u.x!=null&&u.bp).slice(0,6);if(!vs.length&&D&&D.x!=null)vs=[D];
+const HOT=[],TH=new WeakMap(),ok=(o,k,g)=>{let m=TH.get(o);if(!m)TH.set(o,m={});if(m[k]>S.t)return false;m[k]=S.t+g;return true};
+/* 길에 남거나 굴러가는 것: 색 공 대신 타워에 맞는 그림(사라지면 같이 사라짐) */
+const EN={acorn:['acorn',.62,0],firestorm:['fswirl',1.15,9],cryo:['crys',.95,0],flu:['ghost',.8,0],lava:['rock',.7,5]};
+MS2.fe=(c,o)=>{const q=EN[c.b.id];if(!q||!TFX.ok()||o.egg)return;const u={get x(){return o.x},get y(){return o.y},get hp(){return o.life>0?1:0}};if(P(q[0],o.x,BH-o.y,.35,{s:q[1],l:o.life+.2,u,vr:q[2],ly:1,in:.12}))o.m.children.forEach(m=>m.visible=false)};
+MS2.fx=(c,k,vs,D)=>{const X=c.cx,Y=BH-c.cy;if(k==='thunder1'&&!vs.length)k='thunder1w';const F=SG[k];if(!F||!TFX.ok())return;while(HOT.length&&S.t-HOT[0]>.5)HOT.shift();if(HOT[HOT.length-1]>S.t)HOT.length=0;vs=vs.filter(u=>u&&u.x!=null&&u.bp).slice(0,c.p&&c.p.units.length>24?3:6);/* 반 초에 새 14마리까지만(붐빌 때 어지럽지 않게) */if(vs.length>14-HOT.length)vs.length=Math.max(0,14-HOT.length);for(const _ of vs)HOT.push(S.t);if(!vs.length&&HOT.length>=14&&!F.some(q=>q[0][0]==='T'))return;if(!vs.length&&D&&D.x!=null)vs=[D];
  for(const[m,s,col,z,l]of F){if(m==='T'||m==='tr'){if(!ok(c.t,k+m,.5))continue;if(m==='T')P(s,X,Y,1.25,{s:z,l,c:col,v:[0,0,.45],ly:3,in:.09});else for(let i=0;i<3;i++)rng(X,Y,.12,z*(1+i*.35),col,{d:i*.13,a:.9,ly:1});continue}
   for(const u of vs){const live=u.hp>0,x=u.x,y=BH-u.y,b=live?zB(u):.4,f=live?u:null,g=m==='b'||m==='r'||m==='L'?.3:m[0]==='h'||m==='w'?(l||.6)*.85:.22;if(!ok(u,k+m,g))continue;
    if(m==='h')P(s,x+.12,y,b+.85,{s:z*1.45,l,c:col,u:f,ly:3,in:.09});
