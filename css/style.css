@@ -810,7 +810,7 @@ body:has(#tut) #aug{visibility:hidden}
 .m3f{position:absolute;width:13px;height:13px;margin:-6px;border-radius:0 100% 0 100%;background:#6ee787;border:2px solid #000;transform:rotate(var(--r)) translate(8px,8px)}
 .m3i{display:inline-flex;flex:none;width:36px;height:36px;align-items:center;justify-content:center;border-radius:50%;background:var(--tg);border:3px solid #000;box-shadow:inset 0 -4px 0 #0003,inset 0 3px 0 #fff5}
 .m3i .si,.m3t .si{position:static;width:21px;height:21px;margin:0}
-.m3n{position:absolute;transform:translate(-50%,-18px);width:80px;min-height:46px;padding:0;border:0;background:none;box-shadow:none;display:flex;flex-direction:column;align-items:center;color:#fff}
+.m3n{position:absolute;transform:translate(-50%,-18px);width:78px;min-height:46px;padding:0;border:0;background:none;box-shadow:none;display:flex;flex-direction:column;align-items:center;color:#fff}
 .m3n .m3i{background:color-mix(in srgb,var(--tg) 62%,#1b1744)}
 .m3n.pk .m3i{background:var(--tg);width:46px;height:46px;margin:-5px 0;border-color:#fff;box-shadow:0 0 0 3px #000,0 0 14px var(--tg),inset 0 -4px 0 #0003}
 .m3n.pk .m3i .si{width:27px;height:27px}.m3n.lk .m3i{background:#3b3763;border-color:#15122e;box-shadow:none}.m3n.lk .m3i .si{opacity:.62;filter:saturate(.45)}
