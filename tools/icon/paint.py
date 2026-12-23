@@ -141,7 +141,7 @@ def paint(ls,mk,small=False):
             s=G(np.roll(m,(int(2.4*U*shz),int(1.6*U*shz)),(0,1)),1.5*U*shz)*.42*(par if l.get('on') and l['on']==1 else 1)
             im*=1-(s*(1-m))[...,None]*np.array([1,.95,.8])
         lc=l.get('lc');ink=hexc(lc) if lc else INK*.6+unlab(np.array([shift(c0,-.62*c0[0]-.05,.9,BLU,.5)]))[0]*.4
-        lay=ink*(1-body[...,None])+rgb*body[...,None]
+        lay=ink*(1-body[...,None])+rgb*body[...,None] if lw>0 else rgb
         ma=(m*a)[...,None];im=im*(1-ma)+lay*ma;A=np.maximum(A,m*(a if l.get('ghost') else 1))
         m,Fim[w],FA[w],par=Fm,im,A,Fpar;im,A=Fim,FA
         if not l.get('free'):sil=np.maximum(sil,m)
