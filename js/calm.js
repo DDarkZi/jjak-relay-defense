@@ -31,10 +31,10 @@ const CALM=(()=>{const X={on:!/[?&]calm=0/.test(typeof location!=='undefined'?lo
   if(fr%30===0)OF.forEach((o,i)=>{if(o.f!==fr)OF.delete(i)});
   /* 앞선 정도 순서(뒤→앞). 같은 줄이면 작은 새가 위 */A.sort((a,b)=>(a.u.bp.boss?99:prg(a.u)-a.r*.5)-(b.u.bp.boss?99:prg(b.u)-b.r*.5));const T=A.length,mx=X.K.spread[L],K8=T-X.K.bar[L];
   /* 벌리기: 얼굴 하나만큼 떨어지게 두 번 풀기 */if(L){const it=T>110?1:2;for(let q=0;q<it;q++)for(let i=0;i<T;i++){const a=A[i];for(let j=i+1;j<T;j++){const b=A[j];const dy=b.sy-b.y*0+b.y-a.sy-a.y;if(dy>.8||dy<-.8)continue;let dx=b.sx+b.x-a.sx-a.x;if(dx>.9||dx<-.9)continue;const w=(a.r+b.r)*.95,d=Math.hypot(dx,dy*1.15);if(d>=w)continue;let ux=dx/(d||1),uy=dy/(d||1);if(d<.03){const g=(a.u.id*2.4+b.u.id)%6.28;ux=Math.cos(g);uy=Math.sin(g)}const f=(w-d)*.16,fa=a.u.bp.boss?0:1,fb=b.u.bp.boss?0:1;a.x-=ux*f*fa;a.y-=uy*f*fa;b.x+=ux*f*fb;b.y+=uy*f*fb}}}
-  const lim=7,TF=new Map();if(typeof TFX!=='undefined'&&TFX.FX2)for(const q of TFX.FX2)TF.set(q[0],q);
+  const lim=8,TF=new Map();if(typeof TFX!=='undefined'&&TFX.FX2)for(const q of TFX.FX2)TF.set(q[0],q);
   for(let i=0;i<T;i++){const o=A[i],m=o.m,u=o.u;const back=Math.exp(-dt*(L?1.2:6));o.x*=back;o.y*=back;const h=Math.hypot(o.x,o.y);if(h>mx&&L){o.x*=mx/h;o.y*=mx/h}
-   /* 겹친 층: 내 뒤에 있는 새보다 한 층 위 */let l=0;if(L)for(let j=0;j<i;j++){const b=A[j];if(b.l>=l&&Math.abs(b.sx+b.x-o.sx-o.x)<(o.r+b.r)*1.25&&Math.abs(b.sy+b.y-o.sy-o.y)<(o.r+b.r)*1.25)l=b.l+1}o.l=Math.min(lim,l);
-   const big=u.bp.boss||i>=T-3,S1=big?1:X.K.size[L];o.s+=(S1-o.s)*Math.min(1,dt*5);o.d+=(o.l*.85-o.d)*(L?Math.min(1,dt*14):Math.min(1,dt*8));
+   /* 겹친 순서: 뒤에 깔린 새의 '지금 깊이'보다 늘 조금 앞(번호로 하면 움직이는 동안 앞뒤가 깜빡임) */let l=0,nd=0;if(L)for(let j=0;j<i;j++){const b=A[j];if(Math.abs(b.sx+b.x-o.sx-o.x)<(o.r+b.r)*1.25&&Math.abs(b.sy+b.y-o.sy-o.y)<(o.r+b.r)*1.25){l=1;const v=b.z+b.d+.62-o.z;if(v>nd)nd=v}}o.l=l;
+   const big=u.bp.boss||i>=T-3,S1=big?1:X.K.size[L];o.s+=(S1-o.s)*Math.min(1,dt*5);nd=Math.min(lim,nd);o.d=nd>o.d?nd:o.d+(nd-o.d)*Math.min(1,dt*5);
    const gx=o.x/kx,gy=o.y;let px=m.position.x+gx,py=m.position.y+gy,pz=m.position.z;
    /* 보는 눈 쪽으로만 당김 → 화면 속 자리·크기는 그대로, 겹친 순서만 바뀜 */const dx=cx-px,dy=cy-py,dz=cz-pz,ln=Math.sqrt(dx*dx*kx*kx+dy*dy+dz*dz)||1,t=Math.min(.45,o.d/ln);px+=dx*t;py+=dy*t;pz+=dz*t;const k=(1-t)*o.s;
    if(t>.0005||h>.002||o.s<.999){const q=TF.get(m);/* 타워 명중이 찌그러뜨린 새는 그 전 크기를 원래로(안 그러면 맞을 때마다 작아짐) */if(q)RS.push([m,q[1],q[2],q[3],m.position.clone()]);else RS.push([m,m.scale.x,m.scale.y,m.scale.z,m.position.clone()]);m.position.set(px,py,pz);m.scale.multiplyScalar(k)}
