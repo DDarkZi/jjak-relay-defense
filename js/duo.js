@@ -33,7 +33,7 @@ const duoHeld=()=>!!(S&&S.duo&&S.hold);
 
  /* ---------- 결과창 ---------- */
  const _f=finish;finish=function(win){const E=$('end');if(!S||!S.duo||S.sim){if(E&&E.classList)E.classList.remove('duor');return _f.apply(this,arguments)}
-  S.hold=null;const o=S.pl[DUO.opp],draw=!win&&!S.pl[0].alive&&!o.alive,r=_f.apply(this,arguments);
+  S.hold=null;document.querySelectorAll('.duc').forEach(e=>e.remove());const o=S.pl[DUO.opp],draw=!win&&!S.pl[0].alive&&!o.alive,r=_f.apply(this,arguments);
   try{E.classList.add('duor');E.classList.toggle('lose',!win&&!draw);$('eT').innerHTML=si(win?'trophy':draw?'swords':'fail');$('eH').textContent=draw?'무승부':win?'승리!':'패배';
    $('eP').textContent=S.duoY==='quit'?'상대가 나갔어요':S.duoY==='left'?'상대가 돌아오지 않았어요':fmt(S.t);
    ['spec','revive'].forEach(i=>{const b=$(i);if(b)b.style.display='none'});const a=$('again');if(!a._t0)a._t0=a.innerHTML;a.innerHTML='한 판 더';a.disabled=!!S.duoY&&!!S.net;const m=$('duoM');if(m)m.textContent=''}catch(e){console.error(e)}
@@ -79,7 +79,7 @@ function duoGraph(){const L=(S.dlg||[]).concat([[S.t,Math.max(0,S.pl[0].life),Ma
  const eg=(S.dle||[]).filter(e=>e[1]>=0).map(e=>{const q=L.reduce((a,b)=>Math.abs(b[0]-e[0])<Math.abs(a[0]-e[0])?b:a),y=+Y(q[e[1]===0?1:2]);return`<ellipse cx="${X(e[0])}" cy="${y}" rx="5" ry="6.2" fill="${DEG.K[e[2]].c}" stroke="#000" stroke-width="2"/>`}).join('');
  return`<svg class="dug" viewBox="0 0 ${W} ${H}"><path d="M10 14H${W-14}M10 54H${W-14}M10 94H${W-14}" stroke="#ffffff1c" stroke-width="1.5"/>${k}<g fill="none" stroke-linejoin="round" stroke-linecap="round">${lo===2?ln(2,'#FF5A4D')+ln(1,'#2BC253'):ln(1,'#2BC253')+ln(2,'#FF5A4D')}</g>${eg}<text x="10" y="109" fill="#CBD5E1">목숨 흐름</text><text x="${W-14}" y="109" text-anchor="end" fill="#CBD5E1">${fmt(S.t)}</text></svg>`}
 /* 끝나는 순간: 결과창이 뜨기 전 1.2초 동안 큰 글씨 + 진 쪽 이름표가 깨짐 */
-function duoKO(win,draw){const m=document.querySelector('#game main'),v=$('duoV');if(!m||!v)return;{const b=$('stgB');if(b)b.classList.remove('on')}let k=$('duoK');if(!k){k=document.createElement('div');k.id='duoK';m.append(k)}k.textContent=draw?'동시에 KO!':'KO!';k.className='';void k.offsetWidth;k.className=win?'on w':'on';v.querySelectorAll('.dus').forEach((e,i)=>{if(draw||(i===0)!==!!win)e.classList.add('dko')});haptic([60,40,140]);clearTimeout(duoKO.t);duoKO.t=setTimeout(()=>{k.className=''},1500)}
+function duoKO(win,draw){const m=document.querySelector('#game main'),v=$('duoV');if(!m||!v)return;{const b=$('stgB');if(b)b.classList.remove('on')}let k=$('duoK');if(!k){k=document.createElement('div');k.id='duoK';m.append(k)}k.textContent=draw?'동시에 KO!':'KO!';k.className='';void k.offsetWidth;k.className=win?'on w':'on';v.querySelectorAll('.dus').forEach((e,i)=>{if(draw||(i===0)!==!!win)e.classList.add('dko')});haptic([60,40,140]);{const E=$('end').firstElementChild;E.querySelectorAll('.duc').forEach(e=>e.remove());if(win)for(let i=0;i<18;i++){const c=document.createElement('u');c.className='duc';c.style.cssText=`left:${4+i*5.3}%;background:${['#FFD23F','#4ADE80','#FF7A9A','#7DD3FC'][i%4]};animation-delay:${1.2+(i*7%10)/12}s;--r:${i%2?1:-1}`;E.append(c)}}clearTimeout(duoKO.t);duoKO.t=setTimeout(()=>{k.className=''},1500)}
 /* 온라인 '한 판 더': 1 = 상대가 원함, -1 = 상대가 나감 */
 function duoRe(k){if(!S||!S.duo||!over)return;const a=$('again'),m=$('duoM');if(k<0){a.disabled=true;a.innerHTML='상대가 나갔어요';if(m)m.textContent=''}else if(m)m.textContent='상대가 한 판 더 하고 싶어 해요!'}
 
