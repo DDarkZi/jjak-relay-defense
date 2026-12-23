@@ -878,3 +878,23 @@ body:has(#tut) #aug{visibility:hidden}
 @media (max-width:345px){.m3n{width:68px}.m3n span{font-size:11px;max-width:70px;padding:2px 3px;letter-spacing:-.4px}.m3l{font-size:10px;padding:0 1px}.m3s b{font-size:11px}.m3s small{font-size:10px;padding:2px 1px;letter-spacing:-.5px}}
 .stgmap .stghd{flex-wrap:nowrap}.stgmap .stghd .mhd{min-width:0;white-space:nowrap}.stgmap .stghd>button{flex:none}@media (max-width:345px){.stgmap .stghd .mhd{font-size:18px;padding-left:12px;padding-right:12px}.stgmap .stghd small{font-size:13px;margin-left:4px}.mrow .mc b{font-size:16.5px}}
 #herox{flex:none;min-height:44px}@media (max-height:430px){#herox{font-size:17px;padding:8px 18px;line-height:1.2}}
+
+/* 🌾 v33.5 스테이지 영웅 버튼(js/hero.js): 비어 있던 유닛 전송 탭 자리 */
+#hrB{display:none}#game.stgm.hron .tabs #t1{flex:0 0 46%}
+#game.stgm.hron #hrB{display:flex;flex:1;min-width:0;gap:6px}
+#hrB button{position:relative;overflow:hidden;min-height:44px;margin:0;padding:0 6px;border:3px solid #000;border-radius:12px;box-shadow:0 3px 0 #000;color:#fff;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:3px;white-space:nowrap}
+#hrB button:active{transform:translateY(2px);box-shadow:0 1px 0 #000}
+#hrG{flex:1.2;background:#3b2f7a}#hrG img{width:40px;height:40px;margin:-2px 0;flex:none}#hrG span{display:flex;flex-direction:column;align-items:flex-start;line-height:1.05}#hrG b{font-size:15px}#hrG small{font-size:12px;color:#fde047}
+#hrG.on{background:#ca8a04}#hrG.on small{color:#fff}#hrG.ko{background:#3f3a52}#hrG.ko img{filter:grayscale(1);transform:rotate(80deg)}
+#hrG.call{animation:hrCall .5s ease-in-out infinite alternate}@keyframes hrCall{from{background:#3b2f7a}to{background:#dc2626}}
+#hrU{flex:1;background:#4a4460;font-size:18px}#hrU i{position:absolute;left:0;top:0;bottom:0;background:#9f1239;pointer-events:none}#hrU span{position:relative;font-weight:900}
+#hrU.rdy{background:#e11d48}#hrU.rdy i{display:none}
+@media (max-width:370px){#hrG img{width:32px;height:32px}#hrG b{font-size:13px}#hrU{font-size:16px}}
+.stghr{margin:6px 0 2px;padding-top:6px;border-top:2px dashed #ffffff2e;text-align:center}.stghr .hrt{color:#fde047;font-size:13px}
+.stghr>div{display:flex;gap:6px;margin:4px 0}.stghr button{flex:1;min-width:0;position:relative;margin:0;padding:3px 2px 5px;border:3px solid #000;border-radius:12px;box-shadow:0 3px 0 #000;background:#2f2a4a;color:#fff;font-family:inherit}
+.stghr button img{display:block;width:60px;height:60px;margin:0 auto}.stghr button b{display:block;font-size:13px;white-space:nowrap}.stghr button.on{background:#ca8a04}.stghr button.lk{background:#23202f;color:#a8a3bd}.stghr button.lk img{filter:brightness(0) opacity(.45)}
+.stghr em{position:absolute;left:50%;top:-3px;transform:translateX(-50%);font-style:normal;font-size:12px;white-space:nowrap;background:#e11d48;color:#fff;border:2px solid #000;border-radius:8px;padding:0 5px}.stghr em.l{top:24px;background:#3f3a52}
+.stghr p{margin:2px 0 0;font-size:13px;line-height:1.35;color:#e2e0f0}.stghr p b{color:#fda4af}
+/* 짧은 폰에서 시작 창이 넘치지 않게: 안에서 스크롤, 버튼은 늘 아래에 */
+.stgpc{max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);overflow-y:auto;box-sizing:border-box}.stgpc .stgpbtn{position:sticky;bottom:-14px;background:#1D1B2C;padding:6px 0 10px;margin-bottom:-10px;z-index:3}
+@media (max-height:740px){.stghr button img{width:42px;height:42px}.stghr em.l{top:14px}.stghr p{font-size:12px}}
