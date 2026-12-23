@@ -1,5 +1,5 @@
 /* 🌾 v34.3 영웅 손맛(밤샘 12-24, 회의 docs/meetings/2026-12-24-밤샘_영웅.md). hero.js 위에 덧씌움(stgfun.js 다음 로드). 끄기 ?hr2=0 → v34.2 그대로. 스테이지에서만.
-   ① 단추 하나: 필살기가 차면 그 이름(톡 = 새가 가장 몰린 곳으로 알아서 날아감 · 끌기 = 고른 곳으로), 차는 동안은 '옮기기', 보스 예고 땐 '막기!'
+   ① 단추 하나: 필살기가 차면 그 이름(톡 = 새가 가장 몰린 곳으로 알아서 날아감 · 끌기 = 고른 곳으로), 차는 동안은 남은 초(톡 = 깃발 옮기기, 영웅을 끌어도 됨), 보스 예고 땐 '막기!'
    ② 셋이 다르게 움직임: 허수아비=외다리로 껑충 · 청소기=미끄러지며 온 판을 돌아다님 · 풍선=바람이 빠졌다가 새 자리에서 뿅
    ③ 필살기 3단계(준비→쾅→여운): 워이! 날아가 내려찍고 새들이 달아남 · 돌진! 줄지어 삼켰다가 퉤퉤퉤 · 빵빵! 거인으로 부풀어 튕겨 내고 바람 빠지며 집으로
    ④ 표시 줄이기: 필살기 단추·머리 위 화살표·집에 있을 때 깃발·응원 글자를 뺌. 대신 영웅 발밑에 색 발판, 겁먹은 새는 몸을 떪
@@ -83,7 +83,7 @@ function hr2View(dt){HR2.fr=(HR2.fr||0)+1;hr2FxT(dt);{const g=HR2.arc;if(g){cons
 /* ---------- 단추 하나 ---------- */
 function hr2UI(f){const gm=$('game');if(!gm)return;const h=hrSt();gm.classList.toggle('hron',!!h);gm.classList.toggle('hr2',!!h);if(!h)return;let b=$('hrB');if(!b){b=document.createElement('div');b.id='hrB';b.innerHTML='<button id="hrG"><i></i><img alt=""><span><b></b><small></small></span></button><button id="hrU" hidden></button>';document.querySelector('#game .tabs').append(b);$('hrG').onclick=hr2Tap;$('hrU').onclick=()=>hrUlt()}
  const G=$('hrG'),T=(e,t)=>{if(e.textContent!==t)e.textContent=t},ko=h.koT>0,B=!ko&&!h.sk&&hrBoss(),w=h.uT>0,rdy=!ko&&!B&&!w&&!HR.aim,C=G.classList;C.toggle('on',!!HR.aim);C.toggle('ko',ko);C.toggle('call',!!B);C.toggle('rdy',rdy);const bn=rdy?Math.round((hrBest(h)||{n:0}).c||0):0;C.toggle('hot',bn>=3);if(G._k!==h.k){G._k=h.k;G.querySelector('img').src=hrPic(h.k)}
- G.querySelector('i').style.width=w&&!ko?(100*(1-h.uT/HR.ult)).toFixed(0)+'%':'0';T(G.querySelector('b'),ko?`${Math.ceil(h.koT)}초`:HR.aim?'취소':B?'막기!':w?'옮기기':HRK[h.k].q);T(G.querySelector('small'),ko?'쓰러짐':HR.aim||B?'':w?`${HRK[h.k].q} ${Math.ceil(h.uT)}초`:bn?`새 ${bn}마리`:'새를 기다려요')}
+ G.querySelector('i').style.width=w&&!ko?(100*(1-h.uT/HR.ult)).toFixed(0)+'%':'0';T(G.querySelector('b'),ko?`${Math.ceil(h.koT)}초`:HR.aim?'취소':B?'막기!':HRK[h.k].q);T(G.querySelector('small'),ko?'쓰러짐':HR.aim||B?'':w?`${Math.ceil(h.uT)}초 뒤`:bn?`새 ${bn}마리`:'새를 기다려요')}
 function hr2Tap(){const h=hrSt();if(!h||performance.now()-(HR.dgT||-999)<350)return;if(h.koT>0)return hrGo(0,0);sel=null;insp=null;ui();if(HR.aim)return hrAim(0);const B=hrBoss();if(B){const q=B[1].find(q=>!(h.cx===q.x&&h.cy===q.y))||B[1][0];return hrGo(q.x,q.y,1)}if(h.uT<=0)return hrUlt();hrAim(1)}
 (function(){if(!HR2.on)return;
  HRK.vac.u='돌진! 새를 줄줄이 삼키고 멀리 퉤퉤퉤 뱉어요';HRK.vac.LV[3]='돌진! 때 새를 16마리까지 삼켜요';HRK.crow.u='워이! 새 떼 한가운데로 날아가 모두 쫓아내요';HRK.tube.u='빵빵! 거인처럼 부풀어 새들을 튕겨 날려요';HRK.vac.d='판을 돌아다니며 새를 삼켰다 뒤로 뱉고, 떨어진 금화도 주워요';
