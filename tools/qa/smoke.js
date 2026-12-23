@@ -249,6 +249,20 @@ const T={
     else for(const id of L)if(NB.D[id]===F.D[id])E.push(id+' 꺼도 새 그림')}catch(e){E.push(String(e.stack||e).slice(0,300))}console.error=ce;NB.force=fc;SV.nb=nb0;return{E,n,mx,mi,md}};
   const a=await p.evaluate(f,true),U0=p.url().split('?')[0];await p.goto(U0+'?bp2=0');await p.waitForFunction(()=>typeof NB!=='undefined'&&NB.BP);const b=await p.evaluate(f,false);await p.goto(U0);await p.waitForFunction(()=>typeof NB!=='undefined'&&NB.BP);
   return !a.E.length&&!b.E.length&&a.n>=8&&a.mx<8000&&a.md<=9?['PASS',`고친 새 ${a.n}종 · 가장 무거운 새 ${a.mi} ${a.mx} · 그리기 최대 ${a.md}번 · ?bp2=0이면 예전 그림`]:['FAIL',JSON.stringify([a,b]).slice(0,700)]}},
+ crv:{n:'스테이지 난이도 곡선(v34.1): 배율 표·보호막·회복 맞춤이 들어감, 끄면 예전 값, 모드 판·8인 대전엔 안 샘',f:async(p)=>{const r=await p.evaluate(()=>{const E=[],A=(c,m)=>{if(!c)E.push(m)},on0=CRV.on,st0=JSON.stringify(SV.stg||null),eq=(a,b)=>Math.abs(a-b)<=1e-6*Math.max(1,Math.abs(b)),hp=(c,s,h)=>stgMake(c,s,h).W.map(w=>w.g.map(g=>[g[0],g[1],g[3]])),
+   U0=JSON.stringify(['owl','crane','peacock'].map(i=>[UB[i].shield,UB[i].hlA,UB[i].hp,UB[i]._crv])),n={};
+  try{SV.stg=Object.assign({},SV.stg,{'1-1':3});for(const k in CRV.w)A(+k>=1&&+k<=STG_CH.length&&CRV.w[k]>=.7&&CRV.w[k]<=1.4,'배율이 이상함 '+k);
+   for(let c=0;c<STG_CH.length;c++)for(let s=0;s<STG_N;s++)for(const h of[0,1]){CRV.on=false;const a=hp(c,s,h);CRV.on=true;const b=hp(c,s,h),k=(CRV.w[c+1]||1)*(CRV.s[`${c+1}-${s+1}`]||1);
+    a.forEach((w,i)=>w.forEach((g,j)=>{const q=b[i][j];A(q[0]===g[0]&&q[1]===g[1],'새·마릿수가 바뀜');A(eq(q[2],g[2]*(g[0]==='@boss'?1:k)),`${c+1}-${s+1} ${g[0]} 배율`)}));n[c]=k}
+   const go=(c,s)=>{diff='M';over=false;STG.auto=1;STG.pend=stgMake(c,s);start();try{augClose()}catch(e){}$('aug').style.display='none';S.cdn=0;view=0;paused=false;const st=S.stg;st.tn=null;st.tb=null;return st},
+    find=(c,s,id)=>{const st=go(c,s);let L=[];st.d.W.forEach((w,i)=>{st.wi=i-1;st.q=[];stgWaveGo();L=L.concat(st.q.filter(e=>e.b.id===id))});return{L,st}};
+   for(const on of[true,false]){CRV.on=on;const o=find(8,0,'owl').L.filter(e=>!(e.b.tg||[]).includes('helm')),q=find(7,3,'crane'),c=q.L;A(o.length&&c.length,'올빼미·두루미가 안 나옴');
+    for(const e of o)A(on?e.b.shield<=Math.round(e.h*CRV.sh):e.b.shield===UB.owl.shield,'올빼미 보호막 '+on+' '+e.b.shield+'/'+e.h);
+    for(const e of c)A(on?eq(e.b.hlA*e.b.hp,(UB.crane.hlA||.06)*Math.min(e.h,e.b.hp)):e.b.hlA===UB.crane.hlA,'두루미 회복 '+on);
+    const a=go(2,1);A(eq(a.kr,on?.3/CRV.w[3]:.3),'처치 보상 비율 '+on+' '+a.kr)}
+   CRV.on=true;A(crvBird(UB.duck,100)===UB.duck,'상관없는 새가 복사됨');{over=false;STG.auto=1;STG.pend=infMake();start();try{augClose()}catch(e){}S.cdn=0;const st=S.stg;st.d.W[0].g=[['owl',2,1,500,1]];st.wi=-1;st.q=[];stgWaveGo();A(st.kr===.3&&st.q.some(e=>e.b.id==='owl')&&st.q.every(e=>!e.b._crv),'모드 판에 샘')}
+   over=true;STG.auto=0;STG.pend=null;start();try{augClose()}catch(e){}S.cdn=0;A(!S.stg,'8인 판에 스테이지가 남음');const u=spawnAt(S.pl[1],UB.owl,0,UB.owl.hp,3,3);A(u.bp===UB.owl,'8인 판 올빼미가 바뀜');A(U0===JSON.stringify(['owl','crane','peacock'].map(i=>[UB[i].shield,UB[i].hlA,UB[i].hp,UB[i]._crv])),'원본 새 표가 바뀜')}catch(e){E.push(String(e.stack||e).slice(0,300))}
+  CRV.on=on0;over=true;STG.auto=0;STG.pend=null;SV.stg=JSON.parse(st0)||{};svSave();try{$('home').onclick()}catch(e){}return{E:[...new Set(E)],n}});return r.E.length?['FAIL',r.E.slice(0,6).join(' | ')]:['PASS','15챕터 보통·하드 배율 · 보호막·회복 · 처치 보상 · 끔 · 8인 판 OK']}},
  map:{n:'스테이지 지도 12챕터',f:async(p)=>{const r=await p.evaluate(()=>{stgMenu();return{n:document.querySelectorAll('.stgn').length,ch:STG_CH.length}});await p.waitForTimeout(800);await p.screenshot({path:OUT+'/map.png'});await p.evaluate(()=>{try{$('stgx').click()}catch(e){}});return r.n===r.ch*5?['PASS',`챕터 ${r.ch}개 · 노드 ${r.n}개`]:['FAIL',JSON.stringify(r)]}}};
 (async()=>{let srv=null;if(!await up()){srv=cp.spawn('python3',['-m','http.server',PORT],{cwd:ROOT,stdio:'ignore'});for(let i=0;i<20&&!await up();i++)await new Promise(r=>setTimeout(r,300))}
  let pw;try{pw=require('playwright')}catch(e){console.log('NOT RUN 전체: playwright 없음');process.exit(2)}
