@@ -1524,8 +1524,8 @@ let talkN=0;function sync3(dt){try{prevUpd()}catch(e){}try{guideUpd()}catch(e){}
   const sh=m.getObjectByName('shd');if(sh)sh.visible=u.sh>0;if(u.shb){u.shb=0;if(p.id===view&&!S.sim){PXS.play('ice/ice-shatter',u.x,BH-u.y,u.bp.t==='A'?1:0,{fit:1.2,add:true});artFx('crit',{u})}}
   if(u.bp.id==='kiwi'){/* 🥝 v21.24 키위처럼 굴러가기: 간 거리만큼 앞으로 데굴데굴(체력바는 안 돌게 보정) */const ud=m.userData,sc=m.scale.y,pz=ud.nb?.36:.26,hh=pz*sc;if(ud.lx===undefined){ud.lx=u.x;ud.ly=u.y;ud.rl=0}ud.rl+=Math.hypot(u.x-ud.lx,u.y-ud.ly);ud.lx=u.x;ud.ly=u.y;const th=ud.rl/(.3*sc),cs=Math.cos(th),sn=Math.sin(th);
    m.rotation.x=th;m.position.y+=hh*sn;m.position.z+=hh*(1-cs);
-   ['f','bg','shd2'].forEach(n=>{const q=ud['b_'+n]||(ud['b_'+n]=m.getObjectByName(n));if(!q)return;if(!q.userData.p0)q.userData.p0=q.position.clone();const p0=q.userData.p0,y=p0.y,z=p0.z-pz,ry=y*cs+z*sn,rz=-y*sn+z*cs;q.position.y=ry;q.position.z=rz+pz;q.rotation.x=-th})}
-  (m.userData.w||[]).forEach((q,i)=>q.rotation.y=(i?-1:1)*Math.sin(S.t*14+u.id)*.5);if(m.userData.an)m.userData.an(S.t+u.id*.37,m);const body=m.children[0];body.rotation.z=Math.sin(S.t*10+u.x*5)*.18;
+   ['f','bg','shd2','nbsh'].forEach(n=>{const q=ud['b_'+n]||(ud['b_'+n]=m.getObjectByName(n));if(!q)return;if(!q.userData.p0)q.userData.p0=q.position.clone();const p0=q.userData.p0,y=p0.y,z=p0.z-pz,ry=y*cs+z*sn,rz=-y*sn+z*cs;q.position.y=ry;q.position.z=rz+pz;q.rotation.x=-th})}
+  (m.userData.w||[]).forEach((q,i)=>q.rotation.y=(i?-1:1)*Math.sin(S.t*14+u.id)*.5);if(m.userData.an)m.userData.an(S.t+u.id*.37,m);const body=m.userData.wob||m.children[0];body.rotation.z=Math.sin(S.t*10+u.x*5)*.18;
   const f=m.getObjectByName('f'),r=Math.max(0,Math.min(1,u.hp/(u.mh||u.bp.hp)));f.scale.x=Math.max(.01,r);f.position.x=-(1-r)*.28;
   /* 체력바 = 보낸 사람 팀 색(길이로 체력), 보호막이면 하얗게 밝힘 */f.material.color.set(PC[u.owner]||'#22c55e');if(u.sh>0)f.material.color.lerp(WHT3,.55);
   if(m.userData.nk)m.userData.nk(u);else body.material.color.setHex(u.hit>0?0xffffff:u.bn>0?0xf97316:u.ps>0?0x22c55e:u.pois>0?(u.bc?0xf97316:0x22c55e):u.stun>0?0x93c5fd:u.amp>0?0xbef264:(u.col||u.bp.col))});
