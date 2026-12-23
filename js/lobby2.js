@@ -24,4 +24,4 @@ const LOB2={on:!/[?&]lob=0/.test(location.search),lh:null,n:0,b0:0,big:1.16,top:
   if(LOB2.mid!==mid){LOB2.mid=mid;$('lstage').style.setProperty('--lx',mid+'px')}
   _a.apply(this,arguments);if(!LAI||!LAI.visible)return;
   /* AI 드론: 화면 오른쪽 끝에 붙되 새에서 너무 멀어지지 않게 */
-  LAI.scale.setScalar(ds);const x=Math.min(LOB2.w+.5,(R.x1-mid)/(u*k*1.09)-ds*.8),z=.86+Math.sin(t*1.7)*.05;LAI.position.set(x,-.55,z);const q=P(x,-.55,z+.1),B=$('aib');B.style.left=q[0]/W*100+'%';B.style.top=q[1]/H*100+'%'}})();
+  LAI.scale.setScalar(ds);const x=Math.min(LOB2.w+.5,(R.x1-mid)/(u*k*1.09)-ds*.8),z=.86+Math.sin(t*1.7)*.05;LAI.position.set(x,-.55,z);const q=P(x,-.55,z+.1),B=$('aib');B.style.left=q[0]/W*100+'%';B.style.top=q[1]/H*100+'%';/* 말풍선이 제목을 가리면 드론 아래로 */const sp=B.lastChild;if(sp.style.display!=='none'&&LOB2.sp!==sp.textContent){LOB2.sp=sp.textContent;B.classList.remove('dn');if(B.getBoundingClientRect().top-(parseFloat(getComputedStyle(sp).bottom)||24)-sp.offsetHeight<document.querySelector('#title .llogo').getBoundingClientRect().bottom+2)B.classList.add('dn')}}})();
