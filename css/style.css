@@ -654,7 +654,7 @@ header .si{width:18px;height:18px;vertical-align:-3px}header button .si{width:20
 .shcd.deal{border-color:var(--yl)}.shh{color:var(--yl);font-weight:900;margin:8px 2px 6px;display:flex;align-items:center;gap:5px;font-size:14px}.shh .si{width:18px;height:18px}
 .shsub{font-size:12px!important;display:flex;gap:4px;align-items:flex-start}.shsub .si{flex:none}
 .shmk{background:var(--nv2);border:3px solid #000;border-radius:14px;padding:8px 10px;color:#fff}.shmk summary{font-weight:800;display:flex;align-items:center;gap:5px}.shmk a{color:var(--sk)}
-.mrow .mc b{font-size:15px;white-space:nowrap;letter-spacing:-.5px}
+.mrow .mc b{font-family:"Jua",system-ui,sans-serif;font-size:18px;white-space:nowrap;letter-spacing:-.6px;-webkit-text-stroke:3.5px #000}
 #mPlay{width:100%!important;height:auto!important;min-height:58px;padding:10px 0 12px!important;font-size:22px!important;line-height:1.2;white-space:nowrap;flex:none}
 /* 🖼 v30.1 메인 모드 카드 그림(사용자 그림 assets/ui/mode/*.webp) + 이모티콘 자리 아이콘 */
 .mc.art{background-size:cover;background-position:center 35%}
@@ -796,3 +796,85 @@ body:has(#tut) #aug{visibility:hidden}
 
 /* v32.4 잠긴 타워 카드(부엉이 CCTV): 사진은 그대로, 오른쪽 위에 자물쇠 */
 .sh button.lkd::after{content:"";position:absolute;right:3px;top:3px;width:18px;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='%231f2937' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7.8 11V8a4.2 4.2 0 0 1 8.4 0v3' fill='none' stroke='%23fff' stroke-width='2.8'/%3E%3Crect x='4.8' y='10.8' width='14.4' height='10.6' rx='2.6' fill='%23FFD23F'/%3E%3Cpath d='M12 14.6v3' stroke-width='2.4'/%3E%3C/svg%3E") center/contain no-repeat;pointer-events:none}
+
+/* 🌳 v32.6 숙련도 나무(js/mastery3.js): 타워에서 가지가 자라 올라감 */
+.msc.op{overflow:clip}.msf.m3{padding:2px 6px 8px;gap:0}
+.msf.m2 .m3t{overflow:hidden;margin:0;background:radial-gradient(circle at 50% 100%,var(--tw) -60%,transparent 62%),linear-gradient(#1b1744,#0f0c28)}
+.m3g{position:absolute;left:-6%;right:-6%;bottom:-34px;height:72px;border-radius:50%;background:#2f7d4f;border:3px solid #000;box-shadow:inset 0 6px 0 #46a86b}
+.m3p{position:absolute;bottom:0;width:92px;height:92px;transform:translateX(-50%);object-fit:contain;filter:drop-shadow(0 3px 0 #0006);pointer-events:none}
+.m3t>svg path{fill:none;vector-effect:non-scaling-stroke;stroke-linecap:round}
+.m3o{stroke:#000;stroke-width:11}.m3o.lk{stroke-width:8;opacity:.6}.m3o.o{stroke-width:7;opacity:.6}.m3o.on{stroke-width:14}
+.m3b.op{stroke:#8a5a34;stroke-width:6}.m3b.lk{stroke:#4a4470;stroke-width:4}.m3b.o{stroke:#5b4a5e;stroke-width:3}
+.m3b.on{stroke:#ffd23f;stroke-width:8;filter:drop-shadow(0 0 5px #f59e0b)}
+.m3t.anim path.on{stroke-dasharray:600;stroke-dashoffset:600;animation:msdraw .6s ease-out forwards}
+.m3f{position:absolute;width:13px;height:13px;margin:-6px;border-radius:0 100% 0 100%;background:#6ee787;border:2px solid #000;transform:rotate(var(--r)) translate(8px,8px)}
+.m3i{display:inline-flex;flex:none;width:36px;height:36px;align-items:center;justify-content:center;border-radius:50%;background:var(--tg);border:3px solid #000;box-shadow:inset 0 -4px 0 #0003,inset 0 3px 0 #fff5}
+.m3i .si,.m3t .si{position:static;width:21px;height:21px;margin:0}
+.m3n{position:absolute;transform:translate(-50%,-18px);width:78px;min-height:46px;padding:0;border:0;background:none;box-shadow:none;display:flex;flex-direction:column;align-items:center;color:#fff}
+.m3n .m3i{background:color-mix(in srgb,var(--tg) 62%,#1b1744)}
+.m3n.pk .m3i{background:var(--tg);width:46px;height:46px;margin:-5px 0;border-color:#fff;box-shadow:0 0 0 3px #000,0 0 14px var(--tg),inset 0 -4px 0 #0003}
+.m3n.pk .m3i .si{width:27px;height:27px}.m3n.lk .m3i{background:#3b3763;border-color:#15122e;box-shadow:none}.m3n.lk .m3i .si{opacity:.62;filter:saturate(.45)}
+.m3n.nxt .m3i{animation:m3pl 1.2s ease-in-out infinite alternate}@keyframes m3pl{to{box-shadow:0 0 0 3px #ffd23f}}
+.m3n span{margin-top:-3px;font-size:12px;line-height:1.1;font-weight:800;word-break:keep-all;text-align:center;color:#e7e4ff;background:#0d0a22e6;border-radius:8px;padding:2px 6px;max-width:84px;position:relative;z-index:1}
+.m3n.pk span{margin-top:1px;background:#000;color:#ffe58a}.m3n.lk span{color:#9a94c4}
+.m3n.cur span{background:#fff;color:#1b1526}
+.m3n .mslc{position:absolute;left:50%;top:-6px;margin-left:9px;width:18px;height:18px;border-radius:50%;background:#15122e;border:2px solid #000;display:grid;place-items:center;line-height:0}.m3n .mslc .si{width:12px;height:12px;margin:0;opacity:1}
+.m3n.fin .m3i{border-radius:12px;transform:rotate(45deg);width:34px;height:34px}.m3n.fin .m3i .si{transform:rotate(-45deg)}.m3n.fin.pk .m3i{width:40px;height:40px;margin:-2px 0}.m3n.fin span{margin-top:3px}.m3n.fin.pk span{margin-top:6px}
+.m3n.aw{width:auto}.m3n.aw span{max-width:190px;white-space:nowrap}
+.m3d{position:absolute;width:13px;height:13px;margin:-6.5px;border-radius:50%;background:var(--tg);border:2px solid #000;opacity:.8}
+.m3s{position:absolute;top:258px;width:18%;min-height:112px;padding:6px 2px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:3px;border:3px solid #000;border-radius:12px;background:#3b4fd8;color:#fff;box-shadow:0 4px 0 #000,inset 0 3px 0 #ffffff40}
+.m3s b{font-size:12px;line-height:1.1;word-break:keep-all;text-align:center}.m3s small{font-size:11px;font-weight:900;color:#1b1526;background:#ffd23f;border:2px solid #000;border-radius:8px;padding:2px 4px;white-space:nowrap}
+.m3r{position:absolute;width:6px;margin:0 -3px;border-radius:4px;background:#2a2553;border:1px solid #000;display:flex;align-items:flex-end}.m3r u{display:block;width:100%;background:#ffd23f;border-radius:4px}
+.m3l{position:absolute;width:20px;height:20px;margin:-10px;border-radius:50%;border:2px solid #000;background:#3b3763;color:#b9b4e6;font-style:normal;font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center}.m3l.on{background:#ffd23f;color:#1b1526}
+.m3dt{position:sticky;bottom:0;z-index:3;background:#1e1b4b;padding:7px 0 0;gap:4px}
+.m3c{display:flex;gap:9px;align-items:center;min-height:66px;padding:7px 9px;border:3px solid #000;border-radius:12px;box-shadow:0 3px 0 #000}
+.m3c.on{background:linear-gradient(90deg,#fff7d6,#ffe58a);color:#3b2a06}.m3c.lk{background:#2f2a58;color:#dcd8ff}
+.m3c>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.m3c b{font-size:15px;color:#1b1526}.m3c.lk b{color:#fff}.m3c small{font-size:13px;line-height:1.3;word-break:keep-all}
+.m3c u{display:inline-block;text-decoration:none;font-size:11px;line-height:1.2;margin-left:5px;padding:1px 5px;border-radius:6px;background:#1b1526;color:#ffe58a;vertical-align:1px}.m3c u.tg{background:var(--tg);color:#1b1526}
+
+
+/* v32.5 화면 회의(좁은 폰 360·보통 폰 412): 스테이지 고르는 창 · 타워 정보 칸 · 대전 결과표 · 웨이브 카드 */
+/* 스테이지 고르는 창: 나오는 새를 같은 크기 4칸으로 */
+.stgpb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.stgpb span{min-width:0;padding:4px 2px 5px;justify-content:flex-start}
+.stgpb small{max-width:100%;line-height:1.2;word-break:keep-all;overflow-wrap:anywhere}
+.sbrs{max-width:100%;gap:2px;margin-top:3px}.sbrs i{padding:1px 4px;line-height:1.25;white-space:nowrap}
+.stgpc small,.stgpm small{font-size:12px}.stgpc .stgpb small{font-size:11px}.stgpc .m,.stgpk{word-break:keep-all}.stgpk small{line-height:1.4}
+/* 타워 정보 칸: 글 세 줄 + 엄지로 누를 만한 버튼 */
+#ib{height:62px;padding:4px 6px}
+#ib>span:first-child{-webkit-line-clamp:3;line-height:17px;word-break:keep-all;overflow-wrap:anywhere}
+#ib>span:first-child:has(.mst2w){display:block;max-height:54px;line-height:15px;overflow:hidden auto;scrollbar-width:none}#ib .mst2w{max-height:none}/* 특성 칩이 많으면 손가락으로 밀어서 더 보기 */
+#ib>span:first-child b{font-size:13px}
+#ib>span:last-child{gap:5px}#ib>span:last-child>button{min-height:46px;box-sizing:border-box}
+#ib>span:last-child>button:last-child{width:38px;padding:0;font-size:15px;font-weight:800}
+#ib .up small,#ib .rm small{font-size:12px;font-weight:700}#ib .up span,#ib .rm span{font-size:13px;line-height:1.25}
+@media (max-width:430px){#ib .rm i{display:none}#ib .rm{padding:4px 9px}#ib .up{gap:3px;padding:4px 8px 4px 5px}}
+.skb small{font-size:11px}#it{font-size:11px}
+/* 8인 대전 결과표: 제목은 낱말로만 줄바꿈, 이름 칸이 남는 폭을 모두 씀 */
+#eres th{word-break:keep-all;line-height:1.2;vertical-align:bottom}
+#eres td.nm{width:99%;max-width:0}#eres td.nm .si{width:13px;height:13px;margin:0}
+#eP{word-break:keep-all}
+@media (max-height:700px){
+#end:not(.stgr)>div{padding:10px 10px 12px!important}
+#end:not(.stgr) #eT{font-size:30px!important;line-height:1}#end:not(.stgr) #eH{font-size:25px;margin:2px 0 4px!important}#end:not(.stgr) #eP{margin:2px 0 0}
+#end:not(.stgr) #eres table{margin:4px 0 2px;border-spacing:0 2px}#end:not(.stgr) #eres td{padding:2px 3px}
+}
+#end.stgr #eInfo{width:40px!important;height:40px}.cdc small{font-size:11px}
+/* 웨이브 카드: 설명을 크게, 등급 글자와 그림이 겹치지 않게 */
+#aug .stgcd .augc{padding:26px 5px 12px;gap:5px;justify-content:flex-start}
+#aug .stgcd .augc u{font-size:12px;font-weight:800;line-height:18px;padding:0}
+#aug .stgcd .augc b{font-size:17px}#aug .stgcd .augc s{font-size:13px;line-height:1.35;color:#fff}
+@media (max-width:380px){.sh button span.l3{letter-spacing:-.6px}}
+#eres td.nm{letter-spacing:-.3px}#end #eP{text-wrap:balance}
+@media (max-width:380px){#eres td.nm{letter-spacing:-.6px}#eres td.nm .si{width:11px;height:11px}.sh button span.l3 .si{width:9px;height:9px;margin:0}}
+/* 스테이지엔 '상대에게 준 피해'가 늘 0이라 뺌 → 좁은 폰에서 조합 스킬 버튼이 머리줄 밑으로 잘리지 않음 */
+#game.stgm .side .st:has(#dm){display:none}
+.cdc b{word-break:keep-all;overflow-wrap:anywhere}
+@media (max-width:430px){#ib .up.mx small{display:none}#ib>span:first-child:has(.mst2w) .si{width:12px;height:12px;margin:0}}
+.mscb button{min-height:36px}
+/* v32.6 작은 폰: 마법 버튼이 오른쪽 열을, 안내가 '다음 웨이브' 버튼을 가리지 않게 */
+#game.stgm #msAW{max-width:calc(100% - 126px)}#game.stgm #toast{pointer-events:none}
+@media (max-height:700px){#game.stgm #toast{top:58px!important;max-height:104px;overflow:hidden}}
+@media (max-width:345px){.m3n{width:68px}.m3n span{font-size:11px;max-width:70px;padding:2px 3px;letter-spacing:-.4px}.m3l{width:17px;height:17px;margin:-8.5px;font-size:10px}.m3s b{font-size:11px}.m3s small{font-size:10px;padding:2px 1px;letter-spacing:-.5px}}
+.stgmap .stghd{flex-wrap:nowrap}.stgmap .stghd .mhd{min-width:0;white-space:nowrap}.stgmap .stghd>button{flex:none}@media (max-width:345px){.stgmap .stghd .mhd{font-size:18px;padding-left:12px;padding-right:12px}.stgmap .stghd small{font-size:13px;margin-left:4px}.mrow .mc b{font-size:16.5px}}
+#herox{flex:none;min-height:44px}@media (max-height:430px){#herox{font-size:17px;padding:8px 18px;line-height:1.2}}

@@ -15,7 +15,7 @@ const rng=c=>near(c,trng(c.t)||2.4).filter(u=>okT(c.b,u));
 const pw=(c,u,s)=>MS_PASS(c.b)||!c.b.d?u.bp.hp*(boss(u)?.008:.05)*s:c.D/c.b.cd*s;/* s초 동안 쏜 만큼의 피해 */
 /* c.D = 특성 계산용 한 발 피해: 한 발이 약하고 불·독으로 때리는 타워는 특성이 티가 안 나서 초당 26 기준까지 올려 봄(광역 2배·단일 3배까지) */
 const DK=b=>!b.d||b.pylon?1:Math.max(1,Math.min(b.self||b.splash||b.flame?2:3,26/(b.d/b.cd)));
-const hurt=(c,u,d)=>msDmg(c.st,c.b.id,u,MS_PASS(c.b)?Math.min(d,u.bp.hp*(boss(u)?.008:.045)):d),use=(c,k)=>{MS2.n[k]=(MS2.n[k]||0)+1};
+const hurt=(c,u,d)=>(c.vs&&c.vs.push(u),msDmg(c.st,c.b.id,u,MS_PASS(c.b)?Math.min(d,u.bp.hp*(boss(u)?.008:.045)):d)),use=(c,k)=>{if(c.sg)c.fn=(c.fn||0)+1;MS2.n[k]=(MS2.n[k]||0)+1};
 const bonus=(c,f)=>{if(f>0)c.hits.forEach((h,i)=>{if(h.hp>0)hurt(c,h,c.D*f*(c.b.chain&&i?.75:1))})};
 const every=(c,k,s)=>{const m=mt(c);if(m[k]==null){m[k]=S.t;return false}if(S.t-m[k]<s)return false;m[k]=S.t;return true};
 const cnt=(c,k,n)=>{const m=mt(c);m[k]=(m[k]||0)+1;if(m[k]<n)return false;m[k]=0;return true};
@@ -93,7 +93,7 @@ tesla:[['코일 연결','짝꿍','4칸 안의 코일끼리 번개 줄이 이어�
  ['과부하 방전','위험','6초 동안 쏘면 꽉 차서 사거리 전체 방전, 그 뒤 1초 쉬어요',{hit(c){const m=mt(c);if(S.t-(m.ol||-9)>1.5)m.oh=0;m.oh=(m.oh||0)+Math.min(.5,S.t-(m.ol||S.t));m.ol=S.t;if(m.oh>=6){m.oh=0;use(c,'tesla1');for(const u of rng(c))hurt(c,u,pw(c,u,3.2));c.t.cd+=1;ring(c.cx,c.cy,trng(c.t));msSfx('ms_nova')}}}]],
 breeze:[['회전 모드','자리','선풍기가 빙글 돌며, 바람 닿는 쪽 새들이 뒤로 걸어요',{tick(c){const a=S.t*1.05%6.283;for(const u of rng(c)){if(Math.abs(angD(Math.atan2(u.y-c.cy,u.x-c.cx),a))<.65){use(c,'breeze0');cnf(u,.35);hurt(c,u,pw(c,u,.07))}}if(msV()&&!mt(c).fan&&Sc){const m=new THREE.Mesh(new THREE.CircleGeometry(trng(c.t),14,-.65,1.3),new THREE.MeshBasicMaterial({color:0x5eead4,transparent:true,opacity:.42,depthWrite:false,side:THREE.DoubleSide}));m.position.set(c.cx,BH-c.cy,.09);Sc.add(m);c.st.om.push(m);mt(c).fan=m;(c.st.fan=c.st.fan||[]).push([m,c.t,c.x,c.y])}}}],
  ['벽쿵','한방','3번 맞은 새는 2칸 날아가 벽에 쿵! 0.8초 기절(8초에 1번)',{hit(c){for(const u of c.hits)if(u.hp>0){const m=mu(u);m.g3=(m.g3||0)+1;if(m.g3>=3&&once(u,'wk',8)){m.g3=0;use(c,'breeze1');kbU(u,2,!im(u,'kb')&&!boss(u));stun(u,.8);hurt(c,u,c.D*2.5);say(u,'쿵!')}}}}]],
-wind:[['방울 합체','연쇄','떠 있는 새끼리 가까우면 방울이 합쳐져 같이 터져요',{hit(c){const L=near(c,2.6,c.tg).filter(u=>u.fl>0);if(L.length){use(c,'wind0');for(const u of L){hurt(c,u,c.D*2);beam(u,c.tg,0xc4f1ff)}hurt(c,c.tg,c.D*2);say(c.tg,'합체!')}}}],
+wind:[['방울 합체','연쇄','2발마다 방울이 커져 곁의 새까지 삼키고, 둘이 함께 떠올라요',{hit(c){if(!cnt(c,'mg',2))return;const u=near(c,1.8,c.tg).filter(o=>!(o.fl>0)&&!(o.bbt>0)&&!boss(o)&&!im(o,'kb')).sort((a,b)=>dist(a,c.tg)-dist(b,c.tg))[0];if(!u)return;use(c,'wind0');u.fl=1.2;u.bbt=3;u.fpop=c.D;u.fsrc='wind';hurt(c,u,c.D*.8);hurt(c,c.tg,c.D*.8);beam(u,c.tg,0xc4f1ff);say(c.tg,'합체!')}}],
  ['뒤로 배달','조종','방울이 터질 때 새를 한 칸 반 뒤에 내려놓아요',{tick(c){for(const u of live(c.p)){if(u.fl>0&&u.fsrc==='wind')mu(u).fw=1;else if(u.m2&&u.m2.fw){u.m2.fw=0;use(c,'wind1');kbU(u,1.5,!boss(u))}}}}]],
 twister:[['감자칩 모으기','조종','맞은 하늘 새 둘레 새들을 한곳으로 끌어모아요',{hit(c){let n=0;for(const u of near(c,2.2,c.tg))if(isA(u)&&!boss(u)&&once(u,'gt',3)){n++;move(u,u.x+(c.tg.x-u.x)*.7,u.y+(c.tg.y-u.y)*.7)}if(n){use(c,'twister0');ring(c.tg.x,c.tg.y,1)}}}],
  ['케첩 추가','짝꿍','3번 맞으면 케첩 범벅! 5초 동안 모든 타워에게 +35% 아파요',{hit(c){const m=mu(c.tg);m.kc=(m.kc||0)+1;if(m.kc>=3){m.kc=0;use(c,'twister1');mark(c.tg,.35,5);say(c.tg,'케첩!')}}}]],
@@ -108,21 +108,21 @@ acid:[['초장 찍먹','짝꿍','초장 묻은 새는 다음 큰 한 방을 1.8�
 skunk:[['냄새 배임','함정','맞은 새가 3초 동안 걸어간 자리마다 냄새 길이 남아요',{hit(c){mu(c.tg).trl=S.t+3},tick(c){if(!every(c,'tr',.6))return;const u=live(c.p).find(q=>q.m2&&q.m2.trl>S.t);if(u){use(c,'skunk0');zone(c,u.x,u.y,{el:'poison',life:2.6,r:.6,k:1.6})}}}],
  ['박치기 소동','연쇄','헷갈린 새가 다른 새와 부딪히면 둘 다 아야!',{tick(c){for(const u of live(c.p))if(u.cnf>0)for(const o of near(c,.75,u))if(once(u,'bp',1.5)){use(c,'skunk1');hurt(c,u,pw(c,u,2.5));hurt(c,o,pw(c,o,2.5));stun(o,.3);say(u,'꽁!')}}}]],
 steam:[['압력솥','모으기','8발째에 사거리 전체 폭발! 3초 쉬면 김이 빠져요',{hit(c){const m=mt(c);if(S.t-(m.pl||-9)>3)m.pr=0;m.pl=S.t;m.pr=(m.pr||0)+1;if(m.pr>=8){m.pr=0;use(c,'steam0');for(const u of rng(c))hurt(c,u,c.D*2.4);ring(c.cx,c.cy,trng(c.t),'fring');msSfx('ms_blast');say(at(c),'치익! 펑!')}}}],
- ['냉탕 온탕','짝꿍','2칸 안에 불 타워와 얼음 타워가 둘 다 있으면 피해 +60%',{hit(c){if(E(c,'fire').length&&E(c,'ice').length){use(c,'steam1');bonus(c,.6)}}}]],
+ ['냉탕 온탕','짝꿍','2발마다 바닥이 바뀌어요: 곁에 불 타워면 온탕(불), 얼음 타워면 냉탕(얼음)',{hit(c){if(!cnt(c,'ct',2))return;const f=E(c,'fire').length,i=E(c,'ice').length;if(!f&&!i)return;const m=mt(c),el=f&&i?(m.ctf=!m.ctf)?'fire':'ice':f?'fire':'ice';use(c,'steam1');zone(c,c.tg.x,c.tg.y,{el,life:4,r:1.15,k:1});hurt(c,c.tg,c.D*.7)}}]],
 plasma:[['과열','위험','10발마다 3초 멈추지만, 문이 열려 2칸 안 새가 익어요',{hit(c){if(cnt(c,'ht',10)){use(c,'plasma0');c.t.cd+=3;mt(c).op=S.t+3;say(at(c),'과열!')}},tick(c){if(!(mt(c).op>S.t))return;for(const u of near(c,2.2))hurt(c,u,pw(c,u,.2)*2.6);if(S.t-(mt(c).bv||-9)>.45){mt(c).bv=S.t;ring(c.cx,c.cy,2.2)}}}],
  ['해동 버튼','짝꿍','얼거나 느린 새에게 3배 피해, 대신 녹아서 다시 움직여요',{hit(c){for(const u of c.hits)if(u.hp>0&&frozen(u)){use(c,'plasma1');hurt(c,u,c.D*2);u.slow=0;u.stun=0;u.chl=0;say(u,'해동!')}}}]],
 firestorm:[['불길 산책','함정','10초마다 불회오리가 길을 거꾸로 걸어가며 불씨를 남겨요',{tick(c){if(rng(c).length&&every(c,'wk',10)){use(c,'firestorm0');let z=0;roll(c,{from:{x:c.cx,y:c.cy},col:0xff7a1a,size:.24,sp:2.2,life:5,f:u=>hurt(c,u,pw(c,u,3)),trail:(e,dt)=>{z+=dt;if(z>.6){z=0;zone(c,e.x,e.y,{el:'fire',life:2.5,r:.6,k:1})}}})}}}],
- ['불 나눠 쓰기','짝꿍','2칸 안 불 타워 하나마다 피해 +20%(최대 +80%)',{hit(c){const n=Math.min(4,E(c,'fire').length);if(n){use(c,'firestorm1');bonus(c,.2*n)}}}]],
-pyre:[['맵기 단계','모으기','2마리 쓰러질 때마다 맵기 +1(+12%, 최대 5단계). 오래 쉬면 순한맛',{die(c,D){if(inR(c,D)){const m=mt(c);m.hk=(m.hk||0)+1;m.hT=S.t;const l=Math.min(5,m.hk>>1);if(l>(m.hv||0)){m.hv=l;say(at(c),`맵기 ${l}단계`)}}},hit(c){const m=mt(c);if(S.t-(m.hT||0)>12){m.hk=0;m.hv=0}if(m.hv){use(c,'pyre0');bonus(c,.12*m.hv)}}}],
+ ['불 나눠 쓰기','짝꿍','2발마다 2칸 안 불 타워 하나하나에서도 불똥이 날아가 새를 맞혀요',{hit(c){if(!cnt(c,'fsh',2))return;const L=E(c,'fire').slice(0,4);let n=0;for(const t of L){const q=xy(c,t),u=near(c,Math.max(2.6,trng(t)||0),q)[n%2]||c.tg;if(!(u.hp>0))continue;if(!n)use(c,'firestorm1');n++;hurt(c,u,c.D*.8);beam(q,u,0xfb923c)}}}]],
+pyre:[['맵기 단계','모으기','2마리 쓰러질 때마다 맵기 +1. 매울수록 국물이 멀리 튀어요(5단계)',{die(c,D){if(inR(c,D)){const m=mt(c);m.hk=(m.hk||0)+1;m.hT=S.t;const l=Math.min(5,m.hk>>1);if(l>(m.hv||0)){m.hv=l;say(at(c),`맵기 ${l}단계`)}}},hit(c){const m=mt(c);if(S.t-(m.hT||0)>12){m.hk=0;m.hv=0}if(m.hv){use(c,'pyre0');const r=.9+m.hv*.3;for(const u of near(c,r,c.tg).slice(0,8))hurt(c,u,c.D*.45);if(m.hv>=3)ring(c.tg.x,c.tg.y,r)}}}],
  ['얼얼한 혀','조종','불과 독에 둘 다 걸린 새는 얼얼해서 1초 동안 뒤로 걸어요',{hit(c){for(const u of c.hits)if(u.bn>0&&u.ps>0&&once(u,'nm',6)){use(c,'pyre1');cnf(u,1);say(u,'얼얼…')}}}]],
 aurora:[['전기장판 켜기','함정','가까운 길에 장판을 깔아요. 얼음과 감전이 번갈아 나와요',{tick(c){const Q=path(c.st,c.p);if(!Q.length)return;const q=Q.reduce((a,b)=>H(a.x-c.cx,a.y-c.cy)<=H(b.x-c.cx,b.y-c.cy)?a:b),ph=Math.floor(S.t/2.5)%2;if(mt(c).ph!==ph){mt(c).ph=ph;zone(c,q.x,q.y,{el:ph?'zap':'ice',life:2.5,r:.95,dps:0})}for(const u of near(c,.95,q)){if(!ph){if(once(u,'pa',5)){use(c,'aurora0');frz(c,u,.8)}}else if(once(u,'pb',2.5)){use(c,'aurora0');hurt(c,u,c.D*1.1)}}}}],
  ['극과 극','연쇄','언 새를 때리면 전기가 튀어 옆 새 3마리도 60% 피해',{hit(c){for(const h of c.hits.slice(0,2))if(h.stun>0||h.slow>0){const L=near(c,2.2,h).filter(u=>!c.hits.includes(u)).slice(0,3);if(L.length)use(c,'aurora1');for(const u of L){hurt(c,u,c.D*.6);beam(h,u,0xa5f3fc)}}}}]],
 whiteout:[['갈아 섞기','조종','7초마다 가장 앞선 새와 맨 뒤 새의 자리를 바꿔요',{tick(c){const L=rng(c).filter(u=>!boss(u)&&u.bp.t==='G');if(L.length<3||!every(c,'mx',7))return;L.sort((a,b)=>prg(b)-prg(a));const a=L[0],z=L[L.length-1],q={x:a.x,y:a.y};if(!move(a,z.x,z.y))return;use(c,'whiteout0');move(z,q.x,q.y);kbU(z,1,true);say(a,'섞섞!');ring(a.x,a.y,.7)}}],
  ['빙수 한 그릇','모으기','사거리 안에서 새 6마리가 쓰러지면 눈사태! 모두 얼고 큰 피해',{die(c,D){if(H(D.x-c.cx,D.y-c.cy)>trng(c.t)+.3)return;const m=mt(c);m.sc=(m.sc||0)+1;if(m.sc>=6){m.sc=0;use(c,'whiteout1');for(const u of rng(c)){frz(c,u,1.3);hurt(c,u,pw(c,u,8))}ring(c.cx,c.cy,trng(c.t),'fring');say(at(c),'빙수 나왔습니다!');msSfx('ms_freeze')}}}]],
 frostbane:[['유통기한 5초','한방','맞은 새에게 날짜 도장! 5초 뒤 남은 체력 16%가 상해요',{hit(c){for(const u of c.hits)if(u.hp>0&&once(u,'xp',9)){use(c,'frostbane0');msLater(c.st,()=>{if(u.hp>0){hurt(c,u,u.hp*(boss(u)?.02:.16));say(u,'상했다…')}},5)}}}],
- ['녹기 전에','위험','웨이브 시작엔 +90%! 점점 약해지다, 녹으면 새를 느리게 해요',{hit(c){const f=.9*(1-(S.t-(c.st.wT||0))/25);use(c,'frostbane1');if(f>.03)bonus(c,f);if(f<.45)c.hits.forEach(u=>slow(u,2.5))}}]],
+ ['녹기 전에','위험','웨이브 시작엔 +90%! 점점 약해지다, 녹으면 새를 느리게 해요',{hit(c){const f=.9*(1-(S.t-Math.max(mt(c).wz||0,c.st.wT||0))/25);use(c,'frostbane1');if(f>.03)bonus(c,f);if(f<.45)c.hits.forEach(u=>slow(u,2.5))}}]],
 tempest:[['대피 안내','조종','출구 바로 앞까지 온 새를 3칸 돌려보내요(새마다 1번)',{tick(c){for(const u of near(c,trng(c.t)))if(goal(u,2.2)&&!boss(u)&&once(u,'ev',1e9)){use(c,'tempest0');kbU(u,3,true);say(u,'대피하세요!')}}}],
- ['삐- 경보','짝꿍','보스나 덩치 큰 새가 판에 있으면 내 타워 모두 14% 빨리 쏴요',{tick(c){if(!live(c.p).some(u=>boss(u)||mh(u)>=2500))return;use(c,'tempest1');c.p.grid.forEach(r=>r.forEach(t=>{if(t&&t.bp&&t.bp.d)lend(t,.14)}));if(every(c,'al',12))say(at(c),'삐- 경보!')}}]],
+ ['삐- 경보','짝꿍','보스나 덩치 큰 새가 있으면 5초마다 알림! 모든 타워가 바로 한 발 쏴요',{tick(c){if(!live(c.p).some(u=>boss(u)||mh(u)>=2500)||!every(c,'al',5))return;use(c,'tempest1');c.p.grid.forEach(r=>r.forEach(t=>{if(t&&t.bp&&t.bp.d&&t.cd>0&&t!==c.t)t.cd=0}));say(at(c),'삐- 경보!')}}]],
 venomvolt:[['꽂은 만큼','자리','옆에 붙은 타워 수만큼 다른 새에게도 40% 전기를 쏴요',{hit(c){const n=Math.min(5,adjT(c).length);if(!n)return;const L=rng(c).filter(u=>!c.hits.includes(u)).slice(0,n);if(L.length)use(c,'venomvolt0');for(const u of L){hurt(c,u,c.D*.4);beam({x:c.cx,y:c.cy},u,0xc084fc)}}}],
  ['누전','연쇄','독 걸린 새가 쓰러지면 남은 독이 옆 새 2마리에게 그대로 넘어가요',{die(c,D){const u=D.u;if(!(u.pst>0)||D.lk||H(D.x-c.cx,D.y-c.cy)>trng(c.t)+.5)return;D.lk=1;for(const o of near(c,2,D).filter(q=>!im(q,'poison')).slice(0,2)){use(c,'venomvolt1');for(let i=0;i<u.pst;i++)addPois(o,u.pv||8,'venomvolt');beam(D,o,0xa3e635)}}}]],
 miasma:[['환기 실패','자리','옆이 3칸 이상 막히면 독가스가 고여요. 막힐수록 넓어요',{hit(c){const n=adj(c).length;if(n>=3&&cnt(c,'vt',4)){use(c,'miasma0');zone(c,c.tg.x,c.tg.y,{el:'poison',life:7,r:.7+n*.14,k:.9})}}}],
@@ -227,17 +227,20 @@ const GV={blast:{r:.95,k:.45},orbit:{n:2,w:.35},nova:{n:6,k:1.3},bounce:{n:2},po
 const one=(k,id)=>{const[a,el]=k.split(':'),g=G2[a],sl=TB[id]&&TB[id].d&&TB[id].cd>.8;return{n:g[0],p:g[3].old?a:'g',k:a,g:g[1],d:g[2],v:a==='patch'?{el:el||'fire',t:3.5}:sl&&a==='pop'?{n:3,k:2.4}:sl&&a==='nova'?{n:4,k:1.2}:GV[a]||{}}};
 for(const id in TBL){if(!MS_D[id])continue;const r=TBL[id];MS_D[id]={t:r[0],f:[U2[id].map((u,j)=>({n:u[0],p:'u',id,j,g:u[1],d:u[2],v:{}}))].concat([1,2,3].map(i=>r[i].split(',').map(k=>one(k,id)))),aw:{n:r[4],k:r[5],v:r[6]}}}
 const D0=msDesc;msDesc=o=>o.d||D0(o);const A0=msAwDesc;msAwDesc=a=>AWD[a.k]?AWD[a.k](a.v||{}):A0(a);
-const fn=x=>x.p==='u'?U2[x.id][x.j][3]:x.p==='g'?G2[x.k][3]:null;
+/* 특기가 발동하면(use) 진화·완성형의 on(c, 맞은 새들, 쓰러진 새)을 이어서 부름 (v32.6 js/mastery3.js) */
+const run=(c,q,f,k,T,D)=>{if(q.p!=='u'){f[k](c,D);return}c.fn=0;c.vs=[];c.sg=1;try{f[k](c,D)}finally{c.sg=0}const n=c.fn,vs=c.vs;c.vs=null;c.fn=0;if(n)for(const x of T)if(x.h&&x.h.on)x.h.on(c,[...new Set(vs)].filter(u=>u.hp>0),D)};
+const fn=x=>x.h?x.h:x.p==='u'?U2[x.id][x.j][3]:x.p==='g'?G2[x.k][3]:null;
 const ctx=(st,p,t,b,cx,cy)=>{const y=Math.round(cy/HH-.5);return{st,p,t,b,D:t.d*DK(b),cx,cy,y,x:Math.round(cx-.5-(y&1?.5:0)),hits:[],tg:null}};
-MS_P.u=MS_P.g=()=>{};
+MS_P.u=MS_P.g=MS_P.e=()=>{};
 /* 특수 타워(화염방사·폭죽 등)는 맞은 새를 spHit에서 모음 */
 const _sp=spHit;spHit=function(p,b,h,d){if(S&&S.stg&&!p.id&&MS2.h.length<40)MS2.h.push([b.id,h]);return _sp.apply(this,arguments)};
 const _hit=msHit;msHit=function(p,t,b,tg,hits,cx,cy){const st=S.stg&&S.stg.ms;if(!st||!tg)return;if(b.nox){const e=MS2.h.filter(q=>q[0]===b.id).map(q=>q[1]);if(e.length)hits=[...new Set(e)]}MS2.h.length=0;
  const T=st.T[b.id],pv=st.cur;st.cur=t;for(const D of st.dead)if(!D.t&&hits.includes(D.u))D.t=t;
  _hit(p,t,b,tg,hits,cx,cy);
- if(T){const c=ctx(st,p,t,b,cx,cy);c.tg=tg;c.hits=hits;for(const x of T){const f=fn(x);if(f&&f.hit)try{f.hit(c)}catch(e){if(!MS2.er){MS2.er=x.n+' '+e;console.error(e)}}}
+ if(T){const c=ctx(st,p,t,b,cx,cy);c.tg=tg;c.hits=hits;for(const x of T){const f=fn(x);if(f&&f.hit)try{run(c,x,f,'hit',T)}catch(e){if(!MS2.er){MS2.er=x.n+' '+e;console.error(e)}}}
+  for(const h of hits)if(h.hp>0)mu(h).lh={t,s:S.t};
   if(st.ech&&st.ech.id===b.id&&st.ech.u>S.t)bonus(c,1)}
- if(!MS_PASS(b)&&tg.hp>0)for(const o of adjT(ctx(st,p,t,b,cx,cy))){const X=st.T[o.bp.id];if(!X||!X.some(q=>q.k==='lend'))continue;const q=xy({p,cx,cy},o),c=ctx(st,p,o,o.bp,q.x,q.y);st.cur=o;try{G2.lend[3].join(c,tg)}catch(e){}}
+ if(!MS_PASS(b)&&tg.hp>0)for(const o of adj(ctx(st,p,t,b,cx,cy)))/* 🐛 adjT는 벽을 빼서 월세 둥지의 합동 사격이 안 나갔음 → adj */{const X=st.T[o.bp.id];if(!X||!X.some(q=>q.k==='lend'))continue;const q=xy({p,cx,cy},o),c=ctx(st,p,o,o.bp,q.x,q.y);st.cur=o;try{G2.lend[3].join(c,tg)}catch(e){}}
  st.cur=pv};
 const _st=msStart;msStart=function(){_st();if(S&&S.stg&&S.stg.ms){Object.assign(S.stg.ms,{dead:[],en:[],wT:0});MS2.h.length=0}};
 const _w=stgWaveGo;stgWaveGo=function(){const r=_w.apply(this,arguments);if(S.stg&&S.stg.ms)S.stg.ms.wT=S.t;return r};
@@ -253,12 +256,13 @@ const _tk=msTick;msTick=function(dt){_tk(dt);const st=S.stg&&S.stg.ms;if(!st||!s
  st.en=st.en.filter(e=>{e.life-=dt;if(e.step)e.step(e,dt);if(e.life>0&&e.touch)for(const u of live(p)){if(e.hit.has(u)||(e.gnd&&isA(u))||H(u.x-e.x,u.y-e.y)>e.r)continue;e.hit.add(u);try{e.touch(u,e)}catch(q){}if(e.life<=0)break}if(e.m)e.m.position.set(e.x,BH-e.y,e.m.position.z);if(e.life<=0){e.m2k();return false}return true});
  if(st.gate>S.t)for(const u of live(p))if(goal(u,1.8)){kbU(u,boss(u)?1:3,true);say(u,'출입 금지!')}
  if(st.fan)st.fan=st.fan.filter(([m,t,x,y])=>{if(p.grid[y][x]!==t){msKill(m);return false}m.rotation.z=-(S.t*1.05%6.283);return true});
- st.t2=(st.t2||0)+dt;if(msV()&&S.t-(st.flT||-9)>1){st.flT=S.t;flags(st,p)}const tk=st.t2>=.2;if(tk)st.t2=0;const dead=st.dead.splice(0);if(!tk&&!dead.length)return;
+ st.t2=(st.t2||0)+dt;if(msV()&&S.t-(st.flT||-9)>1){st.flT=S.t;flags(st,p)}const tk=st.t2>=.2;if(tk)st.t2=0;if(p.life<(st.lfv==null?p.life:st.lfv))st.lfT=S.t;st.lfv=p.life;const dead=st.dead.splice(0);if(!tk&&!dead.length)return;
  p.grid.forEach((row,y)=>row.forEach((t,x)=>{if(!t||!t.bp||t.carrier)return;const T=st.T[t.bp.id];if(!T)return;let c=null;const pv=st.cur;
-  for(const q of T){const f=fn(q);if(!f||!(f.tick&&tk||f.die&&dead.length))continue;c=c||{st,p,t,b:t.bp,D:t.d*DK(t.bp),cx:cellX(x,y),cy:cellY(y),x,y,hits:[],tg:null};st.cur=t;try{if(f.die)for(const D of dead){D.mine=D.t===t;f.die(c,D)}if(f.tick&&tk&&!(t.dis>0))f.tick(c)}catch(e){if(!MS2.er){MS2.er=q.n+' '+e;console.error(e)}}}st.cur=pv}))};
+  for(const q of T){const f=fn(q);if(!f||!(f.tick&&tk||f.die&&dead.length))continue;c=c||{st,p,t,b:t.bp,D:t.d*DK(t.bp),cx:cellX(x,y),cy:cellY(y),x,y,hits:[],tg:null};st.cur=t;try{if(f.die)for(const D of dead){D.mine=D.t===t;run(c,q,f,'die',T,D)}if(f.tick&&tk&&!(t.dis>0))run(c,q,f,'tick',T)}catch(e){if(!MS2.er){MS2.er=q.n+' '+e;console.error(e)}}}st.cur=pv;if(tk&&t.m2&&t.m2.hx>S.t&&t.cd>0)t.cd-=.2}))};
 const _cl=msClean;msClean=function(){try{const st=S&&S.stg&&S.stg.ms;if(st&&st.en){st.en.forEach(e=>e.m2k());st.en=[]}if(st&&st.fl){for(const g of st.fl.values()){Sc.remove(g);g.children.forEach(m=>m.material.dispose())}st.fl=null}}catch(e){}return _cl()};
 /* 지금 이 타워의 자리 특성이 켜졌는지(타워 정보창용) */
 MS2.now=function(t,x,y){const st=S&&S.stg&&S.stg.ms,T=st&&t&&t.bp&&st.T[t.bp.id];if(!T)return'';const c={st,p:S.pl[0],t,b:t.bp,D:t.d,cx:cellX(x,y),cy:cellY(y),x,y,hits:[],tg:null};return T.map(q=>{const f=fn(q);let on=null;try{if(f&&f.on)on=f.on(c)}catch(e){}return`<span class="mst2${on===false?' off':''}" style="--tc:${MS_TAG[q.g]||'#fff'}">${q.n}${on==null?'':on?' 켜짐':' 꺼짐'}</span>`}).join('')};
+MS2.X={H,dist,live,mu,mt,boss,mh,okT,isA,near,rng,pw,hurt,use,bonus,every,cnt,once,say,at,ring,beam,stun,frz,slow,cnf,mark,path,pathIn,move,NBS,isW,adj,adjT,round,xy,lend,goal,zone,ent,roll,inR,segD,frozen,top,gold,E,one};
 if(typeof SFX!=='undefined'&&SFX.add){const A=SFX.add;
  A('ms_roll',(H,t)=>{for(let i=0;i<7;i++)H.tone(t+i*.09,{type:'sine',f:120+i%2*40,f2:70,dur:.09,v:.25})});A('ms_gate',(H,t)=>{H.tone(t,{type:'square',f:180,f2:90,dur:.18,v:.16,lp:900});H.noise(t+.12,{ft:'lowpass',f:700,f2:120,dur:.2,v:.3})});
  A('ms_pick',(H,t)=>{H.noise(t,{ft:'bandpass',f:500,f2:1800,dur:.12,v:.25});H.tone(t+.12,{type:'sine',f:160,f2:45,dur:.3,v:.4})});A('ms_paint',(H,t)=>{H.arp(t,[84,79,84,79],.09,{type:'square',dur:.09,v:.08,lp:2600})});

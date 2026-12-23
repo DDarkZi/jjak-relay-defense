@@ -68,7 +68,7 @@ function mscShow(pend){const ew=$('ew');if(!ew||!pend)return;const old=ew.queryS
   box.querySelector('.cdmsg').innerHTML=r.l1>r.l0?`${si('star')} <b>${TB[id].n} Lv${r.l0} → Lv${r.l1}!</b>${nf?` ${si('unlock')} 새 특성이 열렸어요 · 연구소 → 숙련도`:''}`:`${si('card')} ${TB[id].n} 카드 +${pend.k}${r.f?` · 넘친 카드 ${si('feather')} +${r.f}`:''}`;
   if(r.l1>r.l0){b.classList.add('lvup');msSfx('ms_lvup')}else try{sfx('buy')}catch(e){}})}
 /* 안 고르고 넘어가면 첫 카드를 자동으로 받음 */
-function mscAuto(){if(!MSC.on)return;const sv=msSV(),p=sv.pend;if(!p)return;delete sv.pend;const r=mscAdd(p.o[0],p.k);try{stT(`${si('card')} 고르지 않은 카드는 ${TB[p.o[0]].n} 카드 +${p.k}로 받았어요${r.l1>r.l0?` · Lv${r.l1}!`:''}`)}catch(e){}}
+function mscAuto(){if(!MSC.on)return;const sv=msSV(),p=sv.pend;if(!p)return;delete sv.pend;if(!p.o||!TB[p.o[0]])return;const r=mscAdd(p.o[0],p.k);try{stT(`${si('card')} 고르지 않은 카드는 ${TB[p.o[0]].n} 카드 +${p.k}로 받았어요${r.l1>r.l0?` · Lv${r.l1}!`:''}`)}catch(e){}}
 
 (function(){
  const _st=stgStart;stgStart=function(c,s,h){if(hrtOff()){try{if(!STG.auto)mscAuto()}catch(e){}return _st(c,s,h)}mscAuto();const hh=hrtSync();
