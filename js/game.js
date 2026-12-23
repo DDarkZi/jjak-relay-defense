@@ -4575,7 +4575,7 @@ function heroBoard(dt){if(!S||!Sc||!S.pl)return;if(S.stg){HB.forEach(e=>{if(e.m)
  if(S.net!=='guest'&&S.cdn<=0)S.pl.forEach((p,i)=>{if(!p.ai||!p.alive)return;p.vt=(p.vt??30)-dt;if(p.vt<=0){p.vt=30+Math.random()*60;const o=S.pl.filter(q=>q.alive&&q.id!==i);if(o.length)p.visit={b:o[Math.floor(Math.random()*o.length)].id,t:S.t+5}}});
  const v=view,want=[[v,1]].concat(visitorsOf(v).map(i=>[i,0])),seen=new Set(),HX=.5;let vk=0;
  for(const[i,home]of want){const p=S.pl[i];if(!p||!p.hero||(home&&!p.alive))continue;const hid=p.hero.id;if(HGLB[hid])hglbGet(hid);/* 3D 영웅은 불러오기가 끝나면 다시 만들어 진짜 모델로 */const key=JSON.stringify(p.hero)+(HG[hid]&&HG[hid].st==='ok'?'g':'');let e=HB.get(i);
-  if(!e||e.key!==key){if(e&&e.m)Sc.remove(e.m);const h=heroMesh(p.hero);h.rotation.x=-.75;/* 위에서 보는 카메라 쪽으로 기울여 얼굴이 보이게 */const m=new THREE.Group();m.add(h);m.scale.setScalar(1.3);m.traverse(o=>{o.renderOrder=30});Sc.add(m);e={m,h,key,tag:e&&e.tag,shown:0};HB.set(i,e)}
+  if(!e||e.key!==key){if(e&&e.m)Sc.remove(e.m);const h=heroMesh(p.hero);h.rotation.x=-.75;/* 위에서 보는 카메라 쪽으로 기울여 얼굴이 보이게 */if(typeof NB!=='undefined'&&NB.BP3&&NB.BP3.low)NB.BP3.low(h,NB.BP3.TILT.board);const m=new THREE.Group();m.add(h);m.scale.setScalar(1.3);m.traverse(o=>{o.renderOrder=30});Sc.add(m);e={m,h,key,tag:e&&e.tag,shown:0};HB.set(i,e)}
   /* 🔭 v26.0 정찰 온 새는 그 판 출구(아래) 쪽에 번호 순서대로 한 줄로 서요(사용자 12-14) */const tx=home?HX:1.2+vk*.98,ty=home?BH-cellY(ROWS-2)+.1:BH-cellY(ROWS-1)-.3;if(!home)vk++;
   if(!e.shown||e.home!==home||e.v!==v){e.x=tx;e.y=home?ty:ty-1.6;e.home=home;e.v=v}
   const dx=tx-e.x,dy=ty-e.y,d=Math.hypot(dx,dy),walk=d>.04;if(walk){const k=Math.min(1,dt*3.2/d);e.x+=dx*k;e.y+=dy*k;e.m.rotation.z=Math.atan2(dx,-dy)}else e.m.rotation.z+=(0-e.m.rotation.z)*Math.min(1,dt*6);
