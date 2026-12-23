@@ -700,3 +700,99 @@ i>.sie:only-child,.ti>.sie{width:1.5em;height:1.5em}
 /* 🖥 v31.5 서버 랭킹 */
 .nrankb{max-height:40vh;overflow:auto;margin-top:8px;padding:6px 8px;background:#1D1B2C;border:3px solid #000;border-radius:10px;font-size:13px;line-height:1.7}
 .nrk.me{color:#fde047;font-weight:700}
+
+/* 📱 v31.10 폰 화면 다듬기(UI 디자이너 팀원 + 제미나이): 글자 11px 이상·누르는 곳 44px·작은 폰(360) 잘림 */
+@media (max-width:430px){.sh{grid-template-columns:repeat(6,minmax(0,1fr))!important}.sh button{font-size:11px}.sh u,.sh s{font-size:11px}.sh .tch s{display:none}}
+.augr,.augx{min-height:44px;font-size:13px;padding:6px 11px}
+.augc p,.augc em{font-size:11px}
+@media (max-height:700px){#aug .augc p{display:none}#aug .augc{padding:6px 4px}#aug .augr,#aug .augx{margin-top:8px}}
+body:has(#tut) #aug{visibility:hidden}
+.tutre:not(.tutrs){color:#1c1240}
+.tutrs{display:block;width:auto;min-height:44px;margin:0 0 10px auto;padding:8px 14px;font-size:13px;background:#2A2740;color:#fecaca}
+#nx{display:none}
+#netm .mhd{padding:6px 18px;font-size:22px}
+#netm .mbox>p.m,#netA .m,#modem .m{font-size:13px;color:#cbd5e1}
+@media (max-height:700px){.nring img{max-width:200px}}
+.lhint::before{content:'';position:absolute;inset:-12px -10px}
+.lhint{font-size:12px;white-space:nowrap}
+.hopt{max-height:max(190px,calc(100vh - 460px));gap:6px}
+.hopt button{font-size:12px}.hopt button small{font-size:11px}
+#hopt .hboss.hlk{background:#2A2740;color:#e2e8f0;border-color:#000;filter:none;opacity:1}
+#hopt .hboss.hlk small{color:#fde68a}
+#hopt .hboss i{height:40px;display:flex;align-items:center;justify-content:center}#hopt .hboss i .sbi{width:40px;height:40px}
+#hopt .hboss.hlk i .sbi{filter:brightness(0) opacity(.75)}
+.stgpc{background:#1D1B2C;color:#fff}.stgpt{color:#FFD23F}.stgpc .m{color:#cbd5e1;font-size:13px}
+.stgpb span{background:#2A2740;border-color:#000}.stgpb small{font-size:11px;max-width:72px}.sbrs i{font-size:11px}
+#stgPx{background:#3D3958;color:#fff}
+#labr{min-height:44px;font-size:13px}
+.labtab button{min-height:44px}
+.labl>*{flex-shrink:0}
+@media (max-height:700px){.lob30 .lhint{display:none}}
+/* 누르면 눌리는 느낌 + 창이 통통 튀며 등장(움직임 줄이기를 켠 폰은 끔) */
+.mc,.lchip,.hopt button,.shtab button,.stgn{transition:transform .09s ease-out}
+.mc:active,.hopt button:active,.shtab button:active{transform:translateY(3px) scale(.985)}
+@keyframes pop31{0%{transform:scale(.9);opacity:0}65%{transform:scale(1.025);opacity:1}100%{transform:scale(1)}}
+.mbox,.stgpc,#stgRv .rvb{animation:pop31 .24s cubic-bezier(.34,1.4,.64,1)}
+#gd.up31{animation:gd31 .28s ease-out}@keyframes gd31{40%{transform:scale(1.22)}}#gd{display:inline-block}
+#gd.no31{animation:no31 .3s linear;color:#fca5a5!important}@keyframes no31{20%,60%{transform:translateX(-4px)}40%,80%{transform:translateX(4px)}}
+@media (prefers-reduced-motion:reduce){.mbox,.stgpc,#stgRv .rvb,#gd.up31,#gd.no31{animation:none!important}.mc,.hopt button,.shtab button{transition:none}}
+#labm .mbox,#stgm .mbox{animation:none}/* 탭마다 다시 그리는 창은 튀지 않게 */
+@media (prefers-reduced-motion:no-preference){
+.mstg em{animation:lpulse 1.6s ease-in-out infinite}
+#cdn b{animation:cd31 .3s ease-out}@keyframes cd31{from{transform:scale(1.6);opacity:0}}
+.augc i{animation:fl31 2s ease-in-out infinite}@keyframes fl31{50%{transform:translateY(-4px)}}
+}
+#hopt button>i{display:flex;align-items:center;justify-content:center;height:46px}#hopt button>i .sbi{width:46px;height:46px;transform:scale(1.45)}.hph{width:22px;height:22px;border-radius:50%;background:#fff2}
+/* 📑 v31.11 설명 탭 + 카드형 목록 · 연구소 누르는 칸 */
+.tiph{display:none!important}
+.tiptab{position:sticky;top:-10px;z-index:3;display:flex;gap:6px;margin:-2px 0 12px;padding:8px 0;background:#0d0b2b}
+.tiptab button{flex:1;min-height:44px;border:3px solid #000;border-radius:12px;background:#2A2740;color:#e2e8f0;font-weight:800;font-size:14px;box-shadow:0 3px 0 #000}
+.tiptab button.on{background:linear-gradient(#FFD23F,#F59E0B);color:#1c1240}.tiptab button:active{transform:translateY(2px);box-shadow:0 1px 0 #000}
+.tipb>ul.bs{list-style:none;padding:0;margin:6px 0 0}.tipb>ul.bs>li{background:#1D1B2C;border:2px solid #000;border-radius:12px;box-shadow:0 3px 0 #000;padding:9px 12px;margin:0 0 8px;font-size:14px;line-height:1.55;word-break:keep-all}
+.tipq ol{font-size:15px;line-height:1.6;word-break:keep-all}
+.labc{box-shadow:inset 0 0 0 2px #4c46a8,0 4px 0 #000}.labc:active{transform:translateY(2px)}
+
+/* v31.13 도감 배지 안내 접기 */
+.kleg>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:6px;min-height:32px}.kleg>summary::-webkit-details-marker{display:none}.kleg>summary::after{content:"펼치기";margin-left:auto;font-size:12px;color:#fcd34d}.kleg[open]>summary::after{content:"접기"}
+/* v31.14 도감 작은 글자 키우기 · 대전 결과 표(칸 7→6개, 금·은·동 등수) */
+.tr{font-size:11px;padding:2px 7px}.cs span{font-size:11px;padding:2px 4px}
+#eres table{font-size:12px}#eres th{font-size:11px}#eres td.nm{max-width:132px}#eres td{padding:6px 3px}
+#eres .rk{display:inline-flex;width:22px;height:22px;align-items:center;justify-content:center;border-radius:50%;border:2px solid #000;font-style:normal;font-size:13px;font-weight:900;color:#1D1B2C;background:#ffd23f}#eres .rk.r2{background:#d5dbe6}#eres .rk.r3{background:#e39a5b}
+
+/* 🌟 v32.0 숙련도 새 특성: 꼬리표·갈림길 질문·타워 정보창의 특성 칩 */
+.mstx{display:inline-block;height:auto;width:auto;font-size:11px;line-height:1;padding:3px 5px;border-radius:6px;color:#1b1526;font-weight:900;margin-right:4px;vertical-align:1px;border:1.5px solid #1b1526}
+.mshd{font-weight:900;font-size:14px;color:#fde047;margin:2px 2px 5px}
+.msr button b{line-height:1.45}.msr button small{font-size:12px;line-height:1.35}.msr button{padding:7px 8px;gap:3px}
+.mst2w{display:flex;flex-wrap:wrap;gap:3px;margin-top:2px;max-height:34px;overflow:hidden}
+.mst2{font-size:11px;line-height:1;font-weight:800;color:#1b1526;background:var(--tc);border-radius:5px;padding:2px 5px;white-space:nowrap}.mst2.off{background:#475569;color:#e2e8f0}
+.msf.m2 .msky{background:radial-gradient(circle at 50% 52%,var(--tw) -45%,transparent 58%),linear-gradient(#17133a,#0d0b22)}
+.msbig{position:absolute;left:50%;top:52%;width:300px;height:300px;transform:translate(-50%,-50%);opacity:.5;object-fit:contain;filter:drop-shadow(0 0 14px #0b0a24);pointer-events:none}
+.msf.m2 .mss.op{width:44px;height:44px}.msf.m2 .mss.op i{background:var(--tg);opacity:.75}.msf.m2 .mss.op.lk i{background:#475569}.msf.m2 .mss.op.pk i{background:var(--tg);opacity:1;width:32px;height:32px;filter:drop-shadow(0 0 7px var(--tg))}
+.msf.m2 .mss.op.uq i{width:30px;height:30px}.msf.m2 .mss.op.uq.pk i{width:38px;height:38px}
+.msf.m2 .mss.op span{font-size:12px;top:calc(100% - 6px);background:#0d0b22cc;border-radius:6px;padding:1px 6px;color:#cbd5e1}.msf.m2 .mss.op.pk span{color:#1b1526;background:var(--tg)}.msf.m2 .mss.op.cur span{outline:2px solid #fff}
+.msf.m2 .msdt{min-height:118px}
+#game.stgm #cdn{background:linear-gradient(90deg,transparent 60%,#0b0a2499)}/* v32.0 스테이지 카운트다운 동안 판을 어둡게 하지 않음(배치를 보며 준비) */
+.msf.m2 .mss.op span{text-shadow:none}
+
+/* v32.1 회의: 속성 카드 타워 목록(점 하나로 통일)·대기실 초대 버튼·연구소 제목 가운데 */
+.augc p span{position:relative;padding-left:10px}.augc p span::before{content:"";position:absolute;left:1px;top:50%;width:5px;height:5px;margin-top:-3px;border-radius:50%;background:var(--c)}
+#ncopy{min-height:42px;padding:6px 16px;font-weight:800;font-size:15px;color:#1d1b2c;background:#fde047;border:3px solid #000;border-radius:12px;box-shadow:0 3px 0 #000}
+.ndifw .row button{border:2px solid #000;border-radius:10px;min-height:40px}
+.labbox .stghd{position:relative;justify-content:center}.labbox .stghd>button{position:absolute;right:0;top:50%;transform:translateY(-50%)}
+.augc em s{display:block;text-decoration:none;font-size:11px;color:#fde047;margin:0;min-height:0}
+@media (max-height:700px){#aug .augc em s{display:none}#aug .augc s{min-height:0}#aug .augc em.cb::before{content:"조합 "}}
+
+/* v32.2 회의: 일시정지 줄(아이콘·이름·값 또는 스위치) · 광장 이름표와 버튼 */
+#pm .pmb:not(#pmx){display:flex;align-items:center;gap:10px;text-align:left;padding:0 12px}#pm .pmb i{flex:none;width:26px;display:flex;justify-content:center}#pm .pmb i .si{width:22px;height:22px;margin:0}#pm .pmb b{flex:1;font-weight:700}
+#pm .pmb em{font-style:normal;font-weight:800;color:#fde047;background:#14123a;border-radius:8px;padding:4px 10px;min-width:52px;text-align:center}
+#pm .pmb em.sw{position:relative;width:48px;min-width:48px;height:26px;padding:0;border-radius:13px;border:2px solid #000;background:#475569}#pm .pmb em.sw u{position:absolute;left:2px;top:2px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .15s}#pm .pmb em.sw.on{background:#22c55e}#pm .pmb em.sw.on u{left:24px}
+.srl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.pn{background:#0b0a24b8;border-radius:7px;padding:1px 6px}
+.pzh button{min-height:40px}.pzh #pzx{font-weight:800}
+#pmx .si,#pmx .si *{stroke:#fff}
+
+/* v32.3 전송 카드: 세 단어 이름은 세 줄까지 */
+.sh button span.l3{-webkit-line-clamp:3;font-size:10px;line-height:11px;overflow-wrap:anywhere}
+
+/* v32.4 잠긴 타워 카드(부엉이 CCTV): 사진은 그대로, 오른쪽 위에 자물쇠 */
+.sh button.lkd::after{content:"";position:absolute;right:3px;top:3px;width:18px;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='%231f2937' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7.8 11V8a4.2 4.2 0 0 1 8.4 0v3' fill='none' stroke='%23fff' stroke-width='2.8'/%3E%3Crect x='4.8' y='10.8' width='14.4' height='10.6' rx='2.6' fill='%23FFD23F'/%3E%3Cpath d='M12 14.6v3' stroke-width='2.4'/%3E%3C/svg%3E") center/contain no-repeat;pointer-events:none}

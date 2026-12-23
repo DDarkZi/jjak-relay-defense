@@ -17,7 +17,7 @@ function msTraits(id){const D=MS_D[id];if(!D)return[];const L=msLv(id),o=[];MS_F
 const MS_EL={fire:'불',ice:'얼음',poison:'독',zap:'전기'},pc=x=>Math.round(x*100);
 function msDesc(o){const v=o.v||{};return({bounce:`가까운 새 ${v.n||1}마리에게 튕김(60%)`,blast:`맞은 자리 폭발 ${pc(v.k||.5)}%`,pop:`같은 새 ${v.n||5}번 맞히면 펑! ${v.k||3}배`,patch:`맞은 자리에 ${MS_EL[v.el]||'불'} 장판 ${v.t||4}초`,mark:`맞은 새가 받는 피해 +${pc(v.k||.15)}%`,kill:`처치마다 공격 +${pc(v.k||.02)}%(최대 50%)`,gold:`처치마다 +${v.g||2}G`,stat:`공격 +${pc((v.dm||0)+(v.rg||0)/2)}%${v.rt?` · 속도 +${pc(v.rt)}%`:''}`,nova:`${v.n||5}번 쏠 때마다 충격파 ${v.k||1}배`,orbit:`주위를 도는 구슬 ${v.n||2}개(계속 피해)`,aura:v.el==='slow'?`주변 ${v.r||1.6}칸 새 감속`:v.el==='mark'?`주변 ${v.r||1.6}칸 받는 피해 +15%`:`주변 ${v.r||1.6}칸 지속 피해`})[o.p]||''}
 function msAwDesc(a){const v=a.v||{};return({meteor:`운석 ${v.n||6}개 쾅!`,freeze:`모든 새 ${v.t||4}초 꽁꽁`,storm:`번개 ${v.n||12}번 + 기절`,blackhole:`모든 새를 ${v.c||3}칸 뒤로 쭉`,goldrain:`골드 +${v.g||400}`,heal:`목숨 +${v.l||10}`,haste:`${v.t||8}초 동안 내 타워 공속 2배`,nuke:`모든 새에게 최대체력 ${pc(v.p||.25)}% 피해`,summon:`삐약이 ${v.n||5}마리 돌격 자폭`})[a.k]||''}
-const MS_PASS=b=>!b.d||b.pylon||b.glob;/* 공격이 없거나 따로 공격하는 타워(벽·CCTV·과자·전봇대·낙뢰 예보기)는 숙련 특성이 있으면 2.2초마다 '숙련 한 방'을 쏨 */
+const MS_PASS=b=>!b.d||b.pylon||(b.glob&&!(typeof MS2!=='undefined'&&MS2.on));/* 공격이 없거나 따로 공격하는 타워(벽·CCTV·과자·전봇대·낙뢰 예보기)는 숙련 특성이 있으면 2.2초마다 '숙련 한 방'을 쏨 */
 /* ---------- 특성 부품 ---------- */
 const MS_COL={fire:0xf97316,ice:0x7dd3fc,poison:0x84cc16,zap:0xfacc15};
 const msV=()=>S&&!S.sim;
@@ -41,19 +41,19 @@ function msHit(p,t,b,tg,hits,cx,cy){const st=S.stg&&S.stg.ms;if(!st)return;let e
  for(const x of T){const f=MS_P[x.p];if(f)try{f(st,p,t,b,tg,x.v||{},cx,cy)}catch(er){}}msAfter(st,p,t,b,hits,T)}
 
 /* ---------- 장판·구슬·오라 (stgTick마다) ---------- */
-function msPatchMesh(x,y,r,el){if(!msV()||typeof Sc==='undefined'||!Sc)return null;try{const m=new THREE.Mesh(new THREE.CircleGeometry(r,20),new THREE.MeshBasicMaterial({color:MS_COL[el]||0xffffff,transparent:true,opacity:.45,depthWrite:false}));m.position.set(x,BH-y,.06);Sc.add(m);return m}catch(e){return null}}
-function msKill(m){if(!m)return;try{Sc.remove(m);m.geometry.dispose();m.material.dispose()}catch(e){}}
+function msPatchMesh(x,y,r,el){if(!msV()||typeof Sc==='undefined'||!Sc)return null;try{const m=new THREE.Mesh(new THREE.CircleGeometry(r,20),new THREE.MeshBasicMaterial({color:MS_COL[el]||0xffffff,transparent:true,opacity:.45,depthWrite:false}));m.position.set(x,BH-y,.06);const g=new THREE.Mesh(new THREE.RingGeometry(r*.93,r,26),new THREE.MeshBasicMaterial({color:({fire:0x9a3412,ice:0x0369a1,poison:0x3f6212,zap:0x854d0e})[el]||0x1b1526,transparent:true,opacity:.85,depthWrite:false}));g.position.z=.01;m.add(g);/* v32.0 진한 테두리: 겹쳐도 어느 바닥인지 보이게 */Sc.add(m);return m}catch(e){return null}}
+function msKill(m){if(!m)return;try{Sc.remove(m);m.children.forEach(q=>{q.geometry&&q.geometry.dispose();q.material&&q.material.dispose()});m.geometry.dispose();m.material.dispose()}catch(e){}}
 function msTick(dt){const st=S.stg&&S.stg.ms;if(!st)return;const p=S.pl[0];if(st.q.length){const now=st.q.filter(q=>q.at<=S.t);st.q=st.q.filter(q=>q.at>S.t);now.forEach(q=>{try{q.f()}catch(e){}})}
  st.pt=st.pt.filter(z=>{z.life-=dt;if(z.life<=0){msKill(z.m);return false}if(z.m)z.m.material.opacity=Math.min(.45,z.life*.3);
   for(const u of p.units){if(u.hp<=0||(u.bp.t==='A'&&!(u.gr>0)))continue;if(Math.hypot(u.x-z.x,u.y-z.y)>z.r)continue;
-   if(z.el==='ice'){if(!im(u,'slow'))u.slow=Math.max(u.slow||0,.6)}else if(z.el==='zap'){if(Math.random()<dt*.6&&!im(u,'stun'))u.stun=Math.max(u.stun||0,.4)}msDmg(st,z.src,u,z.dps*dt)}return true});
+   if(z.el==='ice'){if(!im(u,'slow'))u.slow=Math.max(u.slow||0,.6)}else if(z.el==='zap'){if(Math.random()<dt*.6&&!im(u,'stun'))u.stun=Math.max(u.stun||0,.4)}msDmg(st,z.src,u,z.dps*dt+(z.hpk?u.bp.hp*z.hpk*(u.bp.boss?.15:1)*dt:0))}return true});
  /* 구슬(orbit)·오라(aura): 지은 타워마다 */
  st.ot=(st.ot||0)+dt;const tk=st.ot>=.2;if(tk)st.ot=0;
  p.grid.forEach((row,y)=>row.forEach((t,x)=>{if(!t||!t.bp)return;const cx=cellX(x,y),cy=cellY(y);if(tk&&MS_PASS(t.bp)&&MS_D[t.bp.id]){let n=0;for(const u of p.units)if(u.hp>0&&Math.hypot(u.x-cx,u.y-cy)<2)n++;if(n)st.xp[t.bp.id]=(st.xp[t.bp.id]||0)+n*6}/* 공격 없는 타워는 곁을 지나간 새로 경험치 */const T=st.T[t.bp.id];if(!T)return;
   if(MS_PASS(t.bp)&&T.some(q=>q.p!=='orbit'&&q.p!=='aura')){t.mvs=(t.mvs||0)+dt;if(t.mvs>=2.2){const tg=msNear(p,{x:cx,y:cy},2.6,1)[0];if(tg){t.mvs=0;const d0=t.d;t.d=Math.max(d0||0,tg.bp.hp*(tg.bp.boss?.015:.08));if(msV())artFx('pulse',{x:cx,y:BH-cy,r:.7});msHit(p,t,t.bp,tg,[tg],cx,cy);t.d=d0}}}
   for(const q of T){const v=q.v||{};
    if(q.p==='orbit'){const n=v.n||2,R=1.05;t.mo=(t.mo||0)+dt*2.4;if(msV()){if(!t.moM){t.moM=[];for(let i=0;i<n;i++){const m=new THREE.Mesh(new THREE.SphereGeometry(.13,10,8),new THREE.MeshBasicMaterial({color:t.bp.col||0xfde047}));Sc.add(m);t.moM.push(m);st.om.push(m)}}t.moM.forEach((m,i)=>{const a=t.mo+i*6.283/n;m.position.set(cx+Math.cos(a)*R,BH-cy+Math.sin(a)*R,.55)})}
-    if(tk)for(let i=0;i<n;i++){const a=t.mo+i*6.283/n,ox=cx+Math.cos(a)*R,oy=cy-Math.sin(a)*R;for(const u of p.units)if(u.hp>0&&Math.hypot(u.x-ox,u.y-oy)<.5)msDmg(st,t.bp.id,u,Math.max((t.d||0)*.5,u.bp.hp*(u.bp.boss?.004:.03)))}}
+    if(tk)for(let i=0;i<n;i++){const a=t.mo+i*6.283/n,ox=cx+Math.cos(a)*R,oy=cy-Math.sin(a)*R;for(const u of p.units)if(u.hp>0&&Math.hypot(u.x-ox,u.y-oy)<.5)msDmg(st,t.bp.id,u,Math.max((t.d||0)*.5,u.bp.hp*(u.bp.boss?.004:.03))*(v.w||1))}}
    else if(q.p==='aura'&&tk){const r=v.r||1.6,el=v.el||'slow';for(const u of p.units){if(u.hp<=0||Math.hypot(u.x-cx,u.y-cy)>r)continue;if(el==='slow'){if(!im(u,'slow'))u.slow=Math.max(u.slow||0,.5)}else if(el==='mark'){u.msm=S.t+1;u.msk=Math.max(u.msk&&u.msm>S.t?u.msk:0,.15)}else msDmg(st,t.bp.id,u,u.bp.hp*(u.bp.boss?.004:.012))}}}}));
  st.cd=Math.max(0,st.cd-dt);msBar()}
 
@@ -61,7 +61,7 @@ function msTick(dt){const st=S.stg&&S.stg.ms;if(!st)return;const p=S.pl[0];if(st
 function msLater(st,f,d){st.q.push({at:S.t+d,f})}/* 게임 시간 기준(멈춤 존중) */
 const MS_AW={
  meteor(p,v,st,id){const U=p.units.filter(u=>u.hp>0).sort((a,b)=>b.y-a.y).slice(0,v.n||6);U.forEach((u,i)=>msLater(st,()=>{if(u.hp<=0)return;for(const o of p.units)if(o.hp>0&&Math.hypot(o.x-u.x,o.y-u.y)<1)msDmg(st,id,o,o.bp.hp*(o.bp.boss?.05:.35)*(v.k||1));if(msV()){try{PXS.play('fire/flame-pillar',u.x,BH-u.y,0,{fit:1.6});PXS.play('impacts/ground-slam',u.x,BH-u.y,0,{sc:.8})}catch(e){}msSfx('ms_boom')}},i*.16))},
- freeze(p,v,st){const t=v.t||4;p.units.forEach(u=>{if(u.hp>0&&!im(u,'stun'))u.stun=Math.max(u.stun||0,u.bp.boss?t*.4:t)});if(msV())try{PFX.many('ice',p.units);PXS.some('ice/ice-shatter',p.units,10,{fit:1.4,delay:Math.max(.5,t-.6)})}catch(e){}},
+ freeze(p,v,st){const t=v.t||4;p.units.forEach(u=>{if(u.hp>0&&!im(u,'stun')){u.stun=Math.max(u.stun||0,u.bp.boss?t*.4:t);if(typeof shtIce==='function')shtIce(p,u,u.bp.boss?t*.4:t)}});if(msV())try{PFX.many('ice',p.units);PXS.some('ice/ice-shatter',p.units,10,{fit:1.4,delay:Math.max(.5,t-.6)})}catch(e){}},
  storm(p,v,st,id){for(let k=0;k<(v.n||12);k++)msLater(st,()=>{const L=p.units.filter(u=>u.hp>0);if(!L.length)return;const u=L[Math.random()*L.length|0];msDmg(st,id,u,u.bp.hp*(u.bp.boss?.03:.22));if(!im(u,'stun'))u.stun=Math.max(u.stun||0,.6);if(msV()){artFx('bolt',{x:u.x,y:BH-u.y,z:u.bp.t==='A'?1.4:.3,big:1});if(k%3===0)msSfx('ms_zap')}},k*.11)},
  blackhole(p,v,st){p.units.forEach(u=>{if(u.hp>0)kbU(u,v.c||3,!u.bp.boss)});if(msV())try{p.units.slice(0,8).forEach(u=>PXS.play('nature/tornado',u.x,BH-u.y,0,{sc:.7}))}catch(e){}},
  goldrain(p,v){p.gold+=v.g||400;if(msV())try{PXS.play('holy/feather-burst',COLS/2,BH-cellY(ROWS-2),0,{sc:1.4})}catch(e){}},
@@ -93,20 +93,24 @@ function msGain(win){const st=S.stg&&S.stg.ms;if(!st)return[];const sv=msSV(),ou
 })();
 
 /* ---------- 연구소 '숙련도' 탭 ---------- */
-function msShotT(id){const k='mt_'+id;if(DXC[k]||typeof THREE==='undefined')return DXC[k];try{let R=msShotT.R;if(!R){const r=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});r.setPixelRatio(1);r.setSize(96,96);const sc=new THREE.Scene();sc.add(new THREE.AmbientLight(0xffffff,.6));sc.add(new THREE.HemisphereLight(0xe0f2ff,0x6b5a3a,.6));const dl=new THREE.DirectionalLight(0xffffff,1);dl.position.set(3,-4,7);sc.add(dl);const cam=new THREE.PerspectiveCamera(30,1,.05,60);cam.up.set(0,0,1);R=msShotT.R={r,sc,cam}}
- const m=mkTowerMesh(TB[id],2);R.sc.add(m);m.updateMatrixWorld(true);const bx=new THREE.Box3().setFromObject(m),c=bx.getCenter(new THREE.Vector3()),s=bx.getSize(new THREE.Vector3()),dd=Math.max(s.x,s.y,s.z)*2+.3;R.cam.position.set(c.x+dd*.35,c.y-dd*.8,c.z+dd*.55);R.cam.lookAt(c);R.r.render(R.sc,R.cam);DXC[k]=R.r.domElement.toDataURL();R.sc.remove(m)}catch(e){}return DXC[k]}
+function msShotT(id,big){const k=(big?'mtb_':'mt_')+id;if(DXC[k]||typeof THREE==='undefined')return DXC[k];try{let R=msShotT.R;if(!R){const r=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});r.setPixelRatio(1);r.setSize(96,96);const sc=new THREE.Scene();sc.add(new THREE.AmbientLight(0xffffff,.6));sc.add(new THREE.HemisphereLight(0xe0f2ff,0x6b5a3a,.6));const dl=new THREE.DirectionalLight(0xffffff,1);dl.position.set(3,-4,7);sc.add(dl);const cam=new THREE.PerspectiveCamera(30,1,.05,60);cam.up.set(0,0,1);R=msShotT.R={r,sc,cam}}
+ R.r.setSize(big?360:96,big?360:96);const m=mkTowerMesh(TB[id],big?4:2);R.sc.add(m);m.updateMatrixWorld(true);const bx=new THREE.Box3().setFromObject(m),c=bx.getCenter(new THREE.Vector3()),s=bx.getSize(new THREE.Vector3()),dd=Math.max(s.x,s.y,s.z)*2+.3;R.cam.position.set(c.x+dd*.35,c.y-dd*.8,c.z+dd*.55);R.cam.lookAt(c);R.r.render(R.sc,R.cam);DXC[k]=R.r.domElement.toDataURL();R.sc.remove(m)}catch(e){}return DXC[k]}
 /* 🌌 v26.9 숙련도 별자리 지도(사용자 12-14 '별자리 맵으로'): 아래 Lv1 → 위 Lv15 별을 잇고, Lv3·6·9·12에서 양쪽 특성 별 2개로 갈라짐. 꼭대기 큰 별 = 각성 마법.
    켜진 별 = 이미 도달한 레벨, 고른 특성 별은 금빛 선으로 이어짐. 특성 별을 누르면 그 특성으로 바뀌고(언제든 무료), 아래 상자에 설명 */
-const MS_SH=430;
+const MS_SH=350;
+/* v32.0 꼬리표(자리·짝꿍…)와 갈림길 질문 */function msTg(o){return o.g&&typeof MS_TAG!=='undefined'?`<span class="mstx" style="background:${MS_TAG[o.g]}">${o.g}</span>`:''}
+function msHd(i){return typeof MS2!=='undefined'&&MS2.on?`<div class="mshd">${MS_HD[i]}</div>`:''}
 function msSky(id,L,sel,fresh){const D=MS_D[id],tc=TB[id]&&TB[id].tech,neb={fire:'fire',ice:'ice',thunder:'thunder',wind:'wind',dark:'dark'}[tc]||'base',H=MS_SH,yy=l=>H-26-(l-1)*(H-70)/(MS_MAX-1),xx=l=>50+Math.sin(l*1.1)*9;let ln='',st='';
  for(let l=1;l<=MS_MAX;l++){const on=L>=l,fi=MS_FK.indexOf(l),x=xx(l),y=yy(l);
   if(l>1)ln+=`<line x1="${xx(l-1)}" y1="${yy(l-1)}" x2="${x}" y2="${y}" class="${on?'on':''}" style="animation-delay:${l*.05}s"/>`;
   if(fi>=0)D.f[fi].forEach((o,j)=>{const sx=j?83:17,sy=y-14,pk=on&&msPk(id,fi)===j;ln+=`<line x1="${x}" y1="${y}" x2="${sx}" y2="${sy}" class="${pk?'pk':on?'on2':''}" style="animation-delay:${l*.05+.1}s"/>`;
-   st+=`<button class="mss op${pk?' pk':''}${on?'':' lk'}" style="left:${sx}%;top:${sy}px" data-i="${fi}" data-j="${j}"><i></i>${on?'':`<b class="mslc">${si('lock')}</b>`}<span class="${j?'r':'l'}">${o.n}</span></button>`});
+   st+=`<button class="mss op${pk?' pk':''}${on?'':' lk'}${fi===0?' uq':''}${sel===fi?' cur':''}" style="left:${sx}%;top:${sy}px;--tg:${typeof MS_TAG!=='undefined'&&MS_TAG[o.g]||'#a5b4fc'}" data-i="${fi}" data-j="${j}"><i></i>${on?'':`<b class="mslc">${si('lock')}</b>`}<span class="${j?'r':'l'}">${o.n}</span></button>`});
   st+=`<button class="mss${l===MS_MAX?' aw':''}${on?' on':''}${l===MS_MAX&&sel===4?' sel':''}" style="left:${x}%;top:${y}px"${l===MS_MAX?' data-aw="1"':''}><i></i>${l===MS_MAX||fi>=0||l===1?`<em>${l===MS_MAX?'각성':'Lv'+l}</em>`:''}</button>`}
  let dt='';if(sel===4)dt=`<div class="msr aw${L<MS_MAX?' lk':''}"><u>Lv15</u><div><b>${si('star')} 각성: ${D.aw.n}</b><small>${msAwDesc(D.aw)}</small></div></div>`;
- else{const i=sel,lk=L<MS_FK[i],pk=msPk(id,i);dt=(lk?`<small class="mslk">${si('lock')} Lv${MS_FK[i]}에 열려요 (지금 Lv${L}) · 미리 보기만 돼요</small>`:'')+`<div class="msr${lk?' lk':''}"><u>Lv${MS_FK[i]}</u>${D.f[i].map((o,j)=>`<button data-i="${i}" data-j="${j}" class="${!lk&&pk===j?'on':''}"${lk?' disabled':''}><b>${o.n}</b><small>${msDesc(o)}</small></button>`).join('')}</div>`}
- return`<div class="msf"><div class="msky${fresh?' anim':''}${L>=MS_MAX?' full':''}" style="height:${H}px">${neb?`<div class="msneb" style="background-image:url(assets/ms/neb_${neb}.webp)"></div>`:''}<svg viewBox="0 0 100 ${H}" preserveAspectRatio="none">${ln}</svg>${st}</div><div class="msdt">${dt}<small class="mshn">${si('tip')} 별을 눌러 보세요 · 켜진 갈림길 별을 누르면 그 특성으로 바뀌어요(무료)</small></div></div>`}
+ else{const i=sel,lk=L<MS_FK[i],pk=msPk(id,i);dt=(lk?`<small class="mslk">${si('lock')} Lv${MS_FK[i]}에 열려요 (지금 Lv${L}) · 미리 보기만 돼요</small>`:'')+`${msHd(i)}<div class="msr${lk?' lk':''}"><u>Lv${MS_FK[i]}</u>${D.f[i].map((o,j)=>`<button data-i="${i}" data-j="${j}" class="${!lk&&pk===j?'on':''}"${lk?' disabled':''}><b>${msTg(o)}${o.n}</b><small>${msDesc(o)}</small></button>`).join('')}</div>`}
+ const M2=typeof MS2!=='undefined'&&MS2.on,big=M2&&msShotT(id,1),tcol=M2&&TB[id].col!=null?'#'+TB[id].col.toString(16).padStart(6,'0'):'#a78bfa';
+ const DT=`<div class="msdt">${dt}<small class="mshn">${si('tip')} ${M2?'별을 누르면 설명이 바뀌고, 켜진 갈림길 별은 바로 골라져요(무료)':'별을 눌러 보세요 · 켜진 갈림길 별을 누르면 그 특성으로 바뀌어요(무료)'}</small></div>`;
+ return`<div class="msf${M2?' m2':''}" style="--tw:${tcol}">${M2?DT:''}<div class="msky${fresh?' anim':''}${L>=MS_MAX?' full':''}" style="height:${H}px">${big?`<img class="msbig" src="${big}" alt="">`:neb?`<div class="msneb" style="background-image:url(assets/ms/neb_${neb}.webp)"></div>`:''}<svg viewBox="0 0 100 ${H}" preserveAspectRatio="none">${ln}</svg>${st}</div>${M2?'':DT}</div>`}
 function msTab(box,open,sel){const sv=msSV(),ids=Object.keys(MS_D).filter(id=>TB[id]).sort((a,b)=>(sv.xp[b]||0)-(sv.xp[a]||0)||T.findIndex(t=>t.id===a)-T.findIndex(t=>t.id===b));
  let fresh=0;if(open&&sel==null){fresh=1;const L=msLv(open);sel=L>=MS_MAX?4:Math.max(0,MS_FK.filter(k=>L>=k).length-1)}
  box.innerHTML=`<p class="labn">${si('tip')} 스테이지에서 그 타워로 피해를 줄수록 숙련도 별이 하나씩 켜져요. Lv3·6·9·12 갈림길에서 특성을 고르고(언제든 바꾸기), 꼭대기 별 Lv15면 판 안에서 쓰는 <b>각성 마법</b>!</p>`+ids.map(id=>{const D=MS_D[id],L=msLv(id),x=sv.xp[id]||0,n0=msNeed(L),n1=msNeed(Math.min(MS_MAX,L+1)),pc=L>=MS_MAX?100:Math.round((x-n0)/(n1-n0)*100),img=msShotT(id),op=open===id;
