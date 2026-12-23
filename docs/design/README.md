@@ -50,6 +50,8 @@
 | `vs8_v33.7_20261223.jpg` | v34.0 8인 대전 전후(js/vs8.js, ?vs8=0) |
 | `ui_unify_v33.7_20261223.jpg` | v34.0 화면 통일 전후(css/unify.css, ?uni=0, 규칙 ui_rules.md) |
 | `hero_flag_v34.0_20261223.jpg` | v34.0 영웅 응원 깃발(js/hero.js) |
+| `lobby_v34.1_20261223.jpg` | v34.1 메인 화면 큰 새·2인 대전 카드·상점 할인 전후(js/lobby2.js, ?lob=0) |
+| `birds2_v34.1_20261223.jpg` | v34.1 싼·중간 새 10종 전후(js/birdpolish.js, ?bp2=0) |
 | `hero_stage_mock3_20261223.jpg` · `hero_stage_mock_boss_20261223.jpg` | 스테이지 영웅 시안(게임에 아직 없음). 허수아비·냥냥 청소기·춤추는 풍선, 보스 예고 칸을 막는 장면. 조사 docs/meetings/2026-12-23-리서치_스테이지영웅.md |
 | `birds_v33_board_20261223.jpg` · `birds_v33_all1_20261223.jpg` · `birds_v33_all2_20261223.jpg` | v33.0 새 109종 전체를 새로 그림. board = 같은 판을 끄기(예전)·켜기(새 그림)로 비교, all1·all2 = 전체 목록(게임 카메라 각도). 코드 js/newbirds.js `NB.D`, 끄기 `?nb=0` |
 | `mastery_tree_v32.6.jpg` | 숙련도 화면 전(맨 왼쪽, 별 9개)→후(대포·새총 Lv8·코일, 별 19개 나무) |

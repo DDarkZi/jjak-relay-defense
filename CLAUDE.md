@@ -76,6 +76,7 @@
 - 🚩 v34.0 영웅 응원 깃발(js/hero.js `HR.fl`·`HR.fR`): 보낸 자리 `h.hx,hy`(칸 `hcx,hcy`) 둘레 타워가 25% 빨리. 순찰·보스 막기(`hrGo(x,y,1)`)·쓰러짐엔 깃발 그대로, 끌어다 놓기 `hrDrag`. smoke hrflag.
 - ⚔ v34.0 2인 대전 js/duo.js(끄기 ?duo=0): 8칸 중 0번·4번만 살림 `S.duo`, 수치는 `DUO.bal`(step 동안만 BAL을 바꿔 끼움, 8인에 안 샘), REC=null. 8인 화면 js/vs8.js(끄기 ?vs8=0)는 `VS8.ok()`일 때만(스테이지·2인·시뮬·서버 제외). smoke duo·vs8.
 - 🎨 v34.0 화면 색·모서리·글자 크기는 css/unify.css 변수(`--u-*`)만 쓰고 새 색을 만들지 말 것(끄기 ?uni=0, 규칙 docs/design/ui_rules.md). smoke uni.
+- 🏠 v34.1 메인 화면 큰 새 자리는 js/lobby2.js가 재서 맞춤(끄기 ?lob=0, 카드 높이를 바꾸면 저절로 따라옴). 싼 새 10종 그림은 js/birdpolish.js(`NB.BP`, 끄기 ?bp2=0)가 NB.D를 덮어씀. smoke lobby·bp2.
 - 🎭 v28.7 얼굴 표 `FACE`는 꺼져 있음(`FACE_ON=false`) → 새 얼굴 부품은 `FACE2[id]`에 넣을 것(sw 흰자·dc 다크서클·pp 졸린 눈동자·lid 'brow'·bl:'none' 볼터치 끔). 그림으로 꼭 전후 비교(v28.2 때 안 붙었는데 붙었다고 잘못 말함).
 - 🏁 v29.2 스테이지 결과창은 `stgResUI`(#end.stgr): 큰 것만 보이고 상세는 #eInfo로 펼침. 결과창에 새 줄을 넣을 땐 펼침(#eres)에 넣거나 `.stgr` 규칙에 맞출 것(남색 #1D1B2C·검은 3px 테두리·아래 그림자 버튼, 안내 문구 대신 연출).
 - 🦸 영웅 아이디어 모음 docs/hero_ideas.md(적용 결정 전, 사용자 "최대한 모아서 최종 판단").
