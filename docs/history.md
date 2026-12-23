@@ -420,3 +420,4 @@
 - 12-23 v32.4 🦉 부엉이 CCTV 카드가 ui()마다 사진 대신 이모티콘(📹/🔒)으로 덮이던 버그 고침(.lkd 자물쇠 얹기), smoke에 pic(카드 그림) 추가 → 22개. v31.8~v32.4 main 반영(사용자 '올려줘', 회의 docs/meetings/2026-12-23-도입회의_main_v32.4.md). 대전 확인: 타워·새·BAL 숫자 차이 0, 같은 씨앗 어려움 2판(각 260초)이 main과 결과까지 같고 속도도 같음, M·X 각 2판·A 2판 오류 0. 백업 backup/main-before-v32.
 - 12-23 v32.5 🎨 팀 4개로 동시에: 타워 5종 모양(TD.net·frostbane·thunder·miasma·ice), 스테이지 새 8종 TOPS 소품, 스테이지 창·카드·결과표 좁은 폰, 이펙트(FXB 맞는 효과를 새 위로·beamU 굵게·전봇대 A.wire). 회의 docs/meetings/2026-12-23-디자인회의_숙련나무·타워5·이펙트.md.
 - 12-23 v32.6 🌳 숙련 나무 js/mastery3.js(별 9→19, 길 16→36, 진화 152+완성형 76), 시험 tools/sim/ms3test.js·msbal.js(VS=new|old|none), smoke ms3. kbU에서 소수로 밀면 u.pi가 소수라 step이 멈추던 버그 → Math.round. 제미나이 무료 한도 = 모델마다 하루 20번(17시쯤 풀림). smoke는 항상 8123의 작업 폴더를 봄(시험지만 smk 폴더). 9점은 아직.
+- 12-23 v32.6 🐛 점검 팀: 2배속 대전 끝에 finish가 2번 불려 결과 버튼이 안 나오던 것(main v32.4에도 있음, 깃털은 1번만 들어감 확인)·중간 나가기 잔여물·월세 합동 사격·숙련 특성 칸 잘림 고침, 작은 폰 #toast·#msAW 자리. smoke 27개(end2x·msexit·mswall·qaui·ms3 추가).
