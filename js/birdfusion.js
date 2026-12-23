@@ -111,5 +111,5 @@
  FU.base={};FU.set=v=>{Object.keys(D).forEach(id=>{const b=FU.base[id]||(FU.base[id]=NB.D[id]);if(!b)return;const d=D[id];NB.D[id]=v?[d[0].raw?d[0]:Object.assign({},b[0],d[0]),d[2]?(h,hd,k)=>{b[1](h,hd,k);d[1](h,hd,k)}:d[1]]:b;['A','G','AH','GH'].forEach(s=>delete NB.CA[id+s])});FU.on=!!v};
  if(FU.on)FU.set(1);
  /* 미리 만들기: 원본 뽑기는 한 종에 수십 ms라 판 중간에 멈칫하지 않게, 화면이 뜬 뒤 쉬는 틈에 한 종씩 */
- FU.warm=()=>{const Q=Object.keys(D);const go=()=>{const id=Q.shift();if(!id||!FU.on||!NB.on())return;try{NB.make(id,UB[id].t==='A')}catch(e){}setTimeout(go,120)};go()};if(typeof WebGLRenderingContext!=='undefined'&&!window.__SRV)addEventListener('load',()=>setTimeout(FU.warm,2500));
+ FU.warm=()=>{const Q=Object.keys(D);const go=()=>{const id=Q.shift();if(!id||!FU.on||!NB.on())return;if(NB.keep&&NB.keep(UB[id]))return go();try{NB.make(id,UB[id].t==='A')}catch(e){}setTimeout(go,120)};go()};if(typeof WebGLRenderingContext!=='undefined'&&!window.__SRV)addEventListener('load',()=>setTimeout(FU.warm,2500));
 })();
