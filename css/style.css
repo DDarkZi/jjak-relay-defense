@@ -1077,3 +1077,5 @@ body:has(#tut) #aug{visibility:hidden}
 /* 트로피와 '승리!'를 한 줄로, 이기면 색종이 */
 #end.duor>div{justify-content:center;position:relative}#end.duor #eT,#end.duor #eH{flex:0 0 auto!important;align-self:center}#end.duor #eH{font-size:34px;margin:4px 0!important}#end.duor #eT{line-height:0}
 .duc{position:absolute;top:-14px;width:9px;height:14px;border:1.5px solid #000;border-radius:2px;flex:none!important;pointer-events:none;opacity:0;animation:ducF 1.9s cubic-bezier(.3,.2,.7,1) forwards}@keyframes ducF{0%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0;transform:translate(calc(var(--r)*26px),430px) rotate(calc(var(--r)*560deg))}}@media (prefers-reduced-motion:reduce){.duc{display:none}}
+/* KO 글자가 뜨는 동안 황금알 줄·안내 배너는 비켜 줌(글자 겹침) */
+main:has(>#duoK.on) #stgB,main:has(>#duoK.on) #degR{opacity:0!important;transition:none}

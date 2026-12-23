@@ -63,10 +63,10 @@
   const p=u?at(u):q,on=o.only||[1,1,1,1],c=o.c||f.c,R=(o.R||f.R)*(u&&u.bp.boss&&id!=='boss'?1.4:1),d=o.d||0,L=o.l||(big1?1.15:.95),uu=u?{u}:{},gy=u?p.y-.12:p.y,top=f.top===undefined?'t_'+id:f.top,n=big1?12:pfS?4:6,mo=o.mo||f.mo;
   if(on[0]){X.put(BG,BC[f.rg],p.x,gy,.09,{f:1,w:R*2.2,w0:.25,l:L,d,c:GOLD,vr:.55,fi:.62,...uu});X.put(BG,BC[o.sg||f.sg],p.x,gy,.1,{f:1,w:R*1.42,w0:.2,l:L-.05,d:d+.05,c,vr:-.5,fi:.62,...uu})}
   /* 작은 틀(새 한 마리)은 궤적이 새 높이에서 돌고 깊이를 켜서 몸 뒤로 지나갈 땐 가려짐 → 진짜로 감아 도는 느낌 */
-  const air=u&&p.z>1,sy=big1?gy+.05:air?p.y:gy+.08,sz=big1?.25:air?p.z-.05:.22,SB=big1?BT:BG;
-  if(on[1]){for(const s of S.pl[view].units.length>130?[0]:[0,1])X.put(SB,BC.sweep,p.x,sy,sz+s*(big1?.5:.22),{f:1,w:R*((big1?2.75:2.05)-s*.3),w0:.7,l:.7,d:d+.12+s*.1,r:s*PI+1,vr:9-s*1.2,vz:big1?.7:.45,c:s?GOLD:c,fin:.08,fi:.55,a:.95,...uu});for(let i=0;i<(big1?6:3);i++)T('feather',p.x,sy+.05,sz+.35,{orb:R*(big1?1.22:.95)*(1-.1*(i&1)),os:7.5,oa:i*2.1+.4,vy:.35,w:big1?.5:.27,vr:5,l:.75,d:d+.14+i*.03,fin:.08,fi:.6,c:i&1?GOLD:c,...uu})}
+  const air=u&&p.z>1,sy=big1?gy+.05:air?p.y:gy+.08,sz=big1?.13:air?p.z-.05:.22,SB=BG;/* 큰 궤적도 바닥 판에: 새·타워가 그 위로 보임 */
+  if(on[1]){for(const s of S.pl[view].units.length>130?[0]:[0,1])X.put(SB,BC.sweep,p.x,sy,sz+s*(big1?.02:.22),{f:1,w:R*((big1?2.75:2.05)-s*.3),w0:.7,l:.7,d:d+.12+s*.1,r:s*PI+1,vr:9-s*1.2,vz:big1?0:.45,c:s?GOLD:c,fin:.08,fi:.55,a:big1?.8:.95,...uu});for(let i=0;i<(big1?6:3);i++)T('feather',p.x,sy+.05,sz+.35,{orb:R*(big1?1.22:.95)*(1-.1*(i&1)),os:7.5,oa:i*2.1+.4,vy:.35,w:big1?.5:.27,vr:5,l:.75,d:d+.14+i*.03,fin:.08,fi:.6,c:i&1?GOLD:c,...uu})}
   if(on[2])for(let i=0;i<n;i++){const a=i*2.4,k=R*(.55+.5*((i*.618)%1));T(mo[i%3===2?1:0],p.x+Math.cos(a)*k/XK,gy+Math.sin(a)*k*.6,.3,{vy:rr(1.2,2)*(big1?1.9:.9),w:(big1?rr(.5,.75):rr(.24,.34)),pop:.12,l:rr(.75,1.05),d:d+.26+i*.025,vr:rr(-2,2)*(WH.has(mo[0])?0:1),fi:.6,c:mo[i%3===2?1:0]==='plus'?0xffffff:i&1?GOLD:c,...uu})}
-  if(on[3]&&top){const w=big1?3.1:Math.min(1.25,R*.95),y0=u?gy+(big1?0:.55):p.y;X.put(BT,BC[top],p.x,y0-.2,1.2,{to:null,vy:big1?1.1:.9,dr:3.2,w,pop:.2,l:big1?.78:.72,d:d+.38,fi:.5,...uu})}
+  if(on[3]&&top){const w=big1?2.6:Math.min(1.25,R*.95),y0=u?gy+(big1?0:.55):p.y;X.put(BT,BC[top],p.x,y0-.2,1.2,{to:null,vy:big1?1.1:.9,dr:3.2,w,pop:.2,l:big1?.78:.72,d:d+.38,fi:.5,...uu})}
   X.stat['f4_'+id]=(X.stat['f4_'+id]||0)+1;return true};
  const IC={fire:'flame',ice:'flake',thunder:'bolt',wind:'swirl',dark:'skull'};
  const mid=()=>[(COLS+.5)/2,BH/2],W=()=>COLS+.5;
