@@ -12,7 +12,8 @@ function duoSV(){const d=SV.duo;return SV.duo=d&&typeof d==='object'?d:{w:0,l:0}
 /* 판을 만든 뒤(start·손님 gStart) 나머지 여섯 자리를 비움 */
 function duoInit(){S.duo=1;S.hold=null;REC=null;const nm=p=>String(p.name||'').replace(/^\d+번 /,'').replace(/^[^가-힣A-Za-z0-9]+/,'');
  S.pl.forEach((p,i)=>{if(i===0||i===DUO.opp){p.name=nm(p)||(i?'상대':'나');return}p.alive=false;p.ai=false;p.cfg=null;p.units=[];p.grid.forEach(r=>r.fill(null));p.life=0;p.dieT=0;p.hero=null;p.name=''});
- if(S.sim)return;const g=$('game');if(g){g.classList.remove('stgm');g.classList.add('duom')}duoPanel();try{laneFit()}catch(e){}duoHud(1)}
+ if(S.sim)return;const g=$('game');if(g){g.classList.remove('stgm');g.classList.add('duom')}{/* 🔁 한 판 더 = 같은 상대와 다시(컴퓨터도 같은 성향·이름). 처음 화면으로 나가면 새 상대 */const o=S.pl[DUO.opp],k=DUO.re;if(k&&!S.net&&k.d===diff)Object.assign(o,{name:k.name,cfg:k.cfg,tech:k.tech,tech2plan:k.tech2plan,hero:k.hero});DUO.re=null;DUO.now={d:diff,name:o.name,cfg:o.cfg,tech:o.tech,tech2plan:o.tech2plan,hero:o.hero}}
+ duoPanel();try{laneFit()}catch(e){}duoHud(1)}
 function duoOff(){const g=$('game');if(g)g.classList.remove('duom');const h=$('duoH');if(h)h.style.display='none'}
 
 /* ---------- 멈춤(온라인 연결 끊김) ---------- */
@@ -39,15 +40,15 @@ const duoHeld=()=>!!(S&&S.duo&&S.hold);
   duoHud(1);return r};
  const _r=rewardUI;rewardUI=function(win){if(!S||!S.duo)return _r.apply(this,arguments);const e=$('ew');if(!e||S.sim||S.rwd)return;S.rwd=1;
   /* 깃털: 이기면 8인 우승의 절반(온라인은 2), 지면 1, 1분 안에 끝나면 없음. 8인 우승 수(SV.wins)는 건드리지 않음 */
-  const d=duoSV(),draw=!win&&!S.pl[0].alive&&!S.pl[DUO.opp].alive,c=S.t<60?0:win?(S.net?2:duoCoin(diff)):1;if(win)d.w++;else if(!draw)d.l++;SV.coins+=c;svSave();
+  const d=duoSV(),draw=!win&&!S.pl[0].alive&&!S.pl[DUO.opp].alive,c=S.t<60?0:win?(S.net?2:duoCoin(diff)):1;if(win)d.w++;else if(!draw)d.l++;{const q=DUO.ser||(DUO.ser=[0,0]);if(win)q[0]++;else if(!draw)q[1]++}SV.coins+=c;svSave();
   e.innerHTML=`<div class="rw">${c?`${si('feather')} 깃털 +${c} · `:''}2인 대전 ${d.w}승 ${d.l}패</div>`};
  const _u=resultUI;resultUI=function(){if(!S||!S.duo)return _u.apply(this,arguments);const e=$('eres');if(!e||S.sim)return;const a=S.pl[0],b=S.pl[DUO.opp],q=s=>{const n=document.createElement('span');n.textContent=s;return n.innerHTML};
   const row=(n,x,y,f)=>`<tr><td class="${x>y?'dw':''}">${f?f(x):x}</td><th>${n}</th><td class="${y>x?'dw':''}">${f?f(y):y}</td></tr>`;
-  e.innerHTML=`<table class="dut"><tr class="nmr"><td class="me${a.alive?' win':''}">${q(a.name)}</td><th>대</th><td class="op${b.alive?' win':''}">${q(b.name)}</td></tr>`+
+  e.innerHTML=`<table class="dut"><tr class="nmr"><td class="me${a.alive?' win':''}">${q(a.name)}</td><th>${DUO.ser&&DUO.ser[0]+DUO.ser[1]>1?`<b class="dus2">${DUO.ser[0]} : ${DUO.ser[1]}</b>`:'대'}</th><td class="op${b.alive?' win':''}">${q(b.name)}</td></tr>`+
    row('남은 목숨',Math.max(0,Math.round(a.life)),Math.max(0,Math.round(b.life)))+row('인컴',a.income,b.income,v=>'+'+v)+row('준 피해',Math.round(a.dealt||0),Math.round(b.dealt||0))+(typeof DEG!=='undefined'&&DEG.on?row('황금알',(S.dle||[]).filter(e=>e[1]===0).length,(S.dle||[]).filter(e=>e[1]===DUO.opp).length):row('막은 새',a.kills||0,b.kills||0))+'</table>'+duoGraph()+'<p id="duoM" class="m"></p>'};
  const _ae=aiEnd;aiEnd=function(win){if(!S||!S.duo)return _ae.apply(this,arguments);const w=SV.wins;SV.wins=win&&duoSV().w===1?1:2;try{return _ae.apply(this,arguments)}finally{SV.wins=w}};
- const ag=$('again');if(ag){const o=ag.onclick;ag.onclick=function(){if(S&&S.duo){if(!S.net){$('end').style.display='none';DUO.pend=1;return start()}if(NET.again()){ag.disabled=true;ag.innerHTML='상대를 기다려요';return}return duoRe(-1)}return o&&o.apply(this,arguments)}}
- const hm=$('home');if(hm){const o=hm.onclick;hm.onclick=function(){const d=S&&S.duo,r=o.apply(this,arguments);if(d||$('game').classList.contains('duom'))duoOff();const a=$('again'),E=$('end');if(a&&a._t0){a.innerHTML=a._t0;a.disabled=false}E.classList.remove('duor','lose');return r}}
+ const ag=$('again');if(ag){const o=ag.onclick;ag.onclick=function(){if(S&&S.duo){if(!S.net){$('end').style.display='none';DUO.pend=1;DUO.re=DUO.now;return start()}if(NET.again()){ag.disabled=true;ag.innerHTML='상대를 기다려요';return}return duoRe(-1)}return o&&o.apply(this,arguments)}}
+ const hm=$('home');if(hm){const o=hm.onclick;hm.onclick=function(){const d=S&&S.duo,r=o.apply(this,arguments);DUO.ser=DUO.re=null;if(d||$('game').classList.contains('duom'))duoOff();const a=$('again'),E=$('end');if(a&&a._t0){a.innerHTML=a._t0;a.disabled=false}E.classList.remove('duor','lose');return r}}
  {const f0=finish;finish=function(){const a=$('again');if(a&&a._t0&&!(S&&S.duo)){a.innerHTML=a._t0;a.disabled=false}return f0.apply(this,arguments)}}
 
  /* ---------- 판 화면 ---------- */
@@ -88,7 +89,7 @@ function duoPanel(){let v=$('duoV');if(!v){v=document.createElement('div');v.id=
 function duoHud(f){const now=performance.now();if(!f&&now-(duoHud.t||0)<150)return;duoHud.t=now;const v=$('duoV');if(!v||!S||!S.duo)return;duoLog();
  [[0,'.me'],[DUO.opp,'.op']].forEach(([i,c])=>{const p=S.pl[i],e=v.querySelector(c),L=Math.max(0,Math.round(p.life)),k=[L,p.income,p.tech,p.tech2,p.name,view===i].join('|');if(e._k===k)return;const l0=e._L;e._k=k;e._L=L;e.querySelector('b').textContent=p.name;
   e.querySelector('.dte').innerHTML=[p.tech,p.tech2].filter(Boolean).map(t=>si({fire:'fire',ice:'ice',thunder:'bolt',wind:'wind',dark:'poison'}[t])).join('');
-  e.querySelector('u').style.width=Math.min(100,L)+'%';e.querySelector('em').innerHTML=`${si('heart')}${L}`;e.querySelector('small').textContent='인컴 +'+p.income;e.classList.toggle('low',L<=30);e.classList.toggle('vw',view===i);
+  e.querySelector('u').style.width=Math.min(100,L)+'%';e.querySelector('em').innerHTML=`${si('heart')}${L}`;if(!i||!(S.deg&&S.deg.st))e.querySelector('small').textContent='인컴 +'+p.income;e.classList.toggle('low',L<=30);e.classList.toggle('vw',view===i);
   if(l0!=null&&L<l0){e.classList.remove('hit');void e.offsetWidth;e.classList.add('hit')}});
  const b=$('duoL'),t=view?'내 판 보기':'상대 판 보기';if(b&&b._t!==t){b._t=t;b.innerHTML=`${si(view?'home':'eye')}${t.replace(' 보기','')}`}
  let h=$('duoH');const H=over?null:S.hold,n=H?Math.ceil(H.t):0,x=H?(H.w==='back'?`<b>${n}</b><small>다시 이어져요</small>`:`<b>${n}</b><small>${H.w==='idle'?'상대 앱이 멈췄어요':'상대 연결이 끊겼어요'}<br>${n}초 안에 안 오면 내가 이겨요</small>`):'';

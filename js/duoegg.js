@@ -46,6 +46,7 @@ function degUI(){let R=$('degR');const e=degOn()&&!S.sim?S.deg:null,v=$('duoV');
  const c=e.st==='c'?'on go':e.st==='w'?'on wt':'';if(R._c!==c){R._c=c;R.className=c}
  if(e.st){const x=50-e.pos*42;eg.style.left=x+'%';{const b=sl.firstChild;b.className=x<50?'l':'r';b.style.left=Math.min(x,50)+'%';b.style.width=Math.abs(x-50)+'%'}const n=Math.ceil(e.t);if(num._n!==n){num._n=n;num.textContent=n}
   num.style.left=x+'%';const f=e.f!==undefined?e.f:(e.a||0)-(e.b||0),k=e.st==='c'&&Math.abs(f)>12?(f>0?'l':'r')+(Math.abs(f)>250?3:Math.abs(f)>90?2:1):'';if(ar._k!==k){ar._k=k;ar.className=k?k[0]:'';ar.innerHTML=k?'<b></b>'.repeat(+k[1]):''}ar.style.left=x+'%'}
+ {/* 겨루는 동안엔 상대 인컴 자리에 상대가 모은 돈: 노리는지 허세인지 읽기 */const m=v.querySelector('.op small'),o=S.pl[DUO.opp],q=e.st?Math.floor(o.gold/10)*10:-1;if(m&&m._g!==q){m._g=q;m.innerHTML=q>=0?`모은 돈 ${si('gold')}${q.toLocaleString()}`:'인컴 +'+o.income;m.classList.toggle('dgg',q>=0)}}
  if(e.r&&e.r[0]!==R._r){R._r=e.r[0];const w=e.r[1],k=e.r[2],q=DEG.K[k];
   if(w<0)stgBan('알이 깨졌어요','가운데에서 끝나 아무도 못 가져요');else{const me=w===0;degFly(k,me);sfx(me?'degy':'degn');haptic(me?[30,30,60]:80);
    stgBan(me?`${q.n} 획득!`:`${jo(q.n,'을','를')} 뺏겼어요`,k==='g'?(me?`+${e.g||0}G`:`상대 +${e.g||0}G`):k==='z'?(me?'상대 타워가 5초 잠들어요. 지금 보내요!':'내 타워가 5초 잠들어요'):(me?'상대 목숨 10을 가져왔어요':'목숨 10을 뺏겼어요'))}}}
