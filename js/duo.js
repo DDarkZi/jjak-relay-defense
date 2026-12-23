@@ -25,7 +25,7 @@ const duoHeld=()=>!!(S&&S.duo&&S.hold);
  const _t=step;step=function(dt){if(!S||!S.duo)return _t.apply(this,arguments);
   if(S.hold){S.hold.t-=dt;if(S.hold.t>0)return;const h=S.hold;S.hold=null;if(h.w==='drop')duoOut(h.i,'left')}
   const b={},n=duoBal();for(const k in n){b[k]=BAL[k];BAL[k]=n[k]}
-  try{return _t.apply(this,arguments)}finally{Object.assign(BAL,b)}};
+  try{return _t.apply(this,arguments)}finally{Object.assign(BAL,b);duoLog()}};
  /* 멈춘 동안엔 아무도 짓거나 보내지 못함(한쪽만 준비하는 것 방지) */
  const G=f=>function(pid){if(duoHeld())return say(pid,'잠깐 멈췄어요. 곧 이어져요');return f.apply(this,arguments)};
  actSend=G(actSend);actBuild=G(actBuild);actUpg=G(actUpg);actDem=G(actDem);actTech=G(actTech);actSkill=G(actSkill);
@@ -44,7 +44,7 @@ const duoHeld=()=>!!(S&&S.duo&&S.hold);
  const _u=resultUI;resultUI=function(){if(!S||!S.duo)return _u.apply(this,arguments);const e=$('eres');if(!e||S.sim)return;const a=S.pl[0],b=S.pl[DUO.opp],q=s=>{const n=document.createElement('span');n.textContent=s;return n.innerHTML};
   const row=(n,x,y,f)=>`<tr><td class="${x>y?'dw':''}">${f?f(x):x}</td><th>${n}</th><td class="${y>x?'dw':''}">${f?f(y):y}</td></tr>`;
   e.innerHTML=`<table class="dut"><tr class="nmr"><td class="me${a.alive?' win':''}">${q(a.name)}</td><th>대</th><td class="op${b.alive?' win':''}">${q(b.name)}</td></tr>`+
-   row('남은 목숨',Math.max(0,Math.round(a.life)),Math.max(0,Math.round(b.life)))+row('인컴',a.income,b.income,v=>'+'+v)+row('준 피해',Math.round(a.dealt||0),Math.round(b.dealt||0))+row('막은 새',a.kills||0,b.kills||0)+'</table><p id="duoM" class="m"></p>'};
+   row('남은 목숨',Math.max(0,Math.round(a.life)),Math.max(0,Math.round(b.life)))+row('인컴',a.income,b.income,v=>'+'+v)+row('준 피해',Math.round(a.dealt||0),Math.round(b.dealt||0))+(typeof DEG!=='undefined'&&DEG.on?row('황금알',(S.dle||[]).filter(e=>e[1]===0).length,(S.dle||[]).filter(e=>e[1]===DUO.opp).length):row('막은 새',a.kills||0,b.kills||0))+'</table>'+duoGraph()+'<p id="duoM" class="m"></p>'};
  const _ae=aiEnd;aiEnd=function(win){if(!S||!S.duo)return _ae.apply(this,arguments);const w=SV.wins;SV.wins=win&&duoSV().w===1?1:2;try{return _ae.apply(this,arguments)}finally{SV.wins=w}};
  const ag=$('again');if(ag){const o=ag.onclick;ag.onclick=function(){if(S&&S.duo){if(!S.net){$('end').style.display='none';DUO.pend=1;return start()}if(NET.again()){ag.disabled=true;ag.innerHTML='상대를 기다려요';return}return duoRe(-1)}return o&&o.apply(this,arguments)}}
  const hm=$('home');if(hm){const o=hm.onclick;hm.onclick=function(){const d=S&&S.duo,r=o.apply(this,arguments);if(d||$('game').classList.contains('duom'))duoOff();const a=$('again'),E=$('end');if(a&&a._t0){a.innerHTML=a._t0;a.disabled=false}E.classList.remove('duor','lose');return r}}
@@ -69,6 +69,14 @@ const duoCoin=k=>Math.ceil((COIN_WIN[k]||2)/2);
 function duoWin(){const m=$('modem');if(!m)return;const on=!!DUO.win;m.classList.toggle('duo',on);const h=m.querySelector('.mhd');if(h)h.innerHTML=on?`${si('swords')} 2인 대전`:`${si('vs8')} 8인 대전`;
  document.querySelectorAll('#dif .dk em').forEach(e=>{const k=e.parentNode.dataset.k;e.innerHTML=`${si('feather')}+${on?duoCoin(k):COIN_WIN[k]}`});const p=$('mPlay');if(p)p.innerHTML=`${si('play')} ${on?'컴퓨터와 1대1 시작':'AI와 8인 대전 시작'}`;
  const n=$('netb');if(n){const b=n.querySelector('b'),s=n.querySelector('small');if(!n._t)n._t=[b.textContent,s.textContent];b.textContent=on?'친구와 1대1':n._t[0];s.textContent=on?'방 코드를 보내 둘이 붙어요':n._t[1]}}
+/* 📈 두 사람 목숨 흐름(결과창): 방장은 step, 손님은 화면 그릴 때 3초마다 적음 */
+function duoLog(){if(!S||!S.duo||S.sim)return;const L=S.dlg||(S.dlg=[]),l=L[L.length-1];if(!l||S.t-l[0]>=3)L.push([S.t,Math.max(0,S.pl[0].life),Math.max(0,S.pl[DUO.opp].life)]);const r=S.deg&&S.deg.r;if(r&&(S.dlr||0)!==r[0]){S.dlr=r[0];(S.dle||(S.dle=[])).push([S.t,r[1],r[2]])}}
+function duoGraph(){const L=(S.dlg||[]).concat([[S.t,Math.max(0,S.pl[0].life),Math.max(0,S.pl[DUO.opp].life)]]);if(L.length<8)return'';const T=Math.max(1,S.t),W=336,H=112,X=t=>(10+t/T*(W-24)).toFixed(1),Y=v=>(94-v*.8).toFixed(1),ln=(j,c)=>{const p=L.map(q=>X(q[0])+' '+Y(q[j])).join('L');return`<path d="M${p}" stroke="#000" stroke-width="6.5"/><path d="M${p}" stroke="${c}" stroke-width="3.5"/>`};
+ /* 승부처: 진 쪽 목숨이 15초 동안 가장 많이 깎인 때 */
+ const lo=S.pl[0].alive?2:1;let bi=0,bd=0;for(let i=0;i<L.length;i++){let j=i;while(j+1<L.length&&L[j+1][0]-L[i][0]<=15.5)j++;const d=L[i][lo]-L[j][lo];if(d>bd+.5){bd=d;bi=i}}
+ let k='';if(bd>=12&&S.duoY!=='quit'&&S.duoY!=='left'){const x=+X(L[bi][0]),w=Math.min(+X(L[bi][0]+15),W-14)-x,m=x>W/2;k=`<rect x="${x}" y="12" width="${Math.max(6,w)}" height="84" fill="#FFD23F33"/><text x="${m?x-4:x+Math.max(6,w)+4}" y="78" text-anchor="${m?'end':'start'}" fill="#FFD23F">승부처 -${Math.round(bd)}</text>`}
+ const eg=(S.dle||[]).filter(e=>e[1]>=0).map(e=>{const q=L.reduce((a,b)=>Math.abs(b[0]-e[0])<Math.abs(a[0]-e[0])?b:a),y=+Y(q[e[1]===0?1:2]);return`<ellipse cx="${X(e[0])}" cy="${y}" rx="5" ry="6.2" fill="${DEG.K[e[2]].c}" stroke="#000" stroke-width="2"/>`}).join('');
+ return`<svg class="dug" viewBox="0 0 ${W} ${H}"><path d="M10 14H${W-14}M10 54H${W-14}M10 94H${W-14}" stroke="#ffffff1c" stroke-width="1.5"/>${k}<g fill="none" stroke-linejoin="round" stroke-linecap="round">${lo===2?ln(2,'#FF5A4D')+ln(1,'#2BC253'):ln(1,'#2BC253')+ln(2,'#FF5A4D')}</g>${eg}<text x="10" y="109" fill="#CBD5E1">목숨 흐름</text><text x="${W-14}" y="109" text-anchor="end" fill="#CBD5E1">${fmt(S.t)}</text></svg>`}
 /* 온라인 '한 판 더': 1 = 상대가 원함, -1 = 상대가 나감 */
 function duoRe(k){if(!S||!S.duo||!over)return;const a=$('again'),m=$('duoM');if(k<0){a.disabled=true;a.innerHTML='상대가 나갔어요';if(m)m.textContent=''}else if(m)m.textContent='상대가 한 판 더 하고 싶어 해요!'}
 
@@ -77,7 +85,7 @@ function duoPanel(){let v=$('duoV');if(!v){v=document.createElement('div');v.id=
   const go=w=>{if(!S||!S.duo)return;view=w;sel=null;insp=null;ui();duoHud(1)};v.querySelector('.op').onclick=()=>go(DUO.opp);v.querySelector('.me').onclick=()=>go(0);
   const b=document.createElement('button');b.id='duoL';b.onclick=()=>go(view?0:DUO.opp);$('lane').append(b)}
  v._k=null;v._l=null}
-function duoHud(f){const now=performance.now();if(!f&&now-(duoHud.t||0)<150)return;duoHud.t=now;const v=$('duoV');if(!v||!S||!S.duo)return;
+function duoHud(f){const now=performance.now();if(!f&&now-(duoHud.t||0)<150)return;duoHud.t=now;const v=$('duoV');if(!v||!S||!S.duo)return;duoLog();
  [[0,'.me'],[DUO.opp,'.op']].forEach(([i,c])=>{const p=S.pl[i],e=v.querySelector(c),L=Math.max(0,Math.round(p.life)),k=[L,p.income,p.tech,p.tech2,p.name,view===i].join('|');if(e._k===k)return;const l0=e._L;e._k=k;e._L=L;e.querySelector('b').textContent=p.name;
   e.querySelector('.dte').innerHTML=[p.tech,p.tech2].filter(Boolean).map(t=>si({fire:'fire',ice:'ice',thunder:'bolt',wind:'wind',dark:'poison'}[t])).join('');
   e.querySelector('u').style.width=Math.min(100,L)+'%';e.querySelector('em').innerHTML=`${si('heart')}${L}`;e.querySelector('small').textContent='인컴 +'+p.income;e.classList.toggle('low',L<=30);e.classList.toggle('vw',view===i);
