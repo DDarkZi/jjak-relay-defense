@@ -45,3 +45,5 @@
 /* 실패 화면 진행 칸 */
 .upls{margin:0 0 12px;text-align:center}.upls b{display:block;font-size:var(--u-t5,18px);color:#fff}.upls>span{display:flex;gap:4px;margin:8px 6px 6px}.upls>span i{flex:1;height:12px;border-radius:4px;background:#3D3958;border:2px solid #000}.upls>span i.on{background:var(--u-yl,#FFD23F)}.upls>span i.now{background:#FF4D4D}.upls>span i.best{border-color:var(--u-yl,#FFD23F)}.upls small{font-size:var(--u-t3,13px);color:var(--u-sub,#CBD5E1)}
 .uip .stghn,.uip .upea small{text-wrap:balance;word-break:keep-all}
+/* 연구소 막대: 안 한 칸은 빈칸으로 보이게(눈가림 심사: 보라 칸이 이미 3단계로 읽힘) */
+.uip .labp u{background:var(--u-in,#121020);border:1.5px solid var(--u-sub,#CBD5E1)}.uip .labp u.on{background:var(--u-yl,#FFD23F);border-color:#000}.uip .labp u.cl{border:1.5px dashed var(--u-btn,#3D3958);background:none}
