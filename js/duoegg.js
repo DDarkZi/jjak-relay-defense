@@ -5,7 +5,7 @@
    - 목숨이 밀리는 쪽 새는 조금 더 세게 밂(back). AI도 같은 돈·같은 규칙이고, 알을 노릴지 말지만 난이도 확률(ai)로 정함.
    - 알을 가져간 쪽은 다음 알이 상대 쪽으로 기울어 놓임(ln, 이어서 이길수록 더): 한 사람이 다 가져가는 것을 막고 '이번 건 버릴까'를 고르게 함.
    - 계산은 방장만(step). 손님은 스냅샷 de로 받음(js/net.js). S.deg.pos는 +가 0번(나) 쪽. */
-const DEG={on:!/[?&]degg=0/.test(typeof location!=='undefined'?location.search:''),t0:105,gap:52,warn:12,dur:18,roll:8,k0:40,back:1.2,ln:.3,lnM:.6,win:.12,gN:6,zT:5,hN:10,ai:{N:.35,M:.65,H:.8,X:.9,Z:1,A:.95},
+const DEG={on:!/[?&]degg=0/.test(typeof location!=='undefined'?location.search:''),t0:105,gap:52,warn:12,dur:18,roll:8,k0:40,back:1.2,ln:.3,lnM:.6,win:.12,gN:6,zT:5,hN:10,ai:{N:.3,M:.5,H:.7,X:.85,Z:1,A:.9},
  K:{g:{n:'돈 알',c:'#FFD23F',i:'gold',x:'인컴 6번치 골드'},z:{n:'잠 알',c:'#7DD3FC',i:'moon',x:'상대 타워 5초 재우기'},h:{n:'하트 알',c:'#FF7A9A',i:'heart',x:'상대 목숨 10 가져오기'}}};
 const degOn=()=>!!(DEG.on&&S&&S.duo);
 /* 상대 판에 살아 있는 내 새의 값: 무리 새는 마릿수로 나누고, 대이동 새·복사된 새는 빼고, 다친 새는 덜 침 */
