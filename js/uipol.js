@@ -1,0 +1,31 @@
+/* 🪟 v35 화면 다듬기 3차(회의록 docs/meetings/2026-12-24-밤샘_화면.md, 끄기 ?up=0). 낮은 점수 화면만: 타워 정보 줄 · 스테이지 정보 창 · 웨이브 카드 · 숙련도 안내 · 일시정지 그림.
+   규칙은 안 바꾸고 글을 줄이고 '고르기 전에 알아야 할 것'만 앞에 둠. 모양은 css/uipol.css(body.uip). net.js 바로 앞에 로드 */
+const UPL={on:!/[?&]up=0/.test(location.search)};
+(function(){if(!UPL.on)return;document.body.classList.add('uip');
+ /* 1. 타워 정보 줄: 이름·별 / 지금 → 다음 숫자 / 다음 레벨에 달라지는 점. 글을 누르면 전체 설명 */
+ const nextTx=t=>{const p=(t.bp.x||'').split(' · '),n=p.find(s=>s.startsWith('Lv.'+(t.lv+1)));return n?`<em>${n.replace(/^Lv\.\d\s*/,'')}</em>`:p.filter(s=>!/^Lv\./.test(s)).slice(0,1).join(' · ')};
+ const num=x=>(+x).toFixed(1).replace(/\.0$/,'');
+ UPL.ib=()=>{const ib=$('ib');if(!ib||!insp||view!==0||!insp.t||ib.style.display==='none')return;const t=insp.t,b=t.bp;if(b.id==='wall')return;const e=ib.firstElementChild;if(!e)return;const mx=t.lv>=4,ar=(a,z)=>mx||a===z?`<b>${a}</b>`:`<b>${a}</b><i>→${z}</i>`;
+  const h=`<span class="upn">${tName(t)}<s>${[1,2,3,4].map(i=>`<u class="${i<=t.lv?'on':''}"></u>`).join('')}</s></span><span class="upv">${b.cctv?`감지 ${ar(num(t.r),num(t.r+.25))}칸`:`${t.d?`공격 ${ar(t.d,Math.floor(t.d*1.6))}`:''}${b.glob?'':` 사거리 ${ar(num(t.r),num(t.r+.25))}`}`}</span><span class="upx">${nextTx(t)}</span>`;
+  if(e._u!==h||!e.classList.contains('upi')){e._u=h;e.className='upi';e.innerHTML=h;e.onclick=()=>{try{infoTip(b)}catch(x){}}}};
+ const _u=ui;ui=function(...a){const r=_u.apply(this,a);try{UPL.ib()}catch(e){}return r};
+ /* 2. 스테이지 정보 창 */
+ const _i=stgInfo;stgInfo=function(c,s,h){const r=_i.apply(this,arguments);try{const e=$('stgP'),q=k=>e.querySelector(k),d=stgMake(c,s,h),pc=q('.stgpc'),won=!!stgSV()[d.key];
+  const hd=document.createElement('div');hd.className='uphd';if(c<STG_IMGN)hd.style.backgroundImage=`linear-gradient(#0000 35%,#1d1b2ce6),url(assets/stage/map${c+1}.webp)`;pc.prepend(hd);hd.append(q('.stgpt'),q('.stgps'));
+  const L=[...pc.querySelectorAll('.stgpb span')],ids=[...new Set(d.W.flatMap(w=>w.g.map(g=>g[0])).filter(i=>i!=='@boss'))],bn=document.createElement('div');bn.className='upbn';q('.stgpb').after(bn);
+  const pick=i=>{L.forEach((x,j)=>x.classList.toggle('on',i===j));const u=UB[ids[i]],rs=stgRSw(ids[i]);bn.innerHTML=`<b>${u.n}</b>${u.t==='A'?`<small>${si('air')} 하늘</small>`:''}${u.stealth?`<small>${si('eye')} 숨어요</small>`:''}${rs||''}`};
+  L.forEach((x,i)=>{if(UB[ids[i]]&&UB[ids[i]].t==='A')x.classList.add('air');x.onclick=()=>pick(i)});if(L.length){let f=ids.findIndex(i=>stgRSw(i));pick(f<0?0:f)}
+  q('.stgpb').classList.toggle('many',L.length>7);
+  const m=q('.m');if(m&&won)m.remove();
+  const fn=q('.funi');if(fn){const D=fn.querySelector('b');fn.title=fn.textContent;fn.innerHTML=fn.innerHTML.replace(/\.\s*웨이브마다[^<]*$/,'')}
+  const p=q('.stghr p');if(p)upHr(p)}catch(x){console.error(x)}return r};
+ const upHr=p=>{const i=p.innerHTML.search(/<br\s*\/?>/);if(i>0)p.innerHTML=p.innerHTML.slice(0,i)};
+ const _r=hrRow;hrRow=function(d){const r=_r.apply(this,arguments);try{const p=document.querySelector('#stgP .stghr p');if(p)upHr(p)}catch(x){}return r};
+ /* 3. 웨이브 카드: 고르면 어떻게 되는지 '지금 → 다음' */
+ const pc=x=>'+'+Math.round(x*100)+'%';
+ UPL.now=(k,w)=>{const st=S.stg,p=S.pl[0],b=st.bf,g=Math.floor(p.gold);switch(k){case'gold':return[g+'G',g+150+25*w+'G'];case'inc':return[p.income,p.income+6];case'inc2':return[p.income,p.income+18];case'dmg':return[pc(b.dm),pc(b.dm+.1)];case'dmg2':return[pc(b.dm),pc(b.dm+.25)];case'air':return[pc(b.dm+b.da),pc(b.dm+b.da+.25)];case'grd':return[pc(b.dm+b.dg),pc(b.dm+b.dg+.15)];case'boss':return[pc(b.dm+b.db),pc(b.dm+b.db+.4)];case'heal':return[Math.ceil(p.life),Math.ceil(Math.min(st.l0,p.life+Math.round(st.l0*.12)))];case'intr':return['지금이면',Math.min(150,Math.floor(g*(b.ii+.08)))+'G']}return null};
+ const _c=stgCardOpen;stgCardOpen=function(){const r=_c.apply(this,arguments);try{const st=S.stg;if(st&&st.cOpen){const w=st.wi+1;document.querySelectorAll('#aug .stgcd .augc').forEach(b=>{if(b.querySelector('.upnx'))return;const v=UPL.now(b.dataset.k,w);if(v)b.insertAdjacentHTML('beforeend',`<span class="upnx">${v[0]} → <b>${v[1]}</b></span>`)});const h=document.querySelector('#aug .stgcd h2+small');if(h)h.textContent=`웨이브 ${w} 막음! 이번 판에만 효과`}}catch(x){}return r};
+ /* 4. 숙련도 안내: 글 네 줄 → 그림 세 칸 */
+ const stp=()=>`<span class="upst"><span>${si('cards')}<b>카드 모으기</b><small>판 끝에 1장</small></span><i>›</i><span>${si('star')}<b>별 켜기</b><small>카드가 차면</small></span><i>›</i><span>${si('crown')}<b>특기 고르기</b><small>Lv3·6·9·12</small></span></span>`;
+ const _l=labMenu;labMenu=function(){const r=_l.apply(this,arguments);try{document.querySelectorAll('.labn').forEach(n=>{if(/숙련도 카드/.test(n.textContent)&&!n.querySelector('.upst'))n.innerHTML=stp()})}catch(x){}return r};
+})();
