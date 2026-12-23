@@ -5,8 +5,8 @@
    - 온라인: 빈자리 AI 없음. 연결이 끊기면 AI가 대신하지 않고 DUO.wait초 멈춰서 기다림, 스스로 나가면 바로 상대 승리.
    - 사람 기록(REC)에 안 들어감. load: ui30.js 다음, net.js 앞(서버 server.js 목록에도 있음) */
 const DUO={on:!/[?&]duo=0/.test(location.search),opp:4,pend:0,win:0,wait:25,idle:40,
- /* 난이도별 1대1 전용 수치: late1·late2 = 탈출 피해가 커지는 때, mig0 = 철새 대이동 시작(8인은 420·540·600). 강한 AI는 빨리 끝나서 8인 값 그대로. 온라인(사람끼리)은 M 값 */
- bal:{N:{late1:180,late2:300,mig0:360},M:{late1:240,late2:360,mig0:420},H:{late1:240,late2:360,mig0:420},X:{late1:420,late2:540,mig0:600},Z:{late1:420,late2:540,mig0:600},A:{late1:420,late2:540,mig0:600}},ov:null};
+ /* 난이도별 1대1 전용 수치: late1·late2 = 탈출 피해가 커지는 때, mig0 = 철새 대이동 시작(8인은 420·540·600). 어려움·헬은 빨리 끝나서 8인 값 그대로. 온라인(사람끼리)은 M 값 */
+ bal:{N:{late1:180,late2:300,mig0:360},M:{late1:240,late2:360,mig0:420},H:{late1:180,late2:300,mig0:360},X:{late1:420,late2:540,mig0:600},Z:{late1:420,late2:540,mig0:600},A:{late1:120,late2:240,mig0:270}},ov:null};
 const duoBal=()=>({...(DUO.bal[S&&S.net?'M':diff]||DUO.bal.M),...(DUO.ov||{})});
 function duoSV(){const d=SV.duo;return SV.duo=d&&typeof d==='object'?d:{w:0,l:0}}
 /* 판을 만든 뒤(start·손님 gStart) 나머지 여섯 자리를 비움 */
@@ -42,7 +42,7 @@ const duoHeld=()=>!!(S&&S.duo&&S.hold);
   const d=duoSV(),draw=!win&&!S.pl[0].alive&&!S.pl[DUO.opp].alive,c=S.t<60?0:win?(S.net?2:duoCoin(diff)):1;if(win)d.w++;else if(!draw)d.l++;SV.coins+=c;svSave();
   e.innerHTML=`<div class="rw">${c?`${si('feather')} 깃털 +${c} · `:''}2인 대전 ${d.w}승 ${d.l}패</div>`};
  const _u=resultUI;resultUI=function(){if(!S||!S.duo)return _u.apply(this,arguments);const e=$('eres');if(!e||S.sim)return;const a=S.pl[0],b=S.pl[DUO.opp],q=s=>{const n=document.createElement('span');n.textContent=s;return n.innerHTML};
-  const row=(n,x,y,f)=>`<tr><td class="${x>y?'up':''}">${f?f(x):x}</td><th>${n}</th><td class="${y>x?'up':''}">${f?f(y):y}</td></tr>`;
+  const row=(n,x,y,f)=>`<tr><td class="${x>y?'dw':''}">${f?f(x):x}</td><th>${n}</th><td class="${y>x?'dw':''}">${f?f(y):y}</td></tr>`;
   e.innerHTML=`<table class="dut"><tr class="nmr"><td class="me${a.alive?' win':''}">${q(a.name)}</td><th>대</th><td class="op${b.alive?' win':''}">${q(b.name)}</td></tr>`+
    row('남은 목숨',Math.max(0,Math.round(a.life)),Math.max(0,Math.round(b.life)))+row('인컴',a.income,b.income,v=>'+'+v)+row('준 피해',Math.round(a.dealt||0),Math.round(b.dealt||0))+row('막은 새',a.kills||0,b.kills||0)+'</table><p id="duoM" class="m"></p>'};
  const _ae=aiEnd;aiEnd=function(win){if(!S||!S.duo)return _ae.apply(this,arguments);const w=SV.wins;SV.wins=win&&duoSV().w===1?1:2;try{return _ae.apply(this,arguments)}finally{SV.wins=w}};
@@ -52,7 +52,7 @@ const duoHeld=()=>!!(S&&S.duo&&S.hold);
 
  /* ---------- 판 화면 ---------- */
  const _m=minimap;minimap=function(){if(!S||!S.duo)return _m.apply(this,arguments);duoHud()};
- const _l=laneFit;laneFit=function(){_l.apply(this,arguments);if(!S||!S.duo)return;const m=document.querySelector('main'),sd=document.querySelector('.side'),cv=$('lanec');if(!m||!cv||!cv.style)return;const w=cv.clientWidth||110,h=Math.max(100,Math.min(Math.round(w*1.86),m.clientHeight-(sd?sd.offsetHeight:0)-90));cv.style.height=h+'px';cv.width=224;cv.height=Math.round(224*h/w)};
+ const _l=laneFit;laneFit=function(){_l.apply(this,arguments);if(!S||!S.duo)return;const m=document.querySelector('main'),sd=document.querySelector('.side'),cv=$('lanec');if(!m||!cv||!cv.style)return;const w=cv.clientWidth||110,ln=$('lane'),sk=document.querySelector('.skb'),ex=ln?ln.offsetHeight-cv.offsetHeight:90,h=Math.max(64,Math.min(Math.round(w*1.86),m.clientHeight-Math.max(74,ex)-Math.max(80,sk?sk.offsetHeight:0)-36));cv.style.height=h+'px';cv.width=224;cv.height=Math.round(224*h/w)};
  const _pm=pmUI;pmUI=function(){const r=_pm.apply(this,arguments);if(S&&S.duo&&S.net)$('pmn').textContent='온라인 대전은 멈추지 않아요 · 나가면 상대가 이겨요';return r};
  const TT=[[3,2,'<b>유닛 전송</b> 탭에서 새를 사면 상대 판으로 달려가요. 보낼 때마다 인컴이 올라서 4초마다 돈이 더 들어와요.'],[4,2,'상대 목숨을 먼저 0으로 만들면 이겨요. 오른쪽 위 작은 판을 누르면 상대 판을 크게 볼 수 있어요.']].map(q=>[...q,TUT[q[0]][q[1]]]);
  const _tu=tutOpen;tutOpen=function(){const d=S&&S.duo;TT.forEach(([i,j,a,b])=>TUT[i][j]=d?a:b);return _tu.apply(this,arguments)};
