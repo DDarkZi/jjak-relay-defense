@@ -97,13 +97,14 @@ const N24=(()=>{const q=typeof location!=='undefined'?location.search:'';return{
  /* 눈: 얼굴 곡면에 붙어 어느 각도에서도 보임. px,pz 보는 쪽, lid 눈꺼풀 */const eye=(hd,k,x,z,r,px,pz,lid,ring)=>{const g=eyeG(hd,k,x,z);C(g,ring==null?INK:ring,0,-.004,0,r*1.24,r*1.24,.02,{f:1,o:ring==null?0:.012});E(g,W0,0,-.012,0,r,r*.34,r,{o:0,n:14});E(g,INK,px*r,-r*.36,pz*r,r*.6,r*.26,r*.66,{o:0,n:10});E(g,W0,px*r+r*.22,-r*.6,pz*r+r*.26,r*.23,r*.09,r*.23,{o:0});if(lid!=null)H(g,lid,0,-.004,r*.38,r*1.16,r*.6,r*.8,{o:.01});return g};
  const D={
   /* 손잡이에 대롱대롱 매달려 조는 척하는 무임승차객: 팔을 머리 위로 쭉 뻗고 온몸이 늘어짐 */
-  n_oxp:[{c:0x9c5a2b,be:0xffd98a,hc:0xb56c36,b:[.95,.95,1.12],bk:'0',ey:'0',ft:-1,wg:'-',tl:'cone'},(h,hd,k)=>{const z=k.z0,bz=z+.43;hd.rotation.y=-.2;
+  n_oxp:[{hb:.36,c:0x9c5a2b,be:0xffd98a,hc:0xb56c36,b:[.95,.95,1.12],bk:'0',ey:'0',ft:-1,wg:'-',tl:'cone'},(h,hd,k)=>{const z=k.z0,bz=z+.43;hd.rotation.y=-.2;
    [-1,1].forEach(q=>{eye(hd,k,q*.115,.035,.1,.24,-.12,0x8f4f24,GO);E(eyeG(hd,k,q*.185,-.1),0xfb923c,0,0,0,.045,.014,.032,{o:0})});
    E(hd,GO,0,-.225,-.085,.105,.06,.06,{o:.016});K(hd,RD,0,-.315,-.1,.09,.17,{r:[PI/2+.1,0,0],o:.02});[-.05,.03].forEach((x,i)=>K(hd,0xb56c36,x,.03,.27,.05,.17,{r:[-.3,x*7,0],o:.016}));
-   /* v34.8 버스 손잡이: 얼굴 옆에서 꼭 쥠(머리 위 흰 봉은 뭔지 모르겠고 체력 줄을 가려서 뺌) */L(h,0x7a431d,[[.2,-.02,z+.08],[.36,-.07,z+.16],[.46,-.1,z+.3]],.08,{o:.024});
-   const g=PG(h,.47,-.08,z+.45);T(g,W0,0,0,0,.15,.05,{o:.028});B(g,0xe11d48,0,.245,0,.15,.2,.07,{o:.024});B(g,GO,0,.25,.04,.05,.2,.012,{o:0});B(g,0x334155,0,.15,.0,.18,.07,.09,{o:.018});E(h,0x7a431d,.47,-.16,z+.33,.1,.075,.085,{o:.02});
    /* 축 늘어진 반대 날개와 대롱거리는 다리 */E(h,0x7a431d,-.33,.0,z-.08,.075,.12,.22,{r:[0,.35,0],o:.02});[[-.1,.02,.5],[.08,.09,.1]].forEach(a=>{C(h,0x4b5563,a[0],-.02,a[1]+.04,.03,.03,.16,{o:.012});E(h,0x4b5563,a[0]-.02,-.09,a[1]-.03,.07,.11,.04,{r:[.5,0,a[2]],o:.015})});
-   pose(h,.2,-.17,.98,1.03)}],
+   pose(h,.3,-.2,.98,1.05);
+   /* v35.1 지하철 손잡이에 대롱대롱(눈가림 심사: 매달린 자세가 있던 쪽이 이김). 봉은 길고 반듯하게, 고리는 머리에서 떨어뜨리고, 몸만 기울임. 봉이 가장 높아서 체력 줄은 그 위로 올라감 */
+   const rx=.4,rz=bz+.36,g=PG(h,rx,-.1,rz);T(g,GO,0,0,0,.15,.05,{o:.028});B(g,0xe11d48,0,.27,-.01,.11,.22,.05,{o:.024});B(g,0x334155,0,.17,0,.16,.08,.09,{o:.02});C(g,0x94a3b8,-.2,.41,0,.055,.055,1.1,{r:[0,PI/2,0],o:.026});[-.75,.35].forEach(x=>C(g,0x475569,x,.41,0,.085,.085,.07,{r:[0,PI/2,0],o:.022}));
+   L(h,0x7a431d,[[.12,-.02,z+.1],[.3,-.05,z+.22],[.42,-.08,rz-.24],[rx,-.12,rz-.12]],.082,{o:.024});E(h,0x7a431d,rx,-.17,rz-.11,.105,.075,.09,{o:.02})}],
   /* 숟가락 부리 저어새: 까만 얼굴이 그대로 숟가락으로 이어짐 · 목을 빼고 날개를 번쩍 든 '저요!' · 가슴에 7번 턱받이 */
   n_spoon:[{c:0xf8fafc,be:W0,hc:0xf8fafc,lg:.15,nk:.1,nr:.1,hr:.24,b:[.92,.95,1],bk:'0',ey:'0',ft:0x1f2937,wg:'-',tl:'cone'},(h,hd,k)=>{const z=k.z0;hd.rotation.y=.16;
    [-1,1].forEach(q=>{eye(hd,k,q*.12,.075,.1,-.26,-.2)});
@@ -136,10 +137,9 @@ const N24=(()=>{const q=typeof location!=='undefined'?location.search:'';return{
  const slipper=(p,x,y,z,s,c,o)=>{const g=G(p,x,y,z);g.scale.setScalar(s);if(o)g.rotation.set(...o);const dk=new THREE.Color(c).multiplyScalar(.6).getHex();X(g,dk,0,0,-.07,SOLE,.13,{o:.035});X(g,new THREE.Color(c).lerp(new THREE.Color(0xffffff),.55).getHex(),0,0,.062,SOLE.map(a=>a.map(v=>v*.8)),.012,{o:0});
   X(g,c,0,0,.05,[[-.255,-.06],[0,-.12,.255,-.06],[.285,.26],[0,.21,-.285,.26]],.17,{o:.032});[-.1,0,.1].forEach(y=>B(g,W0,0,.062+y,.224,.5,.052,.012,{o:0}));return g};
  const SC=[0x2563eb,0xef4444,0xec4899,0xf59e0b],CB=[[.36,.32,.4],[.44,.34,.46],[.6,.35,.46],[.6,.38,.52]];/* 뽑기 상자 반폭·반깊이·높이 */
- /* 손에 든 것의 자리 [x,y,z,크기,기울기] */const HS=lv=>lv>=4?[[.04,.6,.8,.9,[.42,0,-1.25]]]:lv>=3?[[.47,.1,.68,.66,[.42,.1,-.34]],[-.5,.1,.68,.66,[.42,-.1,.34]]]:lv>=2?[[.5,.1,.72,.92,[.42,.1,-.38]]]:[[.45,.06,.72,.8,[.42,.1,-.32]]];
- /* v34.8 단계마다 겉모양이 달라짐. 슬리퍼 둥지는 엄마가 점점 화남: 1 쪽머리·뚱함 → 2 뽀글머리+빨간 두건 → 3 구르프 말고 두 짝 들고 고함 → 4 머리가 불꽃처럼 솟고 둥지 둘레에 슬리퍼가 뻗침 */
+ /* 손에 든 것의 자리 [x,y,z,크기,기울기] */const HS=lv=>lv>=4?[[.54,.2,.76,1.04,[.42,.1,-.42]]]:lv>=3?[[.47,.1,.68,.66,[.42,.1,-.34]],[-.5,.1,.68,.66,[.42,-.1,.34]]]:lv>=2?[[.5,.1,.72,.92,[.42,.1,-.38]]]:[[.47,.08,.72,.92,[.42,.1,-.34]]];
+ /* v34.8 단계마다 겉모양이 달라짐. 슬리퍼 둥지는 엄마가 점점 화남: 1 쪽머리·뚱함 → 2 뽀글머리+빨간 두건 → 3 구르프 말고 두 짝 들고 고함 → 4 머리가 불꽃 왕관처럼 솟고 왕슬리퍼 한 짝(v35.1: 둘레 슬리퍼는 뺌) */
  const TM={n_slip(g,lv){const R=[.34,.4,.43,.47][lv-1];T(g,0x8b5a2b,0,0,.13,R,.12,{o:.03});T(g,0xc98a48,0,0,.24,R+.01,.075,{o:.024});if(lv>=3)T(g,0xe0ab68,0,0,.34,R-.03,.06,{o:.022});
-   if(lv>=4)[[-2.15,0],[-1.05,3],[1.05,2],[2.15,1]].forEach(([a,c])=>slipper(g,Math.sin(a)*.62,-Math.cos(a)*.62,.3,.56,SC[c],[.12,0,Math.PI+a]));
    const m=G(g,lv>=3?0:-.05,-.04,[.4,.48,.54,.58][lv-1],-.78);m.scale.setScalar([1.02,1.16,1.22,1.28][lv-1]);E(m,lv>=4?0xfdb89a:0xfde8c8,0,0,-.06,.32,.28,.31,{o:.026});
    const HB=lv>=4?0xb91c1c:lv>=3?0x7c2d12:0x5b3420;
    if(lv===1){E(m,HB,0,.05,.13,.31,.25,.2,{o:.024});ball(m,HB,0,.1,.4,.155,{o:.024});T(m,0xec4899,0,.09,.3,.1,.035,{o:.014})}
@@ -163,7 +163,7 @@ const N24=(()=>{const q=typeof location!=='undefined'?location.search:'';return{
  const claw=(g,open,c)=>{C(g,0x334155,0,0,.16,.1,.1,.16,{o:.022});ball(g,c||RD,0,0,.03,.155,{o:.026});for(let i=0;i<3;i++){const a=i*PI*2/3+PI/2,q=G(g,0,0,0,0,0,a),w=open?.36:.27;L(q,0x9fb0c3,[[.08,0,0],[w,0,-.08],[w+.03,0,-.3],[w-.13,0,-.46]],.055,{o:.024})}};
  const LM=()=>new THREE.MeshLambertMaterial({vertexColors:true}),OM=()=>new THREE.MeshBasicMaterial({color:INK,side:THREE.BackSide}),GC={},geo=(k,f)=>GC[k]||(GC[k]=(()=>{const g=new THREE.Group();f(g);const q=NB.merge(g),Z=NB.LITE,t=Z&&Z.on?Z.n(q.l)+Z.n(q.o):0;if(t>3700){const r=3700/t,nl=Z.n(q.l),no=Z.n(q.o);q.o=Z.f(q.o,Math.round(no*r*.94),.03);q.l=Z.f(q.l,3700-Z.n(q.o),.025)}return q})()),put=(p,q)=>{if(q.l){const m=new THREE.Mesh(q.l,LM());m.castShadow=true;p.add(m)}if(q.o)p.add(new THREE.Mesh(q.o,OM()));return p};
  const mesh=(k,f)=>put(new THREE.Group(),geo(k,f));
- const FS=(b,lv)=>b.id==='n_claw'?[.86,.78,.64,.62][lv-1]:[.86,.8,.74,.7][lv-1];
+ const FS=(b,lv)=>b.id==='n_claw'?[.86,.78,.64,.62][lv-1]:[1.02,.86,.76,.74][lv-1];
  function tw(b,lv){lv=Math.max(1,Math.min(4,lv||1));const g=mesh(b.id+lv,q=>{const f=G(q,0,0,.1);f.scale.setScalar(FS(b,lv));TM[b.id](f,lv);/* 다른 타워와 키·폭을 맞춤(눈가림 심사: 혼자 컸음) *//* 다른 타워와 같은 육각 돌판 */[[.54,.1,0x475569,.05],[.48,.03,0x64748b,.105]].forEach(a=>{const m=new THREE.Object3D(),h=GC['hx'+a[0]]||(GC['hx'+a[0]]=new THREE.CylinderGeometry(a[0],a[0]*1.05,a[1],6).rotateY(PI/6).rotateX(PI/2));m.userData={g:h,c:a[2],w:a[1]>.05?.02:0};m.position.z=a[3];q.add(m)})});const sh=new THREE.Mesh(tw.sh||(tw.sh=(()=>{const c=new THREE.CircleGeometry(.68,24);c.userData.cached=1;return c})()),new THREE.MeshBasicMaterial({color:0,transparent:true,opacity:.24,depthWrite:false}));sh.position.z=.012;sh.name='nbsh';g.add(sh);if(b.id==='n_claw'){const[w,d,h]=CB[lv-1],q=new THREE.Mesh(tw.gl||(tw.gl=(()=>{const a=new THREE.BoxGeometry(1,1,1);a.userData.cached=1;return a})()),new THREE.MeshLambertMaterial({color:0xbfe9ff,transparent:true,opacity:.13,depthWrite:false}));q.name='n24gl';const F=FS(b,lv);q.scale.set(w*2*F,d*2*F,h*F);q.position.set(0,0,.1+(.36+h/2)*F);q.renderOrder=2;g.add(q);const ay=(d+.04)*F,az=.1+(.36+h+.38)*F-.02;for(let i=0;i<(lv>=3?2:1);i++){const c=mesh('claw0',q=>{claw(q,1);C(q,0x334155,0,0,.24,.05,.05,.12,{o:.014})});c.scale.setScalar(lv>=3?.62:lv>=2?.86:.8);c.position.set(lv>=3?(i?.3:-.3):0,ay,az);c.rotation.x=-.7;c.name='n24c'+i;g.add(c)}}
   else HS(lv).forEach((a,i)=>{const c=mesh('fs'+lv,q=>slipper(q,0,0,0,1,SC[lv-1]));c.position.set(a[0],a[1],a[2]+.1);c.scale.setScalar(a[3]);c.rotation.set(...a[4]);c.name='n24s'+i;g.add(c)});return g}
  {const _m=mkTowerMesh;mkTowerMesh=function(b,lv){return b&&b.n24&&TM[b.id]?tw(b,lv):_m.apply(this,arguments)};const _t=towerMesh3;towerMesh3=function(b){return b&&b.n24&&TM[b.id]?tw(b,N24._lv||1):_t.apply(this,arguments)}}
