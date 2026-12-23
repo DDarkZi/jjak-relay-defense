@@ -55,6 +55,11 @@
 | `night_ui_20261224.jpg` | v34.3 화면 다듬기 전후: 스테이지 창·웨이브 카드·타워 정보 줄·숙련도 안내(js/uipol.js, ?up=0) |
 | `night_new24_20261224.jpg` | v34.4 신작 새 3종(등쪼기새·저어새·뻐꾸기)+새끼, 타워 2종(엄마 슬리퍼·인형뽑기) 1~4성과 게임 장면(js/new24.js, ?n24=0). 옛 새와의 짝 비교는 짐 → 2차 다듬는 중 |
 | `night_tower_20261224.jpg` | v34.5 타워 모양·쏘기/맞기·숙련 특기 전후(js/towerfx.js, ?tfx=0) |
+| `night_birds_20261224.jpg` | v34.6 새 54종 전후와 메인 화면(낮은 각도) 전후(js/birdpolish2.js, ?bp3=0) |
+| `night_fx_20261224.jpg` | v34.6 조합 스킬 10종·네 겹 분해·새 능력 순간·걸음 전후(js/birdfx.js·skillfx.js, ?bfx2=0) |
+| `night_hero_20261224.jpg` | v34.6 영웅 필살기 전후·소풍 도시락(js/hero2.js ?hr2=0, js/picnic.js ?pic=0) |
+| `night_vs_20261224.jpg` | v34.6 2인 황금알·KO·결과창, 8인 결과표(윗줄 전, 아랫줄 후) |
+| `night_icons_20261224.jpg` | v34.6 아이콘(홈 아이콘·사용자 그림·우리 그림·화면 전후, js/iconart.js, ?ico=0) |
 | `hero_stage_mock3_20261223.jpg` · `hero_stage_mock_boss_20261223.jpg` | 스테이지 영웅 시안(게임에 아직 없음). 허수아비·냥냥 청소기·춤추는 풍선, 보스 예고 칸을 막는 장면. 조사 docs/meetings/2026-12-23-리서치_스테이지영웅.md |
 | `birds_v33_board_20261223.jpg` · `birds_v33_all1_20261223.jpg` · `birds_v33_all2_20261223.jpg` | v33.0 새 109종 전체를 새로 그림. board = 같은 판을 끄기(예전)·켜기(새 그림)로 비교, all1·all2 = 전체 목록(게임 카메라 각도). 코드 js/newbirds.js `NB.D`, 끄기 `?nb=0` |
 | `mastery_tree_v32.6.jpg` | 숙련도 화면 전(맨 왼쪽, 별 9개)→후(대포·새총 Lv8·코일, 별 19개 나무) |
