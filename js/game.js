@@ -4579,7 +4579,7 @@ function heroBoard(dt){if(!S||!Sc||!S.pl)return;if(S.stg){HB.forEach(e=>{if(e.m)
   if(!e.shown||e.home!==home||e.v!==v){e.x=tx;e.y=home?ty:ty-1.6;e.home=home;e.v=v}
   const dx=tx-e.x,dy=ty-e.y,d=Math.hypot(dx,dy),walk=d>.04;if(walk){const k=Math.min(1,dt*3.2/d);e.x+=dx*k;e.y+=dy*k;e.m.rotation.z=Math.atan2(dx,-dy)}else e.m.rotation.z+=(0-e.m.rotation.z)*Math.min(1,dt*6);
   e.m.position.set(e.x,e.y,walk?Math.abs(Math.sin(S.t*12+i))*.05:0);e.m.scale.setScalar(home?1.3:1.05);e.m.visible=true;birdAnim(e.h,S.t+i,walk);
-  if(!home){const an=i?aiTag(S.pl[i]):'',lbl=i===0?'나':`${(i+S.off)%8+1}번`,TW=160;if(!e.tag||e.tagTxt!==lbl){if(e.tag)Sc.remove(e.tag);e.tag=new THREE.Sprite(new THREE.SpriteMaterial({map:tagTex(lbl,TW),transparent:true,depthTest:false}));e.tag.scale.set(1.6*TW/160,.44,1);e.tag.renderOrder=46;e.tagTxt=lbl;Sc.add(e.tag)}
+  if(!home){const an=i?aiTag(S.pl[i]):'',lbl=i===0?'나':S.duo?'상대':`${(i+S.off)%8+1}번`,TW=160;if(!e.tag||e.tagTxt!==lbl){if(e.tag)Sc.remove(e.tag);e.tag=new THREE.Sprite(new THREE.SpriteMaterial({map:tagTex(lbl,TW),transparent:true,depthTest:false}));e.tag.scale.set(1.6*TW/160,.44,1);e.tag.renderOrder=46;e.tagTxt=lbl;Sc.add(e.tag)}
    e.tag.visible=true;e.tag.position.set(e.x,e.y+.1,1.35);e.tag.scale.set(.85/(Sc.scale.x||1),.3,1)}else if(e.tag)e.tag.visible=false;
   e.shown=1;seen.add(i)}
  HB.forEach((e,i)=>{if(!seen.has(i)){if(e.m)e.m.visible=false;if(e.tag)e.tag.visible=false;e.shown=0}})}
