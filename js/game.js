@@ -4129,6 +4129,7 @@ let FURT=null;function furTex(){if(FURT)return FURT;const c=document.createEleme
   if(MC.glowV)MC.glowV.opacity=.3+.2*Math.sin(clock*2.6);if(MC.twx)MC.twx.opacity=.32+.22*Math.sin(clock*3.2);// 전설 오라 맥박
   stepEm(dt);stepSys(PA,dt);stepSys(PN,dt);stepPools(dt)};
  A._stat=()=>({pa:PA&&PA.live,pn:PN&&PN.live,em:EM.length});
+ A.tkit=()=>({TD,REC,spiral,flask,bubbles,tgt,cx,bake,base,crown,legend,feather,sparks,torch,puff,fanHead,eyes,bird,TMAT,kq,mat});/* 🎯 js/towerfx.js가 씀 */
  return A})();
 
 $('cv').addEventListener('pointerdown',e=>{if(!S||over||!Cam)return;const r=$('cv').getBoundingClientRect();
