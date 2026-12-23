@@ -92,3 +92,5 @@
 /* 속성 카드: 판 높이가 낮은 폰(360x740 등)에선 한 단계 작게 */
 @media (max-height:800px){.u35 #aug .augw:not(.stgcd) .augc{padding:5px 5px 6px;gap:2px}.u35 #aug .augw:not(.stgcd) .augc>i{font-size:28px;line-height:1}.u35 #aug .augw:not(.stgcd)>h2{margin:0 0 3px;font-size:var(--u-t6,22px)}.u35 .augc .u35p{gap:1px}.u35 .augc .u35p>span{height:29px}.u35 .u35p img{width:28px;height:28px}.u35 #aug .u35p q{width:24px;height:24px;margin:2px}.u35 .augc em.u35b{padding:2px 4px;line-height:1.15}.u35 .u35b img,.u35 #aug .u35b q{width:28px;height:28px}.u35 .u35b s{line-height:1.1}.u35 #aug .augc:has(.cb) em s{display:none}.u35 #aug .augc em.cb:before{content:'조합 '}.u35 #aug .augr,.u35 #aug .augx{margin-top:8px}}
 @media (max-height:700px){.u35 #aug .augc .u35p>span{height:24px}.u35 .u35p img{width:23px;height:23px}.u35 #aug .u35p q{width:20px;height:20px;margin:1px}}
+.u35 #ncopy{flex:none;white-space:nowrap}
+.uip #shopm #shopmsg:empty{display:none}.uip #shopm .shopnote{margin:2px 0 0;text-wrap:balance;word-break:keep-all}

@@ -2,7 +2,7 @@
    새를 제목 아래 ~ 모드 카드 위의 빈 자리에 꼭 맞게 넣음. 카드 높이·화면 크기·새 키가 달라도 스스로 다시 맞춤.
    카메라는 조금 낮추고 LC.setViewOffset으로 보이는 자리를 옮김 → 정찰새 고르기 창(hero)·광장은 예전 그대로.
    lobbyFrame이 그리기 바로 전에 aiLobby를 부르므로 그걸 감쌈(이때 카메라 위치·크기는 이미 정해져 있음) */
-const LOB2={on:!/[?&]lob=0/.test(location.search),lh:null,n:0,b0:0,big:1.16,top:1.2,w:.6,r:null,ai:.33};
+const LOB2={on:!/[?&]lob=0/.test(location.search),lh:null,n:0,b0:0,big:1.16,top:1.2,w:.6,r:null,ai:.3};
 (function(){const G={s:[.82,.82,1.12],z:.95},N={s:[.84,.84,.9],z:.62};
  /* 새의 진짜 키와 폭(안 보이는 부품은 뺌) */
  const size=()=>{const bx=new THREE.Box3(),q=new THREE.Box3(),r=LH.rotation.z,z=LH.position.z;LH.rotation.z=0;LH.position.z=.02;LH.updateMatrixWorld(true);
@@ -24,4 +24,4 @@ const LOB2={on:!/[?&]lob=0/.test(location.search),lh:null,n:0,b0:0,big:1.16,top:
   if(LOB2.mid!==mid){LOB2.mid=mid;$('lstage').style.setProperty('--lx',mid+'px')}
   _a.apply(this,arguments);if(!LAI||!LAI.visible)return;
   /* AI 드론: 화면 오른쪽 끝에 붙되 새에서 너무 멀어지지 않게 */
-  LAI.scale.setScalar(ds);const x=Math.min(LOB2.w+.5,(R.x1-mid)/(u*k*1.09)-ds*1.12)/* 프로펠러 끝까지 화면 안(v35) */,z=.86+Math.sin(t*1.7)*.05;LAI.position.set(x,-.55,z);const q=P(x,-.55,z+.1),B=$('aib');B.style.left=q[0]/W*100+'%';B.style.top=q[1]/H*100+'%';/* 말풍선이 제목을 가리면 드론 아래로 */const sp=B.lastChild;if(sp.style.display!=='none'&&LOB2.sp!==sp.textContent){LOB2.sp=sp.textContent;B.classList.remove('dn');if(B.getBoundingClientRect().top-(parseFloat(getComputedStyle(sp).bottom)||24)-sp.offsetHeight<document.querySelector('#title .llogo').getBoundingClientRect().bottom+2)B.classList.add('dn')}}})();
+  LAI.scale.setScalar(ds);const x=Math.min(LOB2.w+.5,(R.x1-mid)/(u*k*1.09)-ds*1.02)/* 프로펠러 끝까지 화면 안(v35) */,z=.86+Math.sin(t*1.7)*.05;LAI.position.set(x,-.55,z);const q=P(x,-.55,z+.1),B=$('aib');B.style.left=q[0]/W*100+'%';B.style.top=q[1]/H*100+'%';/* 말풍선이 제목을 가리면 드론 아래로 */const sp=B.lastChild;if(sp.style.display!=='none'&&LOB2.sp!==sp.textContent){LOB2.sp=sp.textContent;B.classList.remove('dn');if(B.getBoundingClientRect().top-(parseFloat(getComputedStyle(sp).bottom)||24)-sp.offsetHeight<document.querySelector('#title .llogo').getBoundingClientRect().bottom+2)B.classList.add('dn')}}})();

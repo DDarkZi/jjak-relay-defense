@@ -7,7 +7,7 @@ const U35={on:!/[?&]ui35=0/.test(location.search),wn:35,out:[.5,.52,.6],stone:[1
 (function(){if(!U35.on)return;document.body.classList.add('u35');
  /* ① 판 타일 색: 판 안 타일은 크기 .97, 밖은 1(hex3Theme). 둥지 판은 제 색이 있어 그대로 */
  let bm=[];const _up=ART.update;ART.update=function(a){const r=_up.apply(this,arguments);try{if(S&&!S.sim&&!NEST&&(!bm.length||!bm[0].parent))U35.board(a.view||0)}catch(e){}return r};
- U35.board=v=>{bm=[];Sc.traverse(o=>{if(o.isInstancedMesh&&o.renderOrder===-1&&o.instanceColor)bm.push(o)});const st=((v+(S.off||0))%8)%5===2,O=U35.out,G=U35.stone;
+ U35.board=v=>{bm=[];Sc.traverse(o=>{if(o.isInstancedMesh&&o.renderOrder===-1&&o.instanceColor)bm.push(o)});const ch=S.stg&&STG_CH[S.stg.d.c],st=((v+(S.off||0))%8)%5===2&&!(ch&&(ch.snow||ch.night)),/* 눈·밤 챕터는 푸른빛이 맞음 */O=U35.out,G=U35.stone;
   bm.forEach(m=>{const M=m.instanceMatrix.array,C=m.instanceColor.array;for(let i=0;i<m.count;i++){const k=Math.hypot(M[i*16],M[i*16+1])<.985?(st?G:null):O;if(k)for(let j=0;j<3;j++)C[i*3+j]*=k[j]}m.instanceColor.needsUpdate=true})};
  /* ② 사진 */
  const item=k=>k[0]==='u'?UB[k.slice(2)]:TB[k.slice(2)],shot=k=>{if(!DXC['s_'+k])try{thumbOne(k)}catch(e){DXC['s_'+k]=''}return DXC['s_'+k]};
@@ -15,12 +15,12 @@ const U35={on:!/[?&]ui35=0/.test(location.search),wn:35,out:[.5,.52,.6],stone:[1
  const ph=()=>[...T,...U].forEach(x=>{const i=x.el&&x.el.querySelector('i');if(i)i.dataset.ph=[...x.n][0]});ph();
  let f=0;const _t=shopThumbTick;shopThumbTick=function(){if(!SHQd){_t();if(!SHQd)return}
   for(let i=SHQ.length;i--;)if(DXC['s_'+SHQ[i]]!==undefined)put(SHQ.splice(i,1)[0]);
-  if(!SHQ.length||(!augOn&&!(S.cdn>0)&&f++%2))return;let j=SHQ.findIndex(k=>{const x=item(k);return x&&x.el&&x.el.offsetParent});const k=SHQ.splice(j<0?0:j,1)[0];shot(k);put(k)};
+  if(!SHQ.length||(!augOn&&!(S.cdn>0)&&S.t>4&&f++%2))return;let j=SHQ.findIndex(k=>{const x=item(k);return x&&x.el&&x.el.offsetParent});const k=SHQ.splice(j<0?0:j,1)[0];shot(k);put(k)};
  /* 메인 화면에서 쉴 때만 한 장씩(판·창이 열리면 멈춤) */
- const idle=window.requestIdleCallback?g=>requestIdleCallback(g,{timeout:1500}):g=>setTimeout(g,60);let wq=null;
- const warm=()=>{if(!wq)wq=[...T.map(t=>'t_'+t.id),...U.filter(u=>!u.hidden).slice(0,14).map(u=>'u_'+u.id)];if(S&&!over)return;
-  while(wq.length&&DXC['s_'+wq[0]]!==undefined)wq.shift();if(!wq.length)return;if(!document.hidden&&$('lmodes')&&$('lmodes').offsetParent)shot(wq.shift());setTimeout(()=>idle(warm),180)};U35.warm=warm;
- if(typeof WebGLRenderingContext!=='undefined')addEventListener('load',()=>setTimeout(()=>idle(warm),3500));
+ const idle=window.requestIdleCallback?g=>requestIdleCallback(g,{timeout:700}):g=>setTimeout(g,60);let wq=null;
+ const warm=()=>{if(!wq)wq=[...T.filter(t=>!t.tech&&!t.combo&&!t.hidden).map(t=>'t_'+t.id),...U.filter(u=>!u.hidden).slice(0,6).map(u=>'u_'+u.id),...T.filter(t=>t.tech&&!t.combo).map(t=>'t_'+t.id)];if(S&&!over)return;
+  while(wq.length&&DXC['s_'+wq[0]]!==undefined)wq.shift();if(!wq.length)return;if(!document.hidden&&$('lmodes')&&$('lmodes').offsetParent)shot(wq.shift());setTimeout(()=>idle(warm),220)};U35.warm=warm;
+ if(typeof WebGLRenderingContext!=='undefined')addEventListener('load',()=>setTimeout(()=>idle(warm),2500));
  /* 빈 자리(data-pk)를 한 프레임에 한 장씩 채움 */
  const slot=k=>DXC['s_'+k]?`<img src="${DXC['s_'+k]}" alt="">`:`<q data-pk="${k}">${[...item(k).n][0]}</q>`;let run=0;
  const fill=()=>{const q=document.querySelector('#aug q[data-pk],#wn q[data-pk]');if(!q){run=0;return}const k=q.dataset.pk,p=shot(k);if(p){const m=new Image();m.alt='';m.src=p;q.replaceWith(m)}else q.removeAttribute('data-pk');requestAnimationFrame(fill)};
