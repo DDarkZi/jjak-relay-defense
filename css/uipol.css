@@ -94,3 +94,11 @@
 @media (max-height:700px){.u35 #aug .augc .u35p>span{height:24px}.u35 .u35p img{width:23px;height:23px}.u35 #aug .u35p q{width:20px;height:20px;margin:1px}}
 .u35 #ncopy{flex:none;white-space:nowrap}
 .uip #shopm #shopmsg:empty{display:none}.uip #shopm .shopnote{margin:2px 0 0;text-wrap:balance;word-break:keep-all}
+/* ---------- v35.1 메인 배경(js/plaza2.js, 끄기 ?pz2=0) ---------- */
+#lsky2{position:absolute;inset:0;overflow:hidden;z-index:-1;pointer-events:none;background:#1d1740}#lsky2>canvas{position:absolute;left:50%;top:0;width:max(100%,56vh);height:78%;transform:translateX(-50%)}
+#lsky2 .fk{position:absolute;width:min(300px,72%);aspect-ratio:7/5}#lsky2 .fk canvas{position:absolute;inset:0;width:100%;height:100%}
+#lsky2 .k1{left:34%;top:17%;animation:skF 17s ease-in-out infinite alternate}#lsky2 .k2{left:-7%;top:12%;animation:skF 12s ease-in-out infinite alternate-reverse}
+#lsky2 .w0{animation:skW .56s steps(1) infinite}#lsky2 .w1{animation:skW .56s steps(1) -.28s infinite}
+@keyframes skW{0%{visibility:visible}50%{visibility:hidden}}@keyframes skF{from{transform:translate(9%,6%) scale(.86)}to{transform:translate(-7%,-3%) scale(1.06)}}
+.sky2 .lobby:before{opacity:0}
+@media (prefers-reduced-motion:reduce){#lsky2 *{animation:none!important}#lsky2 .w1{visibility:hidden}}
