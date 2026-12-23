@@ -5,7 +5,7 @@
 const PIC={on:!/[?&]pic=0/.test(location.search),pr:.3,n:8,eat:1.5,life:3,force:0};const PCV={};
 function picSt(){const st=S&&S.stg;return st&&st.pk&&!st.done?st:null}
 function picLive(){const st=picSt();return st&&st.pk.t!=null&&!st.pk.end?st.pk:null}
-function picInit(st){const d=st.d,nW=d.W.length;if(d.mode||(typeof NEST!=='undefined'&&NEST)||(!d.c&&!d.s)||nW<3||st.tb||(st.tn&&!PIC.force))return;const re=!S.sim&&!STG.auto,m=re?SV.pkM||0:0;if(!PIC.force&&Math.random()>=PIC.pr+.12*m){if(re){SV.pkM=m+1;svSave()}return}if(re){SV.pkM=0;svSave()}
+function picInit(st){const d=st.d,nW=d.W.length;if(d.mode||(typeof NEST!=='undefined'&&NEST)||(!d.c&&!d.s)||nW<3||st.tb||(st.tn&&!PIC.force))return;const re=!(S&&S.sim)&&!STG.auto,m=re?SV.pkM||0:0;if(!PIC.force&&Math.random()>=PIC.pr+.12*m){if(re){SV.pkM=m+1;svSave()}return}if(re){SV.pkM=0;svSave()}
  st.pk={wi:1+Math.floor(Math.random()*(nW-(d.boss?1:2))),dl:3+Math.random()*3,left:PIC.n,t:null}}
 function picDrop(st){const p=S.pl[0],k=st.pk,pa=(bfs(p.grid,COLS>>1,0)||[]).filter(q=>q.y>=2&&q.y<=ROWS-3&&!p.grid[q.y][q.x]&&!(st.fn&&st.fn.L||[]).some(o=>Math.hypot(o.x-q.x,o.y-q.y)<1.5));if(!pa.length){k.end=1;return}
  let b=null;for(const q of pa){const v=hrNear(p,cellX(q.x,q.y),cellY(q.y)).length+Math.random()*1.5;if(!b||v>b.v)b={v,x:q.x,y:q.y}}k.x=b.x;k.y=b.y;k.t=S.t;if(!S.sim){sfx('hr_leap');if(!STG.auto&&(SV.pkT||0)<3){SV.pkT=(SV.pkT||0)+1;svSave();stT(`${si('gift')} 소풍 도시락이 떨어졌어요! 두면 새들이 먹느라 멈추고, 톡 누르면 영웅이 주워 와요`)}}}
