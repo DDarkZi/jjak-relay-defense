@@ -654,7 +654,7 @@ header .si{width:18px;height:18px;vertical-align:-3px}header button .si{width:20
 .shcd.deal{border-color:var(--yl)}.shh{color:var(--yl);font-weight:900;margin:8px 2px 6px;display:flex;align-items:center;gap:5px;font-size:14px}.shh .si{width:18px;height:18px}
 .shsub{font-size:12px!important;display:flex;gap:4px;align-items:flex-start}.shsub .si{flex:none}
 .shmk{background:var(--nv2);border:3px solid #000;border-radius:14px;padding:8px 10px;color:#fff}.shmk summary{font-weight:800;display:flex;align-items:center;gap:5px}.shmk a{color:var(--sk)}
-.mrow .mc b{font-size:15px;white-space:nowrap;letter-spacing:-.5px}
+.mrow .mc b{font-family:"Jua",system-ui,sans-serif;font-size:18px;white-space:nowrap;letter-spacing:-.6px;-webkit-text-stroke:3.5px #000}
 #mPlay{width:100%!important;height:auto!important;min-height:58px;padding:10px 0 12px!important;font-size:22px!important;line-height:1.2;white-space:nowrap;flex:none}
 /* 🖼 v30.1 메인 모드 카드 그림(사용자 그림 assets/ui/mode/*.webp) + 이모티콘 자리 아이콘 */
 .mc.art{background-size:cover;background-position:center 35%}
@@ -876,3 +876,5 @@ body:has(#tut) #aug{visibility:hidden}
 #game.stgm #msAW{max-width:calc(100% - 126px)}#game.stgm #toast{pointer-events:none}
 @media (max-height:700px){#game.stgm #toast{top:58px!important;max-height:104px;overflow:hidden}}
 @media (max-width:345px){.m3n{width:68px}.m3n span{font-size:11px;max-width:70px;padding:2px 3px;letter-spacing:-.4px}.m3l{width:17px;height:17px;margin:-8.5px;font-size:10px}.m3s b{font-size:11px}.m3s small{font-size:10px;padding:2px 1px;letter-spacing:-.5px}}
+.stgmap .stghd{flex-wrap:nowrap}.stgmap .stghd .mhd{min-width:0;white-space:nowrap}.stgmap .stghd>button{flex:none}@media (max-width:345px){.stgmap .stghd .mhd{font-size:18px;padding-left:12px;padding-right:12px}.stgmap .stghd small{font-size:13px;margin-left:4px}.mrow .mc b{font-size:16.5px}}
+#herox{flex:none;min-height:44px}@media (max-height:430px){#herox{font-size:17px;padding:8px 18px;line-height:1.2}}
