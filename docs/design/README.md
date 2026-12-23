@@ -37,6 +37,7 @@
 | `hero_candidates_20261223.jpg` · `hero_candidates_board_20261223.jpg` | 스테이지 영웅 후보 3명(허수아비·고양이 로봇청소기·춤추는 풍선 인형), 모양은 js/herokit.js(아직 게임에서 안 부름). 필살기 장면은 연출 그림 |
 | `bird_newstyle_test_20261223.jpg` · `bird_newstyle_board_20261223.jpg` | 전(왼)→후(오): 영웅과 같은 방식으로 다시 만든 새 4종 시험(삐약이·튜브 오리·펭귄·닭둘기). 게임엔 아직 안 넣음, js/herokit.js `HEROM.bird(id)` |
 | `birds_v33.1_before_after_20261223.jpg` · `birds_v33.1_all1_20261223.jpg` · `birds_v33.1_all2_20261223.jpg` | v33.1 새 그림 다듬기(왼쪽 v33.0 → 오른쪽 v33.1). 눈을 얼굴 곡면에 맞춰 크고 동그랗게, 날개 두 가지 색, 소품 1.1~1.2배, 펭귄 삼형제·찌르레기 투구·시조새·태풍 등 30여 종 소품 새로. 회의록 docs/meetings/2026-12-23-디자인회의_새v33.1.md |
+| `hero_stage_mock3_20261223.jpg` · `hero_stage_mock_boss_20261223.jpg` | 스테이지 영웅 시안(게임에 아직 없음). 허수아비·냥냥 청소기·춤추는 풍선, 보스 예고 칸을 막는 장면. 조사 docs/meetings/2026-12-23-리서치_스테이지영웅.md |
 | `birds_v33_board_20261223.jpg` · `birds_v33_all1_20261223.jpg` · `birds_v33_all2_20261223.jpg` | v33.0 새 109종 전체를 새로 그림. board = 같은 판을 끄기(예전)·켜기(새 그림)로 비교, all1·all2 = 전체 목록(게임 카메라 각도). 코드 js/newbirds.js `NB.D`, 끄기 `?nb=0` |
 | `mastery_tree_v32.6.jpg` | 숙련도 화면 전(맨 왼쪽, 별 9개)→후(대포·새총 Lv8·코일, 별 19개 나무) |
 | `towers5_v32.5.jpg` | 그물포·아이스크림·낙뢰 예보기·방귀 선풍기·달걀 전(위)→후(아래) |
