@@ -59,10 +59,11 @@ const NB=(function(){
  function wing(p,q,o,t){const l=o.wl||1,c=o.wc==null?o.c:o.wc,P=sc(WS[t],l).map(a=>a.map((v,i)=>i%2?v*1.08:v));X(p,c,0,0,-.02,P,.05,{mir:q<0,o:.02});
   if(o.wt!=null)X(p,mixC(c,o.wt),0,.02*l,.03,P.map(a=>a.map(v=>v*.66)),.012,{mir:q<0,o:0});if(o.wi!=null)E(p,o.wi,q*.15*l,.03,.03,.14*l,.09*l,.03,{o:0})}
  /* ---------- 몸 ---------- */
- function base(o,air){const h=new THREE.Group(),W=[],S=[],lg=o.lg||0,nk=o.nk||0,b=o.b||[1,1,1],k={h,R:o.hr||.245,lg,c:o.c,hc:o.hc==null?o.c:o.hc,air,S,o};
+ function base(o,air){const h=new THREE.Group(),W=[],S=[],lg=o.lg||0,nk=o.nk||0,b=o.b||[1,1,1],k={h,W,R:o.hr||.245,lg,c:o.c,hc:o.hc==null?o.c:o.hc,air,S,o};
   const one=o.one;let hd,r=one?(o.r||.33):(o.r||.29);const z0=k.z0=(one?r+.05:.33)+lg;k.r=r;k.bx=r*b[0];
   k.sep=(n,f)=>{const g=new THREE.Group();f(g);S.push([n,g])};
   const w=(q)=>{const g=new THREE.Group();g.position.set(q*(air?k.bx*.72:k.bx*1),air?.05:-.01,z0+(one?.03:.1));W.push(g);return g};
+  if(o.raw){hd=G(h,0,o.raw.y,o.raw.z);k.R=o.raw.R;k.hz=o.raw.z;k.nz=z0+.24;k.hd=hd;if(o.ey!=='0')eyes(hd,k,o);return{h,hd,k,W}}/* 몸을 원본에서 가져오는 합성 새(birdfusion.js): 눈만 그림 */
   if(one){E(h,o.c,0,0,z0,r*1.05*b[0],r*b[1],r*b[2],{o:.022});if(o.be!=null)E(h,o.be,0,-r*.53,z0-r*.4,r*.64,r*.44,r*.5,{o:0});k.R=r;k.fz=o.fz==null?r*.32:o.fz;hd=G(h,0,0,z0+k.fz);k.nz=z0-r*.55}
   else{E(h,o.c,0,.04,z0,r*1.08*b[0],r*1.04*b[1],r*.98*b[2],{o:.022});if(o.be!=null)E(h,o.be,0,-.09,z0-.04,r*.86*b[0],r*.72*b[1],r*.82*b[2],{o:0});
    const hz=k.hz=z0+.43+nk;if(nk)L(h,o.nc==null?k.hc:o.nc,[[0,-.02,z0+.12],[0,.03,z0+.2+nk*.35],[0,-.03,hz-.12]],o.nr||.085,{o:.018});hd=G(h,0,-.07,hz);E(hd,k.hc,0,0,0,k.R*1.05,k.R,k.R,{o:.022});k.nz=z0+.24+nk}
@@ -247,9 +248,9 @@ const NB=(function(){
  /* 부품 그룹 → 색 한 덩이 + 외곽선 한 덩이. 외곽선은 같은 자리 꼭짓점의 법선을 평균내 모서리가 갈라지지 않게 */
  function merge(root,skip){root.updateMatrixWorld(true);const inv=new THREE.Matrix4().copy(root.matrixWorld).invert(),P=[],N=[],Cc=[],OP=[],M=new THREE.Matrix4(),col=new THREE.Color(),v=new THREE.Vector3(),NM=new THREE.Matrix3();
   root.traverse(o=>{const g=o.userData.g;if(!g)return;for(let q=o;q;q=q.parent)if(skip&&skip.has(q)&&q!==root)return;
-   const ge=g.index?(g.userData.ni||(g.userData.ni=g.toNonIndexed())):g,p=ge.attributes.position,n=ge.attributes.normal,ct=p.count;M.multiplyMatrices(inv,o.matrixWorld);if(o.userData.mir){const S=new THREE.Matrix4().makeScale(-1,1,1);M.multiply(S)}const fl=M.determinant()<0;NM.getNormalMatrix(M);col.setHex(o.userData.c||0);const w=o.userData.w,A=new Float32Array(ct*3),Q=new Float32Array(ct*3);
+   const ge=g.index?(g.userData.ni||(g.userData.ni=g.toNonIndexed())):g,p=ge.attributes.position,n=ge.attributes.normal,ct=p.count;M.multiplyMatrices(inv,o.matrixWorld);if(o.userData.mir){const S=new THREE.Matrix4().makeScale(-1,1,1);M.multiply(S)}const fl=M.determinant()<0;NM.getNormalMatrix(M);col.setHex(o.userData.c||0);const vc=ge.attributes.color;const w=o.userData.w,A=new Float32Array(ct*3),Q=new Float32Array(ct*3);
    for(let i=0;i<ct;i++){v.fromBufferAttribute(p,i).applyMatrix4(M);A.set([v.x,v.y,v.z],i*3);v.fromBufferAttribute(n,i).applyMatrix3(NM).normalize();Q.set([v.x,v.y,v.z],i*3)}
-   const od=i=>fl?i-(i%3)+[0,2,1][i%3]:i;for(let i=0;i<ct;i++){const j=od(i)*3;P.push(A[j],A[j+1],A[j+2]);N.push(Q[j],Q[j+1],Q[j+2]);Cc.push(col.r,col.g,col.b)}
+   const od=i=>fl?i-(i%3)+[0,2,1][i%3]:i;for(let i=0;i<ct;i++){const j=od(i)*3;P.push(A[j],A[j+1],A[j+2]);N.push(Q[j],Q[j+1],Q[j+2]);vc?Cc.push(vc.array[j],vc.array[j+1],vc.array[j+2]):Cc.push(col.r,col.g,col.b)}
    if(w){const mp=new Map(),ky=i=>Math.round(A[i*3]*2e3)+'_'+Math.round(A[i*3+1]*2e3)+'_'+Math.round(A[i*3+2]*2e3),K=[];for(let i=0;i<ct;i++){const k=K[i]=ky(i);let a=mp.get(k);if(!a)mp.set(k,a=[0,0,0,[]]);const nx=Q[i*3],ny=Q[i*3+1],nz=Q[i*3+2];if(!a[3].some(b=>b[0]*nx+b[1]*ny+b[2]*nz>.98)){a[3].push([nx,ny,nz]);a[0]+=nx;a[1]+=ny;a[2]+=nz}}
     for(let i=0;i<ct;i++){const j=od(i),a=mp.get(K[j]),l=Math.hypot(a[0],a[1],a[2])||1,W=w*(a[3].length>1&&a[3].length<5?1.25:1);OP.push(A[j*3]+a[0]/l*W,A[j*3+1]+a[1]/l*W,A[j*3+2]+a[2]/l*W)}}});
   const mk=(p,n,c)=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));if(n)g.setAttribute('normal',new THREE.Float32BufferAttribute(n,3));if(c)g.setAttribute('color',new THREE.Float32BufferAttribute(c,3));g.computeBoundingSphere();g.computeBoundingBox();g.userData.cached=1;return g};
