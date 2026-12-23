@@ -822,3 +822,43 @@ body:has(#tut) #aug{visibility:hidden}
 .m3x{color:#b9b4e6}.m3c.on .m3x{color:#7a5a12}.m3c .m3x b{font-size:12px}
 .m3t .si{position:static;width:20px;height:20px}.m3t .m3n.pk .m3i .si{width:25px;height:25px}.msc.op{overflow:clip}
 .m3dt{position:sticky;bottom:0;z-index:3;background:#1e1b4b;padding:4px 0 6px;gap:5px}.m3dt .mshd{margin:0 2px}
+
+/* v32.5 화면 회의(좁은 폰 360·보통 폰 412): 스테이지 고르는 창 · 타워 정보 칸 · 대전 결과표 · 웨이브 카드 */
+/* 스테이지 고르는 창: 나오는 새를 같은 크기 4칸으로 */
+.stgpb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.stgpb span{min-width:0;padding:4px 2px 5px;justify-content:flex-start}
+.stgpb small{max-width:100%;line-height:1.2;word-break:keep-all;overflow-wrap:anywhere}
+.sbrs{max-width:100%;gap:2px;margin-top:3px}.sbrs i{padding:1px 4px;line-height:1.25;white-space:nowrap}
+.stgpc small,.stgpm small{font-size:12px}.stgpc .stgpb small{font-size:11px}.stgpc .m,.stgpk{word-break:keep-all}.stgpk small{line-height:1.4}
+/* 타워 정보 칸: 글 세 줄 + 엄지로 누를 만한 버튼 */
+#ib{height:62px;padding:4px 6px}
+#ib>span:first-child{-webkit-line-clamp:3;line-height:17px;word-break:keep-all;overflow-wrap:anywhere}
+#ib>span:first-child:has(.mst2w){display:block;max-height:54px;line-height:15px;overflow:hidden auto;scrollbar-width:none}#ib .mst2w{max-height:none}/* 특성 칩이 많으면 손가락으로 밀어서 더 보기 */
+#ib>span:first-child b{font-size:13px}
+#ib>span:last-child{gap:5px}#ib>span:last-child>button{min-height:46px;box-sizing:border-box}
+#ib>span:last-child>button:last-child{width:38px;padding:0;font-size:15px;font-weight:800}
+#ib .up small,#ib .rm small{font-size:12px;font-weight:700}#ib .up span,#ib .rm span{font-size:13px;line-height:1.25}
+@media (max-width:430px){#ib .rm i{display:none}#ib .rm{padding:4px 9px}#ib .up{gap:3px;padding:4px 8px 4px 5px}}
+.skb small{font-size:11px}#it{font-size:11px}
+/* 8인 대전 결과표: 제목은 낱말로만 줄바꿈, 이름 칸이 남는 폭을 모두 씀 */
+#eres th{word-break:keep-all;line-height:1.2;vertical-align:bottom}
+#eres td.nm{width:99%;max-width:0}#eres td.nm .si{width:13px;height:13px;margin:0}
+#eP{word-break:keep-all}
+@media (max-height:700px){
+#end:not(.stgr)>div{padding:10px 10px 12px!important}
+#end:not(.stgr) #eT{font-size:30px!important;line-height:1}#end:not(.stgr) #eH{font-size:25px;margin:2px 0 4px!important}#end:not(.stgr) #eP{margin:2px 0 0}
+#end:not(.stgr) #eres table{margin:4px 0 2px;border-spacing:0 2px}#end:not(.stgr) #eres td{padding:2px 3px}
+}
+#end.stgr #eInfo{width:40px!important;height:40px}.cdc small{font-size:11px}
+/* 웨이브 카드: 설명을 크게, 등급 글자와 그림이 겹치지 않게 */
+#aug .stgcd .augc{padding:26px 5px 12px;gap:5px;justify-content:flex-start}
+#aug .stgcd .augc u{font-size:12px;font-weight:800;line-height:18px;padding:0}
+#aug .stgcd .augc b{font-size:17px}#aug .stgcd .augc s{font-size:13px;line-height:1.35;color:#fff}
+@media (max-width:380px){.sh button span.l3{letter-spacing:-.6px}}
+#eres td.nm{letter-spacing:-.3px}#end #eP{text-wrap:balance}
+@media (max-width:380px){#eres td.nm{letter-spacing:-.6px}#eres td.nm .si{width:11px;height:11px}.sh button span.l3 .si{width:9px;height:9px;margin:0}}
+/* 스테이지엔 '상대에게 준 피해'가 늘 0이라 뺌 → 좁은 폰에서 조합 스킬 버튼이 머리줄 밑으로 잘리지 않음 */
+#game.stgm .side .st:has(#dm){display:none}
+.cdc b{word-break:keep-all;overflow-wrap:anywhere}
+@media (max-width:430px){#ib .up.mx small{display:none}#ib>span:first-child:has(.mst2w) .si{width:12px;height:12px;margin:0}}
+.mscb button{min-height:36px}

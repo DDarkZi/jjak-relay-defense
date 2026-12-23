@@ -164,12 +164,14 @@ function stgMenu(){let m=$('stgm');try{stgGiftOld()}catch(e){}if(!m){m=document.
   setTimeout(()=>{me.classList.remove('hop');if(mk.go)stgInfo(mk.t[0],mk.t[1],H)},up?2300:1500)}}
 /* 챕터가 바뀔 때: 위로 올라가는 큰 글씨 */
 function stgUpBan(c){const e=document.createElement('div');e.className='stgup';e.innerHTML=`<small>${si('send')} 더 높이!</small><b>${si(STG_CH[c].ic)} 챕터 ${c+1} · ${STG_CH[c].n}</b><small>고도 ${STG_ALT[c]}</small>`;const m=$('stgm');if(m){m.append(e);setTimeout(()=>e.remove(),2200)}}
+/* v32.5 '독 강 / 얼음 약'은 뜻이 헷갈려서 이 창에서는 '독 저항 / 얼음 약점'으로 */
+function stgRSw(i){return typeof stgRS==='function'?stgRS(i).replace(/ 강<\/i>/g,' 저항</i>').replace(/ 약<\/i>/g,' 약점</i>'):''}
 /* 스테이지 미리보기: 나오는 새·웨이브 수·보스·별 기록 → ▶ 시작 */
 function stgInfo(c,s,h){const d=stgMake(c,s,h),C=STG_CH[c],n=stgSV()[d.key]||0,ids=[...new Set(d.W.flatMap(w=>w.g.map(g=>g[0])).filter(i=>i!=='@boss'))];
  const air=ids.some(i=>UB[i].t==='A'),stl=ids.some(i=>UB[i].stealth);let e=$('stgP');if(!e){e=document.createElement('div');e.id='stgP';$('stgm').append(e)}
  const bx=BOSSH[c],bo=bx&&SV.stgB&&SV.stgB[bx.id];
  e.innerHTML=`<div class="stgpc"><div class="stgpt">${stgTt(d)}</div><div class="stgps">${n?siStars(n):'첫 도전'} · ${si('wave')} 웨이브 ${d.W.length}개${d.mod&&!d.boss?` · ${si(d.mi)}${d.mod}`:''}</div>
-  <div class="stgpb">${ids.map(i=>`<span title="${UB[i].n}">${stgBI(i)}<small>${UB[i].sn||UB[i].n}</small>${typeof stgRS==='function'?stgRS(i):''}</span>`).join('')}</div>
+  <div class="stgpb">${ids.map(i=>`<span title="${UB[i].n}">${stgBI(i)}<small>${UB[i].sn||UB[i].n}</small>${stgRSw(i)}</span>`).join('')}</div>
   <div class="stgpm">${si('goal')} 도전: ${si(d.ms.i)}${d.ms.n} ${stgMsSV()[d.key]?si('win'):`<small>(+${STG_MSG}${si('feather')})</small>`}</div>
   ${d.boss?`<div class="stgpk">${si('boss')} 보스: <b>${C.bn}</b><br><small>${C.bk}</small>${C.bt?`<br><small>${si('tip')} ${C.bt}</small>`:''}<br><small>${si('unlock')} ${!h&&!bo?'깨면 이 보스가 정찰새로 열려요!':'보스 정찰새 해금 완료'}</small></div>`:''}
   <p class="m">${air?`${si('air')} 공중 새가 나와요(알 새총·깃털 대공·그물포)`:`${si('m_wall')} 지상 새만 나와요 · 벽으로 길을 늘려요`}${stl?' · 숨는 새는 부엉이 CCTV':''}</p>
