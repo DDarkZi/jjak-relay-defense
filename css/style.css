@@ -803,8 +803,8 @@ body:has(#tut) #aug{visibility:hidden}
 .m3g{position:absolute;left:-6%;right:-6%;bottom:-34px;height:72px;border-radius:50%;background:#2f7d4f;border:3px solid #000;box-shadow:inset 0 6px 0 #46a86b}
 .m3p{position:absolute;bottom:0;width:92px;height:92px;transform:translateX(-50%);object-fit:contain;filter:drop-shadow(0 3px 0 #0006);pointer-events:none}
 .m3t>svg path{fill:none;vector-effect:non-scaling-stroke;stroke-linecap:round}
-.m3o{stroke:#000;stroke-width:11}.m3o.lk{stroke-width:8;opacity:.6}.m3o.o{stroke-width:7;opacity:.6}.m3o.on{stroke-width:14}
-.m3b.op{stroke:#8a5a34;stroke-width:6}.m3b.lk{stroke:#4a4470;stroke-width:4}.m3b.o{stroke:#5b4a5e;stroke-width:3}
+.m3o{stroke:#000;stroke-width:11}.m3o.lk{stroke-width:8;opacity:.6}.m3o.o{stroke-width:8;opacity:.75}.m3o.oo{stroke-width:14}.m3o.on{stroke-width:14}
+.m3b.op{stroke:#8a5a34;stroke-width:6}.m3b.lk{stroke:#4a4470;stroke-width:4}.m3b.o{stroke:#7a5236;stroke-width:4}.m3b.oo{stroke:#8a5a34;stroke-width:9}
 .m3b.on{stroke:#ffd23f;stroke-width:8;filter:drop-shadow(0 0 5px #f59e0b)}
 .m3t.anim path.on{stroke-dasharray:600;stroke-dashoffset:600;animation:msdraw .6s ease-out forwards}
 .m3f{position:absolute;width:13px;height:13px;margin:-6px;border-radius:0 100% 0 100%;background:#6ee787;border:2px solid #000;transform:rotate(var(--r)) translate(8px,8px)}
@@ -822,10 +822,10 @@ body:has(#tut) #aug{visibility:hidden}
 .m3n.fin .m3i{border-radius:12px;transform:rotate(45deg);width:34px;height:34px}.m3n.fin .m3i .si{transform:rotate(-45deg)}.m3n.fin.pk .m3i{width:40px;height:40px;margin:-2px 0}.m3n.fin span{margin-top:3px}.m3n.fin.pk span{margin-top:6px}
 .m3n.aw{width:auto}.m3n.aw span{max-width:190px;white-space:nowrap}
 .m3d{position:absolute;width:13px;height:13px;margin:-6.5px;border-radius:50%;background:var(--tg);border:2px solid #000;opacity:.8}
-.m3s{position:absolute;top:258px;width:18%;min-height:112px;padding:6px 2px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:3px;border:3px solid #000;border-radius:12px;background:#3b4fd8;color:#fff;box-shadow:0 4px 0 #000,inset 0 3px 0 #ffffff40}
-.m3s b{font-size:12px;line-height:1.1;word-break:keep-all;text-align:center}.m3s small{font-size:11px;font-weight:900;color:#1b1526;background:#ffd23f;border:2px solid #000;border-radius:8px;padding:2px 4px;white-space:nowrap}
-.m3r{position:absolute;width:6px;margin:0 -3px;border-radius:4px;background:#2a2553;border:1px solid #000;display:flex;align-items:flex-end}.m3r u{display:block;width:100%;background:#ffd23f;border-radius:4px}
-.m3l{position:absolute;width:20px;height:20px;margin:-10px;border-radius:50%;border:2px solid #000;background:#3b3763;color:#b9b4e6;font-style:normal;font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center}.m3l.on{background:#ffd23f;color:#1b1526}
+.m3s{position:absolute;top:268px;width:20%;min-height:96px;padding:0;margin:0 -3px;display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:none;box-shadow:none;color:#fff}.m3s .m3i{width:44px;height:44px;filter:saturate(.75) brightness(.85)}
+.m3s b{font-size:12px;line-height:1.1;word-break:keep-all;text-align:center;background:#0d0a22e6;border-radius:8px;padding:2px 5px;margin-top:-4px;position:relative;z-index:1}.m3s small{font-size:11px;font-weight:900;color:#1b1526;background:#ffd23f;border:2px solid #000;border-radius:8px;padding:2px 5px;white-space:nowrap}
+.m3h{position:absolute;left:0;right:0;height:0;pointer-events:none}
+.m3l{position:absolute;z-index:1;top:-9px;transform:translateX(50%);font-style:normal;font-size:11px;line-height:16px;font-weight:900;color:#9a94c4;background:#17133b;padding:0 3px;border-radius:4px}.m3h .m3l[style^=left]{transform:translateX(-50%)}.m3h.on .m3l{color:#ffd23f}
 .m3dt{position:sticky;bottom:0;z-index:3;background:#1e1b4b;padding:7px 0 0;gap:4px}
 .m3c{display:flex;gap:9px;align-items:center;min-height:66px;padding:7px 9px;border:3px solid #000;border-radius:12px;box-shadow:0 3px 0 #000}
 .m3c.on{background:linear-gradient(90deg,#fff7d6,#ffe58a);color:#3b2a06}.m3c.lk{background:#2f2a58;color:#dcd8ff}
@@ -875,6 +875,6 @@ body:has(#tut) #aug{visibility:hidden}
 /* v32.6 작은 폰: 마법 버튼이 오른쪽 열을, 안내가 '다음 웨이브' 버튼을 가리지 않게 */
 #game.stgm #msAW{max-width:calc(100% - 126px)}#game.stgm #toast{pointer-events:none}
 @media (max-height:700px){#game.stgm #toast{top:58px!important;max-height:104px;overflow:hidden}}
-@media (max-width:345px){.m3n{width:68px}.m3n span{font-size:11px;max-width:70px;padding:2px 3px;letter-spacing:-.4px}.m3l{width:17px;height:17px;margin:-8.5px;font-size:10px}.m3s b{font-size:11px}.m3s small{font-size:10px;padding:2px 1px;letter-spacing:-.5px}}
+@media (max-width:345px){.m3n{width:68px}.m3n span{font-size:11px;max-width:70px;padding:2px 3px;letter-spacing:-.4px}.m3l{font-size:10px;padding:0 1px}.m3s b{font-size:11px}.m3s small{font-size:10px;padding:2px 1px;letter-spacing:-.5px}}
 .stgmap .stghd{flex-wrap:nowrap}.stgmap .stghd .mhd{min-width:0;white-space:nowrap}.stgmap .stghd>button{flex:none}@media (max-width:345px){.stgmap .stghd .mhd{font-size:18px;padding-left:12px;padding-right:12px}.stgmap .stghd small{font-size:13px;margin-left:4px}.mrow .mc b{font-size:16.5px}}
 #herox{flex:none;min-height:44px}@media (max-height:430px){#herox{font-size:17px;padding:8px 18px;line-height:1.2}}
