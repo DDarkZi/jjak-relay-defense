@@ -62,7 +62,7 @@ function funInit(st){const p=S.pl[0],q=FUN.force||FUN.CH[st.d.c],k=Array.isArray
   if(f.x==null){st.fn.k=null;return}
   if(k==='rod')f.ch=.35;else{f.dir=f.x?3:0;f.an=null;funBeam(st,p)}}}
 /* 보물새: 한 판에 많아야 1번, 안 나온 판이 이어지면 조금씩 잘 나옴 */
-function funBirdInit(st){const d=st.d,s=funSV(),nW=d.W.length,pr=FUN.bird.pr+.15*(s.m||0);if((!d.c&&!d.s)||nW<3)return;
+function funBirdInit(st){const d=st.d,s=funSV(),nW=d.W.length,pr=FUN.bird.pr+.15*(s.m||0);if((!d.c&&d.s<2)||nW<3)return;/* 1-2는 첫 영웅만: 보물새는 1-3부터 */
  if(Math.random()>=pr){if(!S.sim&&!STG.auto){s.m=(s.m||0)+1;svSave()}return}if(!S.sim&&!STG.auto){s.m=0;svSave()}
  const hi=nW-(d.boss?2:1);let wi=1+Math.floor(Math.random()*Math.max(1,hi-1));if(st.tn&&st.tn.wi===wi)wi=wi>1?wi-1:wi+1;st.tb={wi,dl:4+Math.random()*4,g:60+15*d.c}}
 
