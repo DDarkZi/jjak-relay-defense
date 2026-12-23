@@ -790,3 +790,6 @@ body:has(#tut) #aug{visibility:hidden}
 .pn{background:#0b0a24b8;border-radius:7px;padding:1px 6px}
 .pzh button{min-height:40px}.pzh #pzx{font-weight:800}
 #pmx .si,#pmx .si *{stroke:#fff}
+
+/* v32.3 전송 카드: 세 단어 이름은 세 줄까지 */
+.sh button span.l3{-webkit-line-clamp:3;font-size:10px;line-height:11px;overflow-wrap:anywhere}
