@@ -28,7 +28,7 @@ const CALM=(()=>{const X={on:!/[?&]calm=0/.test(typeof location!=='undefined'?lo
  const under=()=>{if(CH.length)for(const c of Sc.children)if(c.isSprite&&c.renderOrder===40)for(const q of CH)if(c.position.x===q.x&&c.position.y===q.y){c.material.depthTest=true;c.renderOrder=5;break}};
  /* ---------- ③ 새: 앞선 새가 위, 겹치면 살짝 벌리기, 늘 하얗게 번쩍이지 않게 ---------- */
  const WH=new THREE.Color(0xffffff),OF=new Map(),RS=[];let fr=0,ORD=[];
- let OM=null;const thick=b=>OM||(OM=(()=>{const m=b.clone();m.color.setHex(0x0b0814);m.onBeforeCompile=q=>{q.vertexShader=q.vertexShader.replace('#include <begin_vertex>','vec3 transformed=position+normalize(position-vec3(0.,0.,.2)+vec3(1e-5))*.02;')};return m})());
+ let OM=null;const thick=b=>OM||(OM=(()=>{const m=b.clone();m.color.setHex(0x0b0814);m.dispose=()=>{};m.onBeforeCompile=q=>{q.vertexShader=q.vertexShader.replace('#include <begin_vertex>','vec3 transformed=position+normalize(position-vec3(0.,0.,.2)+vec3(1e-5))*.02;')};return m})());
  /* 급한 곳: 출구에 가장 가까운 무리 하나. 화살표 하나 + 그 무리의 체력 줄. 자주 옮겨 다니지 않게 .5칸 넘게 앞서야 바꿈 */
  const GR=new Set(),BR=new Set();let LD=null,AR=null,aA=0;
  const past=u=>typeof NEST!=='undefined'&&NEST?-prg(u)<ROWS*.3:u.y>BH*X.K.far;
@@ -54,6 +54,7 @@ const CALM=(()=>{const X={on:!/[?&]calm=0/.test(typeof location!=='undefined'?lo
    /* 하얀 번쩍: 광역 타워가 많으면 늘 하얘서 얼굴이 안 보임 → 한 마리에 1초쯤 한 번, 아주 짧게 */if(L&&ud.nk&&u.hit>0){if(S.t<o.w)o.w=-9;const on=S.t-o.w<.07||S.t-o.w>[0,.9,1.4,2][L]&&(o.w=S.t,true);if(!on)ud.nk(Object.create(u,{hit:{value:0}}))}
    /* 불·독 물들임: 몰려 있으면 옅게 해서 새마다의 색이 보이게 */if(L&&ud.L&&ud.L.color){const c=ud.L.color,h=c.getHex();if(h!==0xffffff&&h!==ud.cmH){c.lerp(WH,.6);ud.cmH=c.getHex()}}
    /* 외곽선: 붐비면 한 겹 두껍게(재질 하나를 바꿔 끼움, 그리기 수 그대로) */if((ud.cmO||0)!==(L>1?1:0)){ud.cmO=L>1?1:0;m.traverse(q=>{if(q.name==='nbo'){if(ud.cmO){if(!q.userData.cmM){q.userData.cmM=q.material;q.material=thick(q.material)}}else if(q.userData.cmM){q.material=q.userData.cmM;q.userData.cmM=null}}})}
+   /* 보호막의 뿌연 막: 겹치면 안개처럼 얼굴을 가려서 옅게(막이 있다는 표시는 남김) */if(ud.cmD!==(L>1?1:0)||fr%15===0){ud.cmD=L>1?1:0;for(const c of m.children)if(c.name==='shd'&&c.material){if(c.userData.op0==null)c.userData.op0=c.material.opacity;c.material.opacity=c.userData.op0*(L>1?.35:1)}}
    if(L>1&&ud.talk&&!u.bp.boss&&ud.talk.visible)ud.talk.visible=false}}
  /* ---------- ④ 타워: 4성이 많거나 새가 몰리면 금테 빛·별을 조용히 ---------- */
  const DM=new Map();let dm=0;/* 흐린 재질: 물건은 조금, 4성 금 고리는 많이 */
@@ -62,7 +63,7 @@ const CALM=(()=>{const X={on:!/[?&]calm=0/.test(typeof location!=='undefined'?lo
  function towers(P){let n=0;for(const r of P.grid)for(const t of r)if(t&&t.lv>=4)n++;X.n4=n;const q=X.lv>=2||n>=10&&X.lv>=1?2:X.lv>=1||n>=8?1:0;tm.forEach(m=>{const ud=m.userData,t=ud.t;if(!t)return;const w=X.lv>=2||dm>.03?1:0;
    if(q||ud.cmT)for(const c of m.children){if(c.name==='lvE'){const s=c.children[0];if(s){s.scale.setScalar(q>1?.25:q?.32:.4);s.position.set(q>1?.38:.42,q>1?-.36:-.4,1.1);s.material.opacity=q>1?.5:1}}else if(c.isMesh&&c.material.transparent&&c.material.isMeshBasicMaterial&&c.material.color.r+c.material.color.g+c.material.color.b>.5)c.visible=q<1}
    if(w!==(ud.cmW||0)){ud.cmW=w;const I=m.name==='artTI'?m:m.getObjectByName('artTI');if(I){const G=I.children.filter(c=>c.isGroup),ring=t.lv>=4&&G.length>1?G[G.length-1]:null;I.traverse(c=>{if(c.name!=='artT')return;if(c.material.transparent){c.visible=!w;return}let p=c;while(p&&p!==ring&&p!==I)p=p.parent;swap(c,w?(ring&&p===ring?2:1):0)})}}ud.cmT=q})}
- /* 타워 위 멀미·기절 얼굴: 가까이 있는 것끼리는 하나만, 작게 */function faces(){if(!X.lv)return;const F=[];tm.forEach(m=>{const e=m.userData.emoS;if(!e||!e.visible)return;const x=m.position.x,y=m.position.y;if(F.some(f=>Math.hypot(f[0]-x,f[1]-y)<1.9)){e.visible=false;return}F.push([x,y]);const k=X.lv>1?.34:.5;e.scale.set(k,k,1);e.position.x=.3;e.position.z=1.2})}
+ /* 타워 위 멀미·기절 얼굴: 가까이 있는 것끼리는 하나만, 작게 */function faces(){if(!X.lv)return;const F=[];tm.forEach(m=>{const e=m.userData.emoS;if(!e||!e.visible)return;const x=m.position.x,y=m.position.y;if(F.some(f=>Math.hypot(f[0]-x,f[1]-y)<2.9)){e.visible=false;return}F.push([x,y]);const k=X.lv>1?.32:.5;e.scale.set(k,k,1);e.position.x=.3;e.position.z=1.2})}
  function dimTick(dt){const g=X.lv>=2?1:0;if(dm===g)return;dm+=Math.sign(g-dm)*Math.min(Math.abs(g-dm),dt*2.5);DM.forEach(e=>{const k=1-(1-(e.k===2?.42:X.K.dim))*dm;if(e.d.color)e.d.color.copy(e.m.color).multiplyScalar(k);if(e.k===2&&e.d.color)e.d.color.b=Math.min(1,e.d.color.b*(1+.5*dm))})}
  let tT=0;
  function post(dt){const P=S.pl[view];if(S0!==S||V0!==view){S0=S;V0=view;OF.clear();KL.length=0;X.lv=0;gS=0;gT=-9}fr++;level(dt);birds(P,dt);arrow(dt,X.lv);faces();under();if(gS&&S.t-gT>=1)money();if((tT-=dt)<=0||X._q!==X.lv){tT=.12;X._q=X.lv;const n0=DM.size;towers(P);if(DM.size!==n0){const k=dm;dm=k?k-.001:.001}}dimTick(dt);const L=$('dmgl');if(L&&X._c!==X.lv){X._c=X.lv;L.classList.toggle('cm1',X.lv===1);L.classList.toggle('cm2',X.lv>1)}}
