@@ -1374,7 +1374,7 @@ function syncExtras(p,dt){if(p.wires!==wireRef){wireRef=p.wires;if(wireL){Sc.rem
  const sn=p.snacks||[];while(snackM.length<sn.length){const g=new THREE.Group();for(let i=0;i<3;i++){const k=new THREE.Mesh(GC('snk',()=>new THREE.BoxGeometry(.16,.05,.05)),snackMat);k.rotation.z=i*1.1;k.position.set((i-1)*.05,(i%2)*.04,.04);g.add(k)}Sc.add(g);snackM.push(g)}
  snackM.forEach((g,i)=>{const s=sn[i];g.visible=!!s;if(s){g.position.set(s.x,BH-s.y,.03);g.rotation.z=i;g.scale.set(1.7/XK,1.7,1.7)}})}
 function beam(x,y,u,col){if(fx.length>140)return;const l=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(x,y,.7),new THREE.Vector3(u.x,BH-u.y,u.bp.t==='A'&&!(u.gr>0)?1.4:.4)]),new THREE.LineBasicMaterial({color:col}));Sc.add(l);fx.push([l,.09])}
-function beamU(a,b,col){if(fx.length>140)return;const z=u=>u.bp.t==='A'&&!(u.gr>0)?1.4:.4,l=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(a.x,BH-a.y,z(a)),new THREE.Vector3(b.x,BH-b.y,z(b))]),new THREE.LineBasicMaterial({color:col}));Sc.add(l);fx.push([l,.12])}
+function beamU(a,b,col){if(!S.sim&&typeof ART!=='undefined'&&ART.fxb&&ART.chain){/* 그림만. 시뮬(S.sim)은 난수 차례가 같도록 아래 예전 줄 그대로 */const h=u=>u.bp.t==='A'&&!(u.gr>0)?1.4:.4;artFx('chain',{x:a.x,y:BH-a.y,z:h(a),tx:b.x,ty:BH-b.y,tz:h(b),col});return}if(fx.length>140)return;const z=u=>u.bp.t==='A'&&!(u.gr>0)?1.4:.4,l=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(a.x,BH-a.y,z(a)),new THREE.Vector3(b.x,BH-b.y,z(b))]),new THREE.LineBasicMaterial({color:col}));Sc.add(l);fx.push([l,.12])}
 // 💬 말하는 새(욕쟁이 앵무새): 말풍선 그림은 문장마다 1장만 만들어 모든 앵무새가 같이 써요
 const TALKT={};function talkTex(b,i){const k=b.id+i;if(TALKT[k])return TALKT[k];const cv=document.createElement('canvas');cv.width=512;cv.height=176;const x=cv.getContext('2d');
  x.fillStyle='#fff';x.strokeStyle='#111';x.lineWidth=10;x.beginPath();x.moveTo(40,10);x.lineTo(472,10);x.quadraticCurveTo(502,10,502,40);x.lineTo(502,106);x.quadraticCurveTo(502,136,472,136);
@@ -3942,11 +3942,18 @@ let FURT=null;function furTex(){if(FURT)return FURT;const c=document.createEleme
 
  // ---------- 이펙트 ----------
  const FIRE=[0xff7a1a,0xffb02e,0xffe066,0xff4d1a];
- function hit(kind,b,x,y,z,col){const n=0;// kind: fire ice thunder wind dark dust egg air
+ function hit(kind,b,x,y,z,col,dx,dy){/* kind: fire ice thunder wind dark dust egg air. 💥 v32.5 땅 새 몸(높이 약 .9) 속에 묻혀 안 보이던 것 → 새 위로 올림. 바람·얼음·깃털은 점 여러 개 대신 테두리 있는 그림 도장 1장 */
+  if(FXB){const zs=z<1?1:z+.85;
+   if(kind==='wind'&&b.bubble){for(let i=0;i<3;i++){const a=i*2.1+rnd();E(PN,3,x+Math.cos(a)*.3,y+Math.sin(a)*.3,zs+.4,Math.cos(a)*.7,Math.sin(a)*.7,.5,rr(.35,.5),.1,.2,i?0x38c6ff:0xffffff,1,0,1,0,0)}return}/* 비눗방울은 소용돌이 말고 작은 방울 */
+   if(kind==='wind'){const k=b.id==='firestorm'?'fgust':'gust';stamp(k,x+(dx||0)*.25,y+(dy||0)*.25,zs,.62,.36,(dx||0)*.7,(dy||0)*.7,14);E(PN,6,x,y,zs-.3,(dx||0)*1.6,(dy||0)*1.6,.1,.34,.16,.34,k==='gust'?0x5eead4:0xffb02e,.8,0,1,0,0);return}
+   if(kind==='ice'&&b.id==='steam'){for(let i=0;i<3;i++)E(PN,6,x+(i-1)*.24,y+rr(-.1,.15),zs,(i-1)*.25,.35,.7,rr(.45,.6),.24,.5,i===1?0xffffff:0xffb3c1,.72,0,.8,0,0);return}if(kind==='fire'&&b.id==='steam')return;/* 사우나는 눈꽃 말고 모락모락 김 */
+   if(kind==='ice'){stamp('flake',x,y,zs,.42,.32,0,0,0);for(let i=0;i<2;i++){const a=rnd()*6.28,v=rr(1.3,2);E(PN,4,x,y,zs,Math.cos(a)*v,Math.sin(a)*v,rr(.6,1.4),rr(.35,.5),.17,.07,i?0xe0f7ff:0x38c6ff,1,6,.5,0,1)}return}
+   if(kind==='air'){stamp('pow',x,y,zs,.46,.22,0,0,0);for(let i=0;i<2;i++){const a=rnd()*6.28;E(PN,2,x,y,zs+.05,Math.cos(a)*1.1,Math.sin(a)*1.1,.4,.5,.2,.16,i?0xffffff:0x7dd3fc,1,1.5,1,0,2)}return}
+   if(z<1)z=.95}
   if(kind==='fire'){const big=b.id==='sun'||b.id==='lava';for(let i=0;i<(big?6:4);i++){const a=rnd()*6.28,v=rr(.8,2);E(PA,0,x,y,z,Math.cos(a)*v,Math.sin(a)*v,rr(.8,2.4),rr(.3,.55),rr(.16,.26),.04,FIRE[i&3],.95,5,1.5,0,0)}
-   E(PA,big?1:0,x,y,z+.05,0,0,0,.25,big?.9:.45,big?.3:.2,big?(FXB?0xffc400:0xfff3b0):0xffa040,.9,0,0,0,0);if(b.id==='lava')E(PN,6,x,y,z,0,0,.6,.7,.3,.7,0x57534e,.55,0,1,0,0)}
+   E(PA,big?1:0,x,y,FXB&&big&&z<1?.45:z+.05/* 큰 별은 새 뒤에서 빛살만 보이게 */,0,0,0,.25,big?.9:.45,big?.3:.2,big?(FXB?0xffc400:0xfff3b0):0xffa040,.9,0,0,0,0);if(b.id==='lava')E(PN,6,x,y,z,0,0,.6,.7,.3,.7,0x57534e,.55,0,1,0,0)}
   else if(kind==='ice'){for(let i=0;i<4;i++){const a=rnd()*6.28,v=rr(.7,1.6);E(PN,4,x,y,z,Math.cos(a)*v,Math.sin(a)*v,rr(.8,2),rr(.45,.7),rr(.12,.2),.08,i&1?0xe0f7ff:0xa5f3fc,.95,6,.5,0,1)}E(PA,0,x,y,z,0,0,0,.22,.5,.2,0x9be7ff,.8,0,0,0,0)}
-  else if(kind==='thunder'){for(let i=0;i<3;i++){const a=rnd()*6.28,v=rr(1.5,3);E(PA,5,x,y,z,Math.cos(a)*v,Math.sin(a)*v,rr(-.5,1.5),rr(.12,.22),rr(.28,.4),.15,i?0xfff59d:0xffffff,1,0,4,0,0)}E(PA,1,x,y,z+.05,0,0,0,.18,.55,.25,0xfde047,1,0,0,0,0)}
+  else if(kind==='thunder'){for(let i=0;i<3;i++){const a=rnd()*6.28,v=rr(1.5,3);E(PA,5,x,y,z,Math.cos(a)*v,Math.sin(a)*v,rr(-.5,1.5),rr(.12,.22),rr(.28,.4),.15,i?0xfff59d:0xffffff,1,0,4,0,0)}E(PA,1,x,y,z+.05,0,0,0,.18,FXB?.42:.55,.25,0xfde047,1,0,0,0,0)}
   else if(kind==='wind'){const w=rnd()<.5?-9:9;for(let i=0;i<4;i++){const a=i*1.57+rnd(),R=.18;E(PN,6,x+Math.cos(a)*R,y+Math.sin(a)*R,z,-Math.sin(a)*1.7*Math.sign(w),Math.cos(a)*1.7*Math.sign(w),.25,rr(.35,.5),.16,.05,i&1?0xffffff:0xb8fff0,.75,0,1,w,0)}}
   else if(kind==='dark'){for(let i=0;i<3;i++)E(PN,3,x+rr(-.2,.2),y+rr(-.2,.2),z+rr(-.05,.1),rr(-.2,.2),rr(-.2,.2),rr(.5,1),rr(.5,.8),rr(.08,.13),rr(.18,.26),col,.9,-.3,1,0,0)}
   else if(kind==='egg'){for(let i=0;i<3;i++){const a=rnd()*6.28;E(PN,4,x,y,z,Math.cos(a)*1.2,Math.sin(a)*1.2,1.6,.4,.1,.07,i?0xfffbeb:0xfde047,1,7,.5,0,1)}E(PN,6,x,y,z,0,0,.3,.35,.18,.38,0xfef3c7,.7,0,1,0,0)}
@@ -3965,22 +3972,30 @@ let FURT=null;function furTex(){if(FURT)return FURT;const c=document.createEleme
   lava:(g)=>{dsk(g,8,8,6,6,'#7f1d1d');dsk(g,8,8,4,4,'#dc2626');dsk(g,7,7,2,2,'#fbbf24')},
   ice:(g)=>{if(FXB){dg(g,(u,v)=>{const w=u<-6?u+9.5:u>3?8.5-u:3.6;return Math.abs(v)<=w*.95?(Math.abs(v)>w*.95-1.1?'#00d5ff':v<-.4?'#ffffff':v<1?'#d9f8ff':'#7fe3ff'):0});return}for(let i=0;i<10;i++){px1(g,3+i,12-i,'#38bdf8');px1(g,4+i,12-i,'#e0f2fe');px1(g,4+i,13-i,'#0ea5e9')}px1(g,13,3,'#ffffff')},
   snow:(g)=>{dsk(g,8,8,5,5,'#bae6fd');dsk(g,7,7,4,4,'#ffffff')},
-  leaf:(g)=>{dsk(g,8,8,5,3,'#4ade80');for(let i=4;i<13;i++)px1(g,i,8,'#166534')},
-  bubble:(g)=>{if(FXB)dsk(g,8,8,6,6,'#7dd3fc66');for(let a=0;a<6.28;a+=.15)px1(g,8+Math.cos(a)*6,8+Math.sin(a)*6,'#a5f3fc');px1(g,5,5,'#ffffff');px1(g,6,4,'#ffffff')},
+  leaf:(g)=>{if(FXB){dg(g,(u,v)=>{if(u<-6)return u>-9&&Math.abs(v)<.8?'#166534':0;const w=4.3*Math.max(0,1-((u-1)/7.6)**2);return Math.abs(v)<=w?(Math.abs(v)<.6?'#14702f':v<0?'#86efac':'#2fbf5b'):0});return}dsk(g,8,8,5,3,'#4ade80');for(let i=4;i<13;i++)px1(g,i,8,'#166534')},
+  bubble:(g)=>{if(FXB){/* 반투명으로 칠하면 밑의 검은 테두리 색이 비쳐 시커멓게 보임 */dsk(g,8,8,7,7,'#38bdf8');dsk(g,8,8,6,6,'#d6f4ff');dsk(g,9,10,3,2,'#f3e0ff');dot2(g,5,4,'#ffffff');px1(g,4,6,'#ffffff');px1(g,7,4,'#ffffff');return}for(let a=0;a<6.28;a+=.15)px1(g,8+Math.cos(a)*6,8+Math.sin(a)*6,'#a5f3fc');px1(g,5,5,'#ffffff');px1(g,6,4,'#ffffff')},
   bat:(g)=>{dsk(g,8,9,2,2,'#581c87');for(let i=0;i<6;i++){px1(g,7-i,8-(i%3),'#7e22ce');px1(g,9+i,8-(i%3),'#7e22ce');px1(g,7-i,9,'#3b0764');px1(g,9+i,9,'#3b0764')}px1(g,7,8,'#f472b6');px1(g,9,8,'#f472b6')},
   potion:(g)=>{dsk(g,8,10,5,4,'#4d7c0f');dsk(g,8,10,3,2,'#a3e635');for(let y=2;y<6;y++)px1(g,8,y,'#e7e5e4');px1(g,8,1,'#92400e')},
   acid:(g)=>{dsk(g,8,9,5,5,'#65a30d');dsk(g,7,8,2,2,'#d9f99d');px1(g,8,14,'#84cc16')},
-  orb:(g)=>{dsk(g,8,8,5,5,'#ffffff');dsk(g,8,8,3,3,'#ffffff')}};
+  orb:(g)=>{dsk(g,8,8,5,5,'#ffffff');dsk(g,8,8,3,3,'#ffffff')},
+  /* 💥 v32.5 */gust:(g)=>swl(g,'#ffffff','#2dd4bf'),fgust:(g)=>swl(g,'#ffe066','#ff4d1a'),
+  flake:(g)=>{/* 굵은 여섯 갈래 눈꽃 */for(let i=0;i<6;i++){const a=i*1.0472+.5236;for(let r=0;r<=6.4;r+=.4)dot2(g,7+Math.cos(a)*r,7+Math.sin(a)*r,r>4.4?'#ffffff':'#8fe9ff');for(const e of [-1.05,1.05])for(let r=.8;r<2.4;r+=.4)px1(g,7.5+Math.cos(a)*3.8+Math.cos(a+e)*r,7.5+Math.sin(a)*3.8+Math.sin(a+e)*r,'#ffffff')}dot2(g,7,7,'#00a8e0')},
+  pow:(g)=>{for(let y=0;y<16;y++)for(let x=0;x<16;x++){const a=Math.atan2(y-7.5,x-7.5),d=Math.hypot(x-7.5,y-7.5),m=5.7+1.9*Math.cos(a*7);if(d<m)px1(g,x,y,d<m*.68?'#ffffff':'#ff4f86')}},
+  spud:(g)=>dg(g,(u,v)=>{if(Math.abs(u)>9)return 0;if(u<-6||u>7)return Math.abs(v)<.8?'#c98a4b':0;const w=4.1-Math.abs(u)*.12;if(Math.abs(v)>w)return 0;const q=((u+v*.55)%3.4+3.4)%3.4;return q<1.1?'#a85a12':q<2.2?'#ffd65a':'#fff3b0'}),
+  icegg:(g)=>{dsk(g,8,8,7,6,'#38c6ff');dsk(g,8,8,5,5,'#ffffff');dsk(g,8,8,3,3,'#ffab00');dot2(g,6,6,'#ffe88a');px1(g,3,5,'#e0f7ff');px1(g,4,4,'#e0f7ff')},
+  fswirl:(g)=>{dsk(g,8,8,6,6,'#d9290f');swl(g,'#ffe066','#ff8a1a')}};
+ function dot2(g,x,y,c){g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),2,2)}
+ /* 두 갈래 소용돌이 */function swl(g,c1,c2){for(let k=0;k<2;k++)for(let t=0;t<=1;t+=.012){const a=k*3.1416+t*4.4,r=.6+t*6.6,w=1.5-t*.9;for(let e=-w;e<=w;e+=.5)px1(g,7.5+Math.cos(a)*(r+e),7.5+Math.sin(a)*(r+e),k?c2:c1)}}
  /* 오른쪽 위를 보는 대각선 그림: u=앞뒤, v=옆 */function dg(g,f){for(let y=0;y<16;y++)for(let x=0;x<16;x++){const c=f((x-y)/1.414,(x+y-15)/1.414);if(c)px1(g,x,y,c)}}
  function px1(g,x,y,c){g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),1,1)}
  function dsk(g,cx,cy,rx,ry,c){g.fillStyle=c;for(let y=-ry;y<=ry;y++){const w=Math.round(rx*Math.sqrt(Math.max(0,1-(y/ry)**2)));g.fillRect(cx-w,cy+y,w*2+1,1)}}
- function pjMat(k,tint){const key=k+(tint??'');if(PJS[key])return PJS[key];if(!PJT[k]){const cv=document.createElement('canvas');cv.width=cv.height=16;PJD[k](cv.getContext('2d'));let cc=cv;if(FXB){cc=document.createElement('canvas');cc.width=cc.height=18;const g=cc.getContext('2d');[[0,1],[2,1],[1,0],[1,2]].forEach(([a,b])=>g.drawImage(cv,a,b));g.globalCompositeOperation='source-in';g.fillStyle='#15131f';g.fillRect(0,0,18,18);g.globalCompositeOperation='source-over';g.drawImage(cv,1,1)}const tx=new THREE.CanvasTexture(cc);tx.magFilter=tx.minFilter=THREE.NearestFilter;tx.generateMipmaps=false;PJT[k]=tx}
+ function pjMat(k,tint,dir){const key=k+(tint??'')+(dir==null?'':'d'+dir);if(PJS[key])return PJS[key];if(!PJT[k]){const cv=document.createElement('canvas');cv.width=cv.height=16;PJD[k](cv.getContext('2d'));let cc=cv;if(FXB){cc=document.createElement('canvas');cc.width=cc.height=18;const g=cc.getContext('2d');[[0,1],[2,1],[1,0],[1,2]].forEach(([a,b])=>g.drawImage(cv,a,b));g.globalCompositeOperation='source-in';g.fillStyle=k==='flake'?'#0a4a78':'#15131f';g.fillRect(0,0,18,18);g.globalCompositeOperation='source-over';g.drawImage(cv,1,1)}const tx=new THREE.CanvasTexture(cc);tx.magFilter=tx.minFilter=THREE.NearestFilter;tx.generateMipmaps=false;PJT[k]=tx}
   return PJS[key]=new THREE.SpriteMaterial({map:PJT[k],color:tint??0xffffff,transparent:true,depthWrite:false})}
  // 타워 → [모양, 궤적(dart 곧게/lob 포물선/float 둥실/zap 번개/sky 하늘번개/beam 광선), 크기, 색칠(orb·zap용)]
  const PSTY={egg:['egg','lob',.32],air:['feather','dart',.36],acorn:['acorn','lob',.4],snack:['crumb','spray',.22],pylon:[0,'zap',0,0x7dd3fc],net:['net','lob',.5],
-  ember:['fire','dart',.34],lava:['lava','lob',.42],sun:[0,'beam',0,0xfde047],ice:['ice','dart',.34],frost:['ice','dart',.34],bliz:['snow','lob',.36],
-  static:[0,'zap',0,0xfde047],thunder:[0,'sky',0,0xfef08a],storm:[0,'sky',0,0xa5b4fc],breeze:['leaf','dart',.38],wind:['bubble','float',.38],twister:['leaf','dart',.3],
-  bat:['bat','dart',.42],flytrap:[0,'none'],flu:['potion','lob',.36],acid:['acid','lob',.34],steam:['orb','lob',.36,0xe0f2fe],plasma:[0,'beam',0,0xfb923c],firestorm:['fire','dart',.4],pyre:['fire','lob',.38,0x84cc16],
+  ember:['fire','dart',.34],lava:['lava','lob',.42],sun:[0,'beam',0,0xfde047],ice:FXB?['icegg','dart',.32]:['ice','dart',.34],frost:['ice','dart',.34],bliz:['snow','lob',.36],
+  static:[0,'zap',0,0xfde047],thunder:[0,'sky',0,0xfef08a],storm:[0,'sky',0,0xa5b4fc],breeze:['leaf','dart',.38],wind:['bubble','float',.38],twister:FXB?['spud','dart',.4]:['leaf','dart',.3],
+  bat:['bat','dart',.42],flytrap:[0,'none'],flu:['potion','lob',.36],acid:['acid','lob',.34],steam:['orb','lob',.36,0xe0f2fe],plasma:[0,'beam',0,0xfb923c],firestorm:FXB?['fswirl','dart',.4]:['fire','dart',.4],pyre:['fire','lob',.38,0x84cc16],
   aurora:[0,'sky',0,0x67e8f9],whiteout:['snow','lob',.4],frostbane:['ice','dart',.36,0xa78bfa],tempest:[0,'sky',0,0xfde047],venomvolt:[0,'zap',0,0x84cc16],miasma:['orb','float',.4,0x86efac],firework:['fire','lob',.3],skunk:['orb','lob',.38,0xc8c86a]};
  const ZG=new THREE.CylinderGeometry(1,1,1,5),ZM={},UP3=new THREE.Vector3(0,1,0);ZG.userData.cached=1;
  function zmat(c){return ZM[c]||(ZM[c]=new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:.95,depthWrite:false}))}
@@ -3990,22 +4005,30 @@ let FURT=null;function furTex(){if(FURT)return FURT;const c=document.createEleme
   root.add(g);PZL.push({g,t:0,life,th})}
  function fire(tower,b,x,y,tx,ty,z,col,onHit){const st=PSTY[tower]||[ 'orb','dart',.28,b.col??col],sty=st[1];
   if(sty==='none'){onHit();return}
-  if(sty==='zap'){zline(x,y,.9,tx,ty,z,st[3],7,.3,.14,.06);zline(x,y,.9,tx,ty,z,0xffffff,7,.12,.09,.025);onHit();return}
+  if(sty==='zap'){zline(x,y,FXB?1.2:.9,tx,ty,FXB?z+.5:z,st[3],7,.3,FXB?.18:.14,FXB?.068:.06);zline(x,y,FXB?1.2:.9,tx,ty,FXB?z+.5:z,0xffffff,7,.12,.09,.025);onHit();return}
   if(sty==='sky'){zline(tx+(rnd()-.5)*.4,ty+.6,4.2,tx,ty,z,st[3],9,.45,.18,.09);zline(tx,ty+.6,4.2,tx,ty,z,0xffffff,9,.15,.12,.035);onHit();return}
   if(sty==='beam'){zline(x,y,1.1,tx,ty,z,st[3],1,0,.2,.11);zline(x,y,1.1,tx,ty,z,0xffffff,1,0,.14,.045);onHit();return}
-  const n=sty==='spray'?3:1,d=Math.hypot(tx-x,ty-y),dur=sty==='dart'?Math.max(.08,d/16):sty==='float'?Math.max(.25,d/5):Math.max(.22,d/8),arc=sty==='lob'?.5+d*.12:sty==='spray'?.35:sty==='float'?.15:0;
-  for(let i=0;i<n;i++){const sp=new THREE.Sprite(pjMat(st[0],st[3]));sp.scale.set(st[2]*(FXB?2.2*FXL:1.7),st[2]*(FXB?2.2*FXL:1.7),1);sp.renderOrder=34;root.add(sp);const jx=n>1?(rnd()-.5)*.5:0,jy=n>1?(rnd()-.5)*.5:0;
-   PJ.push({sp,x0:x,y0:y,z0:.9,x1:tx+jx,y1:ty+jy,z1:z,t:0,dur:dur*(1+i*.15),arc,spin:sty==='lob'?(rnd()<.5?-8:8):0,rot:Math.atan2(ty-y,tx-x),sty,on:i===0?onHit:null,trail:sty==='dart'?col:null})}}
+  const n=sty==='spray'?3:1,d=Math.hypot(tx-x,ty-y),dur=sty==='dart'?(FXB?Math.max(.17,d/12):Math.max(.08,d/16))/* 0.08초면 눈에 안 보임 */:sty==='float'?Math.max(.25,d/5):Math.max(.22,d/8),arc=sty==='lob'?.5+d*.12:sty==='spray'?.35:sty==='float'?.15:0;
+  for(let i=0;i<n;i++){const sp=new THREE.Sprite(pjMat(st[0],st[3],FXB&&sty==='dart'&&st[0]!=='fswirl'&&st[0]!=='icegg'?Math.round(Math.atan2(ty-y,tx-x)*2.5465+16)%16:null));sp.scale.set(st[2]*(FXB?2.2*FXL:1.7),st[2]*(FXB?2.2*FXL:1.7),1);sp.renderOrder=34;root.add(sp);const jx=n>1?(rnd()-.5)*.5:0,jy=n>1?(rnd()-.5)*.5:0;
+   PJ.push({sp,x0:x,y0:y,z0:FXB?1.2:.9,x1:tx+jx,y1:ty+jy,z1:FXB?z+(sty==='float'?1.1:.55):z,t:0,dur:dur*(1+i*.15),arc,spin:sty==='lob'?(rnd()<.5?-8:8):0,rot:FXB?Math.round(Math.atan2(ty-y,tx-x)*2.5465)/2.5465:Math.atan2(ty-y,tx-x),sty,on:i===0?onHit:null,sw:st[0]==='fswirl',trail:sty==='dart'?col:null})}}
+ /* 도장: 맞은 자리에 테두리 있는 그림 1장(투사체와 같은 한도 90) */
+ function stamp(k,x,y,z,sz,dur,dx,dy,spin){if(PJ.length>=90)return;const q=sz*1.45*Math.min(1.15,FXL),sp=new THREE.Sprite(pjMat(k));sp.scale.set(q*.5,q*.5,1);sp.position.set(x,y,z);sp.renderOrder=36;root.add(sp);PJ.push({sp,x0:x,y0:y,z0:z,x1:x+dx,y1:y+dy,z1:z,t:0,dur,arc:0,spin,sty:'stamp',k:q,on:null,trail:null})}
  function pjUpdate(dt){for(let i=PJ.length-1;i>=0;i--){const p=PJ[i];p.t+=dt/p.dur;if(p.t>=1){root.remove(p.sp);PJ.splice(i,1);if(p.on)p.on();continue}const t=p.t;
    p.sp.position.set(p.x0+(p.x1-p.x0)*t,p.y0+(p.y1-p.y0)*t+(p.sty==='float'?Math.sin(t*12)*.08:0),p.z0+(p.z1-p.z0)*t+p.arc*4*t*(1-t));
-   p.sp.material.rotation=p.spin?p.t*p.spin:(p.sty==='dart'?p.rot-Math.PI/4:0);if(p.trail!=null&&rnd()<.5)E(PA,0,p.sp.position.x,p.sp.position.y,p.sp.position.z,0,0,0,.18,.12,.03,p.trail,.7,0,0,0,0)}
+   if(p.sty==='stamp'){/* 톡 튀어나왔다가 작아지며 사라짐(번쩍임 없음) */const k=p.k*(t<.25?.55+1.8*t:t>.65?Math.max(.05,(1-t)/.35):1);p.sp.scale.set(k,k,1);p.sp.material.rotation=p.spin?-clock*p.spin:0;continue}
+   p.sp.material.rotation=p.spin?p.t*p.spin:(p.sty==='dart'?(p.sw?-clock*20:p.rot-Math.PI/4):0);if(p.trail!=null&&rnd()<.5)E(PA,0,p.sp.position.x,p.sp.position.y,p.sp.position.z,0,0,0,.18,.12,.03,p.trail,.7,0,0,0,0)}
   for(let i=PZL.length-1;i>=0;i--){const z=PZL[i];z.t+=dt;const k=Math.max(0,1-z.t/z.life);z.g.children.forEach(m=>{m.scale.x=m.scale.z=z.th*k*(m.userData.k||1)});if(z.t>=z.life){root.remove(z.g);PZL.splice(i,1)}}}
  A.shoot=({tower,x,y,tx,ty,air,col,b,big,lv})=>{if(!PA||!b)return;const z=air?1.4:.4;const L=FXB?Math.max(1,Math.min(4,lv||1)):1;FXL=1+(L-1)*.13;/* 레벨이 오를수록 투사체·섬광이 커지고, 3부터 맞은 자리에 고리 */
   const kind=elemOf(b)||(tower==='egg'?'egg':tower==='air'?'air':'dust');const k=kind==='dark'&&tower==='bat'?'dark':kind;
   // 발사구 반짝
   E(PA,0,x,y,.85,0,0,.4,.16,.32,.12,col,.7,0,0,0,0);
-  const land=()=>{hit(k,b,tx,ty,z,col);if(b.combo){const k2=b.combo[1];hit(k2,b,tx,ty,z,TECH[k2].col)}if(b.splash&&rnd()<.5)ring(tx,ty,z-.1,.15,b.splash*.9,.35,col,.55);if(tower==='firework')fwBurst(tx,ty,z,big);if(L>=3&&!b.splash&&!b.pylon)ring(tx,ty,z-.1,.1,L>3?.62:.45,L>3?.32:.24,L>3?0xffd23f:0xffffff,.9)};
+  const dd=Math.hypot(tx-x,ty-y)||1,ux=(tx-x)/dd,uy=(ty-y)/dd,land=()=>{hit(k,b,tx,ty,z,col,ux,uy);if(b.combo){const k2=b.combo[1];hit(k2,b,tx,ty,z,TECH[k2].col,ux,uy)}if(b.splash&&rnd()<.5)ring(tx,ty,z-.1,.15,b.splash*.9,.35,col,.55);if(tower==='firework')fwBurst(tx,ty,z,big);if(L>=3&&!b.splash&&!b.pylon)ring(tx,ty,z-.1,.1,L>3?.62:.45,L>3?.32:.24,L>3?0xffd23f:0xffffff,.9)};
   if(PJ.length<90)fire(tower,b,x,y,tx,ty,z,col,land);else land();FXL=1};
+ /* ⚡ v32.5 연쇄 줄: 1픽셀 선은 폰에서 안 보여서 테두리 있는 꺾은 줄로 */
+ A.chain=({x,y,z,tx,ty,tz,col})=>{if(!root||PZL.length>=40)return;zline(x,y,z+.5,tx,ty,tz+.5,col,3,.26,.15,.045)};
+ /* 🐦 v32.5 참새 전봇대: 전깃줄에 닿은 새에게 줄에서 짧은 불꽃(한 번에 최대 3마리, 읽기만 함) */
+ A.wire=({mult})=>{if(!FXB||!root||!S||PZL.length>=20||(clock-wireT<.45&&clock>=wireT))return;wireT=clock;/* 0.25초마다 불리지만 깜빡임이 심하지 않게 0.45초에 한 번 */const p=S.pl[lastView];if(!p||!p.wires)return;let n=0;for(const u of p.units){if(n>=3)break;if(u.bur>0||u.hp<=0)continue;let bd=.8,q=null;for(const w of p.wires){const ax=w.x2-w.x1,ay=w.y2-w.y1,k=Math.max(0,Math.min(1,((u.x-w.x1)*ax+(u.y-w.y1)*ay)/(ax*ax+ay*ay||1))),wx=w.x1+ax*k,wy=w.y1+ay*k,d=Math.hypot(u.x-wx,u.y-wy);if(d<bd){bd=d;q=[wx,wy]}}if(!q)continue;n++;zline(q[0],BH-q[1],1.3,u.x,BH-u.y,u.bp.t==='A'&&!(u.gr>0)?1.6:1,mult>2?0xff7a45:0xfde047,3,.2,.16,.05);E(PA,1,u.x,BH-u.y,1.15,0,0,0,.2,.3,.12,0xfde047,.95,0,0,0,0)}};
+ let wireT=-9;A.fxb=FXB;
  A.vine=({x,y,tx,ty,life})=>{if(!root)return;zline(x,y,.75,tx,ty,.35,0x4d7c0f,6,.18,life,.075);zline(x,y,.75,tx,ty,.35,0x84cc16,6,.08,life,.035)};
  A.gulp=({u})=>{if(!PA||!u)return;const x=u.x,y=BH-u.y;ring(x,y,.2,.1,1,.35,0x84cc16,.9);for(let i=0;i<10;i++){const a=rnd()*6.28,v=rr(.8,1.8);E(PN,2,x,y,.5,Math.cos(a)*v,Math.sin(a)*v,rr(1.5,2.5),rr(1,1.6),.2,.18,i%2?0xffffff:(u.bp.col||0xffffff),1,2.5,1.2,0,3)}};
  A.die=({u,col,air})=>{if(!PA||!u)return;const x=u.x,y=BH-u.y,z=air?1.4:.3,c=col==null?0xffffff:col;
@@ -4022,8 +4045,8 @@ let FURT=null;function furTex(){if(FURT)return FURT;const c=document.createEleme
    pair(4,x+c*d,y+q*d,z+.1,c*v,q*v,vz,.5,k,k*.4,i%3?0x9af0ff:0xffffff,0x0b4f7d,4,3.2,rv)}};
  A.pop=({u})=>{if(!PA||!u)return;const x=u.x,y=BH-u.y,z=1;ring(x,y,z,.1,.8,.3,0xbae6fd,.9);for(let i=0;i<8;i++){const a=i*.785+rnd()*.3;E(PA,0,x,y,z,Math.cos(a)*1.8,Math.sin(a)*1.8,rr(.3,1),rr(.25,.4),.1,.03,i&1?0xffffff:0xbae6fd,.9,1,1.5,0,0)}};
  /* 🏗 v23 특수 타워 이펙트 */
- A.flame=({x,y,a,ang,r,ice,lv})=>{if(!PA)return;const n=ice?4:5,sp=r/.36;for(let i=0;i<n;i++){const q=a+(rnd()*2-1)*ang*.85,v=sp*rr(.7,1.05),vx=Math.cos(q)*v,vy=-Math.sin(q)*v;
-   if(ice)E(PN,6,x+vx*.05,y+vy*.05,.55,vx,vy,rr(-.1,.2),rr(.3,.42),.12,rr(.38,.6),i&1?0xffffff:0xbae6fd,.75,0,1.2,0,0);
+ A.flame=({x,y,a,ang,r,ice,lv})=>{if(!PA)return;const n=ice?4:5,sp=r/.36;for(let i=0;i<n;i++){const q=a+(rnd()*2-1)*ang*.85,v=sp*(ice&&FXB?rr(.45,1.05):rr(.7,1.05))/* 냉기는 부채꼴 안을 고루 채우게 */,vx=Math.cos(q)*v,vy=-Math.sin(q)*v;
+   if(ice)E(PN,6,x+vx*.05,y+vy*.05,FXB?.95:.55,vx,vy,rr(-.1,.2),rr(.3,.42),FXB?.26:.12,rr(.38,.6),FXB?(i&1?0xffffff:0x2fb8f5):i&1?0xffffff:0xbae6fd,FXB?.8:.75,0,1.2,0,0);
    else E(PA,0,x+vx*.05,y+vy*.05,.62,vx,vy,rr(.1,.5),rr(.3,.4),rr(.12,.18),rr(.38,.6)*(lv>=2?1.15:1),FIRE[i&3],.9,-.5,1.2,0,0)}
   if(!ice&&rnd()<.3)E(PN,6,x+Math.cos(a)*r*.8,y-Math.sin(a)*r*.8,.7,0,0,.5,.7,.2,.5,0x57534e,.4,0,1,0,0);
   if(ice&&rnd()<.5)E(PN,4,x+Math.cos(a)*r*.7,y-Math.sin(a)*r*.7,.5,rr(-.4,.4),rr(-.4,.4),.4,.5,.1,.05,0xe0f7ff,.95,3,.5,0,1)};
