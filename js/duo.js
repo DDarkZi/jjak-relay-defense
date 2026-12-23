@@ -12,7 +12,8 @@ function duoSV(){const d=SV.duo;return SV.duo=d&&typeof d==='object'?d:{w:0,l:0}
 /* 판을 만든 뒤(start·손님 gStart) 나머지 여섯 자리를 비움 */
 function duoInit(){S.duo=1;S.hold=null;REC=null;const nm=p=>String(p.name||'').replace(/^\d+번 /,'').replace(/^[^가-힣A-Za-z0-9]+/,'');
  S.pl.forEach((p,i)=>{if(i===0||i===DUO.opp){p.name=nm(p)||(i?'상대':'나');return}p.alive=false;p.ai=false;p.cfg=null;p.units=[];p.grid.forEach(r=>r.fill(null));p.life=0;p.dieT=0;p.hero=null;p.name=''});
- if(S.sim)return;const g=$('game');if(g){g.classList.remove('stgm');g.classList.add('duom')}duoPanel();try{laneFit()}catch(e){}duoHud(1)}
+ if(S.sim)return;const g=$('game');if(g){g.classList.remove('stgm');g.classList.add('duom')}{/* 🔁 한 판 더 = 같은 상대와 다시(컴퓨터도 같은 성향·이름). 처음 화면으로 나가면 새 상대 */const o=S.pl[DUO.opp],k=DUO.re;if(k&&!S.net&&k.d===diff)Object.assign(o,{name:k.name,cfg:k.cfg,tech:k.tech,tech2plan:k.tech2plan,hero:k.hero});DUO.re=null;DUO.now={d:diff,name:o.name,cfg:o.cfg,tech:o.tech,tech2plan:o.tech2plan,hero:o.hero}}
+ duoPanel();try{laneFit()}catch(e){}duoHud(1)}
 function duoOff(){const g=$('game');if(g)g.classList.remove('duom');const h=$('duoH');if(h)h.style.display='none'}
 
 /* ---------- 멈춤(온라인 연결 끊김) ---------- */
@@ -25,29 +26,29 @@ const duoHeld=()=>!!(S&&S.duo&&S.hold);
  const _t=step;step=function(dt){if(!S||!S.duo)return _t.apply(this,arguments);
   if(S.hold){S.hold.t-=dt;if(S.hold.t>0)return;const h=S.hold;S.hold=null;if(h.w==='drop')duoOut(h.i,'left')}
   const b={},n=duoBal();for(const k in n){b[k]=BAL[k];BAL[k]=n[k]}
-  try{return _t.apply(this,arguments)}finally{Object.assign(BAL,b)}};
+  try{return _t.apply(this,arguments)}finally{Object.assign(BAL,b);duoLog()}};
  /* 멈춘 동안엔 아무도 짓거나 보내지 못함(한쪽만 준비하는 것 방지) */
  const G=f=>function(pid){if(duoHeld())return say(pid,'잠깐 멈췄어요. 곧 이어져요');return f.apply(this,arguments)};
  actSend=G(actSend);actBuild=G(actBuild);actUpg=G(actUpg);actDem=G(actDem);actTech=G(actTech);actSkill=G(actSkill);
 
  /* ---------- 결과창 ---------- */
  const _f=finish;finish=function(win){const E=$('end');if(!S||!S.duo||S.sim){if(E&&E.classList)E.classList.remove('duor');return _f.apply(this,arguments)}
-  S.hold=null;const o=S.pl[DUO.opp],draw=!win&&!S.pl[0].alive&&!o.alive,r=_f.apply(this,arguments);
+  S.hold=null;document.querySelectorAll('.duc').forEach(e=>e.remove());const o=S.pl[DUO.opp],draw=!win&&!S.pl[0].alive&&!o.alive,r=_f.apply(this,arguments);
   try{E.classList.add('duor');E.classList.toggle('lose',!win&&!draw);$('eT').innerHTML=si(win?'trophy':draw?'swords':'fail');$('eH').textContent=draw?'무승부':win?'승리!':'패배';
    $('eP').textContent=S.duoY==='quit'?'상대가 나갔어요':S.duoY==='left'?'상대가 돌아오지 않았어요':fmt(S.t);
    ['spec','revive'].forEach(i=>{const b=$(i);if(b)b.style.display='none'});const a=$('again');if(!a._t0)a._t0=a.innerHTML;a.innerHTML='한 판 더';a.disabled=!!S.duoY&&!!S.net;const m=$('duoM');if(m)m.textContent=''}catch(e){console.error(e)}
-  duoHud(1);return r};
+  duoHud(1);if(!S.duoY)duoKO(win,draw);return r};
  const _r=rewardUI;rewardUI=function(win){if(!S||!S.duo)return _r.apply(this,arguments);const e=$('ew');if(!e||S.sim||S.rwd)return;S.rwd=1;
   /* 깃털: 이기면 8인 우승의 절반(온라인은 2), 지면 1, 1분 안에 끝나면 없음. 8인 우승 수(SV.wins)는 건드리지 않음 */
-  const d=duoSV(),draw=!win&&!S.pl[0].alive&&!S.pl[DUO.opp].alive,c=S.t<60?0:win?(S.net?2:duoCoin(diff)):1;if(win)d.w++;else if(!draw)d.l++;SV.coins+=c;svSave();
+  const d=duoSV(),draw=!win&&!S.pl[0].alive&&!S.pl[DUO.opp].alive,c=S.t<60?0:win?(S.net?2:duoCoin(diff)):1;if(win)d.w++;else if(!draw)d.l++;{const q=DUO.ser||(DUO.ser=[0,0]);if(win)q[0]++;else if(!draw)q[1]++}SV.coins+=c;svSave();
   e.innerHTML=`<div class="rw">${c?`${si('feather')} 깃털 +${c} · `:''}2인 대전 ${d.w}승 ${d.l}패</div>`};
  const _u=resultUI;resultUI=function(){if(!S||!S.duo)return _u.apply(this,arguments);const e=$('eres');if(!e||S.sim)return;const a=S.pl[0],b=S.pl[DUO.opp],q=s=>{const n=document.createElement('span');n.textContent=s;return n.innerHTML};
   const row=(n,x,y,f)=>`<tr><td class="${x>y?'dw':''}">${f?f(x):x}</td><th>${n}</th><td class="${y>x?'dw':''}">${f?f(y):y}</td></tr>`;
-  e.innerHTML=`<table class="dut"><tr class="nmr"><td class="me${a.alive?' win':''}">${q(a.name)}</td><th>대</th><td class="op${b.alive?' win':''}">${q(b.name)}</td></tr>`+
-   row('남은 목숨',Math.max(0,Math.round(a.life)),Math.max(0,Math.round(b.life)))+row('인컴',a.income,b.income,v=>'+'+v)+row('준 피해',Math.round(a.dealt||0),Math.round(b.dealt||0))+row('막은 새',a.kills||0,b.kills||0)+'</table><p id="duoM" class="m"></p>'};
+  e.innerHTML=`<table class="dut"><tr class="nmr"><td class="me${a.alive?' win':''}">${q(a.name)}</td><th>${DUO.ser&&DUO.ser[0]+DUO.ser[1]>1?`<b class="dus2">${DUO.ser[0]} : ${DUO.ser[1]}</b>`:'대'}</th><td class="op${b.alive?' win':''}">${q(b.name)}</td></tr>`+
+   row('남은 목숨',Math.max(0,Math.round(a.life)),Math.max(0,Math.round(b.life)))+row('인컴',a.income,b.income,v=>'+'+v)+row('준 피해',Math.round(a.dealt||0),Math.round(b.dealt||0))+(typeof DEG!=='undefined'&&DEG.on?row('황금알',(S.dle||[]).filter(e=>e[1]===0).length,(S.dle||[]).filter(e=>e[1]===DUO.opp).length):row('막은 새',a.kills||0,b.kills||0))+'</table>'+duoGraph()+'<p id="duoM" class="m"></p>'};
  const _ae=aiEnd;aiEnd=function(win){if(!S||!S.duo)return _ae.apply(this,arguments);const w=SV.wins;SV.wins=win&&duoSV().w===1?1:2;try{return _ae.apply(this,arguments)}finally{SV.wins=w}};
- const ag=$('again');if(ag){const o=ag.onclick;ag.onclick=function(){if(S&&S.duo){if(!S.net){$('end').style.display='none';DUO.pend=1;return start()}if(NET.again()){ag.disabled=true;ag.innerHTML='상대를 기다려요';return}return duoRe(-1)}return o&&o.apply(this,arguments)}}
- const hm=$('home');if(hm){const o=hm.onclick;hm.onclick=function(){const d=S&&S.duo,r=o.apply(this,arguments);if(d||$('game').classList.contains('duom'))duoOff();const a=$('again'),E=$('end');if(a&&a._t0){a.innerHTML=a._t0;a.disabled=false}E.classList.remove('duor','lose');return r}}
+ const ag=$('again');if(ag){const o=ag.onclick;ag.onclick=function(){if(S&&S.duo){if(!S.net){$('end').style.display='none';DUO.pend=1;DUO.re=DUO.now;return start()}if(NET.again()){ag.disabled=true;ag.innerHTML='상대를 기다려요';return}return duoRe(-1)}return o&&o.apply(this,arguments)}}
+ const hm=$('home');if(hm){const o=hm.onclick;hm.onclick=function(){const d=S&&S.duo,r=o.apply(this,arguments);DUO.ser=DUO.re=null;if(d||$('game').classList.contains('duom'))duoOff();const a=$('again'),E=$('end');if(a&&a._t0){a.innerHTML=a._t0;a.disabled=false}E.classList.remove('duor','lose');return r}}
  {const f0=finish;finish=function(){const a=$('again');if(a&&a._t0&&!(S&&S.duo)){a.innerHTML=a._t0;a.disabled=false}return f0.apply(this,arguments)}}
 
  /* ---------- 판 화면 ---------- */
@@ -69,6 +70,16 @@ const duoCoin=k=>Math.ceil((COIN_WIN[k]||2)/2);
 function duoWin(){const m=$('modem');if(!m)return;const on=!!DUO.win;m.classList.toggle('duo',on);const h=m.querySelector('.mhd');if(h)h.innerHTML=on?`${si('swords')} 2인 대전`:`${si('vs8')} 8인 대전`;
  document.querySelectorAll('#dif .dk em').forEach(e=>{const k=e.parentNode.dataset.k;e.innerHTML=`${si('feather')}+${on?duoCoin(k):COIN_WIN[k]}`});const p=$('mPlay');if(p)p.innerHTML=`${si('play')} ${on?'컴퓨터와 1대1 시작':'AI와 8인 대전 시작'}`;
  const n=$('netb');if(n){const b=n.querySelector('b'),s=n.querySelector('small');if(!n._t)n._t=[b.textContent,s.textContent];b.textContent=on?'친구와 1대1':n._t[0];s.textContent=on?'방 코드를 보내 둘이 붙어요':n._t[1]}}
+/* 📈 두 사람 목숨 흐름(결과창): 방장은 step, 손님은 화면 그릴 때 3초마다 적음 */
+function duoLog(){if(!S||!S.duo||S.sim)return;const L=S.dlg||(S.dlg=[]),l=L[L.length-1];if(!l||S.t-l[0]>=3)L.push([S.t,Math.max(0,S.pl[0].life),Math.max(0,S.pl[DUO.opp].life)]);const r=S.deg&&S.deg.r;if(r&&(S.dlr||0)!==r[0]){S.dlr=r[0];(S.dle||(S.dle=[])).push([S.t,r[1],r[2]])}}
+function duoGraph(){const L=(S.dlg||[]).concat([[S.t,Math.max(0,S.pl[0].life),Math.max(0,S.pl[DUO.opp].life)]]);if(L.length<8)return'';const T=Math.max(1,S.t),W=336,H=112,X=t=>(10+t/T*(W-24)).toFixed(1),Y=v=>(94-v*.8).toFixed(1),ln=(j,c)=>{const p=L.map(q=>X(q[0])+' '+Y(q[j])).join('L');return`<path d="M${p}" stroke="#000" stroke-width="6.5"/><path d="M${p}" stroke="${c}" stroke-width="3.5"/>`};
+ /* 승부처: 진 쪽 목숨이 15초 동안 가장 많이 깎인 때 */
+ const lo=S.pl[0].alive?2:1;let bi=0,bd=0;for(let i=0;i<L.length;i++){let j=i;while(j+1<L.length&&L[j+1][0]-L[i][0]<=15.5)j++;const d=L[i][lo]-L[j][lo];if(d>bd+.5){bd=d;bi=i}}
+ let k='';if(bd>=12&&S.duoY!=='quit'&&S.duoY!=='left'){const x=+X(L[bi][0]),w=Math.min(+X(L[bi][0]+15),W-14)-x,m=x>W/2;k=`<rect x="${x}" y="12" width="${Math.max(6,w)}" height="84" fill="#FFD23F33"/><text x="${m?x-4:x+Math.max(6,w)+4}" y="78" text-anchor="${m?'end':'start'}" fill="#FFD23F">승부처 -${Math.round(bd)}</text>`}
+ const eg=(S.dle||[]).filter(e=>e[1]>=0).map(e=>{const q=L.reduce((a,b)=>Math.abs(b[0]-e[0])<Math.abs(a[0]-e[0])?b:a),y=+Y(q[e[1]===0?1:2]);return`<ellipse cx="${X(e[0])}" cy="${y}" rx="5" ry="6.2" fill="${DEG.K[e[2]].c}" stroke="#000" stroke-width="2"/>`}).join('');
+ return`<svg class="dug" viewBox="0 0 ${W} ${H}"><path d="M10 14H${W-14}M10 54H${W-14}M10 94H${W-14}" stroke="#ffffff1c" stroke-width="1.5"/>${k}<g fill="none" stroke-linejoin="round" stroke-linecap="round">${lo===2?ln(2,'#FF5A4D')+ln(1,'#2BC253'):ln(1,'#2BC253')+ln(2,'#FF5A4D')}</g>${eg}<text x="10" y="109" fill="#CBD5E1">목숨 흐름</text><text x="${W-14}" y="109" text-anchor="end" fill="#CBD5E1">${fmt(S.t)}</text></svg>`}
+/* 끝나는 순간: 결과창이 뜨기 전 1.2초 동안 큰 글씨 + 진 쪽 이름표가 깨짐 */
+function duoKO(win,draw){const m=document.querySelector('#game main'),v=$('duoV');if(!m||!v)return;{const b=$('stgB');if(b)b.classList.remove('on')}let k=$('duoK');if(!k){k=document.createElement('div');k.id='duoK';m.append(k)}k.textContent=draw?'동시에 KO!':'KO!';k.className='';void k.offsetWidth;k.className=win?'on w':'on';v.querySelectorAll('.dus').forEach((e,i)=>{if(draw||(i===0)!==!!win)e.classList.add('dko')});haptic([60,40,140]);{const E=$('end').firstElementChild;E.querySelectorAll('.duc').forEach(e=>e.remove());if(win)for(let i=0;i<18;i++){const c=document.createElement('u');c.className='duc';c.style.cssText=`left:${4+i*5.3}%;background:${['#FFD23F','#4ADE80','#FF7A9A','#7DD3FC'][i%4]};animation-delay:${1.2+(i*7%10)/12}s;--r:${i%2?1:-1}`;E.append(c)}}clearTimeout(duoKO.t);duoKO.t=setTimeout(()=>{k.className=''},1500)}
 /* 온라인 '한 판 더': 1 = 상대가 원함, -1 = 상대가 나감 */
 function duoRe(k){if(!S||!S.duo||!over)return;const a=$('again'),m=$('duoM');if(k<0){a.disabled=true;a.innerHTML='상대가 나갔어요';if(m)m.textContent=''}else if(m)m.textContent='상대가 한 판 더 하고 싶어 해요!'}
 
@@ -76,11 +87,11 @@ function duoRe(k){if(!S||!S.duo||!over)return;const a=$('again'),m=$('duoM');if(
 function duoPanel(){let v=$('duoV');if(!v){v=document.createElement('div');v.id='duoV';const s=c=>`<div class="dus ${c}"><p><b></b><span class="dte"></span></p><div class="dul"><u></u><em></em></div><small></small></div>`;v.innerHTML=s('me')+`<i>${si('swords')}</i>`+s('op');const mn=document.querySelector('#game main');mn.parentNode.insertBefore(v,mn);
   const go=w=>{if(!S||!S.duo)return;view=w;sel=null;insp=null;ui();duoHud(1)};v.querySelector('.op').onclick=()=>go(DUO.opp);v.querySelector('.me').onclick=()=>go(0);
   const b=document.createElement('button');b.id='duoL';b.onclick=()=>go(view?0:DUO.opp);$('lane').append(b)}
- v._k=null;v._l=null}
-function duoHud(f){const now=performance.now();if(!f&&now-(duoHud.t||0)<150)return;duoHud.t=now;const v=$('duoV');if(!v||!S||!S.duo)return;
+ v._k=null;v._l=null;v.querySelectorAll('.dko').forEach(e=>e.classList.remove('dko'))}
+function duoHud(f){const now=performance.now();if(!f&&now-(duoHud.t||0)<150)return;duoHud.t=now;const v=$('duoV');if(!v||!S||!S.duo)return;duoLog();
  [[0,'.me'],[DUO.opp,'.op']].forEach(([i,c])=>{const p=S.pl[i],e=v.querySelector(c),L=Math.max(0,Math.round(p.life)),k=[L,p.income,p.tech,p.tech2,p.name,view===i].join('|');if(e._k===k)return;const l0=e._L;e._k=k;e._L=L;e.querySelector('b').textContent=p.name;
   e.querySelector('.dte').innerHTML=[p.tech,p.tech2].filter(Boolean).map(t=>si({fire:'fire',ice:'ice',thunder:'bolt',wind:'wind',dark:'poison'}[t])).join('');
-  e.querySelector('u').style.width=Math.min(100,L)+'%';e.querySelector('em').innerHTML=`${si('heart')}${L}`;e.querySelector('small').textContent='인컴 +'+p.income;e.classList.toggle('low',L<=30);e.classList.toggle('vw',view===i);
+  e.querySelector('u').style.width=Math.min(100,L)+'%';e.querySelector('em').innerHTML=`${si('heart')}${L}`;if(!i||!(S.deg&&S.deg.st))e.querySelector('small').textContent='인컴 +'+p.income;e.classList.toggle('low',L<=30);e.classList.toggle('vw',view===i);
   if(l0!=null&&L<l0){e.classList.remove('hit');void e.offsetWidth;e.classList.add('hit')}});
  const b=$('duoL'),t=view?'내 판 보기':'상대 판 보기';if(b&&b._t!==t){b._t=t;b.innerHTML=`${si(view?'home':'eye')}${t.replace(' 보기','')}`}
  let h=$('duoH');const H=over?null:S.hold,n=H?Math.ceil(H.t):0,x=H?(H.w==='back'?`<b>${n}</b><small>다시 이어져요</small>`:`<b>${n}</b><small>${H.w==='idle'?'상대 앱이 멈췄어요':'상대 연결이 끊겼어요'}<br>${n}초 안에 안 오면 내가 이겨요</small>`):'';

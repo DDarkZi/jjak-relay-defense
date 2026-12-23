@@ -71,9 +71,14 @@ VS8.tick=function(){const g=$('game');const ok=VS8.ok();if(g.classList.contains(
 {const _h=hud;hud=function(){const r=_h.apply(this,arguments);try{VS8.tick()}catch(e){console.error(e)}return r}}
 
 /* ---------- ⑤ 결과창 ---------- */
-{const _f=finish;finish=function(win){$('end').classList.remove('vsr');const r=_f.apply(this,arguments);try{if(!VS8.ok())return r;const v=VS8.st(),me=S.pl[0],n=S.pl.filter(p=>p.alive).length;if(!win&&!me.alive){$('eH').innerHTML=`${si('skull')} ${VS8.rank()}등!`;$('end').classList.add('vsr')}
+/* 12-24: 칸 6개 → 5개(막은 새 뺌), 글자 키움. 아직 안 끝난 사람은 등수 대신 '생존', 끝 칸에 남은 목숨 */
+{const _p=specEnd;specEnd=function(w){const r=_p.apply(this,arguments);try{if(VS8.ok()){$('end').classList.add('vsd');$('end').classList.remove('vsr');$('eT').innerHTML=si('trophy');if(w)$('eH').textContent=(w.id?String(w.name).replace(/^\d+번 *[^가-힣A-Za-z0-9]*/,''):'내')+' 우승!';$('eP').innerHTML=`나는 <b class="vsm">${VS8.rank()}등</b> · ${VS8.esc(fmt(S.pl[0].dieT||S.t))} 버팀`}}catch(e){console.error(e)}return r}}
+{const _r=resultUI;resultUI=function(){if(!VS8.ok())return _r.apply(this,arguments);const e=$('eres');if(!e)return;const L=VS8.order(),fin=L.filter(p=>p.alive).length<2;
+ e.innerHTML='<table class="vst"><tr><th>등수</th><th>진영</th><th>피해</th><th>인컴</th><th>'+(fin?'시간':'목숨')+'</th></tr>'+L.map((p,i)=>`<tr class="${p.id?'':'me'}${p.alive&&fin?' win':''}"><td>${p.alive&&!fin?'<span class="vsl">생존</span>':i<3?`<i class="rk r${i+1}">${i+1}</i>`:i+1}</td><td class="nm"><u style="background:${p.color}">${VS8.no(p.id)}</u>${VS8.esc(String(p.name).replace(/^\d+번 *[^가-힣A-Za-z0-9]*/,''))}</td><td>${Math.round(p.dealt||0)}</td><td>+${p.income}</td><td>${p.alive?`<span class="vsh">${si('heart')}${Math.max(1,Math.round(p.life))}</span>`:fmt(p.dieT||S.t)}</td></tr>`).join('')+'</table>'}}
+{const _f=finish;finish=function(win){$('end').classList.remove('vsr','vsd');const r=_f.apply(this,arguments);try{if(!VS8.ok())return r;$('end').classList.add('vsd');const v=VS8.st(),me=S.pl[0],n=S.pl.filter(p=>p.alive).length;if(!win&&!me.alive){$('eH').innerHTML=`${si('skull')} ${VS8.rank()}등!`;$('end').classList.add('vsr')}
   const kc=Object.keys(v.bb).sort((a,b)=>v.bb[b]-v.bb[a])[0],b=kc&&UB[kc];let h=`${VS8.esc(fmt(S.t))} 버팀 · 총 ${Math.round(me.earn||0).toLocaleString()}G`;
   if(b&&!win){const q=v.by[kc]||{},w=Object.keys(q).sort((a,c)=>q[c]-q[a])[0];let im='';try{im=stgBI(kc)}catch(e){}h+=`<span class="vsW">${im}<span>가장 아팠던 새<b>${VS8.esc(b.n)} -${Math.round(v.bb[kc])}</b>${w!==undefined?`<small>${VS8.esc(jo(VS8.nm(+w),'이','가'))} 보낸 새</small>`:''}</span></span>`}
   $('eP').innerHTML=h;
-  if(n>1)document.querySelectorAll('#eres tr.win').forEach(tr=>{tr.lastElementChild.textContent='생존 중';tr.firstElementChild.textContent='-'});
   const rx=$('recx'),hm=$('home');if(rx&&hm&&rx.nextElementSibling!==null&&rx.compareDocumentPosition(hm)&4)hm.after(rx)/* '다시 도전'이 폰 화면 밖으로 밀리던 것: 기록 보내기를 맨 아래로 */}catch(e){console.error(e)}return r}}
+/* 새 판(스테이지 포함)이 시작되면 결과창 모양 이름표를 떼어 다른 모드 결과창에 안 남게 */
+{const _st=start;start=function(){const e=$('end');if(e&&e.classList)e.classList.remove('vsr','vsd');return _st.apply(this,arguments)}}
