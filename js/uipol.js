@@ -13,8 +13,8 @@ const UPL={on:!/[?&]up=0/.test(location.search)};
  const _i=stgInfo;stgInfo=function(c,s,h){const r=_i.apply(this,arguments);try{const e=$('stgP'),q=k=>e.querySelector(k),d=stgMake(c,s,h),pc=q('.stgpc'),won=!!stgSV()[d.key];
   const hd=document.createElement('div');hd.className='uphd';if(c<STG_IMGN)hd.style.backgroundImage=`linear-gradient(#0000 35%,#1d1b2ce6),url(assets/stage/map${c+1}.webp)`;pc.prepend(hd);hd.append(q('.stgpt'),q('.stgps'));
   const L=[...pc.querySelectorAll('.stgpb span')],ids=[...new Set(d.W.flatMap(w=>w.g.map(g=>g[0])).filter(i=>i!=='@boss'))],bn=document.createElement('div');bn.className='upbn';q('.stgpb').after(bn);
-  const pick=i=>{L.forEach((x,j)=>x.classList.toggle('on',i===j));const u=UB[ids[i]],rs=stgRSw(ids[i]);bn.innerHTML=`<b>${u.n}</b>${u.t==='A'?`<small>${si('air')} 하늘</small>`:''}${u.stealth?`<small>${si('eye')} 숨어요</small>`:''}${rs||''}`};
-  L.forEach((x,i)=>{if(UB[ids[i]]&&UB[ids[i]].t==='A')x.classList.add('air');x.onclick=()=>pick(i)});if(L.length){let f=ids.findIndex(i=>stgRSw(i));pick(f<0?0:f)}
+  const pick=i=>{L.forEach((x,j)=>x.classList.toggle('on',i===j));const u=UB[ids[i]],rs=stgRSw(ids[i]);bn.innerHTML=`<b>${u.n}</b>${u.t==='A'?`<small>${si('air')} 하늘</small>`:''}${u.stealth?`<small>${si('eye')} 숨어요</small>`:''}${u.tip?`<small>${u.tip}</small>`:''}${rs||''}`};
+  L.forEach((x,i)=>{if(UB[ids[i]]&&UB[ids[i]].t==='A')x.classList.add('air');x.onclick=()=>pick(i)});if(L.length){let f=ids.findIndex(i=>UB[i]&&UB[i].tip);if(f<0)f=ids.findIndex(i=>stgRSw(i));pick(f<0?0:f)}
   q('.stgpb').classList.toggle('many',L.length>7);
   const m=q('.m');if(m&&won)m.remove();
   const fn=q('.funi');if(fn){const D=fn.querySelector('b');fn.title=fn.textContent;fn.innerHTML=fn.innerHTML.replace(/\.\s*웨이브마다[^<]*$/,'')}

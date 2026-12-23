@@ -259,7 +259,7 @@ const NB=(function(){
  function make(id,air){const key=id+(air?'A':'G')+(NB.HQ.q>1?'H':'');if(CA[key])return CA[key];const FN=NB.FU&&NB.FU.v5&&NB.FU.on&&NB.FU.D[id]&&!NB.SHD;if(FN){const q0=NB.HQ.q;NB.SHD=1;if(q0===1)NB.HQ.q=NB.D[id][0].q||1.4;try{return make2(id,air,key)}finally{NB.SHD=0;NB.HQ.q=q0}}return make2(id,air,key)}/* 비싼 새는 공을 더 촘촘히(q)·음영 굽기(v33.5, 끄기 ?fu5=0) */
  function make2(id,air,key){const d=NB.D[id],r=NB.base(d[0],air);d[1]&&d[1](r.h,r.hd,r.k);const W=r.W.map(w=>({p:w.position.clone(),g:merge(w)}));
   const S=r.k.S.map(s=>({n:s[0],g:merge(s[1])}));const b=merge(r.h);let hi=0;if(b.l)hi=b.l.boundingBox.max.z;return CA[key]={b,W,S,z0:r.k.z0,hi,hz:r.hd.position.z,R:r.k.R,one:!!d[0].one}}
- NB.make=make;NB.CA=CA;
+ NB.make=make;NB.CA=CA;NB.merge=merge;
  const TL=.62,SCL=.94;
  /* 새 하나: m[0]=뒤뚱 도는 묶음(rotation.z) → 눕힌 묶음 → 합친 몸·날개. 재질은 새마다 따로(은신·상태 색) */
  function bird(b,oc){const air=b.t==='A',q=make(b.id,air),g=new THREE.Group(),bd=new THREE.Group(),t=new THREE.Group();t.rotation.x=-TL;t.scale.setScalar(SCL);t.position.set(0,air?0:-.12,air?.05:.03);bd.add(t);g.add(bd);
