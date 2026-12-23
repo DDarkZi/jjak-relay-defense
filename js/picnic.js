@@ -1,0 +1,34 @@
+/* 🧺 v34.3 가끔 있는 일 '소풍 도시락'(밤샘 12-24, 후보 5개와 고른 까닭 docs/meetings/2026-12-24-밤샘_영웅.md). 스테이지에서만, 끄기 ?pic=0
+   한 판에 많아야 1번(약 30%, 기습·보물새가 있는 판엔 안 나옴): 낙하산 단 도시락이 새들 길 위, 타워 가까이에 떨어짐
+   그대로 두면 미끼 = 지나가던 새가 멈춰서 냠냠(8입), 마지막 한 입을 먹은 새는 배불러서 뒤뚱뒤뚱 · 보스는 한입에 꿀꺽
+   톡 누르면 영웅이 주워 옴 = 목숨과 골드(먹힌 만큼 줄어듦). 둘 다 이득이라 놓쳐도 손해 없음 → '미끼로 둘까, 주울까, 언제 주울까' */
+const PIC={on:!/[?&]pic=0/.test(location.search),pr:.3,n:8,eat:1.5,life:3,force:0};const PCV={};
+function picSt(){const st=S&&S.stg;return st&&st.pk&&!st.done?st:null}
+function picLive(){const st=picSt();return st&&st.pk.t!=null&&!st.pk.end?st.pk:null}
+function picInit(st){const d=st.d,nW=d.W.length;if(d.mode||(typeof NEST!=='undefined'&&NEST)||(!d.c&&!d.s)||nW<3||st.tb||(st.tn&&!PIC.force))return;const re=!S.sim&&!STG.auto,m=re?SV.pkM||0:0;if(!PIC.force&&Math.random()>=PIC.pr+.12*m){if(re){SV.pkM=m+1;svSave()}return}if(re){SV.pkM=0;svSave()}
+ st.pk={wi:1+Math.floor(Math.random()*(nW-(d.boss?1:2))),dl:3+Math.random()*3,left:PIC.n,t:null}}
+function picDrop(st){const p=S.pl[0],k=st.pk,pa=(bfs(p.grid,COLS>>1,0)||[]).filter(q=>q.y>=2&&q.y<=ROWS-3&&!p.grid[q.y][q.x]&&!(st.fn&&st.fn.L||[]).some(o=>Math.hypot(o.x-q.x,o.y-q.y)<1.5));if(!pa.length){k.end=1;return}
+ let b=null;for(const q of pa){const v=hrNear(p,cellX(q.x,q.y),cellY(q.y)).length+Math.random()*1.5;if(!b||v>b.v)b={v,x:q.x,y:q.y}}k.x=b.x;k.y=b.y;k.t=S.t;if(!S.sim){sfx('hr_leap');if(!STG.auto&&(SV.pkT||0)<3){SV.pkT=(SV.pkT||0)+1;svSave();stT(`${si('gift')} 소풍 도시락이 떨어졌어요! 두면 새들이 먹느라 멈추고, 톡 누르면 영웅이 주워 와요`)}}}
+function picTick(st,dt){const k=st.pk,p=S.pl[0];if(k.end)return;if(k.t==null){if(st.wi===k.wi&&(k.dl-=dt)<=0)picDrop(st);return}if(S.t-k.t<1.3)return;if(!k.ld){k.ld=1;if(!S.sim){sfx('hr_land');hr2Puff(cellX(k.x,k.y),cellY(k.y),6,0xead7b0,.7)}}
+ const X=cellX(k.x,k.y),Y=cellY(k.y),h=hrSt();if(p.grid[k.y][k.x])return picGet(st);if(k.go&&h&&h.koT<=0&&!h.sk&&Math.hypot(h.x-X,h.y-Y)<(h.k==='vac'?1.6:.35))return picGet(st);if(k.go&&h&&!h.sk&&!h.mv&&h.koT<=0)hrGo(k.x,k.y,1);
+ if((STG.auto||FUN.bot)&&!k.go&&p.life<st.l0*.6&&h)picTap(k.x,k.y);
+ for(const u of p.units){if(u.hp<=0||u.hrV||u.pkE||(u.kbt>0&&u.stun>0)||Math.hypot(u.x-X,u.y-Y)>(u.bp.t==='A'?.7:.5))continue;u.pkE=1;const B=u.bp.boss;k.left-=B?k.left:1;u.stun=Math.max(u.stun||0,B?2.2:PIC.eat);k.by=S.t;if(!S.sim){if(B||k.left===PIC.n-1||k.left<=0)popTxt(u,B?'한입에 꿀꺽!':k.left<=0?'배불러~':'냠냠!');sfx('eat');hr2Bits(X,Y,3,[0xf5c77e,0xef4444])}
+  if(k.left<=0){k.left=0;k.end=S.t;if(!B){u.pkF=1;u.slow=Math.max(u.slow||0,8)}return}}}
+function picGet(st){const k=st.pk,p=S.pl[0],f=k.left/PIC.n,g=Math.round((40+14*st.d.c)*f),l=Math.min(st.l0-p.life,Math.max(1,Math.round(PIC.life*f)));k.end=S.t;k.got=1;p.gold+=g;p.earn=(p.earn||0)+g;if(l>0)p.life+=l;const h=hrSt();if(h&&h.bk)h.cmd=S.t;if(!S.sim){const X=cellX(k.x,k.y),Y=cellY(k.y);sfx('fun_coin');haptic([20,20,50]);hr2Coins(X,Y,X,Y,5);funBig(X,Y-1,1,`도시락 득템!<br><small>+${g}G${l>0?` · 목숨 +${l}`:''}</small>`)}}
+function picTap(x,y){const k=picLive();if(!k||k.x!==x||k.y!==y||S.t-k.t<.9)return false;const h=hrSt();sel=null;insp=null;try{ui()}catch(e){}if(!h){picGet(S.stg);return true}if(h.koT>0)return hrGo(x,y,1);k.go=1;if(!S.sim)sfx('click');return hrGo(x,y,1)}
+/* ---------- 그림 ---------- */
+function picMesh(){const g=new THREE.Group(),C=(a,b,h)=>{const q=new THREE.CylinderGeometry(a,b,h,20);q.rotateX(Math.PI/2);return q},A=(geo,c,x,y,z,o,p)=>{const m=hr2M(geo,c,o||1.12);m.position.set(x,y,z);(p||g).add(m);return m};
+ A(C(.36,.29,.26),0xb7793a,0,0,.15);A(C(.39,.39,.07),0x8a5524,0,0,.27,1.08);A(C(.33,.33,.05),0xffffff,0,0,.3,1.04);for(const[x,y]of[[-.16,.16],[.16,.16],[-.16,-.16],[.16,-.16],[0,0]]){const m=A(new THREE.BoxGeometry(.13,.13,.05),0xef4444,x,y,.31,1);m.children.length=0}
+ const F=g.userData.F=[],f=(...a)=>{const q=A(...a);F.push(q);return q};f(new THREE.SphereGeometry(.13,14,10),0xef4444,-.16,-.08,.42);const b=f(new THREE.SphereGeometry(.1,12,10).scale(1,3,1),0xe8a94e,.08,.12,.45);b.rotation.set(.3,.2,.9);const s=f(C(.17,.17,.12),0xfef3c7,.17,-.12,.42,1.12);s.rotation.x=.4;
+ const h=new THREE.Mesh(new THREE.TorusGeometry(.34,.045,8,22,Math.PI),new THREE.MeshLambertMaterial({color:0x8a5524}));h.rotation.x=1.1;h.position.z=.28;g.add(h);
+ const P=g.userData.P=new THREE.Group();const U=new THREE.SphereGeometry(.62,18,8,0,6.3,0,1.35);U.rotateX(Math.PI/2);A(U,0xf87171,0,0,1.25,1.06,P);const U2=new THREE.SphereGeometry(.63,18,8,0,6.3,0,.55);U2.rotateX(Math.PI/2);A(U2,0xffffff,0,0,1.27,1,P);g.add(P);return g}
+function picDraw(){const st=picSt(),k=st&&st.pk,V=PCV;if(!k||k.t==null||view!==0||(k.end&&S.t-k.end>.35)){if(V.g)V.g.visible=false;return}if(!V.g||V.g.parent!==Sc){V.g=new THREE.Group();V.m=picMesh();V.r=fHexRing(0xffffff,.66,.75,1);V.r0=fHexRing(0x1a1626,.63,.78,.7);V.r0.renderOrder=2;{const c=document.createElement('canvas');c.width=c.height=96;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,96,96);x.fillStyle='rgba(225,29,72,.62)';for(let i=0;i<96;i+=24){x.fillRect(i,0,12,96);x.fillRect(0,i,96,12)}x.strokeStyle='#1a1626';x.lineWidth=7;x.strokeRect(0,0,96,96);V.s=new THREE.Mesh(new THREE.PlaneGeometry(1.12,1.12),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c)}));V.s.position.z=.05;V.s.rotation.z=.3;V.s.renderOrder=4;V.g.add(V.s)}V.g.add(V.r0,V.r,V.m);Sc.add(V.g)}
+ const a=S.t-k.t,D=1.3,q=Math.min(1,a/D),g=V.g,m=V.m;g.visible=true;g.position.set(cellX(k.x,k.y),BH-cellY(k.y),0);const by=S.t-(k.by??-9),e=k.end?(S.t-k.end)/.35:0;m.position.z=.06+(1-q)*(1-q*.4)*5;m.rotation.z=(1-q)*Math.sin(a*6)*.35+(by<.4?Math.sin(by*50)*.12:0);m.rotation.x=.25;m.scale.setScalar((1.35+(a>D&&a<D+.25?-.25*Math.sin((a-D)/.25*Math.PI):0))*(1-e));m.userData.P.visible=q<1;m.userData.F.forEach((f,i)=>f.visible=k.left>i*PIC.n/3);
+ const pu=.5+.5*Math.sin(S.t*6),on=q>=1&&!k.end,sp=Math.max(0,Math.min(1,(a-D)/.2))*(1-e);V.s.visible=sp>0;V.s.scale.setScalar(sp||.01);V.r.visible=V.r0.visible=on;V.r.scale.set((1+.07*pu)/XK,1+.07*pu,1);V.r.material.color.setHex(k.go?0xfacc15:0xffffff);
+ }
+function picFat(){if(!picSt())return;for(const u of S.pl[0].units)if(u.pkF&&u.slow>0){const w=um.get(u.id);if(w){const o=w.userData.f0||(w.userData.f0=w.scale.clone());w.scale.set(o.x*1.4,o.y*1.25,o.z*1.15);w.rotation.z+=Math.sin(S.t*9)*.2}}}
+(function(){if(!PIC.on||typeof FUN==='undefined'||typeof hr2M==='undefined')return;
+ const _i=stgInit;stgInit=function(...a){const r=_i.apply(this,a);try{if(S&&S.stg)picInit(S.stg)}catch(e){console.error(e)}return r};
+ const _t=stgTick;stgTick=function(dt,...a){const r=_t.call(this,dt,...a);try{const st=picSt();if(st&&!st.cOpen&&!over&&!(S.cdn>0))picTick(st,dt)}catch(e){console.error(e)}return r};
+ const _c=cell;cell=function(x,y){if(view===0&&!over&&!HR.aim&&picTap(x,y))return;return _c(x,y)};
+ const _s=sync3;sync3=function(){const r=_s.apply(this,arguments);try{picDraw();picFat()}catch(e){if(!PIC.er){PIC.er=1;console.error(e)}}return r};for(const k in _s)sync3[k]=_s[k]})();
