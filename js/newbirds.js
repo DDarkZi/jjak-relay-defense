@@ -7,7 +7,7 @@ const NB=(function(){
  const PI=Math.PI,V=(x,y,z)=>new THREE.Vector3(x,y,z),INK=0x1a1626,W0=0xffffff;
  /* ---------- 부품 ---------- */
  const GCH={},HQ={q:1},gc=(k,f)=>GCH[k+'q'+HQ.q]||(GCH[k+'q'+HQ.q]=f()),Qn=n=>Math.round(n*HQ.q);
- function put(p,geo,c,x,y,z,o){o=o||{};const m=new THREE.Object3D();m.position.set(x,y,z);if(o.f)m.rotation.set(PI/2,0,0);if(o.r){if(o.f){const q=new THREE.Quaternion().setFromEuler(new THREE.Euler(...o.r));m.quaternion.premultiply(q)}else m.rotation.set(...o.r)}if(o.s)m.scale.set(...o.s);m.userData.g=geo;m.userData.c=c;m.userData.w=o.o===0?0:(o.o||.017)*(HQ.q>1?.62:1);m.userData.mir=o.mir;p.add(m);return m}
+ function put(p,geo,c,x,y,z,o){o=o||{};const m=new THREE.Object3D();m.position.set(x,y,z);if(o.f)m.rotation.set(PI/2,0,0);if(o.r){if(o.f){const q=new THREE.Quaternion().setFromEuler(new THREE.Euler(...o.r));m.quaternion.premultiply(q)}else m.rotation.set(...o.r)}if(o.s)m.scale.set(...o.s);m.userData.g=geo;m.userData.c=c;m.userData.w=o.o===0?0:(o.o||.017)*(HQ.q>1.5?.62:1);m.userData.mir=o.mir;p.add(m);return m}
  const G=(p,x,y,z,rx,ry,rz)=>{const g=new THREE.Group();g.position.set(x||0,y||0,z||0);g.rotation.set(rx||0,ry||0,rz||0);p.add(g);return g};
  const E=(p,c,x,y,z,a,b,d,o)=>{const q=Math.max(a,b,d),n=Qn(o&&o.n||(q>.2?15:q>.09?10:7));return put(p,gc('e'+n,()=>new THREE.SphereGeometry(1,n,Math.max(5,Math.round(n*.68)))),c,x,y,z,Object.assign({},o,{s:[a,b,d]}))};
  const H=(p,c,x,y,z,a,b,d,o)=>put(p,gc('h',()=>new THREE.SphereGeometry(1,Qn(15),Qn(6),0,PI*2,0,PI/2).rotateX(PI/2)),c,x,y,z,Object.assign({},o,{s:[a,b,d]}));
@@ -74,7 +74,7 @@ const NB=(function(){
   if(tl==='cone')K(h,tc,0,ty+.08,z0+.06,.1,.24,{r:[-1.15,0,0]});
   if(tl==='bar')[-1,0,1].forEach(i=>B(h,i?tc:(o.t2==null?tc:o.t2),i*.1,ty+.16,z0+.02,.12,.32,.035,{r:[.15,0,-i*.3],o:.015}));
   if(tl==='fork')[-1,1].forEach(q=>K(h,tc,q*.1,ty+.2,z0+.05,.05,.46,{r:[-1.35,q*.3,0]}));
-  if(tl==='long')[-1,0,1].forEach(i=>L(h,i?tc:(o.t2==null?tc:o.t2),[[i*.04,ty-.02,z0],[i*.13,ty+.2,z0+.12],[i*.26,ty+.36,z0+.36]],.042,{o:.015}));
+  if(tl==='long')[-1,0,1].forEach(i=>L(h,i?tc:(o.t2==null?tc:o.t2),[[i*.04,ty-.02,z0],[i*.13,ty+.2,z0+.12],[i*.26,ty+.36,z0+.36]],.042,{o:.015}));if(tl==='long'&&NB.FU&&NB.FU.v5)[-1,0,1].forEach(i=>E(h,i?tc:(o.t2==null?tc:o.t2),i*.275,ty+.385,z0+.4,.06,.05,.1,{r:[-.5,i*.45,0],o:.015}));
   if(tl==='fan')for(let i=-3;i<4;i++){const g=G(h,0,.24,z0+.02,-.12,i*.36,0);E(g,i%2?tc:(o.t2==null?tc:o.t2),0,0,.44,.095,.028,.24,{o:.016});if(o.t3!=null)E(g,o.t3,0,-.03,.6,.05,.02,.055,{o:0})}
   eyes(hd,k,o);if(o.bk!=='0')beak(hd,k,o);
   const cr=o.cr,cc=o.cc==null?0xdc2626:o.cc,R=k.R;
@@ -246,16 +246,18 @@ const NB=(function(){
  if(q0!=null)NB.force=+q0;
  NB.on=()=>NB.force!=null?!!NB.force:(typeof SV==='undefined'||SV.nb!==0);
  /* 부품 그룹 → 색 한 덩이 + 외곽선 한 덩이. 외곽선은 같은 자리 꼭짓점의 법선을 평균내 모서리가 갈라지지 않게 */
- function merge(root,skip){root.updateMatrixWorld(true);const inv=new THREE.Matrix4().copy(root.matrixWorld).invert(),P=[],N=[],Cc=[],OP=[],M=new THREE.Matrix4(),col=new THREE.Color(),v=new THREE.Vector3(),NM=new THREE.Matrix3();
+ /* 비싼 새(NB.SHD): 화면을 보는 면은 밝게, 옆으로 도는 면·아래쪽은 어둡고 살짝 푸르게 색에 미리 칠해 둠 → 밝은 조명에서 납작하게 날아가지 않고 도톰해 보임(그리기 비용 0) */const shd=(x,y,z)=>{const v=Math.max(0,-.581*y+.814*z),u=.814*y+.581*z;return Math.min(1,.56+.34*Math.pow(v,.8)+.14*u)};
+ function merge(root,skip){const SD=NB.SHD;root.updateMatrixWorld(true);const inv=new THREE.Matrix4().copy(root.matrixWorld).invert(),P=[],N=[],Cc=[],OP=[],M=new THREE.Matrix4(),col=new THREE.Color(),v=new THREE.Vector3(),NM=new THREE.Matrix3();
   root.traverse(o=>{const g=o.userData.g;if(!g)return;for(let q=o;q;q=q.parent)if(skip&&skip.has(q)&&q!==root)return;
    const ge=g.index?(g.userData.ni||(g.userData.ni=g.toNonIndexed())):g,p=ge.attributes.position,n=ge.attributes.normal,ct=p.count;M.multiplyMatrices(inv,o.matrixWorld);if(o.userData.mir){const S=new THREE.Matrix4().makeScale(-1,1,1);M.multiply(S)}const fl=M.determinant()<0;NM.getNormalMatrix(M);col.setHex(o.userData.c||0);const vc=ge.attributes.color;const w=o.userData.w,A=new Float32Array(ct*3),Q=new Float32Array(ct*3);
    for(let i=0;i<ct;i++){v.fromBufferAttribute(p,i).applyMatrix4(M);A.set([v.x,v.y,v.z],i*3);v.fromBufferAttribute(n,i).applyMatrix3(NM).normalize();Q.set([v.x,v.y,v.z],i*3)}
-   const od=i=>fl?i-(i%3)+[0,2,1][i%3]:i;for(let i=0;i<ct;i++){const j=od(i)*3;P.push(A[j],A[j+1],A[j+2]);N.push(Q[j],Q[j+1],Q[j+2]);vc?Cc.push(vc.array[j],vc.array[j+1],vc.array[j+2]):Cc.push(col.r,col.g,col.b)}
+   const od=i=>fl?i-(i%3)+[0,2,1][i%3]:i;for(let i=0;i<ct;i++){const j=od(i)*3;P.push(A[j],A[j+1],A[j+2]);N.push(Q[j],Q[j+1],Q[j+2]);let r=vc?vc.array[j]:col.r,g2=vc?vc.array[j+1]:col.g,b=vc?vc.array[j+2]:col.b;if(SD){const f=shd(Q[j],Q[j+1],Q[j+2]);r*=Math.pow(f,1.2);g2*=Math.pow(f,1.12);b*=Math.pow(f,.75)}Cc.push(r,g2,b)}
    if(w){const mp=new Map(),ky=i=>Math.round(A[i*3]*2e3)+'_'+Math.round(A[i*3+1]*2e3)+'_'+Math.round(A[i*3+2]*2e3),K=[];for(let i=0;i<ct;i++){const k=K[i]=ky(i);let a=mp.get(k);if(!a)mp.set(k,a=[0,0,0,[]]);const nx=Q[i*3],ny=Q[i*3+1],nz=Q[i*3+2];if(!a[3].some(b=>b[0]*nx+b[1]*ny+b[2]*nz>.98)){a[3].push([nx,ny,nz]);a[0]+=nx;a[1]+=ny;a[2]+=nz}}
     for(let i=0;i<ct;i++){const j=od(i),a=mp.get(K[j]),l=Math.hypot(a[0],a[1],a[2])||1,W=w*(a[3].length>1&&a[3].length<5?1.25:1);OP.push(A[j*3]+a[0]/l*W,A[j*3+1]+a[1]/l*W,A[j*3+2]+a[2]/l*W)}}});
   const mk=(p,n,c)=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));if(n)g.setAttribute('normal',new THREE.Float32BufferAttribute(n,3));if(c)g.setAttribute('color',new THREE.Float32BufferAttribute(c,3));g.computeBoundingSphere();g.computeBoundingBox();g.userData.cached=1;return g};
   return{l:P.length?mk(P,N,Cc):null,o:OP.length?mk(OP):null}}
- function make(id,air){const key=id+(air?'A':'G')+(NB.HQ.q>1?'H':'');if(CA[key])return CA[key];const d=NB.D[id],r=NB.base(d[0],air);d[1]&&d[1](r.h,r.hd,r.k);const W=r.W.map(w=>({p:w.position.clone(),g:merge(w)}));
+ function make(id,air){const key=id+(air?'A':'G')+(NB.HQ.q>1?'H':'');if(CA[key])return CA[key];const FN=NB.FU&&NB.FU.v5&&NB.FU.on&&NB.FU.D[id]&&!NB.SHD;if(FN){const q0=NB.HQ.q;NB.SHD=1;if(q0===1)NB.HQ.q=NB.D[id][0].q||1.4;try{return make2(id,air,key)}finally{NB.SHD=0;NB.HQ.q=q0}}return make2(id,air,key)}/* 비싼 새는 공을 더 촘촘히(q)·음영 굽기(v33.5, 끄기 ?fu5=0) */
+ function make2(id,air,key){const d=NB.D[id],r=NB.base(d[0],air);d[1]&&d[1](r.h,r.hd,r.k);const W=r.W.map(w=>({p:w.position.clone(),g:merge(w)}));
   const S=r.k.S.map(s=>({n:s[0],g:merge(s[1])}));const b=merge(r.h);let hi=0;if(b.l)hi=b.l.boundingBox.max.z;return CA[key]={b,W,S,z0:r.k.z0,hi,hz:r.hd.position.z,R:r.k.R,one:!!d[0].one}}
  NB.make=make;NB.CA=CA;
  const TL=.62,SCL=.94;

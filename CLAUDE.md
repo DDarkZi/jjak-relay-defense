@@ -15,7 +15,7 @@
 - 디자인(날개·꼬리·소품)을 바꾸면 `docs/design/README.md` 표 + 전후 비교 그림 추가.
 - 알파고 학습·검증을 하면 `docs/alphago_training.md` 학습 이력·총 판 수와 `DIFF.A.d`('지금까지 N판 학습', 지금 31,366) 갱신. 검증 판은 안 셈.
 - 출시 질문은 `assets/store/RELEASE_CHECKLIST.md`의 '📍 지금 어디까지'·'🧸 쉽게 이해하기'(도장 비유)로 쉽게 설명하고 표 갱신.
-- 🩺 (12-14) **main 올리기 전 `node tools/qa/smoke.js`**(스킬 `jjak-phonecheck`, FAIL이면 안 올림, 바꾼 기능 시험은 smoke.js `T`에 추가). 사람 플레이 소감은 `jjak-playtest`(docs/playtests/), 수치 조정 전엔 `jjak-balance`(목표 대비 표, 데이터 없으면 '확인 못 함'). 아이디어 출처 Claude-Code-Game-Studios(MIT, 설치 안 함·읽기만).
+- 🩺 (12-14) **main 올리기 전 `node tools/qa/smoke.js`**(8123이 이미 켜져 있으면 그 폴더를 시험함 → 다른 폴더에선 `QA_PORT=다른번호`)(스킬 `jjak-phonecheck`, FAIL이면 안 올림, 바꾼 기능 시험은 smoke.js `T`에 추가). 사람 플레이 소감은 `jjak-playtest`(docs/playtests/), 수치 조정 전엔 `jjak-balance`(목표 대비 표, 데이터 없으면 '확인 못 함'). 아이디어 출처 Claude-Code-Game-Studios(MIT, 설치 안 함·읽기만).
 - 회의가 필요하면 `.claude/skills/jjak-meeting`(A 도입 결정·B 알파고 연구·C 디자인 팀). 결정할 때만 열기(비용) **회의엔 제미나이도 항상 포함(사용자 12-16).** **(사용자 12-22) 디자인·UI·타워 작업은 항상 회의하며 진행: 바꾼 그림을 Claude와 제미나이가 각자 점수 매김 → 서로의 평가를 다시 평가 → 합의한 것만 고치고 다시 채점. 회의록 docs/meetings/.**
 - 🔒 보안: 서명 키(signing.keystore)·비밀번호는 받지도 요청하지도 않기. 사용자 이메일 등 개인정보는 외부·문서에 넣지 않기. MCP·플러그인은 공식 저장소 것만. 커밋 메시지에 모델 이름 넣지 않기.
 
