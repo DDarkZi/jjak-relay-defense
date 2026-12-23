@@ -43,8 +43,8 @@ function degUI(){let R=$('degR');const e=degOn()&&!S.sim?S.deg:null,v=$('duoV');
  if(R._S!==S){R._S=S;R._n=0;R._r=e.r?e.r[0]:0;R._o=0}
  const[sl,ar,eg,num,tip]=R.children,K=DEG.K[e.k];
  if(e.st&&R._n!==e.n){R._n=e.n;eg.innerHTML=degEgg(e.k);tip.innerHTML=`<b>${K.n}</b> ${K.x}`;sfx('degw');haptic(20);if(!R._o){R._o=1;stgBan('황금알이 나와요!',e.n===1?'상대 판에 내 새가 많이 버틸수록<br>알이 내 쪽으로 굴러와요':K.x)}}
- const c=e.st==='c'?'on go':e.st==='w'?'on wt':'';if(R._c!==c){R._c=c;R.className=c}
- if(e.st){const x=50-e.pos*42;eg.style.left=x+'%';{const b=sl.firstChild;b.className=x<50?'l':'r';b.style.left=Math.min(x,50)+'%';b.style.width=Math.abs(x-50)+'%'}const n=Math.ceil(e.t);if(num._n!==n){num._n=n;num.textContent=n}
+ const dz=e.st==='c'&&e.pos<-.55,c=e.st==='c'?(dz?'on go dz':'on go'):e.st==='w'?'on wt':'';if(R._c!==c){R._c=c;R.className=c}
+ if(e.st){const x=50-e.pos*42;eg.style.left=x+'%';{const b=sl.firstChild;b.className=x<50?'l':'r';b.style.left=Math.min(x,50)+'%';b.style.width=Math.abs(x-50)+'%'}const n=Math.ceil(e.t);if(num._n!==n){num._n=n;num.textContent=n;if(e.st==='c'&&n<=5&&n>0||e.st==='w'&&n<=3&&n>0)sfx('tick',{n})}
   num.style.left=x+'%';const f=e.f!==undefined?e.f:(e.a||0)-(e.b||0),k=e.st==='c'&&Math.abs(f)>12?(f>0?'l':'r')+(Math.abs(f)>250?3:Math.abs(f)>90?2:1):'';if(ar._k!==k){ar._k=k;ar.className=k?k[0]:'';ar.innerHTML=k?'<b></b>'.repeat(+k[1]):''}ar.style.left=x+'%'}
  {/* 겨루는 동안엔 상대 인컴 자리에 상대가 모은 돈: 노리는지 허세인지 읽기 */const m=v.querySelector('.op small'),o=S.pl[DUO.opp],q=e.st?Math.floor(o.gold/10)*10:-1;if(m&&m._g!==q){m._g=q;m.innerHTML=q>=0?`모은 돈 ${si('gold')}${q.toLocaleString()}`:'인컴 +'+o.income;m.classList.toggle('dgg',q>=0)}}
  if(e.r&&e.r[0]!==R._r){R._r=e.r[0];const w=e.r[1],k=e.r[2],q=DEG.K[k];

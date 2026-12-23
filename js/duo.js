@@ -37,7 +37,7 @@ const duoHeld=()=>!!(S&&S.duo&&S.hold);
   try{E.classList.add('duor');E.classList.toggle('lose',!win&&!draw);$('eT').innerHTML=si(win?'trophy':draw?'swords':'fail');$('eH').textContent=draw?'무승부':win?'승리!':'패배';
    $('eP').textContent=S.duoY==='quit'?'상대가 나갔어요':S.duoY==='left'?'상대가 돌아오지 않았어요':fmt(S.t);
    ['spec','revive'].forEach(i=>{const b=$(i);if(b)b.style.display='none'});const a=$('again');if(!a._t0)a._t0=a.innerHTML;a.innerHTML='한 판 더';a.disabled=!!S.duoY&&!!S.net;const m=$('duoM');if(m)m.textContent=''}catch(e){console.error(e)}
-  duoHud(1);return r};
+  duoHud(1);if(!S.duoY)duoKO(win,draw);return r};
  const _r=rewardUI;rewardUI=function(win){if(!S||!S.duo)return _r.apply(this,arguments);const e=$('ew');if(!e||S.sim||S.rwd)return;S.rwd=1;
   /* 깃털: 이기면 8인 우승의 절반(온라인은 2), 지면 1, 1분 안에 끝나면 없음. 8인 우승 수(SV.wins)는 건드리지 않음 */
   const d=duoSV(),draw=!win&&!S.pl[0].alive&&!S.pl[DUO.opp].alive,c=S.t<60?0:win?(S.net?2:duoCoin(diff)):1;if(win)d.w++;else if(!draw)d.l++;{const q=DUO.ser||(DUO.ser=[0,0]);if(win)q[0]++;else if(!draw)q[1]++}SV.coins+=c;svSave();
@@ -78,6 +78,8 @@ function duoGraph(){const L=(S.dlg||[]).concat([[S.t,Math.max(0,S.pl[0].life),Ma
  let k='';if(bd>=12&&S.duoY!=='quit'&&S.duoY!=='left'){const x=+X(L[bi][0]),w=Math.min(+X(L[bi][0]+15),W-14)-x,m=x>W/2;k=`<rect x="${x}" y="12" width="${Math.max(6,w)}" height="84" fill="#FFD23F33"/><text x="${m?x-4:x+Math.max(6,w)+4}" y="78" text-anchor="${m?'end':'start'}" fill="#FFD23F">승부처 -${Math.round(bd)}</text>`}
  const eg=(S.dle||[]).filter(e=>e[1]>=0).map(e=>{const q=L.reduce((a,b)=>Math.abs(b[0]-e[0])<Math.abs(a[0]-e[0])?b:a),y=+Y(q[e[1]===0?1:2]);return`<ellipse cx="${X(e[0])}" cy="${y}" rx="5" ry="6.2" fill="${DEG.K[e[2]].c}" stroke="#000" stroke-width="2"/>`}).join('');
  return`<svg class="dug" viewBox="0 0 ${W} ${H}"><path d="M10 14H${W-14}M10 54H${W-14}M10 94H${W-14}" stroke="#ffffff1c" stroke-width="1.5"/>${k}<g fill="none" stroke-linejoin="round" stroke-linecap="round">${lo===2?ln(2,'#FF5A4D')+ln(1,'#2BC253'):ln(1,'#2BC253')+ln(2,'#FF5A4D')}</g>${eg}<text x="10" y="109" fill="#CBD5E1">목숨 흐름</text><text x="${W-14}" y="109" text-anchor="end" fill="#CBD5E1">${fmt(S.t)}</text></svg>`}
+/* 끝나는 순간: 결과창이 뜨기 전 1.2초 동안 큰 글씨 + 진 쪽 이름표가 깨짐 */
+function duoKO(win,draw){const m=document.querySelector('#game main'),v=$('duoV');if(!m||!v)return;{const b=$('stgB');if(b)b.classList.remove('on')}let k=$('duoK');if(!k){k=document.createElement('div');k.id='duoK';m.append(k)}k.textContent=draw?'동시에 KO!':'KO!';k.className='';void k.offsetWidth;k.className=win?'on w':'on';v.querySelectorAll('.dus').forEach((e,i)=>{if(draw||(i===0)!==!!win)e.classList.add('dko')});haptic([60,40,140]);clearTimeout(duoKO.t);duoKO.t=setTimeout(()=>{k.className=''},1500)}
 /* 온라인 '한 판 더': 1 = 상대가 원함, -1 = 상대가 나감 */
 function duoRe(k){if(!S||!S.duo||!over)return;const a=$('again'),m=$('duoM');if(k<0){a.disabled=true;a.innerHTML='상대가 나갔어요';if(m)m.textContent=''}else if(m)m.textContent='상대가 한 판 더 하고 싶어 해요!'}
 
@@ -85,7 +87,7 @@ function duoRe(k){if(!S||!S.duo||!over)return;const a=$('again'),m=$('duoM');if(
 function duoPanel(){let v=$('duoV');if(!v){v=document.createElement('div');v.id='duoV';const s=c=>`<div class="dus ${c}"><p><b></b><span class="dte"></span></p><div class="dul"><u></u><em></em></div><small></small></div>`;v.innerHTML=s('me')+`<i>${si('swords')}</i>`+s('op');const mn=document.querySelector('#game main');mn.parentNode.insertBefore(v,mn);
   const go=w=>{if(!S||!S.duo)return;view=w;sel=null;insp=null;ui();duoHud(1)};v.querySelector('.op').onclick=()=>go(DUO.opp);v.querySelector('.me').onclick=()=>go(0);
   const b=document.createElement('button');b.id='duoL';b.onclick=()=>go(view?0:DUO.opp);$('lane').append(b)}
- v._k=null;v._l=null}
+ v._k=null;v._l=null;v.querySelectorAll('.dko').forEach(e=>e.classList.remove('dko'))}
 function duoHud(f){const now=performance.now();if(!f&&now-(duoHud.t||0)<150)return;duoHud.t=now;const v=$('duoV');if(!v||!S||!S.duo)return;duoLog();
  [[0,'.me'],[DUO.opp,'.op']].forEach(([i,c])=>{const p=S.pl[i],e=v.querySelector(c),L=Math.max(0,Math.round(p.life)),k=[L,p.income,p.tech,p.tech2,p.name,view===i].join('|');if(e._k===k)return;const l0=e._L;e._k=k;e._L=L;e.querySelector('b').textContent=p.name;
   e.querySelector('.dte').innerHTML=[p.tech,p.tech2].filter(Boolean).map(t=>si({fire:'fire',ice:'ice',thunder:'bolt',wind:'wind',dark:'poison'}[t])).join('');
