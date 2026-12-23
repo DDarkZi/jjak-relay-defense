@@ -796,3 +796,29 @@ body:has(#tut) #aug{visibility:hidden}
 
 /* v32.4 잠긴 타워 카드(부엉이 CCTV): 사진은 그대로, 오른쪽 위에 자물쇠 */
 .sh button.lkd::after{content:"";position:absolute;right:3px;top:3px;width:18px;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='%231f2937' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7.8 11V8a4.2 4.2 0 0 1 8.4 0v3' fill='none' stroke='%23fff' stroke-width='2.8'/%3E%3Crect x='4.8' y='10.8' width='14.4' height='10.6' rx='2.6' fill='%23FFD23F'/%3E%3Cpath d='M12 14.6v3' stroke-width='2.4'/%3E%3C/svg%3E") center/contain no-repeat;pointer-events:none}
+
+/* 🌳 v32.6 숙련도 나무(js/mastery3.js) */
+.m3t{overflow:hidden}.m3t .msbig{opacity:.26;top:46%;width:250px;height:250px}
+.msky .m3b{fill:none;stroke:#3b3566;stroke-width:4;vector-effect:non-scaling-stroke;stroke-linecap:round}
+.msky .m3b.o{stroke:#2c2750;stroke-width:3}.msky .m3b.nx{stroke:#6d64a8;stroke-dasharray:2 7}
+.msky .m3b.on{stroke:#fde047;stroke-width:7;filter:drop-shadow(0 0 4px #f59e0b)}
+.m3i{display:inline-flex;flex:none;width:36px;height:36px;align-items:center;justify-content:center;border-radius:50%;background:var(--tg);border:3px solid #000;box-shadow:inset 0 -3px 0 #0003}
+.m3i .si{width:20px;height:20px;margin:0}
+.m3n{position:absolute;transform:translate(-50%,-22px);width:80px;min-height:44px;padding:0;border:0;background:none;box-shadow:none;display:flex;flex-direction:column;align-items:center;gap:1px;color:#e5e7eb}
+.m3n .m3i{filter:saturate(.6) brightness(.74)}.m3n.pk .m3i{filter:none;width:44px;height:44px;margin:-4px 0;border-color:#fff;box-shadow:0 0 0 3px #000,0 0 14px var(--tg)}
+.m3n.lk .m3i{filter:grayscale(1) brightness(.5)}
+.m3n span{font-size:12px;line-height:1.12;font-weight:800;word-break:keep-all;text-align:center;color:#d6d3f0;text-shadow:0 0 3px #000,0 1px 2px #000,0 0 5px #0d0b22;max-width:82px}
+.m3n.pk span{margin-top:4px;color:#fff}.m3n.cur span{text-decoration:underline;text-decoration-color:#fde047;text-decoration-thickness:2px;text-underline-offset:3px}
+.m3n.stm span{font-size:13px}.m3n .mslc{position:absolute;left:50%;top:18px;transform:translate(-50%,-50%);line-height:0}.m3n .mslc .si{width:16px;height:16px;margin:0}
+.m3n.fin .m3i{border-radius:12px}.m3n.aw span{color:#fde68a;max-width:150px;white-space:nowrap}
+.m3d{position:absolute;width:12px;height:12px;margin:-6px;border-radius:50%;background:var(--tg);border:2px solid #000;opacity:.55}
+.m3s{position:absolute;top:70px;bottom:0;width:21%;padding:0;border:0;box-shadow:none;background:linear-gradient(#0d0b2200,#0d0b22cc 70%);display:flex;align-items:flex-end;justify-content:center;color:#e5e7eb}
+.m3s>span{display:flex;flex-direction:column;align-items:center;gap:2px;padding-bottom:26px}.m3s b{font-size:12px;line-height:1.12;word-break:keep-all;text-align:center}.m3s small{font-size:11px;font-weight:900;color:#1b1526;background:#fde047;border:2px solid #000;border-radius:8px;padding:2px 5px;white-space:nowrap}
+.m3l{position:absolute;font-style:normal;font-size:11px;font-weight:900;color:#8b86b8}.m3l.on{color:#fde047}
+.m3c{display:flex;gap:8px;align-items:center;width:100%;min-height:52px;text-align:left;padding:6px 8px;border:3px solid #000;border-radius:12px;background:#2a2650;color:#e9e7ff;box-shadow:0 3px 0 #000;margin:0}
+.m3c>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}.m3c b{font-size:14px;color:#fff}.m3c small{font-size:12px;line-height:1.3;word-break:keep-all}
+.m3c u{text-decoration:none;font-size:11px;margin-left:5px;padding:1px 5px;border-radius:6px;background:#fbbf24;color:#1b1526;border:1.5px solid #000}
+.m3c.on{background:linear-gradient(90deg,#fff7d6,#ffe58a);color:#3b2a06}.m3c.on b{color:#1b1526}.m3c:disabled{opacity:.6}
+.m3x{color:#b9b4e6}.m3c.on .m3x{color:#7a5a12}.m3c .m3x b{font-size:12px}
+.m3t .si{position:static;width:20px;height:20px}.m3t .m3n.pk .m3i .si{width:25px;height:25px}.msc.op{overflow:clip}
+.m3dt{position:sticky;bottom:0;z-index:3;background:#1e1b4b;padding:4px 0 6px;gap:5px}.m3dt .mshd{margin:0 2px}
