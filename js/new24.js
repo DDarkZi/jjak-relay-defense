@@ -97,7 +97,7 @@ const N24=(()=>{const q=typeof location!=='undefined'?location.search:'';return{
  /* 눈: 얼굴 곡면에 붙어 어느 각도에서도 보임. px,pz 보는 쪽, lid 눈꺼풀 */const eye=(hd,k,x,z,r,px,pz,lid,ring)=>{const g=eyeG(hd,k,x,z);C(g,ring==null?INK:ring,0,-.004,0,r*1.24,r*1.24,.02,{f:1,o:ring==null?0:.012});E(g,W0,0,-.012,0,r,r*.34,r,{o:0,n:14});E(g,INK,px*r,-r*.36,pz*r,r*.6,r*.26,r*.66,{o:0,n:10});E(g,W0,px*r+r*.22,-r*.6,pz*r+r*.26,r*.23,r*.09,r*.23,{o:0});if(lid!=null)H(g,lid,0,-.004,r*.38,r*1.16,r*.6,r*.8,{o:.01});return g};
  const D={
   /* 손잡이에 대롱대롱 매달려 조는 척하는 무임승차객: 팔을 머리 위로 쭉 뻗고 온몸이 늘어짐 */
-  n_oxp:[{hb:.27,c:0x9c5a2b,be:0xffd98a,hc:0xb56c36,b:[.95,.95,1.12],bk:'0',ey:'0',ft:-1,wg:'-',tl:'cone'},(h,hd,k)=>{const z=k.z0,bz=z+.43;hd.rotation.y=-.2;
+  n_oxp:[{hb:.36,c:0x9c5a2b,be:0xffd98a,hc:0xb56c36,b:[.95,.95,1.12],bk:'0',ey:'0',ft:-1,wg:'-',tl:'cone'},(h,hd,k)=>{const z=k.z0,bz=z+.43;hd.rotation.y=-.2;
    [-1,1].forEach(q=>{eye(hd,k,q*.115,.035,.1,.24,-.12,0x8f4f24,GO);E(eyeG(hd,k,q*.185,-.1),0xfb923c,0,0,0,.045,.014,.032,{o:0})});
    E(hd,GO,0,-.225,-.085,.105,.06,.06,{o:.016});K(hd,RD,0,-.315,-.1,.09,.17,{r:[PI/2+.1,0,0],o:.02});[-.05,.03].forEach((x,i)=>K(hd,0xb56c36,x,.03,.27,.05,.17,{r:[-.3,x*7,0],o:.016}));
    /* 축 늘어진 반대 날개와 대롱거리는 다리 */E(h,0x7a431d,-.33,.0,z-.08,.075,.12,.22,{r:[0,.35,0],o:.02});[[-.1,.02,.5],[.08,.09,.1]].forEach(a=>{C(h,0x4b5563,a[0],-.02,a[1]+.04,.03,.03,.16,{o:.012});E(h,0x4b5563,a[0]-.02,-.09,a[1]-.03,.07,.11,.04,{r:[.5,0,a[2]],o:.015})});
