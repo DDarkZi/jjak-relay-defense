@@ -95,4 +95,42 @@ const HEROM=(function(){
    const f=A[4];for(let i=0;i<4;i++)add(q,K(.03,.2,6),i%2?cB:0xff8a3d,[f.x+(i-1.5)*.05,f.y,f.z+up*.09],{r:[up<0?Math.PI:0,(i-1.5)*.35*(up<0?-1:1),0],ol:.01});h.add(q);return q};
   pt.al=arm(-1,ps.sk?1:.85);pt.ar=arm(1,ps.sk?-1:.95);
   return wrap(h,.72,ps.sc||.86)}
- return{crow,vac,tube}})();
+ /* 🐥 같은 방식으로 다시 만든 새(12-23 사용자 '우리 새는 왜 저래?' 시험, 게임엔 아직 안 씀): 큰 얼굴이 화면을 봄(몸을 뒤로 눕힘) · 큰 덩어리 몇 개 · 굵은 외곽선 · 소품은 얼굴을 안 가림.
+    bake: 부품을 재질별 3덩이로 합쳐 그리는 횟수를 줄임(움직이는 날개는 pt에 따로) */
+ function bake(src){src.updateMatrixWorld(true);const inv=new THREE.Matrix4().copy(src.matrixWorld).invert(),B={l:[],f:[],o:[]};src.traverse(m=>{if(!m.isMesh)return;const k=m.name==='artOutl'?'o':m.material.isMeshBasicMaterial?'f':'l';let g=m.geometry.index?m.geometry.toNonIndexed():m.geometry.clone();g.applyMatrix4(new THREE.Matrix4().multiplyMatrices(inv,m.matrixWorld));if(k==='l')g=g;B[k].push([g,m.material.color])});
+  const out=new THREE.Group();for(const k in B){const L=B[k];if(!L.length)continue;let n=0;L.forEach(([g])=>n+=g.attributes.position.count);const P=new Float32Array(n*3),N=new Float32Array(n*3),C2=new Float32Array(n*3);let i=0;L.forEach(([g,c])=>{P.set(g.attributes.position.array,i*3);N.set(g.attributes.normal.array,i*3);for(let j=0;j<g.attributes.position.count;j++){C2[(i+j)*3]=c.r;C2[(i+j)*3+1]=c.g;C2[(i+j)*3+2]=c.b}i+=g.attributes.position.count});
+   const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.BufferAttribute(P,3));G.setAttribute('normal',new THREE.BufferAttribute(N,3));G.setAttribute('color',new THREE.BufferAttribute(C2,3));
+   const m=new THREE.Mesh(G,k==='l'?new THREE.MeshStandardMaterial({vertexColors:true,roughness:.8}):new THREE.MeshBasicMaterial({vertexColors:true,side:k==='o'?THREE.BackSide:THREE.FrontSide}));if(k==='o')m.name='artOutl';out.add(m)}return out}
+ const s1=r=>S(r,18,13);
+ function face(h,o){[-1,1].forEach(q=>eye(h,q*o.ex,o.ey,o.ez,o.er,{r:[-.12,0,q*.3],lx:-q*.12+(o.lx||0),lz:o.lz||0}));
+  if(o.ck)[-1,1].forEach(q=>{const k=new THREE.Mesh(s1(o.er*.62),flat(o.ck));k.scale.set(1.15,.35,.72);k.position.set(q*(o.ex+o.er*.95),o.ey+.045,o.ez-o.er*1.15);k.rotation.z=q*.75;h.add(k)})}
+ const feet=(h,c,x,y)=>[-1,1].forEach(q=>{add(h,s1(.075),c,[q*x,y||-.06,.05],{s:[1,1.5,.5],ol:.016})});
+ const BIRD={
+  /* 심쿵 삐약이: 몸=머리 한 덩이, 헤어롤 3개, 하트 볼 */
+  chick(h,w){add(h,S(.34),0xffc91f,[0,0,.4],{s:[1.06,1,1],ol:.024});add(h,s1(.2),0xfff0a8,[0,-.17,.27],{s:[1.1,.75,.85],ol:0});feet(h,0xf97316,.13,-.08);
+   face(h,{ex:.145,ey:-.285,ez:.47,er:.098,ck:0xff7d92});add(h,s1(.062),0xf97316,[0,-.36,.385],{s:[1.25,1.1,.7],ol:.014});
+   [[-.17,.2],[.17,.2],[0,0]].forEach(([x,r],i)=>{const g=new THREE.Group();g.position.set(x,-.05,.73-Math.abs(x)*.45);g.rotation.y=x*2.2;const c=[0xec4899,0x38bdf8,0xec4899][i];const y=C(.085,.085,.17,14);y.rotateY(Math.PI/2);add(g,y,c,[0,0,0],{ol:.017});[-1,1].forEach(q=>{const e=C(.045,.045,.02,12);e.rotateY(Math.PI/2);add(g,e,0xfff7ed,[q*.085,0,0],{ol:0})});[-.05,0,.05].forEach(d=>{const t=new THREE.TorusGeometry(.086,.009,5,16);t.rotateY(Math.PI/2);add(g,t,0xffffff,[d,0,0],{ol:0})});h.add(g)});
+   [-1,1].forEach(q=>add(w(q*.33,0,.42),s1(.12),0xf5ac0c,[q*.02,0,-.05],{s:[.5,.9,1.15],ol:.018}));add(h,K(.07,.16,8),0xf5ac0c,[0,.36,.36],{r:[-1.2,0,0]})},
+  /* 피서 중인 튜브 오리: 청둥오리 초록 머리 + 줄무늬 튜브 + 뒤로 쓴 밀짚모자 */
+  duck(h,w){add(h,S(.3),0xefe9dc,[0,.04,.34],{s:[1.1,1.1,.95],ol:.024});feet(h,0xf97316,.15,-.16);add(h,K(.12,.24,10),0xefe9dc,[0,.4,.42],{r:[-1.1,0,0]});
+   for(let i=0;i<8;i++){const t=new THREE.TorusGeometry(.36,.105,12,8,Math.PI/4);add(h,t,i%2?0xffffff:0xef4444,[0,.01,.33],{r:[0,0,i*Math.PI/4],ol:0})}add(h,new THREE.TorusGeometry(.36,.105,12,32),0xffffff,[0,.01,.33],{ol:.02,s:[.995,.995,.99]});
+   add(h,C(.125,.14,.16),0xffffff,[0,-.05,.6],{ol:.016});const hd=new THREE.Group();hd.position.set(0,-.08,.84);h.add(hd);add(hd,S(.24),0x15803d,[0,0,0],{s:[1.05,1,1],ol:.024});
+   face(hd,{ex:.105,ey:-.2,ez:.06,er:.083});add(hd,S(.11,20,12),0xfbbf24,[0,-.25,-.075],{s:[1.35,1.25,.42],ol:.018});add(hd,B(.15,.012,.012),0x92400e,[0,-.385,-.075],{ol:0});
+   const ht=new THREE.Group();ht.position.set(0,.1,.16);ht.rotation.x=-.62;hd.add(ht);add(ht,C(.31,.33,.035,24),0xfacc15,[0,0,0],{ol:.018});add(ht,C(.12,.17,.14,20),0xfacc15,[0,0,.08],{ol:.016});add(ht,C(.165,.175,.045,20),0x2563eb,[0,0,.035],{ol:0});
+   [-1,1].forEach(q=>add(w(q*.3,.05,.5),s1(.14),0xd8cfba,[q*.05,.02,0],{s:[.55,1.25,.8],r:[0,q*.5,0],ol:.018}))},
+  /* 꽁꽁 펭귄: 하얀 하트 얼굴 + 털모자 + 목도리 */
+  penguin(h,w){add(h,S(.31),0x26324d,[0,.02,.36],{s:[1.02,.96,1.12],ol:.024});add(h,S(.25),0xffffff,[0,-.105,.33],{s:[.95,.82,1.05],ol:0});feet(h,0xf97316,.14,-.12);
+   const hd=new THREE.Group();hd.position.set(0,-.03,.79);h.add(hd);add(hd,S(.265),0x26324d,[0,0,0],{s:[1.06,.98,.97],ol:.024});[-1,1].forEach(q=>add(hd,s1(.15),0xffffff,[q*.085,-.145,-.015],{s:[1,.8,1.05],ol:0}));
+   face(hd,{ex:.098,ey:-.235,ez:.02,er:.078,ck:0xff8fa3});add(hd,K(.05,.12,10),0xfb923c,[0,-.3,-.06],{r:[Math.PI/2+Math.PI,0,0],ol:.013});
+   add(h,new THREE.TorusGeometry(.21,.072,12,26),0xe11d48,[0,-.03,.59],{ol:.018});add(h,B(.12,.06,.24),0xe11d48,[.15,-.27,.47],{r:[.25,-.2,0]});add(h,B(.122,.062,.04),0xffffff,[.155,-.285,.41],{r:[.25,-.2,0],ol:0});
+   const ht=new THREE.Group();ht.position.set(0,.06,.13);ht.rotation.x=-.38;hd.add(ht);{const g=new THREE.SphereGeometry(.262,24,12,0,Math.PI*2,0,Math.PI/2);g.rotateX(Math.PI/2);add(ht,g,0xe11d48,[0,0,.03],{ol:.02,s:[1,1,.95]})}add(ht,new THREE.TorusGeometry(.245,.055,10,28),0xffffff,[0,0,.03],{ol:.016});add(ht,s1(.095),0xffffff,[0,0,.32],{ol:.018});
+   [-1,1].forEach(q=>add(w(q*.29,0,.47),s1(.15),0x26324d,[q*.045,0,-.09],{s:[.42,.75,1.25],r:[0,q*-.45,0],ol:.018}))},
+  /* 닭둘기: 식빵에 목이 낀 통통한 비둘기, 날개 활짝 */
+  pigeon(h,w){add(h,S(.29),0x8a99ad,[0,.08,.32],{s:[1.12,1.12,.98],ol:.024});add(h,s1(.2),0xb9c4d2,[0,-.09,.24],{s:[1.1,.8,.9],ol:0});[-1,1].forEach(q=>add(h,s1(.06),0xf472b6,[q*.12,-.12,.04],{s:[1,1.4,.5],ol:.014}));
+   for(let i=-1;i<2;i++)add(h,B(.13,.3,.035),i?0x64748b:0x475569,[i*.1,.47,.34],{r:[.15,0,-i*.3],ol:.016});
+   const br=new THREE.Shape();br.moveTo(-.27,-.25);br.lineTo(.27,-.25);br.lineTo(.27,.08);br.bezierCurveTo(.4,.12,.36,.34,.16,.33);br.lineTo(-.16,.33);br.bezierCurveTo(-.36,.34,-.4,.12,-.27,.08);br.closePath();const e=new THREE.ExtrudeGeometry(br,{depth:.09,bevelEnabled:false,curveSegments:10});e.rotateX(Math.PI/2);const g=new THREE.Group();g.position.set(0,-.1,.66);g.rotation.x=.08;h.add(g);add(g,e,0xc2701f,[0,.03,0],{ol:.02});add(g,e,0xffe4ad,[0,-.012,.008],{s:[.84,.62,.84],ol:0});
+   const hd=new THREE.Group();hd.position.set(0,-.2,.7);h.add(hd);add(hd,S(.215),0x64758c,[0,0,0],{s:[1.02,1,1],ol:.022});[0x10b981,0xa855f7].forEach((c,i)=>add(hd,new THREE.TorusGeometry(.165-i*.012,.045,9,24),c,[0,.01,-.13-i*.055],{ol:0}));
+   [-1,1].forEach(q=>eye(hd,q*.1,-.165,.05,.08,{r:[-.1,0,q*.35],lx:-q*.35,lz:-.1}));add(hd,K(.05,.14,10),0x334155,[0,-.26,-.04],{r:[Math.PI/2+Math.PI,0,0],ol:.013});add(hd,s1(.042),0xffffff,[0,-.215,.005],{s:[1.4,.8,.8],ol:.01});
+   [-1,1].forEach(q=>{const sh=new THREE.Shape();sh.moveTo(0,-.12);sh.quadraticCurveTo(.3,-.2,.62,-.02);sh.quadraticCurveTo(.64,.06,.54,.07);sh.quadraticCurveTo(.55,.17,.42,.15);sh.quadraticCurveTo(.41,.25,.27,.21);sh.quadraticCurveTo(.12,.28,0,.17);const G=new THREE.ExtrudeGeometry(sh,{depth:.05,bevelEnabled:false,curveSegments:6});const a=w(q*.24,.06,.42),k=new THREE.Group();k.rotation.z=q<0?0:0;if(q<0){G.scale(-1,1,1);const P=G.attributes.position.array;for(let i=0;i<P.length;i+=9)for(let j=0;j<3;j++){const t=P[i+3+j];P[i+3+j]=P[i+6+j];P[i+6+j]=t}G.computeVertexNormals()}a.add(k);add(k,G,0x9aa8bb,[0,0,0],{ol:.022});[.2,.36].forEach((x,i)=>add(k,B(.055,.24-i*.06,.012),0x334155,[q*x,.03,.056],{r:[0,0,-q*.25],ol:0}))})}};
+ function bird(id,o){o=o||{};const h=new THREE.Group(),W=[];const w=(x,y,z)=>{const g=new THREE.Group();g.position.set(x,y,z);W.push(g);return g};BIRD[id](h,w);const r=new THREE.Group();r.add(bake(h));W.forEach(g=>{const p=g.position.clone();g.position.set(0,0,0);const b=bake(g);b.position.copy(p);r.add(b);g.b=b});r.userData.pt={w:W.map(g=>g.b)};const out=wrap(r,o.tl==null?.62:o.tl,o.sc||.9);if(id==='pigeon')out.children[1].visible=false;return out}
+ return{crow,vac,tube,bird,BIRD}})();
