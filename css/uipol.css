@@ -41,3 +41,7 @@
 @media (max-width:380px){.uip .upi .upv,.uip #ib .upv b{font-size:var(--u-t2,12px)}.uip #ib .up{padding:4px 5px 4px 2px}}
 /* 새·타워 단추: 이름 줄 수가 달라도 값이 한 줄로 나란히 */
 .uip .sh button{justify-content:flex-start}.uip .sh button>span{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center}.uip .sh button>span.l3{justify-content:flex-start}
+.upea .shci .si{width:30px;height:30px;margin:0}.upea u{display:block;height:7px;border-radius:4px;background:#121020;overflow:hidden;margin-top:2px}.upea u i{display:block;height:100%;background:var(--u-yl,#FFD23F)}.upea .shcd button{display:flex;align-items:center;justify-content:center;gap:3px}
+/* 실패 화면 진행 칸 */
+.upls{margin:0 0 12px;text-align:center}.upls b{display:block;font-size:var(--u-t5,18px);color:#fff}.upls>span{display:flex;gap:4px;margin:8px 6px 6px}.upls>span i{flex:1;height:12px;border-radius:4px;background:#3D3958;border:2px solid #000}.upls>span i.on{background:var(--u-yl,#FFD23F)}.upls>span i.now{background:#FF4D4D}.upls>span i.best{border-color:var(--u-yl,#FFD23F)}.upls small{font-size:var(--u-t3,13px);color:var(--u-sub,#CBD5E1)}
+.uip .stghn,.uip .upea small{text-wrap:balance;word-break:keep-all}

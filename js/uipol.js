@@ -28,4 +28,16 @@ const UPL={on:!/[?&]up=0/.test(location.search)};
  /* 4. 숙련도 안내: 글 네 줄 → 그림 세 칸 */
  const stp=()=>`<span class="upst"><span>${si('cards')}<b>카드 모으기</b><small>판 끝에 1장</small></span><i>›</i><span>${si('star')}<b>별 켜기</b><small>카드가 차면</small></span><i>›</i><span>${si('crown')}<b>특기 고르기</b><small>Lv3·6·9·12</small></span></span>`;
  const _l=labMenu;labMenu=function(){const r=_l.apply(this,arguments);try{document.querySelectorAll('.labn').forEach(n=>{if(/숙련도 카드/.test(n.textContent)&&!n.querySelector('.upst'))n.innerHTML=stp()})}catch(x){}return r};
+ /* 5. 상점 깃털 칸: 거의 비어 있던 곳에 '지금 받을 수 있는 깃털'을 실제 진행으로 보여 주고 바로 가기(돈 안 드는 길만) */
+ const go=(c,s)=>{ovl('shopm',0);stgMenu();if(c!=null)stgInfo(c,s,0)};
+ UPL.earn=()=>{const sv=stgSV(),[c,s]=stgCur(0),L=[],B=s===STG_N-1,clr=(B?STG_F.boss:STG_F.clr);
+  if(SV.labD!==new Date().toDateString())L.push(['sun','오늘 첫 승리','스테이지를 한 번 이기면',LAB_DAY,c,s]);
+  if(!sv[stgKey(c,s,0)])L.push(['map',`${c+1}-${s+1} 처음 깨기`,`별 하나마다 ${STG_F.star} 더`,clr,c,s]);
+  let b=null;for(let i=0;i<STG_CH.length;i++){const n=stgChS(i,0);if(n<STG_N*3&&n>0&&(!b||n>b[1]))b=[i,n]}if(b){let k=0;for(let i=0;i<STG_N;i++)if((sv[stgKey(b[0],i,0)]||0)<3){k=i;break}L.push(['star',`챕터 ${b[0]+1} 별 선물`,`별 ${b[1]}/${STG_N*3}`,STG_GF,b[0],k,b[1]/(STG_N*3)])}
+  for(let i=0,f=0;i<STG_CH.length&&!f;i++)for(let j=0;j<STG_N;j++){const k=stgKey(i,j,0);if(sv[k]&&!stgMsSV()[k]){L.push(['goal',`${i+1}-${j+1} 도전`,stgMake(i,j,0).ms.n,STG_MSG,i,j]);f=1;break}}return L};
+ const _p=shopUI;shopUI=function(){const r=_p.apply(this,arguments);try{const x=$('shopl');if(SHOPT==='f'&&!SHOP_OPEN&&!x.querySelector('.upea')){const L=UPL.earn();if(L.length){const d=document.createElement('div');d.className='upea';d.innerHTML=`<div class="shh">${si('feather')} 지금 모을 수 있는 깃털</div>`+L.map((q,i)=>`<div class="shcd"><span class="shci">${si(q[0])}</span><div><b>${q[1]}</b><small>${q[2]}</small>${q[6]!=null?`<u><i style="width:${Math.round(q[6]*100)}%"></i></u>`:''}</div><button data-i="${i}">+${q[3]}${si('feather')}</button></div>`).join('');const f=x.querySelector('.shfree');if(f)f.after(d);else x.append(d);d.querySelectorAll('button').forEach(b=>b.onclick=()=>{const q=L[+b.dataset.i];go(q[4],q[5])})}}}catch(e){console.error(e)}return r};
+ /* 6. 실패 화면: 어디까지 갔는지(웨이브 칸)와 지난번보다 나아졌는지. 최고 기록은 SV.stgL[판] */
+ const _e=stgEnd;stgEnd=function(win){const st=S&&S.stg,d=st&&st.d;let bh=null;try{const b=S.pl[0].units.find(u=>u.bp&&u.bp.boss);if(b)bh=Math.max(1,Math.ceil(100*b.hp/(b._bmh||b.mh)))}catch(e){}const r=_e.apply(this,arguments);try{
+  if(!win&&d&&!d.mode){const n=d.W.length,k=Math.max(0,Math.min(n-1,st.wi)),R=SV.stgL=SV.stgL||{},o=R[d.key]||0;if(!S.sim&&k>o){R[d.key]=k;svSave()}
+   const w=document.createElement('div');w.className='upls';w.innerHTML=`<b>${bh!=null?`보스 체력 ${bh}% 남았어요`:k?`웨이브 ${k}개를 막았어요`:'첫 웨이브에서 뚫렸어요'}</b><span>${d.W.map((x,i)=>`<i class="${i<k?'on':i===k?'now':''}${i===o&&o>k?' best':''}"></i>`).join('')}</span><small>${o&&k>o?`${si('medal')} 새 기록! 지난번 ${o}개`:n-k===1?'마지막 하나만 남았었어요!':`${n}개 중 ${k}개`}</small>`;const h=document.querySelector('#ew .stghn');if(h)h.before(w);else $('ew').prepend(w)}}catch(e){console.error(e)}return r};
 })();
