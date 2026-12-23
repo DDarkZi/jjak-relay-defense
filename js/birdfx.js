@@ -2,6 +2,7 @@
    규칙은 하나도 안 건드림: 판의 숫자(위치·체력·돈·Math.random)를 읽기만 하고, 그림(메시)의 회전·늘어남·높이와 그림 조각만 바꿈.
    짜임: ① FXA 그림 조각 한 장(8×8칸) ② 조각 상자 두 개(바닥 G·위 T, 그리기 2번) ③ 움직임 MV(새마다 걸음) ④ 발동 보기(앞 장면과 값 비교) ⑤ 능력별 그림 AB
    걸리는 곳: artFx('update')(sync3가 그리기 바로 전에 부름)·popTxt(빗나감 같은 순간). S.sim이면 아무것도 안 함. 조합 스킬·보스 기술은 js/skillfx.js */
+/* 붐빔 단계 0~3(js/calm.js가 정함, 없거나 끄면 0): 이펙트 파일이 모두 이것만 읽음 */const calmLv=()=>typeof CALM!=='undefined'&&CALM.on?CALM.lv:0;
 const BFM=(function(){
  const PI=Math.PI,INK='#1a1626',q=k=>{try{return new RegExp('[?&]'+k).test(location.search)}catch(e){return false}};
  const X={on:!q('bfx2=0'),RM:false,err:0,cap:{T:240,G:80},stat:{}};
@@ -201,7 +202,7 @@ const BFM=(function(){
 
  /* ---------- ④ 발동 보기 ---------- */
  const ST=new Map();X.ST=ST;let lastT=0,lastV=-1,bk=1;X.iceU=0;
- const cool={};const ok=(k,g)=>{const t=S.t;if(cool[k]!=null&&t>=cool[k]&&t-cool[k]<g)return false;cool[k]=t;X.stat[k]=(X.stat[k]||0)+1;return true};X.ok=ok;
+ const cool={};/* 붐빔 단계(js/calm.js)가 높으면 같은 능력 그림을 더 드물게 */const ok=(k,g)=>{const t=S.t;g=g*[1,1.5,3,5][calmLv()]+[0,0,.35,.6][calmLv()];if(cool[k]!=null&&t>=cool[k]&&t-cool[k]<g)return false;cool[k]=t;X.stat[k]=(X.stat[k]||0)+1;return true};X.ok=ok;
  /* 판의 타워 훑기 */const near=(p,u,R,f)=>{const L=[];for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){const t=p.grid[y][x];if(!t||!t.bp||!t.bp.d)continue;const cx=cellX(x,y),cy=cellY(y),d=Math.hypot(cx-u.x,cy-u.y);if(d<=R&&(!f||f(t)))L.push({t,d,x:cx,y:BH-cy})}return L.sort((a,b)=>a.d-b.d)};X.near=near;
  const fresh=(t,d)=>t.emo&&A1(t.emo.u-S.t-d)<.35;const TZ=.95;/* 타워 머리 높이 */X.TZ=TZ;
  const pals=(p,u,R,n,f)=>p.units.filter(o=>o!==u&&o.hp>0&&Math.hypot(o.x-u.x,o.y-u.y)<=R&&(!f||f(o))).sort((a,b)=>Math.hypot(a.x-u.x,a.y-u.y)-Math.hypot(b.x-u.x,b.y-u.y)).slice(0,n);X.pals=pals;
@@ -296,7 +297,7 @@ const BFM=(function(){
  X.hooks=[];/* skillfx.js가 붙임 */
  function tick(dt,v){if(typeof S==='undefined'||!S||S.sim||typeof Sc==='undefined'||!Sc||!S.pl||!S.pl[v])return;init();const P=S.pl[v];if(TS.m.parent!==Sc){Sc.add(GS.m);Sc.add(TS.m)}
   if(v!==lastV||S.t<lastT-.5||S!==X._S){ST.clear();TS.L.length=GS.L.length=0;X.S2.forEach(q=>{q.L.length=0});for(const k in cool)delete cool[k];lastV=v;X._S=S;X.iceU=0;X.fresh=1}
-  let d=S.t-lastT;lastT=S.t;if(!(d>0))d=(typeof paused!=='undefined'&&paused)?0:dt;d=Math.min(d,.12);X.dt=d;const n=P.units.length,busy=n>70||TS.L.length>130;X.busy=busy;
+  let d=S.t-lastT;lastT=S.t;if(!(d>0))d=(typeof paused!=='undefined'&&paused)?0:dt;d=Math.min(d,.12);X.dt=d;const n=P.units.length,busy=n>70||TS.L.length>130||calmLv()>1;X.busy=busy;
   if(d>0){const us=X._u||(X._u=new Set());us.clear();/* 90마리가 넘으면 한 마리를 두세 장면에 한 번만 살핌(능력 이펙트가 0.05초 늦을 뿐) */const sk=n>150?3:n>90?2:1,fr=X._f=(X._f||0)+1;for(const u of P.units){us.add(u.id);const s0=ST.get(u.id),w=sk===1||!s0||(u.id+fr)%sk===0,mv=s0&&n<=130;if(!w&&!mv)continue;const m=um.get(u.id);if(!m)continue;if(mv)move(u,m,s0,d,busy);if(w)watch(u,m,P,d*sk,busy)}
    ST.forEach((s,id)=>{if(!us.has(id)){ST.delete(id);if(X.fresh!==1)gone(s,P)}})}
   for(const h of X.hooks)h(P,d,v);X.fresh=0;stepS(GS,d);for(const q of X.S2){if(q.m.parent!==Sc)Sc.add(q.m);stepS(q,d)}stepS(TS,d);
