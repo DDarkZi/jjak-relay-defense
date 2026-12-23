@@ -1,0 +1,3 @@
+/* 새 타워를 쓰는 간단한 사람 흉내(crvlab.js의 INJ로 넣음): 보통 AI가 고른 길목 자리에, 처음 짓는 공격 타워 3~6개(판 번호로 돌아감)를 FORCE 타워로 바꿔 짓고 그 뒤 올리기는 AI와 같음.
+   INJ="window.FORCE='n_slip';$(cat tools/sim/n24force.js)" … node tools/sim/crvlab.js 장부 이름 "1-4,3-4" z,g 24 100 */
+(()=>{const _b=buildT;let S0=null,n=0,g=0;window.FSTAT={n:0,g:0};buildT=function(p,cfg,wall){if(!FORCE||p.id!==0||!S.stg)return _b.apply(this,arguments);if(S0!==S){S0=S;n=3+(g++%4)}const b=TB[FORCE],c=p.grid.flat().filter(t=>t&&t.bp&&t.bp.id===FORCE).length;if(wall||c>=n||p.forceB)return _b.apply(this,arguments);p.forceB=b;try{const r=_b.apply(this,arguments);if(r)FSTAT.n++;return r}finally{p.forceB=null}}})();
