@@ -80,3 +80,5 @@ VS8.tick=function(){const g=$('game');const ok=VS8.ok();if(g.classList.contains(
   if(b&&!win){const q=v.by[kc]||{},w=Object.keys(q).sort((a,c)=>q[c]-q[a])[0];let im='';try{im=stgBI(kc)}catch(e){}h+=`<span class="vsW">${im}<span>가장 아팠던 새<b>${VS8.esc(b.n)} -${Math.round(v.bb[kc])}</b>${w!==undefined?`<small>${VS8.esc(jo(VS8.nm(+w),'이','가'))} 보낸 새</small>`:''}</span></span>`}
   $('eP').innerHTML=h;
   const rx=$('recx'),hm=$('home');if(rx&&hm&&rx.nextElementSibling!==null&&rx.compareDocumentPosition(hm)&4)hm.after(rx)/* '다시 도전'이 폰 화면 밖으로 밀리던 것: 기록 보내기를 맨 아래로 */}catch(e){console.error(e)}return r}}
+/* 새 판(스테이지 포함)이 시작되면 결과창 모양 이름표를 떼어 다른 모드 결과창에 안 남게 */
+{const _st=start;start=function(){const e=$('end');if(e&&e.classList)e.classList.remove('vsr','vsd');return _st.apply(this,arguments)}}
