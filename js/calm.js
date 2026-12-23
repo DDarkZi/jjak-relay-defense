@@ -3,7 +3,7 @@
    보이는 순서: 보스·앞선 새·체력 줄 > 큰 순간(조합 스킬·보스 기술) > 자잘한 명중·글자 */
 const CALM=(()=>{const X={on:!/[?&]calm=0/.test(typeof location!=='undefined'?location.search:''),lv:0,n4:0,
  UP:[18,36,60],/* 새 수 + 떠 있는 조각/10 이 이 값을 넘으면 1·2·3단계 */
- K:{size:[1,1,.96,.92],/* 새 크기 */spread:[0,.2,.34,.44],/* 겹친 새를 옆으로 벌리는 최대 거리(칸) */bar:[99,14,9,7],/* 체력 줄을 보일 앞선 새 수 */kill:[0,.9,1.25,1.6],/* 처치를 하나로 합치는 거리 */word:[0,.35,.9,1.5]},
+ K:{size:[1,1,.96,.92],/* 새 크기 */spread:[0,.15,.22,.28],/* 겹친 새를 옆으로 벌리는 최대 거리(칸) */bar:[99,14,9,7],/* 체력 줄을 보일 앞선 새 수 */kill:[0,.9,1.25,1.6],/* 처치를 하나로 합치는 거리 */word:[0,.35,.9,1.5]},
  st:{die:0,txt:0,fx:0}};if(!X.on||typeof S==='undefined'&&typeof THREE==='undefined')return X;
  const live=()=>X.on&&S&&!S.sim&&S.pl&&S.pl[view],cut=k=>{X.st[k]++};
  /* 난수: three.js가 물체를 만들 때 쓰는 Math.random을 지킴 */
@@ -37,7 +37,7 @@ const CALM=(()=>{const X={on:!/[?&]calm=0/.test(typeof location!=='undefined'?lo
    const big=u.bp.boss||i>=T-3,S1=big?1:X.K.size[L];o.s+=(S1-o.s)*Math.min(1,dt*5);o.d+=(o.l*.85-o.d)*(L?Math.min(1,dt*14):Math.min(1,dt*8));
    const gx=o.x/kx,gy=o.y;let px=m.position.x+gx,py=m.position.y+gy,pz=m.position.z;
    /* 보는 눈 쪽으로만 당김 → 화면 속 자리·크기는 그대로, 겹친 순서만 바뀜 */const dx=cx-px,dy=cy-py,dz=cz-pz,ln=Math.sqrt(dx*dx*kx*kx+dy*dy+dz*dz)||1,t=Math.min(.45,o.d/ln);px+=dx*t;py+=dy*t;pz+=dz*t;const k=(1-t)*o.s;
-   if(t>.0005||h>.002||o.s<.999){const q=TF.get(m);/* 타워 명중이 찌그러뜨린 새는 그 전 크기를 원래로(안 그러면 맞을 때마다 작아짐) */if(q)RS.push(m,q[1],q[2],q[3]);else RS.push(m,m.scale.x,m.scale.y,m.scale.z);m.position.set(px,py,pz);m.scale.multiplyScalar(k)}
+   if(t>.0005||h>.002||o.s<.999){const q=TF.get(m);/* 타워 명중이 찌그러뜨린 새는 그 전 크기를 원래로(안 그러면 맞을 때마다 작아짐) */if(q)RS.push([m,q[1],q[2],q[3],m.position.clone()]);else RS.push([m,m.scale.x,m.scale.y,m.scale.z,m.position.clone()]);m.position.set(px,py,pz);m.scale.multiplyScalar(k)}
    const ud=m.userData;/* 바닥 그림자가 다른 새 얼굴을 덮지 않게 */if((ud.cmS===1)!==(o.l>0&&L>0)){ud.cmS=o.l>0&&L>0?1:0;for(const c of m.children)if(c.name==='nbsh'||c.name==='shd2')c.visible=!ud.cmS}
    /* 체력 줄: 보스·앞선 새·많이 다친 새만 */const sb=L<1||u.bp.boss||i>=K8||u.hp<(u.mh||u.bp.hp)*.35;if(ud.cmB!==sb&&!(ud.cmB===undefined&&sb)){ud.cmB=sb;const f=m.getObjectByName('f'),b=m.getObjectByName('bg');if(f)f.visible=sb;if(b)b.visible=sb}
    /* 하얀 번쩍: 광역 타워가 많으면 늘 하얘서 얼굴이 안 보임 → 한 마리에 1초쯤 한 번, 아주 짧게 */if(L&&ud.nk&&u.hit>0){if(S.t<o.w)o.w=-9;const on=S.t-o.w<.07||S.t-o.w>[0,.9,1.4,2][L]&&(o.w=S.t,true);if(!on)ud.nk(Object.create(u,{hit:{value:0}}))}
@@ -49,7 +49,7 @@ const CALM=(()=>{const X={on:!/[?&]calm=0/.test(typeof location!=='undefined'?lo
    const e=ud.emoS;if(e&&e.visible){const k=q>1?.42:.6;e.scale.set(k,k,1)}ud.cmT=q})}
  let tT=0;
  function post(dt){const P=S.pl[view];if(S0!==S||V0!==view){S0=S;V0=view;OF.clear();KL.length=0;X.lv=0;gS=0;gT=-9}fr++;level(dt);birds(P,dt);if(gS&&S.t-gT>=1)money();if((tT-=dt)<=0||X._q!==X.lv){tT=.12;X._q=X.lv;towers(P)}const L=$('dmgl');if(L&&X._c!==X.lv){X._c=X.lv;L.classList.toggle('cm1',X.lv===1);L.classList.toggle('cm2',X.lv>1)}}
- /* 크기는 매 장면 다시 정해지지 않으므로 그린 뒤 되돌림(자리는 다음 장면에 새로 정해짐) */
- const _s=sync3;sync3=function(){try{return _s.apply(this,arguments)}finally{for(let i=0;i<RS.length;i+=4)RS[i].scale.set(RS[i+1],RS[i+2],RS[i+3]);RS.length=0}};
+ /* 그린 뒤 크기·자리를 되돌림: 안 그러면 맞을 때마다 작아지고, 쓰러진 새가 당겨진 자리에서 크게 그려짐 */
+ const _s=sync3;sync3=function(){try{return _s.apply(this,arguments)}finally{for(const q of RS){q[0].scale.set(q[1],q[2],q[3]);q[0].position.copy(q[4])}RS.length=0}};
  try{const c=document.createElement('style');c.textContent='#dmgl.cm1 b.t{font-size:14px;opacity:0}#dmgl.cm2 b.t{font-size:12px}#dmgl.cm1 b.t.hn,#dmgl.cm2 b.t.hn{font-size:13px}';document.head.appendChild(c)}catch(e){}
  X.post=post;X.OF=OF;return X})();
