@@ -278,7 +278,7 @@ tempest0:[['h','back',W,.75,.8],['s','alert',W,.8]],tempest1:[['T','bell',W,1.35
 const TH=new WeakMap(),ok=(o,k,g)=>{let m=TH.get(o);if(!m)TH.set(o,m={});if(m[k]>S.t)return false;m[k]=S.t+g;return true};
 /* 길에 남거나 굴러가는 것: 색 공 대신 타워에 맞는 그림(사라지면 같이 사라짐) */
 const EN={acorn:['acorn',.62,0],firestorm:['fswirl',1.15,9],cryo:['crys',.6,0],flu:['ghost',.8,0],lava:['rock',.7,5]};
-MS2.fe=(c,o)=>{const q=EN[c.b.id];if(!q||!TFX.ok()||o.egg)return;const u={get x(){return o.x},get y(){return o.y},get hp(){return o.life>0?1:0}};if(P(q[0],o.x,BH-o.y,.35,{s:q[1],l:o.life+.2,u,vr:q[2],ly:1,in:.12}))o.m.children.forEach(m=>m.visible=false)};
+MS2.fe=(c,o)=>{const q=EN[c.b.id];if(!q||!TFX.ok()||o.egg)return;const u={get x(){return o.x},get y(){return o.y},get hp(){return o.life>0&&!o.hd?1:0}/* hd: 상대 판이라 숨김(js/duoms.js) */};if(P(q[0],o.x,BH-o.y,.35,{s:q[1],l:o.life+.2,u,vr:q[2],ly:1,in:.12}))o.m.children.forEach(m=>m.visible=false)};
 /* 특기 그림 자리(심사 '몰리면 새가 안 보인다'): 한 새에 하나 · 화면에 최대 9개(붐비면 5개) · 같은 특기는 0.5초에 한 번으로 합침 · 새 얼굴이 없는 옆·발밑 자리를 골라 놓고, 빈 자리가 없으면 작고 반투명하게 */
 const LIVE=[],BUSY=new WeakMap(),SAME={},SLOT=[[.5,-.3],[-.5,-.3],[.56,.02],[-.56,.02],[0,-.52]];
 function pic(c,u,s,z,l,col,vr,flat){for(let i=LIVE.length-1;i>=0;i--)if(LIVE[i].e<=S.t||LIVE[i].e>S.t+4)LIVE.splice(i,1);const U=c.p?c.p.units:[u],crowd=U.length>24;if(LIVE.length>=(crowd?[5,4,3,2][calmLv()]:9)||(BUSY.get(u)||0)>S.t&&BUSY.get(u)<S.t+4)return false;

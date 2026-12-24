@@ -1063,7 +1063,7 @@ let TWN=null;function step(dt){const D=DIFF[diff];S.t+=dt;S.inc+=dt;recTick();if
    if(t.foc&&t.foc.u>S.t&&t.foc.o.hp>0&&vis(t.foc.o)&&Math.hypot(t.foc.o.x-cx,t.foc.o.y-cy)<=trng(t))tg=t.foc.o;/* v32.0 CCTV 레이저 포인터 */
    if(tg){if(p._tt!==S.t){p._tt=S.t;p._tn=p.units.some(o=>o.bp.tnt&&o.hp>0)}if(p._tn&&!tg.bp.tnt){const ta=(tg.bp.t==='A'||tg.fl>0)&&!(tg.gr>0);let tq=null,td=1e9;for(const o of p.units){const T=o.bp.tnt;if(!T||o.hp<=0||!vis(o)||!(ta||T.all)||(T.d&&S.t-(o.t0||0)>T.d))continue;/* 📱 v30.9 all: 땅 새도 · d: 들어온 뒤 d초만 */const dd=Math.hypot(o.x-tg.x,o.y-tg.y);if(dd<=o.bp.tnt.R&&dd<td&&Math.hypot(o.x-cx,o.y-cy)<=trng(t)){td=dd;tq=o}}if(tq){tg=tq;if(S.st)S.st.tnt=(S.st.tnt||0)+1;if(p.id===view&&!S.sim&&S.t>(tq.tpT||0)){tq.tpT=S.t+3;popTxt(tq,tq.bp.tnt.all?'폰 보는 중…':'여기 봐!')}}}}/* 🌠 v30.8 오로라 덕후 어그로: 근처 공중 새 대신 맞음 */
    if(!tg){if(t.heat)t.heat=Math.max(0,t.heat-dt*.6);continue}
-   if(b.nox){spTower(p,t,b,cx,cy,vis,tg);if(S.stg&&!p.id&&typeof msHit==='function')msHit(p,t,b,tg,[tg],cx,cy);continue}
+   if(b.nox){spTower(p,t,b,cx,cy,vis,tg);if((S.stg?!p.id:S.dms)&&typeof msHit==='function')msHit(p,t,b,tg,[tg],cx,cy);continue}
    let crit=(t.acid>S.t?.7:1)*(t.stl>S.t?1-.3:1);/* 📦 언박싱 어치 *//* 🦩 산성 침 맞은 타워 공격력 -30% */if(b.rapid)t.heat=Math.min(1,(t.heat||0)+BAL.rh);if(b.heavy){t.hc=(t.hc||0)+1;if(t.hc%3===0)crit*=BAL.hcr}
    t.cd=b.cd*(p.boost>0?.5:1)/(b.rapid?1+BAL.rs*t.heat:1)*(t.poop>S.t?1.6:1)*(S.t<(t.tsU||0)?1/(1-t.tsP):1);
    if(b.trap){// 🪴 파리지옥: 머리 수(Lv1~3, 최대 3)만큼 지상 새를 물어 묶고 독. 덩치 큰 새(체력 2000+)는 절반만. Lv.4는 체력 12% 이하면 꿀꺽
@@ -1073,7 +1073,7 @@ let TWN=null;function step(dt){const D=DIFF[diff];S.t+=dt;S.inc+=dt;recTick();if
      if(t.lv>=4&&u.hp<=u.bp.hp*.12){ef=dmgU(u,u.hp+1);if(p.id===view&&!S.sim)artFx('gulp',{u})}
      else{ef=dmgU(u,t.d);u.stun=Math.max(u.stun||0,h);u.held=S.t+h;if(!im(u,'poison'))addPois(u,b.poison*BAL.pk*lvm,b.id);if(p.id===view&&!S.sim){artFx('vine',{x:cx,y:BH-cy,tx:u.x,ty:BH-u.y,life:h});if(typeof PFX!=='undefined')PFX.play('chomp',u.x,BH-u.y,.05,0,1,h)}}
      if(S.st)S.st.td[b.id]=(S.st.td[b.id]||0)+(ef||0);if(REC&&p.id===0)recTD(b.id,(ef||0));if(p.id===view&&!S.sim)dmgPop(u,ef||0,false)}
-    if(S.stg&&!p.id&&typeof msHit==='function')msHit(p,t,b,C[0],C,cx,cy);/* v32.0 파리지옥은 숙련 특성이 안 나가던 버그 */
+    if((S.stg?!p.id:S.dms)&&typeof msHit==='function')msHit(p,t,b,C[0],C,cx,cy);/* v32.0 파리지옥은 숙련 특성이 안 나가던 버그 */
     if(p.id===view){t.kick=1;sfx('shoot',{tower:'acid'})}continue}
    let hits=b.self?p.units.filter(o=>vis(o)&&Math.hypot(o.x-cx,o.y-cy)<=trng(t)):b.splash?p.units.filter(o=>vis(o)&&Math.hypot(o.x-tg.x,o.y-tg.y)<=b.splash):[tg];
    if(b.chain){const set=[tg];let cur=tg;for(let k=1;k<b.chain;k++){let nb=null,nd=1.8;for(const o of p.units){if(set.includes(o)||!vis(o))continue;const d=Math.hypot(o.x-cur.x,o.y-cur.y);if(d<nd){nd=d;nb=o}}
@@ -1088,7 +1088,7 @@ let TWN=null;function step(dt){const D=DIFF[diff];S.t+=dt;S.inc+=dt;recTick();if
     if(b.slow&&!im(h,'slow'))h.slow=Math.max(h.slow,2.2);
     if(b.amp)h.amp=4;
     if(b.kb)kbU(h,1)});
-   if(S.stg&&!p.id&&typeof msHit==='function')msHit(p,t,b,tg,hits,cx,cy);/* 🌟 v26.5 숙련도(스테이지 전용) */
+   if((S.stg?!p.id:S.dms)&&typeof msHit==='function')msHit(p,t,b,tg,hits,cx,cy);/* 🌟 v26.5 숙련도(스테이지 전용) */
    if(b.stun&&!im(tg,'stun'))tg.stun=Math.max(tg.stun,b.stun);
    if(b.bubble&&!im(tg,'kb')&&!(tg.fl>0)&&!(tg.bbt>0)&&tg.hp>0){tg.fl=b.bubble;tg.bbt=b.bubble+2;tg.fpop=t.d*2*crit;tg.fsrc=b.id}
    if(b.freeze&&!im(tg,'stun')&&!im(tg,'slow')&&Math.random()<b.freeze){tg.stun=Math.max(tg.stun,1.2);if(typeof shtIce==='function')shtIce(p,tg,1.2);if(p.id===view&&!S.sim&&S.t-(S.pxIce||-9)>.15){S.pxIce=S.t;PXS.play('ice/ice-shatter',tg.x,BH-tg.y,tg.bp.t==='A'?1:0,{sc:.75,delay:.9})}}}});
