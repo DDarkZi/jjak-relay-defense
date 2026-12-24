@@ -4365,7 +4365,7 @@ function lobbyScene(){if(LS)return;LS=new THREE.Scene();lobLights(LS);
 function lobbyFrame(t){lobbyScene();const k=JSON.stringify(SV.hero);if(k!==LHK){if(LH){LS.remove(LH);LH.traverse(o=>{if(o.material)o.material.dispose();if(o.geometry&&!o.geometry.userData.cached)o.geometry.dispose()})}LH=heroMesh(SV.hero);LH.scale.setScalar(SV.hero.id==='ostrich'?.75:1.15);LS.add(LH);LHK=k}
  const tall=SV.hero.id==='ostrich';LH.rotation.z=Math.sin(t*.7)*.55;LH.position.z=.02+Math.abs(Math.sin(t*2.2))*.04;birdAnim(LH,t,false);
  const hero=lobMode==='hero';LS.getObjectByName('glass').visible=!hero;
- const cz=hero?.55:.85;LC.position.set(0,hero?-3.15:-6.4,hero?1.25:2.3);LC.lookAt(0,0,hero?.62:cz);lobFit(LC);try{aiLobby(t,hero)}catch(e){}LR.render(LS,LC)}
+ const cz=hero?.55:.85;/* v35.9 정찰새 창은 새 키에 맞춰 거리를 정함(고정으로 당기면 플라밍고·찌르봇·백조 머리가 잘림) */if(hero&&LH.userData.lk!==LHK){LH.userData.lk=LHK;LH.updateMatrixWorld(true);const v=new THREE.Vector3();let z=.6;LH.traverseVisible(o=>{const g=o.isMesh&&o.geometry,a=g&&g.type!=='PlaneGeometry'&&g.attributes.position;if(!a)return;for(let i=0;i<a.count;i++){v.fromBufferAttribute(a,i).applyMatrix4(o.matrixWorld);if(v.z>z)z=v.z}});LH.userData.tz=z}const tz=hero?LH.userData.tz:0,hd=Math.max(3.1,(tz+.62)/.5);LC.position.set(0,hero?-hd:-6.4,hero?tz*.46+hd*.24:2.3);LC.lookAt(0,0,hero?tz*.46:cz);lobFit(LC);try{aiLobby(t,hero)}catch(e){}LR.render(LS,LC)}
 // 광장(지금은 AI 친구들 · 온라인 연결은 이 구조에 그대로 붙일 예정)
 let PZ=null;const EMO=['😀','😂','😍','🥳','😡','😭','👍','❤️','💤','❓'];
 const PZL=['안녕하세요~','8인전 같이 하실 분!','펭귄 삼형제 너무 귀여워요','공작 부채 예쁘다…','과자 타워 어디 있어요?','ㅋㅋㅋㅋ','도도는 왜 안 죽어요?','갈매기 똥 조심!','릴레이 가즈아!','오늘 3연승 했어요','다들 정찰새 뭐 쓰세요?'];
