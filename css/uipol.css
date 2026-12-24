@@ -119,3 +119,5 @@
 .u35 #aug .augc:has(.cb) .u35p small{display:none}
 @media (max-width:380px){.hud2 #shU button>span{letter-spacing:-1px}}
 @media (max-height:800px){.u35 #aug .augc:has(.cb) .u35p img{width:40px;height:40px}}@media (max-height:700px){.u35 #aug .augc:has(.cb) .u35p img{width:30px;height:30px}.u35 #aug .augc:has(.cb)>i{display:none}}
+/* 세 줄 이름은 사진을 조금 줄여 끝까지 보이게 */
+.hud2 .sh button:has(>span.l3) i img{width:26px;height:26px}.hud2 .sh button>span.l3{flex:none}
