@@ -4,11 +4,11 @@
    - 치료비는 새로 생기는 돈(상대 돈은 안 줄어듦). 계산은 방장만, 손님은 스냅샷 er(깃발 남은 수·치료비 낸 타워).
    ⚠️ U 맨 끝에 붙임(온라인 번호). index.html과 server/server.js 목록에서 new24.js 바로 뒤 순서를 지킬 것. */
 const EARLY={on:!/[?&]early=0/.test(typeof location!=='undefined'?location.search:''),
- g:{wait:3,lim:.85,max:300,n:4,dm:0,st:.08,mx:12,fl:30},f:{g:20,n:4,lie:.55},
+ g:{wait:3,lim:.85,max:300,n:4,dm:0,st:.07,mx:10,fl:30},f:{g:20,n:4,lie:.55},
  ai:{N:.25,M:.5,H:.75,X:.9,Z:1,A:1},ids:['e_guide','e_flop'],st:null};
 (function(){if(typeof U==='undefined')return;const F=EARLY;
  const N=[
-  {id:'e_guide',n:'길잡이 꿀잡이새',c:160,hp:1000,sp:1.2,t:'G',dm:1,inc:9,tip:'다음 새들이 이 새 옆에서 나와요',gd:1,ic:'🚩',col:0xb08d57,talk:['깃발 보고 따라오세요!','이쪽이 꿀이에요!','한 줄로 서세요~'],x:'깃발 길잡이: 들어오고 3초 뒤부터, 다음에 보내는 300G 이하 새 4마리가 입구가 아니라 이 새 옆에서 나타나요 · 따라온 새가 뚫으면 상대 인컴의 8%를 훔쳐 와요(최대 12) · 출구 바로 앞에선 안 돼요 · 깃발 새가 먼저 쓰러지면 끝',fl:'진짜 꿀잡이새도 꿀 있는 곳까지 길을 안내해요'},
+  {id:'e_guide',n:'길잡이 꿀잡이새',c:160,hp:1000,sp:1.2,t:'G',dm:1,inc:9,tip:'다음 새들이 이 새 옆에서 나와요',gd:1,ic:'🚩',col:0xb08d57,talk:['깃발 보고 따라오세요!','이쪽이 꿀이에요!','한 줄로 서세요~'],x:'깃발 길잡이: 들어오고 3초 뒤부터, 다음에 보내는 300G 이하 새 4마리가 입구가 아니라 이 새 옆에서 나타나요 · 따라온 새가 뚫으면 상대 인컴의 7%를 훔쳐 와요(한 번에 최대 10) · 출구 바로 앞에선 안 돼요 · 깃발 새가 먼저 쓰러지면 끝',fl:'진짜 꿀잡이새도 꿀 있는 곳까지 길을 안내해요'},
   {id:'e_flop',n:'엄살왕 들꿩',c:120,hp:440,sp:1.3,t:'G',dm:1,inc:5,tip:'타워에 맞으면 치료비를 받아요',fp:1,ic:'🩹',col:0x9a7b5f,talk:['아이고 나 죽네!','목격자 있어요!','여기 부러졌어요…'],x:'치료비: 처음 보는 타워에 맞을 때마다 드러눕고 나에게 20G가 들어와요(한 마리에 4번까지) · 타워 하나당 한 판에 한 번뿐 · 타워가 많은 상대에게 보내요',fl:'진짜 들꿩 엄마도 다친 척으로 적을 속여요'}];
  N.forEach(u=>{u.hidden=1;u.early=1;try{u.el=document.createElement('button');u.el.classList.add('tr-'+tierOf(u.c));u.el.innerHTML=`<i>${u.ic}</i><span>${u.n}</span><u>${u.c}G</u><s>+${u.inc}</s><b class="stk"></b>`;u.el.style.display='none';u.el.onclick=()=>{if(u.el._lp){u.el._lp=0;return}send(u);ui()};if(typeof lpBind==='function')lpBind(u.el,()=>infoTip(u));const nx=(UB[u.c<140?'turkey':'rooster']||{}).el;if(nx&&nx.before)nx.before(u.el);else $('shU').append(u.el)}catch(e){}UB[u.id]=u;try{NM[u.id]=[u.n,u.fl,u.n]}catch(e){}});
  U.push(...N);try{Object.assign(DXK,{e_guide:'D',e_flop:'D'});Object.assign(DXTH,{e_guide:'meadow',e_flop:'meadow'})}catch(e){}
