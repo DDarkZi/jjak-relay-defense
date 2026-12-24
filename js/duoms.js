@@ -4,6 +4,7 @@
    - 특기는 js/mastery2.js의 Lv3 특기(MS2.U) 중 '맞은 새에게 피해를 더 주는 것'만 허용 목록 SK에 적음. 추가 피해는 모두 msDmg → st.lim을 지나며, 고른 뒤 그 타워 종류가 준 피해의 cap(25%)을 못 넘음.
      뺀 것: 뒤로 밀기·멈춤·잡아당기기·최대체력 %·돈·받는 피해 늘리기·독 옮기기(상한을 못 거는 것)·공격 없는 타워·웨이브용·스스로 쉬는 것.
    - 상태는 판마다 S.dms[0], S.dms[4] 하나씩(mastery.js msSt). S.stg는 안 씀. 상대 판 그림·소리는 msB(지금 계산 중인 판)가 보는 판일 때만.
+   - 첫 시뮬(12-24, 일반 난이도, 켬·끔 200~400판씩): 돈 벌기 승률 -0.5~-2.0%p, 길이 +3~+8초, 역전은 엇갈림 → 모두 오차 안. 도토리 두 특기는 승률 63·66%지만 피해를 0으로 해도(cap 0) 67·66%라 특기 탓이 아님
    - 시뮬 tools/sim/duomslab.js, 시험 smoke dms */
 const DMS={on:/[?&]dms=1/.test(typeof location!=='undefined'?location.search:''),
  t:[130,270],/* 고를 수 있는 때(초) */
@@ -87,7 +88,7 @@ const DMS={on:/[?&]dms=1/.test(typeof location!=='undefined'?location.search:'')
 #dmsC b{font:400 ${V('t5','18px')}/1.1 ${V('font','"Black Han Sans",system-ui')};color:${V('yl','#FFD23F')};word-break:keep-all}#dmsC em{font:800 ${V('t1','11px')}/1.3 system-ui;color:${V('sub','#CBD5E1')};max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#dmsC small{font:700 ${V('t3','13px')}/1.3 system-ui;color:${V('txt','#fff')};word-break:keep-all;text-align:center}
 #dmsC.n3 .ph{flex-direction:column;max-height:104px}#dmsC.n3 .ph img{height:auto;max-width:100%;max-height:50px}#dmsC.n3 .ph .si{width:34px;height:34px}#dmsC.n3 b{font-size:${V('t4','15px')}}#dmsC.n3 small{font-size:${V('t2','12px')}}
 @media (max-height:700px){#dmsC.n3 .ph img{display:none}#dmsC .ph .si{width:38px;height:38px}}
-.dus{position:relative}.dmsk{position:absolute;bottom:3px;right:6px;display:flex;gap:3px;pointer-events:none}.dus.op .dmsk{right:auto;left:6px}.dmsk i{width:20px;height:20px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:${V('in','#121020')};border:${V('b2','2px solid #000')};border-radius:6px}.dmsk .si{width:16px;height:16px}.dmsk i.nw{animation:dmsN .9s 3}@keyframes dmsN{40%{transform:scale(1.7);background:${V('yl','#FFD23F')}}}`;document.head.append(cs);
+.dus{position:relative}.dmsk{position:absolute;bottom:1px;right:5px;display:flex;gap:3px;pointer-events:none}.dus.op .dmsk{right:auto;left:5px}.dmsk i{width:18px;height:18px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:${V('in','#121020')};border:${V('b2','2px solid #000')};border-radius:6px}.dmsk .si{width:14px;height:14px}.dmsk i.nw{animation:dmsN .9s 3}@keyframes dmsN{40%{transform:scale(1.7);background:${V('yl','#FFD23F')}}}`;document.head.append(cs);
  let B=null,P=null;const live=()=>!!(S&&S.dms&&!S.sim&&!over);
  const make=()=>{if(B)return;const m=document.querySelector('#game main'),f=document.querySelector('#game footer');if(!m||!f)return;B=document.createElement('button');B.id='dmsB';B.setAttribute('aria-label','특기 고르기');B.innerHTML=`${si('star')}<span>특기<small>고르기</small></span>`;B.onclick=e=>{e.stopPropagation();try{sfx('click')}catch(q){}open(!P.classList.contains('on'))};m.append(B);
   P=document.createElement('div');P.id='dmsS';if(getComputedStyle(f).position==='static')f.style.position='relative';f.append(P)};
