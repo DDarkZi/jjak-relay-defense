@@ -40,8 +40,8 @@ const lend=(t,k)=>{if(t.m2ld===S.t||!(t.cd>0))return;t.m2ld=S.t;t.cd-=.2*k};
 const goal=(u,n)=>NEST?prg(u)>-n:EY-u.y<n*HH;
 const zone=(c,x,y,o)=>{const el=o.el||'fire',r=o.r||.85;{const i=c.st.pt.findIndex(q=>q.z&&H(q.x-x,q.y-y)<.45);if(i>=0)msKill(c.st.pt.splice(i,1)[0].m)}/* 겹친 장판은 새것만 */c.st.pt.push({x,y,r,el,life:o.life||4,src:c.b.id,z:1,dps:o.dps!=null?o.dps:c.D/c.b.cd*(o.k||.7),hpk:o.hpk||0,m:msPatchMesh(x,y,r,el)});while(c.st.pt.length>18)msKill(c.st.pt.shift().m)};
 /* 움직이는·기다리는 것(굴러가는 알, 지뢰, 얼음 조각상) */
-const ent=(c,o)=>{o.life=o.life||6;o.hit=new Set();o.c=c;if(msV()&&Sc){try{const m=new THREE.Group(),k=o.size||.26,g=o.geo==='box'?new THREE.BoxGeometry(k*1.5,k*1.5,k*2):new THREE.SphereGeometry(k,14,10),a=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:o.col||0xffffff,roughness:.6})),e=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:0x1b1526,side:THREE.BackSide}));e.scale.setScalar(1.14);m.add(e,a);if(o.egg){m.scale.set(1,1.25,1);[[0,0,1],[.7,.3,.65],[-.6,.5,.6],[.2,-.75,.62],[-.5,-.5,-.7],[.5,.6,-.6]].forEach(([x,y,z])=>{const q=new THREE.Mesh(GC('msdt',()=>new THREE.SphereGeometry(.055,8,6)),new THREE.MeshBasicMaterial({color:0x8a4b1f}));q.position.set(x*k*.97,y*k*.97,z*k*.97);m.add(q)})}m.position.set(o.x,BH-o.y,k);Sc.add(m);o.m=m;c.st.om.push(m)}catch(e){}}
- o.m2k=()=>{if(o.m){try{Sc.remove(o.m);o.m.children[0].geometry.dispose();o.m.children.forEach(q=>q.material.dispose())}catch(e){}o.m=null}};if(MS2.fe&&o.m)try{MS2.fe(c,o)}catch(e){console.error('msfx',e)}(c.st.en=c.st.en||[]).push(o);if(c.st.en.length>14){c.st.en.shift().m2k()}return o};
+const ent=(c,o)=>{o.life=o.life||6;o.hit=new Set();o.c=c;if(msM()&&Sc){try{const m=new THREE.Group(),k=o.size||.26,g=o.geo==='box'?new THREE.BoxGeometry(k*1.5,k*1.5,k*2):new THREE.SphereGeometry(k,14,10),a=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:o.col||0xffffff,roughness:.6})),e=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:0x1b1526,side:THREE.BackSide}));e.scale.setScalar(1.14);m.add(e,a);if(o.egg){m.scale.set(1,1.25,1);[[0,0,1],[.7,.3,.65],[-.6,.5,.6],[.2,-.75,.62],[-.5,-.5,-.7],[.5,.6,-.6]].forEach(([x,y,z])=>{const q=new THREE.Mesh(GC('msdt',()=>new THREE.SphereGeometry(.055,8,6)),new THREE.MeshBasicMaterial({color:0x8a4b1f}));q.position.set(x*k*.97,y*k*.97,z*k*.97);m.add(q)})}m.position.set(o.x,BH-o.y,k);Sc.add(m);o.m=m;c.st.om.push(m)}catch(e){}}
+ o.m2k=()=>{if(o.m){try{Sc.remove(o.m);o.m.children[0].geometry.dispose();o.m.children.forEach(q=>q.material.dispose())}catch(e){}o.m=null}};if(MS2.fe&&o.m&&msV())try{MS2.fe(c,o)}catch(e){console.error('msfx',e)}(c.st.en=c.st.en||[]).push(o);if(c.st.en.length>14){c.st.en.shift().m2k()}return o};
 /* 길을 거꾸로 굴러가기 */
 const roll=(c,o)=>{const P=path(c.st,c.p);if(P.length<3)return;let i=P.length-1;if(o.from){let bd=9;P.forEach((q,k)=>{const d=H(q.x-o.from.x,q.y-o.from.y);if(d<bd){bd=d;i=k}});i=Math.min(P.length-1,i+1)}
  ent(c,{x:P[i].x,y:P[i].y,life:o.life||4,col:o.col,size:o.size||.28,egg:o.egg,r:o.r||.6,touch:o.f,step(e,dt){let s=(o.sp||3.2)*dt;while(s>0&&i>0){const n=P[i-1],d=H(n.x-e.x,n.y-e.y);if(d<=s){e.x=n.x;e.y=n.y;s-=d;i--}else{e.x+=(n.x-e.x)/d*s;e.y+=(n.y-e.y)/d*s;s=0}}if(i<=0)e.life=0;if(e.m){e.m.rotation.x-=dt*9;e.m.rotation.y+=dt*3}if(o.trail)o.trail(e,dt)}})};
@@ -234,8 +234,8 @@ const fn=x=>x.h?x.h:x.p==='u'?U2[x.id][x.j][3]:x.p==='g'?G2[x.k][3]:null;
 const ctx=(st,p,t,b,cx,cy)=>{const y=Math.round(cy/HH-.5);return{st,p,t,b,D:t.d*DK(b),cx,cy,y,x:Math.round(cx-.5-(y&1?.5:0)),hits:[],tg:null}};
 MS_P.u=MS_P.g=MS_P.e=()=>{};
 /* 특수 타워(화염방사·폭죽 등)는 맞은 새를 spHit에서 모음 */
-const _sp=spHit;spHit=function(p,b,h,d){if(S&&S.stg&&!p.id&&MS2.h.length<40)MS2.h.push([b.id,h]);return _sp.apply(this,arguments)};
-const _hit=msHit;msHit=function(p,t,b,tg,hits,cx,cy){const st=S.stg&&S.stg.ms;if(!st||!tg)return;if(b.nox){const e=MS2.h.filter(q=>q[0]===b.id).map(q=>q[1]);if(e.length)hits=[...new Set(e)]}MS2.h.length=0;
+const _sp=spHit;spHit=function(p,b,h,d){if(S&&msSt(p)&&MS2.h.length<40)MS2.h.push([b.id,h,p.id]);return _sp.apply(this,arguments)};
+const _hit=msHit;msHit=function(p,t,b,tg,hits,cx,cy){const st=msSt(p);if(!st||!tg)return;if(b.nox){const e=MS2.h.filter(q=>q[0]===b.id&&q[2]===p.id).map(q=>q[1]);if(e.length)hits=[...new Set(e)]}MS2.h.length=0;
  const T=st.T[b.id],pv=st.cur;st.cur=t;for(const D of st.dead)if(!D.t&&hits.includes(D.u))D.t=t;
  _hit(p,t,b,tg,hits,cx,cy);
  if(T){const c=ctx(st,p,t,b,cx,cy);c.tg=tg;c.hits=hits;for(const x of T){const f=fn(x);if(f&&f.hit)try{run(c,x,f,'hit',T)}catch(e){if(!MS2.er){MS2.er=x.n+' '+e;console.error(e)}}}
@@ -246,14 +246,14 @@ const _hit=msHit;msHit=function(p,t,b,tg,hits,cx,cy){const st=S.stg&&S.stg.ms;if
 const _st=msStart;msStart=function(){_st();if(S&&S.stg&&S.stg.ms){Object.assign(S.stg.ms,{dead:[],en:[],wT:0});MS2.h.length=0}};
 const _w=stgWaveGo;stgWaveGo=function(){const r=_w.apply(this,arguments);if(S.stg&&S.stg.ms)S.stg.ms.wT=S.t;return r};
 /* 받는 피해: 초장 찍먹·땡 저축·그물 엮기, 그리고 쓰러진 새 기록 */
-let lkN=0;const _d=dmgU;dmgU=function(u,d,z,k){const st=S&&S.stg&&S.stg.ms,m=st&&u&&u.m2,al=u&&u.hp>0;if(m&&m.dip>S.t&&k!=='dot'&&d>=15){m.dip=0;d*=1.8}const r=_d.apply(this,[u,d,z,k]);if(!st||!st.dead)return r;
+let lkN=0;const _d=dmgU;dmgU=function(u,d,z,k){const st=S&&(S.stg?S.stg.ms:S.dms&&u&&S.dms[u.dmB]),m=st&&u&&u.m2,al=u&&u.hp>0;if(m&&m.dip>S.t&&k!=='dot'&&d>=15){m.dip=0;d*=1.8}const r=_d.apply(this,[u,d,z,k]);if(!st||!st.dead)return r;
  if(m){if(m.wt!=null)m.wt+=r||0;const L=m.lk;if(L&&L.u>S.t&&!lkN&&r>0){lkN=1;try{for(const o of L.g)if(o!==u&&o.hp>0)dmgU(o,r*L.k,0,'dot')}finally{lkN=0}}}
  if(al&&u.hp<=0&&!u.msDd){u.msDd=1;st.dead.push({u,x:u.x,y:u.y,bp:{t:u.bp.t},t:st.cur||null})}return r};
 /* 자리 특성이 켜진 타워 옆엔 꼬리표 색 작은 깃발(제미나이 지적: 배치가 맞았는지 한눈에) */
 const flags=(st,p)=>{st.fl=st.fl||new Map();const seen=new Set();p.grid.forEach((row,y)=>row.forEach((t,x)=>{const q=t&&t.bp&&(st.T[t.bp.id]||[]).find(o=>o.p==='g'&&G2[o.k][3].on);if(!q)return;let on=false;try{on=G2[q.k][3].on({st,p,t,b:t.bp,D:t.d,cx:cellX(x,y),cy:cellY(y),x,y,hits:[]})}catch(e){}if(!on)return;seen.add(t);if(st.fl.has(t))return;const g=new THREE.Group(),P=(ge,c,px,pz,s)=>{const m=new THREE.Mesh(ge,new THREE.MeshBasicMaterial({color:c,side:THREE.DoubleSide}));m.position.set(px,0,pz);if(s)m.scale.setScalar(s);g.add(m);return m},tri=GC('msfl',()=>{const h=new THREE.Shape();h.moveTo(0,.12);h.lineTo(.3,0);h.lineTo(0,-.12);h.lineTo(0,.12);return new THREE.ShapeGeometry(h)});
  P(GC('mspl',()=>{const c=new THREE.CylinderGeometry(.022,.022,.62,6);c.rotateX(Math.PI/2);return c}),0x1b1526,0,.31);const e=P(tri,0x1b1526,-.02,.5,1.35);e.rotation.x=1;const f=P(tri,parseInt(MS_TAG[q.g].slice(1),16),0,.505);f.rotation.x=1;f.position.y=-.012;g.position.set(cellX(x,y)+.33,BH-cellY(y)-.3,.05);Sc.add(g);st.fl.set(t,g)}));
  for(const[t,g]of st.fl)if(!seen.has(t)){Sc.remove(g);g.children.forEach(m=>m.material.dispose());st.fl.delete(t)}};
-const _tk=msTick;msTick=function(dt){_tk(dt);const st=S.stg&&S.stg.ms;if(!st||!st.dead)return;const p=S.pl[0];
+const _tk=msTick;msTick=function(dt,p){_tk(dt,p);p=p||S.pl[0];const st=msSt(p);if(!st||!st.dead)return;
  st.en=st.en.filter(e=>{e.life-=dt;if(e.step)e.step(e,dt);if(e.life>0&&e.touch)for(const u of live(p)){if(e.hit.has(u)||(e.gnd&&isA(u))||H(u.x-e.x,u.y-e.y)>e.r)continue;e.hit.add(u);try{e.touch(u,e)}catch(q){}if(e.life<=0)break}if(e.m)e.m.position.set(e.x,BH-e.y,e.m.position.z);if(e.life<=0){e.m2k();return false}return true});
  if(st.gate>S.t)for(const u of live(p))if(goal(u,1.8)){kbU(u,boss(u)?1:3,true);say(u,'출입 금지!')}
  if(st.fan)st.fan=st.fan.filter(([m,t,x,y])=>{if(p.grid[y][x]!==t){msKill(m);return false}m.rotation.z=-(S.t*1.05%6.283);return true});
