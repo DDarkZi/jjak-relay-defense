@@ -1,0 +1,23 @@
+/* 🥊 2인 대전 판 안 특기(js/duoms.js) 켬·끔 비교: node tools/sim/duomslab.js 판수 난이도 작전A 작전B 켬(1/0) [결과파일.jsonl]
+   작전은 duoearly.js와 같음(ai · greed 수비 절반+인컴만 · def 공격 타워 먼저 · tower 수비 1.6배). 앞뒤 절반씩 자리를 바꿈. 한 판씩 jsonl에 이어 적어서 여러 번 나눠 돌릴 수 있음.
+   SEED=n 이면 난수를 고정(켬·끔이 같은 씨앗으로 시작). EV='DMS.cap=.2'처럼 수치 시험. 모으기: node tools/sim/duomslab.js sum 파일.jsonl … */
+const fs=require('fs');process.env.DATA_DIR=process.env.DATA_DIR||require('os').tmpdir();
+const med=L=>{L=L.slice().sort((a,b)=>a-b);return L.length?L[L.length>>1]:0},av=L=>L.length?L.reduce((a,b)=>a+b,0)/L.length:0;
+if(process.argv[2]==='sum'){const G={};for(const f of process.argv.slice(3))for(const l of fs.readFileSync(f,'utf8').split('\n').filter(Boolean)){const r=JSON.parse(l),k=[r.d,r.A,r.B,r.on].join(' ');(G[k]=G[k]||[]).push(r)}
+ for(const k of Object.keys(G).sort()){const R=G[k],D=R.filter(r=>r.w>=0),m=D.map(r=>{const q=r.L[Math.floor(r.L.length/2)]||[0,0];return Math.abs(q[0]-q[1])<5?null:(q[0]<q[1])===(r.w===0)}).filter(x=>x!==null);
+  const pk=R.map(r=>r.p[0].length+r.p[1].length),sk={};for(const r of D)[0,1].forEach(i=>r.p[i].forEach(c=>{const q=c[0]+c[1],o=sk[q]||(sk[q]=[0,0,0]);o[0]++;if(r.w===i)o[1]++;o[2]+=c[3]||0}));
+  console.log(`${k} | ${R.length}판 | A 승 ${(100*D.filter(r=>r.w===0).length/D.length).toFixed(1)}% | 길이 평균 ${av(R.map(r=>r.t)).toFixed(0)}초 | 역전 ${m.filter(Boolean).length}/${m.length} = ${(100*av(m.map(Number))).toFixed(1)}% | 특기 판당 A ${av(R.map(r=>r.p[0].length)).toFixed(2)} B ${av(R.map(r=>r.p[1].length)).toFixed(2)}`);
+  if(R[0].on)console.log('   '+Object.entries(sk).sort((a,b)=>b[1][0]-a[1][0]).map(([q,o])=>`${q} ${o[0]}번 승${(100*o[1]/o[0]).toFixed(0)}% 추가피해${(100*o[2]/o[0]).toFixed(0)}%`).join(' · '))}process.exit(0)}
+const {makeGame}=require('../../server/server.js'),path=require('path');const [,,N_,D,A,B,ON,OUT]=process.argv,w=makeGame().w;
+{const e=w.document.createElement('script');e.textContent=fs.readFileSync(path.join(__dirname,'../../js/duoms.js'),'utf8');w.document.body.appendChild(e)}
+w.eval('DMS.on='+(ON==='1'));if(process.env.EV)w.eval(process.env.EV);if(process.env.RND)w.eval('DMS.aiPick=(p,st)=>Math.floor(Math.random()*st.of.length)');/* 특기끼리 견줄 때: 컴퓨터가 보기 중 아무거나(상황 때문에 고른 것이 승률에 섞이지 않게) */
+if(process.env.SEED)w.eval(`window.__seed=n=>{let s=n>>>0;Math.random=()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}`);
+w.eval(`const __by=buyU;window.__go=(d,sa,sb,ts)=>{over=false;diff=d;const DF=DIFF[d],L=(d==='A'?AIP.filter(a=>a.alpha&&!a.ret&&!a.labo):AIP.filter(a=>(!a.hell||d==='X'||d==='Z')&&!a.aonly)).slice().sort(()=>Math.random()-.5),c=L[0],mk=()=>aiLearn({...mutG(c.g,.07),tech:c.g.tech,tech2:c.g.tech2,fav:c.fav,efav:c.g.efav,pn:c.n,fl:c.fl},c.alpha?0:DF.learn||0,c.n),gs=[];for(let i=0;i<8;i++)gs.push(mk());
+ const st={0:sa,4:sb};EARLY.noAI=0;DUO.pend=1;start(gs);S.cdn=0;
+ for(const i of[0,4]){const p=S.pl[i],s=st[i];p.erGo=s==='ai'?undefined:0;if(s==='greed'&&p.cfg){p.cfg.tw0=(p.cfg.tw0||0)-3;p.cfg.def8=(p.cfg.def8||1)*.5}if(s==='tower'&&p.cfg){p.cfg.tw0=(p.cfg.tw0||0)+5;p.cfg.def8=(p.cfg.def8||1)*1.6}}
+ const inc=p=>{const b=['turkey','kiwi'].map(k=>UB[k]).find(b=>ucost(p,b)<=p.gold);return b?buyOne(p,b):false};
+ buyU=function(p,g_,dump){const s=st[p.id];if(!s||s==='ai'||S.t>ts)return __by.apply(this,arguments);if(s==='def'){const n=EARLY.tw(p)[0],w=Math.min(12,2+S.t/15);if(n<w){if(p.gold<170)return false;const f=p.forceB;try{if(buildT(p,g_,false))return false}finally{p.forceB=f}}return inc(p)}return s==='tower'?__by.apply(this,arguments):inc(p)};
+ const Lg=[],sp=[];let n=0;while(!over&&S.t<1500){step(.05);if(S.t>=n*10){Lg.push([S.pl[0].life,S.pl[4].life].map(x=>Math.max(0,Math.round(x))));n++}DMS.t.forEach((t,i)=>{if(!sp[i]&&S.t>=t)sp[i]=[0,4].map(i=>DMS.spent(S.pl[i]))})}
+ buyU=__by;const al=S.pl.filter(p=>p.alive);return JSON.stringify({t:Math.round(S.t),w:al.length===1?(al[0].id?1:0):-1,L:Lg,sp,p:[0,4].map(i=>S.dms?S.dms[i].pk.map(c=>[c.id,c.j,Math.round(c.t),S.dms[i].bd[c.id]?+(S.dms[i].ex[c.id]/S.dms[i].bd[c.id]).toFixed(3):0]):[])})}`);
+const T0=Date.now(),MAX=+(process.env.SEC||50)*1000,sd=+(process.env.SEED||0);let k=0;for(let i=0;i<+N_&&Date.now()-T0<MAX;i++){const f=i%2;if(sd)w.__seed(sd*1000+i);const r=JSON.parse(w.__go(D,f?B:A,f?A:B,200));if(f){r.L=r.L.map(q=>[q[1],q[0]]);r.sp=r.sp.map(q=>[q[1],q[0]]);r.p.reverse();if(r.w>=0)r.w=1-r.w}Object.assign(r,{d:D,A,B,on:+(ON==='1'),s:sd*1000+i});if(process.env.NOSP)delete r.sp;if(OUT)fs.appendFileSync(OUT,JSON.stringify(r)+'\n');else console.log(JSON.stringify(r).slice(0,900));k++}
+console.log(`${k}판 ${((Date.now()-T0)/1000).toFixed(0)}초`);process.exit(0)

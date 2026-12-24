@@ -43,6 +43,8 @@
 | `hero_v33.5_20261223.jpg` | v33.5 스테이지 영웅 셋(고르기 창·필살기 장면). 모양 js/herokit.js, 동작 js/hero.js |
 | `airbirds_vote_20261223.jpg` | 공중 새 예전·예전 세우기·지금 비교(회의용, 사용자 고르기 전) |
 | `airbirds_old7_v33.6_20261223.jpg` | v33.6 공중 새 7종 예전 그림으로(실제 게임 화면 전·후). 표 `NB.KO`(js/newbirds.js) |
+| `parrot_pirate_old_v35.6_20261224.jpg` | v35.6 앵무새·북극해적갈매기 예전 그림 + 고개 들기(왼쪽 전, 오른쪽 후). 표 `NB.HU`(js/newbirds.js) |
+| `humbee_old_v35.6_20261224.jpg` | v35.6 벌새 예전 그림 + 고개 들기(왼쪽 전, 가운데 후, 오른쪽 게임판) |
 | `mastery_v33.5_20261223.jpg` | v33.7 숙련 나무 새 화면 전·후(js/mastery4.js, 끄기 ?ms4=0) |
 | `birds_v33.5_20261223.jpg` | v33.8 비싼 새 19종 다듬기 전·후(js/birdfusion.js, 끄기 ?fu5=0) |
 | `stage_fun_v33.5_20261223.jpg` | v33.9 스테이지 장치·보물새(js/stgfun.js, 끄기 ?fun=0) |
@@ -61,6 +63,7 @@
 | `night_hero_20261224.jpg` | v34.6 영웅 필살기 전후·소풍 도시락(js/hero2.js ?hr2=0, js/picnic.js ?pic=0) |
 | `night_vs_20261224.jpg` | v34.6 2인 황금알·KO·결과창, 8인 결과표(윗줄 전, 아랫줄 후) |
 | `night_icons_20261224.jpg` | v34.6 아이콘(홈 아이콘·사용자 그림·우리 그림·화면 전후, js/iconart.js, ?ico=0) |
+| `icons_r2_20261224.jpg` | v34.8 아이콘 2차 전후(작은 판·과녁·그물·숙련 나무) |
 | `hero_stage_mock3_20261223.jpg` · `hero_stage_mock_boss_20261223.jpg` | 스테이지 영웅 시안(게임에 아직 없음). 허수아비·냥냥 청소기·춤추는 풍선, 보스 예고 칸을 막는 장면. 조사 docs/meetings/2026-12-23-리서치_스테이지영웅.md |
 | `birds_v33_board_20261223.jpg` · `birds_v33_all1_20261223.jpg` · `birds_v33_all2_20261223.jpg` | v33.0 새 109종 전체를 새로 그림. board = 같은 판을 끄기(예전)·켜기(새 그림)로 비교, all1·all2 = 전체 목록(게임 카메라 각도). 코드 js/newbirds.js `NB.D`, 끄기 `?nb=0` |
 | `mastery_tree_v32.6.jpg` | 숙련도 화면 전(맨 왼쪽, 별 9개)→후(대포·새총 Lv8·코일, 별 19개 나무) |
@@ -594,3 +597,7 @@
 | v31.2 (12-21) | 새 전체 다듬기: 소품 1.5배·깨알 빼기, 16종 따로 조정(js/birdfix.js, ?bfx=0 예전) | docs/design/birdfix_v31.2_1~7.jpg · birdfix_v31.2_focus.jpg |
 | v31.3 (12-21) | 귀여운 소품 시험 8종(?cute=1): 헤어롤 병아리·식빵 닭둘기·안대 올빼미·바가지 도도·털모자 펭귄·얼음 냉동펭귄·풍선껌 거위·밀짚모자 오리 | docs/design/cute_v31.3.jpg |
 | v31.4 (12-21) | 헤어롤 병아리·털모자 펭귄·밀짚모자 오리 기본 적용(?cute=0 예전) | docs/design/cute_v31.3.jpg |
+| v35.1 (12-24) | 2인 초반 작전 새 2종(길잡이 깃발·벌집 조각, 엄살왕 목발·붕대) · 타워 정보 줄 고침 전후 | docs/design/early_birds_20261224.jpg · ib_tree_fix_20261224.jpg · v351_summary_20261224.jpg(광장·메인·전투 전후) |
+| v35.4 (12-24) | 전투 화면 한눈에: 윗줄 바닥색 전·후(주황, 초록 물가), 아랫줄 고른 타워 고리·추천 이름 | docs/design/battle_focus_20261224.jpg |
+| v35.3 (12-24) | 판 위 타워 크기(왼쪽 예전, 오른쪽 새것) · 새 상점 7칸 스크롤 | docs/design/tower_size_20261224.jpg · shop7_20261224.jpg |
+| v35.2 (12-24) | 게임 안 상점 작은 카드 7칸×3줄·새 두 탭·누르면 이름표 (왼쪽부터 v34.7 · 싼 새 · 비싼 새 누르는 순간 · 타워) | docs/design/shop3_20261224.jpg |

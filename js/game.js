@@ -515,7 +515,7 @@ function fossilLand(p,u){const cs=[];for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x
   p.grid.forEach((row,ty)=>row.forEach((t,tx)=>{if(t&&t.bp.d&&Math.hypot(cellX(tx,ty)-u.x,cellY(ty)-u.y)<1.8&&ctrlHit(t,'land',2))t.dis=Math.max(t.dis||0,2)}));
   if(p.id===view&&!S.sim){sfx('hatch',{to:'hatch_dino'});u.popT=S.t+.5;/* 1) 하늘의 돌 화석이 금 가며 깨짐 → 2) 내려온 칸에 뼈 화석 돌판 → 3) 그 위에서 깨어난 시조새 */if(PXS.has('nature/fossil-crack')){PXS.play('nature/fossil-crack',ax,BH-ay,.6,{fit:3})}else PXS.play('impacts/ground-slam',u.x,BH-u.y,0,{fit:3.6});artFx('smoke',{x:u.x,y:BH-u.y,r:1.8,col:0xd6c7a1});setTimeout(()=>artFx('hatch',{u}),500);if(p.id===0)toast('🦖 화석이 깨지고 시조새가 깨어났어요! · 주변 타워 2초 기절')}return}}
 function refreshPaths(p){p.units.forEach(u=>{if(u.bp.t!=='G')return;const c=nearCell(u.x,u.y),np=bfs(p.grid,c.x,c.y);if(np){u.path=np;u.pi=0}})}
-function toast(m){if(/골드가 부족/.test(m)){const q=$('gd');if(q){q.classList.remove('no31');void q.offsetWidth;q.classList.add('no31');setTimeout(()=>q.classList.remove('no31'),320)}}const e=$('toast');let pos='b';try{pos=SV.toastPos||'b'}catch(e){}if(pos==='off'&&S&&!S.sim&&$('game').style.display!=='none'){e.style.display='none';return}/* 📢 알림: 아래(기본)·위·끄기 — 게임판 첫 줄을 가리지 않게 */e.className=pos==='t'?'top':'bot';e.textContent=m;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2400)}
+function toast(m){if(/골드가 부족/.test(m)){const q=$('gd');if(q){q.classList.remove('no31');void q.offsetWidth;q.classList.add('no31');setTimeout(()=>q.classList.remove('no31'),320)}}const e=$('toast');let pos='b';try{pos=SV.toastPos||'b'}catch(e){}if(pos==='off'&&S&&!S.sim&&$('game').style.display!=='none'){e.style.display='none';return}/* 📢 알림: 아래(기본)·위·끄기 — 게임판 첫 줄을 가리지 않게 *//* 출구 가까이에 새가 있으면 그때만 위로: 가장 급한 새를 안내 띠가 덮던 것(심사 12-24) */if(pos==='b')try{const q=S&&!S.sim&&S.pl[view];if(q&&q.units.some(u=>u.hp>0&&u.y>BH*.78))pos='t'}catch(x){}e.className=pos==='t'?'top':'bot';e.textContent=m;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2400)}
 
 // 🌐 행동은 '누가(pid)' 하는지 받아요: 0번은 이 기기, 그 밖은 온라인 손님(방장이 대신 처리)
 const netG=()=>!!(S&&S.net==='guest'),say=(pid,m)=>{if(pid===0&&!(typeof NET!=='undefined'&&NET.srv))toast(m);else if(typeof NET!=='undefined')NET.tell(pid,m)};
@@ -930,7 +930,7 @@ function lkFlush(){if(S.sim)return;S.pl.forEach(p=>{const R=p.lkR;if(R&&S.t-R.t>
 function escape(p,u){if(!p.alive){const n=nextAlive(p.id);if(n!==null&&n!==u.owner)spawn(S.pl[n],u.bp,u.owner,u.hp,{sh:u.sh,cp:u.cp,utd:u.utd,rv:u.rv,hatch:u.hatch,hd:u.hd,gold:u.gold,col:u.col,ext:u.ext,wg:u.wg,src:u.src});return}/* 💀 탈락한 판을 통과한 새: 피해 없이 다음 판으로 */const o=S.pl[u.owner];if(u.owner!==p.id){const E=S.escA||(S.escA={}),q=u.owner*8+p.id;E[q]=(E[q]||0)+1}if(u.owner===0&&p.id!==0){S.esc=S.esc||{};S.esc[p.id]=(S.esc[p.id]||0)+1}if(u.owner!==p.id){if(p.id===0)sfx('leak',{dm:u.bp.dm*lateMul()});if(p.id===view)artFx('leak',{u})}
  if(u.owner!==p.id){if(o&&o.ai){const k=u.src||(u.hatch?'egg_legs':u.bp.id),A=o.atk=o.atk||{};A[k]=(A[k]||0)+u.bp.dm}/* 🎯 공격 학습: 내 새 종류별 뚫은 피해 */const dm=(S.stg&&!u.bp.boss?Math.max(1,Math.round(u.bp.dm/2)):(u.cp?Math.max(1,Math.round(u.bp.dm*.3)):u.bp.dm))*lateMul();/* 🗺️ 스테이지: 보스 말고는 탈출 피해 절반(최소 1) */p.life=Math.max(0,p.life-dm);{const m=Math.floor(S.t/60);p.lkN=(p.lkN||0)+1;if(REC&&p.id===0){const k=u.src||(u.hatch?'egg_legs':u.bp.id),q=REC.clk;q[k]=+((q[k]||0)+dm).toFixed(1)}(p.mLk=p.mLk||[])[m]=(p.mLk[m]||0)+1;(p.rLk=p.rLk||[]).push(S.t)}/* 📊 샌 새 수 */if(p.ai){const L=p.leak=p.leak||{},b=u.bp;for(const c of leakCats(b,u))L[c]=(L[c]||0)+dm;p.lkT=S.t}/* ③ 어떤 새에 목숨을 잃었는지 기억 */if(S.st){const k=u.src||(u.hatch?'egg_legs':u.bp.id);/* 펠리컨 승객 피해는 펠리컨 몫 */S.st.ue[k]=(S.st.ue[k]||0)+dm}o.dealt+=dm;if(u.owner===0)S.dealt+=dm;
   /* ❤️ v22.3 목숨 훔치기(LTW): 뚫으면 보낸 사람이 목숨을 조금 되찾음(최대 100, 살아 있을 때만) */{let g=0;if(BAL.lsK&&!u.mig&&!(BAL.mig0&&S.t>=BAL.mig0)&&o&&o.alive&&o.id!==p.id&&o.life<100){if(S.t-(o.lsW||-99)>=BAL.lsWin){o.lsW=S.t;o.lsN=0}g=Math.min(100-o.life,BAL.lsMax-o.lsN,Math.max(1,Math.round(u.bp.dm*BAL.lsK)));if(g>0){o.life+=g;o.lsN+=g}else g=0}/* 10초에 최대 lsMax, 대이동(서든데스) 중엔 없음 */lkNote(p,u,o,dm,g)}
-  if(u.bp.drain&&o.alive){o.life=Math.min(100,o.life+u.bp.drain);if(u.owner===0)toast('🦇 라이프 강탈 +'+u.bp.drain)}
+  if(u.bp.drain&&o.alive&&!S.duo){o.life=Math.min(100,o.life+u.bp.drain);if(u.owner===0)toast('🦇 라이프 강탈 +'+u.bp.drain)}
   if(u.bp.steal&&o.alive){o.income+=u.bp.steal;if(u.owner===0)toast('🏴‍☠️ 인컴 약탈 +'+u.bp.steal)}
   if(u.bp.card&&o.alive){const g=u.bp.card.g;o.gold+=g;o.earn=(o.earn||0)+g;if(S.st)S.st.card=(S.st.card||0)+g;if(u.owner===0&&!S.sim)toast('법카 결제 성공 +'+g+'G')}/* 💳 v30.9 법카요정 까치 */}
  if(u.mig)return;/* 🌪 대이동 새는 뚫고 나면 사라짐(다음 판으로 안 넘어감) */const n=nextAlive(p.id);if(n!==null&&n!==u.owner)spawn(S.pl[n],u.bp,u.owner,u.hp,{sh:u.sh,cp:u.cp,utd:u.utd,rv:u.rv,hatch:u.hatch,hd:u.hd,gold:u.gold,col:u.col,ext:u.ext,wg:u.wg,src:u.src})}
@@ -950,7 +950,7 @@ async function recShare(){let L=[];try{L=JSON.parse(localStorage.getItem(REC_KEY
  const d=new Date(),nm=`jjak_rec_${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}_${L.length}.json`,txt=JSON.stringify({app:'jjak',v:1,recs:L});
  try{const file=new File([txt],nm,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'새떼 주의보 플레이 기록'});return}}catch(e){if(e&&e.name==='AbortError')return}
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'application/json'}));a.download=nm;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);toast('📋 기록 파일을 저장했어요 · 개발자에게 보내 주세요')}
-function step(dt){const D=DIFF[diff];S.t+=dt;S.inc+=dt;recTick();if(S.stg&&typeof stgTick==='function')stgTick(dt);/* 🗺️ v25.0 스테이지 웨이브 */if(!S.sim&&(S.lkF=(S.lkF||0)+dt)>=.5){S.lkF=0;lkFlush()}
+let TWN=null;function step(dt){const D=DIFF[diff];S.t+=dt;S.inc+=dt;recTick();if(S.stg&&typeof stgTick==='function')stgTick(dt);/* 🗺️ v25.0 스테이지 웨이브 */if(!S.sim&&(S.lkF=(S.lkF||0)+dt)>=.5){S.lkF=0;lkFlush()}
  {if(!S.sim&&!S.stg&&typeof newsBird==='function'){const pw=[[BAL.late1-30,BAL.lm1],[BAL.late2-30,BAL.lm2]].find(([t])=>S.t>=t&&S.t<t+1&&S.pw!==t);if(pw){S.pw=pw[0];newsBird(`30초 뒤 탈출 피해 ${pw[1]}배!`)}}
   const lm=lateMul();if(lm!==S.lm){S.lm=lm;sfx('alarm',{mul:lm});if(!S.sim){if(typeof newsBird==='function'&&typeof Sc!=='undefined'&&Sc)newsBird(`${Math.floor(S.t/60)}분 돌파! 탈출 피해 ${lm}배!`);else toast(`⏰ ${Math.floor(S.t/60)}분 돌파! 이제 탈출한 새의 피해가 ${lm}배예요`)}}}
  S.pl.forEach(p=>{if(p.skCD>0)p.skCD-=dt;if(p.boost>0)p.boost-=dt;if(p.reveal>0)p.reveal-=dt});
@@ -1037,7 +1037,7 @@ function step(dt){const D=DIFF[diff];S.t+=dt;S.inc+=dt;recTick();if(S.stg&&typeo
   if(p.snacks&&p.snacks.length)p.snacks=p.snacks.filter(s=>!s.e&&(s.life-=dt)>0);
   if(p.clouds&&p.clouds.length){p.clouds=p.clouds.filter(c=>(c.life-=dt)>0);for(const c of p.clouds){c.tk-=dt;if(c.tk>0)continue;c.tk=.5;for(const u of p.units)if(!im(u,'poison')&&Math.hypot(u.x-c.x,u.y-c.y)<=c.r)addPois(u,c.pv,c.src)}}
   tornTick(p,dt);
-  p.pyT=(p.pyT||0)+dt;if(p.pyT>=.25){const dtp=p.pyT;p.pyT=0;const W=pyWires(p);let zapped=0,mx=1;
+  TWN=null;/* 지금 쏘는 타워(js/early.js 치료비) */p.pyT=(p.pyT||0)+dt;if(p.pyT>=.25){const dtp=p.pyT;p.pyT=0;const W=pyWires(p);let zapped=0,mx=1;
    p.grid.forEach(r=>r.forEach(t=>{if(t&&t.bp&&t.bp.pylon&&t.dis>0)t.dis-=dtp}));
    /* 🔗 v21.30 전깃줄 공유: 이어진 전봇대 중 하나가 제어(쪼기·정전·삐짐 등)를 받으면 같은 덩어리 전부가 남은 시간만큼 같이 멈춤(들려 올라간 99는 제외) */{const c=p.pyc,mx={};p.grid.forEach((r,y)=>r.forEach((t,x)=>{if(t&&t.bp&&t.bp.pylon&&t.dis>0&&t.dis<50){const k=c.id[x+','+y];if(k!==undefined)mx[k]=Math.max(mx[k]||0,t.dis)}}));if(Object.keys(mx).length)p.grid.forEach((r,y)=>r.forEach((t,x)=>{if(t&&t.bp&&t.bp.pylon&&!(t.dis>=50)){const k=c.id[x+','+y];if(k!==undefined&&mx[k]>(t.dis||0))t.dis=mx[k]}}))}
    const hid=u=>u.bur>0||(u.vl>0||u.bp.stealth&&u.y<BH*u.bp.stealth)&&!(p.reveal>0)&&!u.seen,air=u=>(u.bp.t==='A'||u.fl>0)&&!(u.gr>0),PY=BAL.py;
@@ -1058,12 +1058,12 @@ function step(dt){const D=DIFF[diff];S.t+=dt;S.inc+=dt;recTick();if(S.stg&&typeo
    if(t.dis>0){t.dis-=dt;continue}
    if(t.cd>0){t.cd-=dt;continue}
    const b=t.bp,cx=cellX(x,y),cy=cellY(y),vis=o=>!(o.bur>0)&&(!b.t||b.t===(o.gr>0?'G':o.fl>0?'A':o.bp.t))&&(p.reveal>0||o.seen||!(o.bp.stealth&&o.y<BH*o.bp.stealth));
-   if(b.glob){spGlob(p,t,b,cx,cy,vis);if(S.stg&&!p.id&&typeof MS2!=='undefined'&&MS2.on&&MS2.h.length)msHit(p,t,b,MS2.h[0][1],[MS2.h[0][1]],cx,cy);continue}
+   TWN={t,p};if(b.glob){spGlob(p,t,b,cx,cy,vis);if(S.stg&&!p.id&&typeof MS2!=='undefined'&&MS2.on&&MS2.h.length)msHit(p,t,b,MS2.h[0][1],[MS2.h[0][1]],cx,cy);continue}
    let tg=null,my=-1e9;for(const u of p.units){if(vis(u)&&Math.hypot(u.x-cx,u.y-cy)<=trng(t)&&prg(u)>my){my=prg(u);tg=u}}
    if(t.foc&&t.foc.u>S.t&&t.foc.o.hp>0&&vis(t.foc.o)&&Math.hypot(t.foc.o.x-cx,t.foc.o.y-cy)<=trng(t))tg=t.foc.o;/* v32.0 CCTV 레이저 포인터 */
    if(tg){if(p._tt!==S.t){p._tt=S.t;p._tn=p.units.some(o=>o.bp.tnt&&o.hp>0)}if(p._tn&&!tg.bp.tnt){const ta=(tg.bp.t==='A'||tg.fl>0)&&!(tg.gr>0);let tq=null,td=1e9;for(const o of p.units){const T=o.bp.tnt;if(!T||o.hp<=0||!vis(o)||!(ta||T.all)||(T.d&&S.t-(o.t0||0)>T.d))continue;/* 📱 v30.9 all: 땅 새도 · d: 들어온 뒤 d초만 */const dd=Math.hypot(o.x-tg.x,o.y-tg.y);if(dd<=o.bp.tnt.R&&dd<td&&Math.hypot(o.x-cx,o.y-cy)<=trng(t)){td=dd;tq=o}}if(tq){tg=tq;if(S.st)S.st.tnt=(S.st.tnt||0)+1;if(p.id===view&&!S.sim&&S.t>(tq.tpT||0)){tq.tpT=S.t+3;popTxt(tq,tq.bp.tnt.all?'폰 보는 중…':'여기 봐!')}}}}/* 🌠 v30.8 오로라 덕후 어그로: 근처 공중 새 대신 맞음 */
    if(!tg){if(t.heat)t.heat=Math.max(0,t.heat-dt*.6);continue}
-   if(b.nox){spTower(p,t,b,cx,cy,vis,tg);if(S.stg&&!p.id&&typeof msHit==='function')msHit(p,t,b,tg,[tg],cx,cy);continue}
+   if(b.nox){spTower(p,t,b,cx,cy,vis,tg);if((S.stg?!p.id:S.dms)&&typeof msHit==='function')msHit(p,t,b,tg,[tg],cx,cy);continue}
    let crit=(t.acid>S.t?.7:1)*(t.stl>S.t?1-.3:1);/* 📦 언박싱 어치 *//* 🦩 산성 침 맞은 타워 공격력 -30% */if(b.rapid)t.heat=Math.min(1,(t.heat||0)+BAL.rh);if(b.heavy){t.hc=(t.hc||0)+1;if(t.hc%3===0)crit*=BAL.hcr}
    t.cd=b.cd*(p.boost>0?.5:1)/(b.rapid?1+BAL.rs*t.heat:1)*(t.poop>S.t?1.6:1)*(S.t<(t.tsU||0)?1/(1-t.tsP):1);
    if(b.trap){// 🪴 파리지옥: 머리 수(Lv1~3, 최대 3)만큼 지상 새를 물어 묶고 독. 덩치 큰 새(체력 2000+)는 절반만. Lv.4는 체력 12% 이하면 꿀꺽
@@ -1073,7 +1073,7 @@ function step(dt){const D=DIFF[diff];S.t+=dt;S.inc+=dt;recTick();if(S.stg&&typeo
      if(t.lv>=4&&u.hp<=u.bp.hp*.12){ef=dmgU(u,u.hp+1);if(p.id===view&&!S.sim)artFx('gulp',{u})}
      else{ef=dmgU(u,t.d);u.stun=Math.max(u.stun||0,h);u.held=S.t+h;if(!im(u,'poison'))addPois(u,b.poison*BAL.pk*lvm,b.id);if(p.id===view&&!S.sim){artFx('vine',{x:cx,y:BH-cy,tx:u.x,ty:BH-u.y,life:h});if(typeof PFX!=='undefined')PFX.play('chomp',u.x,BH-u.y,.05,0,1,h)}}
      if(S.st)S.st.td[b.id]=(S.st.td[b.id]||0)+(ef||0);if(REC&&p.id===0)recTD(b.id,(ef||0));if(p.id===view&&!S.sim)dmgPop(u,ef||0,false)}
-    if(S.stg&&!p.id&&typeof msHit==='function')msHit(p,t,b,C[0],C,cx,cy);/* v32.0 파리지옥은 숙련 특성이 안 나가던 버그 */
+    if((S.stg?!p.id:S.dms)&&typeof msHit==='function')msHit(p,t,b,C[0],C,cx,cy);/* v32.0 파리지옥은 숙련 특성이 안 나가던 버그 */
     if(p.id===view){t.kick=1;sfx('shoot',{tower:'acid'})}continue}
    let hits=b.self?p.units.filter(o=>vis(o)&&Math.hypot(o.x-cx,o.y-cy)<=trng(t)):b.splash?p.units.filter(o=>vis(o)&&Math.hypot(o.x-tg.x,o.y-tg.y)<=b.splash):[tg];
    if(b.chain){const set=[tg];let cur=tg;for(let k=1;k<b.chain;k++){let nb=null,nd=1.8;for(const o of p.units){if(set.includes(o)||!vis(o))continue;const d=Math.hypot(o.x-cur.x,o.y-cur.y);if(d<nd){nd=d;nb=o}}
@@ -1088,7 +1088,7 @@ function step(dt){const D=DIFF[diff];S.t+=dt;S.inc+=dt;recTick();if(S.stg&&typeo
     if(b.slow&&!im(h,'slow'))h.slow=Math.max(h.slow,2.2);
     if(b.amp)h.amp=4;
     if(b.kb)kbU(h,1)});
-   if(S.stg&&!p.id&&typeof msHit==='function')msHit(p,t,b,tg,hits,cx,cy);/* 🌟 v26.5 숙련도(스테이지 전용) */
+   if((S.stg?!p.id:S.dms)&&typeof msHit==='function')msHit(p,t,b,tg,hits,cx,cy);/* 🌟 v26.5 숙련도(스테이지 전용) */
    if(b.stun&&!im(tg,'stun'))tg.stun=Math.max(tg.stun,b.stun);
    if(b.bubble&&!im(tg,'kb')&&!(tg.fl>0)&&!(tg.bbt>0)&&tg.hp>0){tg.fl=b.bubble;tg.bbt=b.bubble+2;tg.fpop=t.d*2*crit;tg.fsrc=b.id}
    if(b.freeze&&!im(tg,'stun')&&!im(tg,'slow')&&Math.random()<b.freeze){tg.stun=Math.max(tg.stun,1.2);if(typeof shtIce==='function')shtIce(p,tg,1.2);if(p.id===view&&!S.sim&&S.t-(S.pxIce||-9)>.15){S.pxIce=S.t;PXS.play('ice/ice-shatter',tg.x,BH-tg.y,tg.bp.t==='A'?1:0,{sc:.75,delay:.9})}}}});
@@ -1377,10 +1377,12 @@ function beam(x,y,u,col){if(fx.length>140)return;const l=new THREE.Line(new THRE
 function beamU(a,b,col){if(!S.sim&&typeof ART!=='undefined'&&ART.fxb&&ART.chain){/* 그림만. 시뮬(S.sim)은 난수 차례가 같도록 아래 예전 줄 그대로 */const h=u=>u.bp.t==='A'&&!(u.gr>0)?1.4:.4;artFx('chain',{x:a.x,y:BH-a.y,z:h(a),tx:b.x,ty:BH-b.y,tz:h(b),col});return}if(fx.length>140)return;const z=u=>u.bp.t==='A'&&!(u.gr>0)?1.4:.4,l=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(a.x,BH-a.y,z(a)),new THREE.Vector3(b.x,BH-b.y,z(b))]),new THREE.LineBasicMaterial({color:col}));Sc.add(l);fx.push([l,.12])}
 // 💬 말하는 새(욕쟁이 앵무새): 말풍선 그림은 문장마다 1장만 만들어 모든 앵무새가 같이 써요
 const TALKT={};function talkTex(b,i){const k=b.id+i;if(TALKT[k])return TALKT[k];const cv=document.createElement('canvas');cv.width=512;cv.height=176;const x=cv.getContext('2d');
- x.fillStyle='#fff';x.strokeStyle='#111';x.lineWidth=10;x.beginPath();x.moveTo(40,10);x.lineTo(472,10);x.quadraticCurveTo(502,10,502,40);x.lineTo(502,106);x.quadraticCurveTo(502,136,472,136);
+ /* 글꼴은 글자 묶음별로 늦게 와서 처음 쓰는 글자('깃')만 가늘게 나왔음 → 글꼴이 오면 한 번 더 그림 */const dr=()=>{x.clearRect(0,0,512,176);x.fillStyle='#fff';x.strokeStyle='#111';x.lineWidth=10;x.beginPath();x.moveTo(40,10);x.lineTo(472,10);x.quadraticCurveTo(502,10,502,40);x.lineTo(502,106);x.quadraticCurveTo(502,136,472,136);
  x.lineTo(290,136);x.lineTo(256,170);x.lineTo(222,136);x.lineTo(40,136);x.quadraticCurveTo(10,136,10,106);x.lineTo(10,40);x.quadraticCurveTo(10,10,40,10);x.closePath();x.fill();x.stroke();
- const t=b.talk[i];let fs=64;x.fillStyle='#111';x.textAlign='center';x.textBaseline='middle';do{x.font=`900 ${fs}px Jua, "Black Han Sans", sans-serif`;fs-=4}while(x.measureText(t).width>460&&fs>24);x.fillText(t,256,75);
- return TALKT[k]=new THREE.CanvasTexture(cv)}
+ const t=b.talk[i];let fs=64;x.fillStyle='#111';x.textAlign='center';x.textBaseline='middle';do{x.font=`900 ${fs}px Jua, "Black Han Sans", sans-serif`;fs-=4}while(x.measureText(t).width>460&&fs>24);x.fillText(t,256,75)};dr();const tx=TALKT[k]=new THREE.CanvasTexture(cv);
+ try{const f='900 40px Jua';if(document.fonts&&!document.fonts.check(f,b.talk[i]))document.fonts.load(f,b.talk[i]).then(()=>{dr();tx.needsUpdate=true}).catch(()=>{})}catch(e){}return tx}
+/* 🗼 v35.3 판 위 타워 크기(사용자 12-24 '타워가 조금 큰 느낌, 맵에 너무 가득 차'). 그림만 — 길·사거리·수치 그대로. 예전은 ?tws=1(1성 1배, 4성 1.45배) */
+const TWS={b:.86,g:.09,k(t){return this.b*(1+(t.lv-1)*this.g)}};{const q=/[?&]tws=([\d.]+)(?:,([\d.]+))?/.exec(location.search);if(q){TWS.b=+q[1];TWS.g=q[2]?+q[2]:q[1]==='1'?.15:TWS.g}}
 function mkTowerMesh(b,lv){const m=artFx('towerMesh',{b,lv:lv||1})||towerMesh3(b);artFx('tower',{m,b,lv:lv||1});return m}
 const NEWT=['snack','pylon','net','cctv','ember','lava','sun','frost','bliz','static','storm','breeze','twister','acid'];
 function comboTowerMesh(b){const g=new THREE.Group(),sp=[];g.userData.sp=sp;const c1=TECH[b.combo[0]].col,c2=TECH[b.combo[1]].col,v=COMBO.findIndex(c=>c.t===b.id);
@@ -1494,14 +1496,14 @@ function lodApply(m,lv){const ud=m.userData;if(ud.lodV===lv||(lv===0&&!ud.lodL))
 let talkN=0;function sync3(dt){try{prevUpd()}catch(e){}try{guideUpd()}catch(e){}sync3.talkOn=talkN;talkN=0;try{heroBoard(dt)}catch(e){}if(typeof PFX!=='undefined')PFX.update(dt);PXS.update(dt);if(typeof newsUpd==='function')newsUpd(dt);const p=S.pl[view],seen=new Set();
  p.grid.forEach((row,y)=>row.forEach((t,x)=>{if(!t)return;const k=y*16+x;seen.add(k);let m=tm.get(k);
   if(!m||m.userData.t!==t||m.userData.lv0!==t.lv){if(m)rmM(m);m=mkTowerMesh(t.bp,t.lv);m.userData.t=t;m.userData.lv0=t.lv;Sc.add(m);tm.set(k,m)}
-  m.position.set(cellX(x,y),BH-cellY(y),0);const s=1+(t.lv-1)*.15;if(t.carrier){const cu=t.carrier;m.position.set(cu.x,BH-cu.y,1.25+Math.sin(S.t*6)*.05);craneCone(t,cellX(x,y),BH-cellY(y))}m.scale.set(s/XK,s,s);if(t.kick>0){t.kick=Math.max(0,t.kick-dt*7);const k=t.kick*t.kick;m.scale.set(s/XK*(1+.1*k),s*(1+.1*k),s*(1-.16*k))}/* 쏠 때 움찔 반동 */
+  m.position.set(cellX(x,y),BH-cellY(y),0);const s=TWS.k(t);if(t.carrier){const cu=t.carrier;m.position.set(cu.x,BH-cu.y,1.25+Math.sin(S.t*6)*.05);craneCone(t,cellX(x,y),BH-cellY(y))}m.scale.set(s/XK,s,s);if(t.kick>0){t.kick=Math.max(0,t.kick-dt*7);const k=t.kick*t.kick;m.scale.set(s/XK*(1+.1*k),s*(1+.1*k),s*(1-.16*k))}/* 쏠 때 움찔 반동 */
   m.rotation.z=t.carrier?Math.sin(S.t*3)*.15:t.dis>0?Math.sin(S.t*30)*.2:0;if(t.carrier)m.scale.multiplyScalar(.62);{const pk=t.popT!=null?(S.t-t.popT)/(t.lv>=4?.9:.5):9;if(pk>=0&&pk<1){m.scale.multiplyScalar(1+(t.lv>=4?.45:.22)*Math.sin(PI*pk));if(t.lv>=4)m.rotation.z+=PI*2*(1-(1-pk)*(1-pk))}}/* 🎉 v18.7 업그레이드 뿅·Lv4 한 바퀴 변신 */
   {const em=t.emo&&t.emo.u>S.t?t.emo.i:null;let es=m.userData.emoS;if(em&&(!es||es.userData.i!==em)){if(es)m.remove(es);es=new THREE.Sprite(new THREE.SpriteMaterial({map:emoTexC(em),depthWrite:false,depthTest:false,transparent:true}));es.scale.set(.6,.6,1);es.renderOrder=8;es.userData.i=em;m.add(es);m.userData.emoS=es}
    if(es){es.visible=!!em;es.position.set(0,0,1.6+Math.sin(S.t*6)*.06)}/* 💢 삐짐 · 😵 눈부심 */
    let pp=m.getObjectByName('poop');const on=t.poop>S.t;if(on&&!pp){pp=new THREE.Group();pp.name='poop';[[0,0,0,.17],[.11,.07,.02,.09],[-.09,.08,.03,.07],[.03,-.1,.01,.06]].forEach(([x,y,z,r])=>{const q=new THREE.Mesh(new THREE.SphereGeometry(r,10,6),new THREE.MeshStandardMaterial({color:0xffffff,roughness:.5}));q.scale.z=.35;q.position.set(x,y,z);pp.add(q)});pp.position.z=1.05;m.add(pp)}if(pp)pp.visible=on}/* 💩 똥 얼룩 */
   if(t.bp.cctv){const r=t.r/s,a=m.getObjectByName('scan'),w=m.getObjectByName('scanw');if(a){a.scale.set(r,r,1);w.scale.set(r,r,1);w.rotation.z=S.t*1.6}}
   if(t.bp.id!=='wall'&&m.userData.lv!==t.lv){const old=m.getObjectByName('lvE');if(old){m.remove(old);old.traverse(o=>{if(o.material)o.material.dispose()})}const eg=new THREE.Group();eg.name='lvE';
-   if(t.lv>=2){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:starTex(t.lv),transparent:true,depthWrite:false}));sp.geometry.userData.cached=1;sp.scale.set(.4,.4,1);sp.position.set(.42,-.4,1.1)/* v31.10 별이 타워 얼굴을 가리지 않게 */;sp.renderOrder=6;eg.add(sp)}m.add(eg);m.userData.lv=t.lv}
+   if(t.lv>=2){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:starTex(t.lv),transparent:true,depthWrite:false}));sp.geometry.userData.cached=1;sp.scale.set(.46,.46,1);sp.position.set(.42,-.4,1.1)/* v31.10 별이 타워 얼굴을 가리지 않게 */;sp.renderOrder=6;eg.add(sp)}m.add(eg);m.userData.lv=t.lv}
   (m.userData.sp||[]).forEach(o=>o.rotation.z+=dt*o.userData.v*(t.dis>0?0:1))}));
  tm.forEach((m,k)=>{if(!seen.has(k)){rmM(m);tm.delete(k)}});craneCone(null);
  const us=new Set();
@@ -1590,7 +1592,9 @@ function hud(){const me=S.pl[0];st('tm',fmt(S.t));st('gd',Math.floor(me.gold)+'G
 const tierOf=c=>c>=1000?'lg':c>=500?'ep':c>=250?'rr':'cm';
 /* 👆 길게 누르기: 타워 카드는 정보, 유닛 카드는 0.45초 뒤부터 0.15초마다 연속 전송(돈이 떨어지면 멈춤) */
 function lpBind(e,onLong,onRep){let t0=null,iv=null;const stop=()=>{clearTimeout(t0);clearInterval(iv);t0=iv=null};
- e.addEventListener('pointerdown',()=>{stop();t0=setTimeout(()=>{e._lp=1;if(onLong){onLong();haptic(12)}if(onRep){if(onRep()===false)return stop();iv=setInterval(()=>{if(onRep()===false)stop()},150)}},450)});
+ /* v35.3 목록을 내리려고 문지르는데 폰이 느리면 '길게 누르기'로 알고 새를 보내 돈이 나갔음 → 손가락이 8px 넘게 움직이거나 목록이 내려가면 취소, 시간이 되면 한 박자 더 기다려 밀린 움직임을 확인 */
+ let sx=0,sy=0,s0=0,bx=null;const mv=()=>bx&&Math.abs(bx.scrollTop-s0)>2;e.addEventListener('pointermove',ev=>{if((t0||iv)&&Math.hypot(ev.clientX-sx,ev.clientY-sy)>8)stop()});
+ e.addEventListener('pointerdown',ev=>{stop();sx=ev.clientX;sy=ev.clientY;bx=e.closest?e.closest('.sh'):null;s0=bx?bx.scrollTop:0;t0=setTimeout(()=>{t0=setTimeout(()=>{if(mv())return stop();e._lp=1;if(onLong){onLong();haptic(12)}if(onRep){if(onRep()===false)return stop();iv=setInterval(()=>{if(mv()||onRep()===false)stop()},150)}},50)},400)});
  ['pointerup','pointerleave','pointercancel'].forEach(k=>e.addEventListener(k,stop));e.addEventListener('contextmenu',ev=>ev.preventDefault())}
 function infoTip(t){const e=$('tip');const me=S&&S.pl[0];setH(e,`${t.ic} <b>${t.n}</b> · ${me?tcost(me,t):t.c}G${t.d?` · 공격 ${t.d}`:''}${t.glob?' · 사거리 판 전체':t.r?` · 사거리 ${t.r}`:''}${t.cd&&t.d?` · ${(+t.cd).toFixed(1)}초마다`:''}${t.x?`<br><small>${t.x}</small>`:''}`);e.className='tip bot';e.style.display='block';infoTip.u=performance.now()+3200;clearTimeout(infoTip.t);infoTip.t=setTimeout(()=>{e.style.display='none';infoTip.u=0},3200)}
 function build(){T.forEach(t=>{const e=document.createElement('button');e.classList.add('tr-'+tierOf(t.c));e.innerHTML=`<i>${t.ic}</i><span>${t.n}</span><u>${t.c}G</u>`;
@@ -4152,7 +4156,7 @@ try{if(typeof SFX!=='undefined'&&SFX.muted)$('snd').textContent='🔇'}catch(e){
 function augOpen(){const me=S&&S.pl[0],e=$('aug');if(!e||!me||S.sim||!me.alive||me.tech2||!me.tOff||!me.tOff.length)return;const sec=!!me.tech;
  const card=k=>{const t=TECH[k],cb=sec?comboOf(me.tech,k):null;return`<button class="augc" data-k="${k}" style="--c:#${t.col.toString(16).padStart(6,'0')}"><i>${t.ic}</i><b>${t.n}</b><s>${t.d}</s><p>${t.t.map(id=>`<span>${TB[id].n}</span>`).join('')}</p><em><s>전용 새</s>${UB[t.u].n}</em>${cb?`<em class="cb"><s>조합 타워</s>${TB[cb.t].n}</em>`:''}</button>`};
  if(!e.querySelector('.augx'))e._h=null;/* 🐛 v33.9 스테이지 웨이브 카드가 같은 창을 덮어쓴 뒤 후보가 직전과 같으면 다시 안 그려져 오류로 판이 멈추던 것 */setH(e,`<div class="augw"><h2>🎲 ${sec?'두 번째':'첫'} 속성 고르기</h2><small>${sec?`3개 중 1개 · ${TECH2C}G`:'3개 중 1개 · 무료'}</small><div class="augl">${me.tOff.map(card).join('')}</div>${me.rrl?'':'<button class="augr">🎲 다시 뽑기 (1번 무료)</button>'}<button class="augx">나중에 고르기</button></div>`);
- e.querySelectorAll('.augc').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(sec&&me.gold<TECH2C)return toast('골드가 부족해요');techPend=k;pickTech(k)});e.querySelector('.augx').onclick=augClose;const rb=e.querySelector('.augr');if(rb)rb.onclick=augReroll;e.style.display='flex';augOn=true}
+ e.querySelectorAll('.augc').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(sec&&me.gold<TECH2C)return toast('골드가 부족해요');techPend=k;pickTech(k)});e.querySelector('.augx').onclick=augClose;const rb=e.querySelector('.augr');if(rb)rb.onclick=augReroll;e.style.display='flex';augOn=true;/* 다시 뽑으면 아래 보라 단추도 바로 새 후보로(12-24: 예전 후보가 남아 있었음) */try{ui()}catch(x){}}
 function actReroll(pid){const me=S.pl[pid];if(!me||!me.alive||me.rrl||!me.tOff||me.tech2)return;me.rrl=1;rollOff(me);say(pid,'🎲 속성 후보를 다시 뽑았어요 (이번 판 무료 다시 뽑기 끝)')}
 function augReroll(){const me=S.pl[0];if(!me||me.rrl||!me.tOff)return;if(netG()){NET.cmd({a:'rr'});me.rrl=1;S.augRe=me.tOff.join();augClose();return toast('🎲 다시 뽑는 중…')}actReroll(0);augOpen()}
 function augClose(){const e=$('aug');if(e)e.style.display='none';augOn=false}

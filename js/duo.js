@@ -6,15 +6,19 @@
    - 사람 기록(REC)에 안 들어감. load: ui30.js 다음, net.js 앞(서버 server.js 목록에도 있음) */
 const DUO={on:!/[?&]duo=0/.test(location.search),opp:4,pend:0,win:0,wait:25,idle:40,
  /* 난이도별 1대1 전용 수치: late1·late2 = 탈출 피해가 커지는 때, mig0 = 철새 대이동 시작(8인은 420·540·600). 어려움·헬은 빨리 끝나서 8인 값 그대로. 온라인(사람끼리)은 M 값 */
- bal:{N:{late1:180,late2:300,mig0:360},M:{late1:240,late2:360,mig0:420},H:{late1:180,late2:300,mig0:360},X:{late1:420,late2:540,mig0:600},Z:{late1:420,late2:540,mig0:600},A:{late1:120,late2:240,mig0:270}},ov:null};
-const duoBal=()=>({...(DUO.bal[S&&S.net?'M':diff]||DUO.bal.M),...(DUO.ov||{})});
+ bal:{N:{late1:180,late2:300,mig0:360},M:{late1:240,late2:360,mig0:420},H:{late1:180,late2:300,mig0:360},X:{late1:420,late2:540,mig0:600},Z:{late1:420,late2:540,mig0:600},A:{late1:120,late2:240,mig0:270}},ov:null,
+ inc:{turkey:11}};/* 🦃 2인 대전만 칠면조 인컴 14→11(회의 12-24: 칠면조만 사는 쪽의 3분 인컴 1.5배 → 비슷). 8인·스테이지는 14 그대로 */
+function duoInc(on){for(const k in DUO.inc){const u=UB[k];if(!u)continue;if(u.inc0===undefined)u.inc0=u.inc;u.inc=on?DUO.inc[k]:u.inc0;const e=u.el&&u.el.querySelector&&u.el.querySelector('s');if(e)e.textContent='+'+u.inc}
+ const v=UB.voltbat;if(v){if(v.x0===undefined)v.x0=v.x||'';v.x=on?v.x0.replace(/ · 라이프 흡수 3/,''):v.x0}}/* 전기 박쥐: 2인에선 흡혈이 없으니 설명에서도 뺌 */
+/* ❤️ 2인 대전엔 목숨 회복이 없음(사용자 12-24): 뚫을 때 훔치기 lsK 0 · 흡혈 새(game.js escape) · 하트 알(duoegg.js) */
+const duoBal=()=>({lsK:0,...(DUO.bal[S&&S.net?'M':diff]||DUO.bal.M),...(DUO.ov||{})});
 function duoSV(){const d=SV.duo;return SV.duo=d&&typeof d==='object'?d:{w:0,l:0}}
 /* 판을 만든 뒤(start·손님 gStart) 나머지 여섯 자리를 비움 */
-function duoInit(){S.duo=1;S.hold=null;REC=null;const nm=p=>String(p.name||'').replace(/^\d+번 /,'').replace(/^[^가-힣A-Za-z0-9]+/,'');
+function duoInit(){S.duo=1;duoInc(1);S.hold=null;REC=null;const nm=p=>String(p.name||'').replace(/^\d+번 /,'').replace(/^[^가-힣A-Za-z0-9]+/,'');
  S.pl.forEach((p,i)=>{if(i===0||i===DUO.opp){p.name=nm(p)||(i?'상대':'나');return}p.alive=false;p.ai=false;p.cfg=null;p.units=[];p.grid.forEach(r=>r.fill(null));p.life=0;p.dieT=0;p.hero=null;p.name=''});
  if(S.sim)return;const g=$('game');if(g){g.classList.remove('stgm');g.classList.add('duom')}{/* 🔁 한 판 더 = 같은 상대와 다시(컴퓨터도 같은 성향·이름). 처음 화면으로 나가면 새 상대 */const o=S.pl[DUO.opp],k=DUO.re;if(k&&!S.net&&k.d===diff)Object.assign(o,{name:k.name,cfg:k.cfg,tech:k.tech,tech2plan:k.tech2plan,hero:k.hero});DUO.re=null;DUO.now={d:diff,name:o.name,cfg:o.cfg,tech:o.tech,tech2plan:o.tech2plan,hero:o.hero}}
  duoPanel();try{laneFit()}catch(e){}duoHud(1)}
-function duoOff(){const g=$('game');if(g)g.classList.remove('duom');const h=$('duoH');if(h)h.style.display='none'}
+function duoOff(){duoInc(0);const g=$('game');if(g)g.classList.remove('duom');const h=$('duoH');if(h)h.style.display='none'}
 
 /* ---------- 멈춤(온라인 연결 끊김) ---------- */
 function duoDrop(i){if(!S||!S.duo||over)return;S.hold={t:DUO.wait,w:'drop',i}}
@@ -22,7 +26,7 @@ function duoBack(miss){if(!S||!S.duo||over)return;S.hold=miss&&miss.length?{t:DU
 function duoOut(i,y){if(!S||!S.duo||over)return;S.hold=null;S.duoY=y;S.pl[i].life=0;S.cdn=0}
 const duoHeld=()=>!!(S&&S.duo&&S.hold);
 (function(){if(!DUO.on)return;
- const _s=start;start=function(gs,p0h){const on=DUO.pend;DUO.pend=0;if(on&&typeof STG!=='undefined')STG.pend=null;const r=_s.apply(this,arguments);if(on)duoInit();else if(!(S&&S.sim))duoOff();return r};
+ const _s=start;start=function(gs,p0h){const on=DUO.pend;DUO.pend=0;duoInc(0);if(on&&typeof STG!=='undefined')STG.pend=null;const r=_s.apply(this,arguments);if(on)duoInit();else if(!(S&&S.sim))duoOff();return r};
  const _t=step;step=function(dt){if(!S||!S.duo)return _t.apply(this,arguments);
   if(S.hold){S.hold.t-=dt;if(S.hold.t>0)return;const h=S.hold;S.hold=null;if(h.w==='drop')duoOut(h.i,'left')}
   const b={},n=duoBal();for(const k in n){b[k]=BAL[k];BAL[k]=n[k]}
