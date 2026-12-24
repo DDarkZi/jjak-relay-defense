@@ -57,7 +57,7 @@ float lm=dot(fc,vec3(.36,.5,.14));gl_FragColor.rgb=mix(fc,vec3(lm)*mix(vec3(1.02
   /* [글, 종류(go 지금·bad 급함·wait 모으기), 누르면 할 일, {im 그 타워 사진, s 값, tab 가야 할 탭}] */
   U35.next=()=>{const me=S.pl[0],g=me.gold,A=tws(me).filter(q=>q.t.bp.d>0),low=me.life<=30,t1=()=>$('t1').click(),fl=e=>{if(e){e.classList.remove('u35f');void e.offsetWidth;e.classList.add('u35f');setTimeout(()=>e.classList.remove('u35f'),1700)}},pick=b=>()=>{t1();sel=b;insp=null;ui();b.el.scrollIntoView({block:'nearest'});fl(b.el)};
    if(!me.alive||S.spec)return['구경하는 중','wait',null];
-   const can=T.filter(t=>t.d>0&&!t.cctv&&techOK(me,t)&&tcost(me,t)<=g).sort((a,b)=>tcost(me,b)-tcost(me,a))[0],u=A.filter(q=>q.t.lv<4&&upc(q.t,me)<=g).sort((a,b)=>b.t.lv-a.t.lv||b.t.bp.c-a.t.bp.c)[0],up2=u&&(()=>{view=0;sel=null;insp={t:u.t,x:u.x,y:u.y};ui();fl($('ib'))}),sk=$('skb'),iB=can&&{im:ph(can),s:tcost(me,can)+'G',tab:'t1'},iU=u&&{im:ph(u.t.bp),s:`Lv${u.t.lv}→${u.t.lv+1} ${upc(u.t,me)}G`};
+   const can=T.filter(t=>t.d>0&&!t.cctv&&techOK(me,t)&&tcost(me,t)<=g).sort((a,b)=>tcost(me,b)-tcost(me,a))[0],u=A.filter(q=>q.t.lv<4&&upc(q.t,me)<=g).sort((a,b)=>b.t.lv-a.t.lv||b.t.bp.c-a.t.bp.c)[0],up2=u&&(()=>{view=0;sel=null;insp={t:u.t,x:u.x,y:u.y};ui();fl(document.querySelector('#game.ispb #ispU')||$('ib'))}),sk=$('skb'),iB=can&&{im:ph(can),s:tcost(me,can)+'G',tab:'t1'},iU=u&&{im:ph(u.t.bp),s:`Lv${u.t.lv}→${u.t.lv+1} ${upc(u.t,me)}G`};
    if(!me.tech)return['첫 속성 고르기','go',()=>augOpen()];
    if(low&&(u||can))return[u?'위험해요! 타워 강화':'위험해요! 타워 짓기','bad',u?up2:pick(can),u?iU:iB];
    if(A.length<4&&can)return['타워 짓기','go',pick(can),iB];
