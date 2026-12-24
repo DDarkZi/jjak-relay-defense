@@ -1377,10 +1377,10 @@ function beam(x,y,u,col){if(fx.length>140)return;const l=new THREE.Line(new THRE
 function beamU(a,b,col){if(!S.sim&&typeof ART!=='undefined'&&ART.fxb&&ART.chain){/* 그림만. 시뮬(S.sim)은 난수 차례가 같도록 아래 예전 줄 그대로 */const h=u=>u.bp.t==='A'&&!(u.gr>0)?1.4:.4;artFx('chain',{x:a.x,y:BH-a.y,z:h(a),tx:b.x,ty:BH-b.y,tz:h(b),col});return}if(fx.length>140)return;const z=u=>u.bp.t==='A'&&!(u.gr>0)?1.4:.4,l=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(a.x,BH-a.y,z(a)),new THREE.Vector3(b.x,BH-b.y,z(b))]),new THREE.LineBasicMaterial({color:col}));Sc.add(l);fx.push([l,.12])}
 // 💬 말하는 새(욕쟁이 앵무새): 말풍선 그림은 문장마다 1장만 만들어 모든 앵무새가 같이 써요
 const TALKT={};function talkTex(b,i){const k=b.id+i;if(TALKT[k])return TALKT[k];const cv=document.createElement('canvas');cv.width=512;cv.height=176;const x=cv.getContext('2d');
- x.fillStyle='#fff';x.strokeStyle='#111';x.lineWidth=10;x.beginPath();x.moveTo(40,10);x.lineTo(472,10);x.quadraticCurveTo(502,10,502,40);x.lineTo(502,106);x.quadraticCurveTo(502,136,472,136);
+ /* 글꼴은 글자 묶음별로 늦게 와서 처음 쓰는 글자('깃')만 가늘게 나왔음 → 글꼴이 오면 한 번 더 그림 */const dr=()=>{x.clearRect(0,0,512,176);x.fillStyle='#fff';x.strokeStyle='#111';x.lineWidth=10;x.beginPath();x.moveTo(40,10);x.lineTo(472,10);x.quadraticCurveTo(502,10,502,40);x.lineTo(502,106);x.quadraticCurveTo(502,136,472,136);
  x.lineTo(290,136);x.lineTo(256,170);x.lineTo(222,136);x.lineTo(40,136);x.quadraticCurveTo(10,136,10,106);x.lineTo(10,40);x.quadraticCurveTo(10,10,40,10);x.closePath();x.fill();x.stroke();
- const t=b.talk[i];let fs=64;x.fillStyle='#111';x.textAlign='center';x.textBaseline='middle';do{x.font=`900 ${fs}px Jua, "Black Han Sans", sans-serif`;fs-=4}while(x.measureText(t).width>460&&fs>24);x.fillText(t,256,75);
- return TALKT[k]=new THREE.CanvasTexture(cv)}
+ const t=b.talk[i];let fs=64;x.fillStyle='#111';x.textAlign='center';x.textBaseline='middle';do{x.font=`900 ${fs}px Jua, "Black Han Sans", sans-serif`;fs-=4}while(x.measureText(t).width>460&&fs>24);x.fillText(t,256,75)};dr();const tx=TALKT[k]=new THREE.CanvasTexture(cv);
+ try{const f='900 40px Jua';if(document.fonts&&!document.fonts.check(f,b.talk[i]))document.fonts.load(f,b.talk[i]).then(()=>{dr();tx.needsUpdate=true}).catch(()=>{})}catch(e){}return tx}
 function mkTowerMesh(b,lv){const m=artFx('towerMesh',{b,lv:lv||1})||towerMesh3(b);artFx('tower',{m,b,lv:lv||1});return m}
 const NEWT=['snack','pylon','net','cctv','ember','lava','sun','frost','bliz','static','storm','breeze','twister','acid'];
 function comboTowerMesh(b){const g=new THREE.Group(),sp=[];g.userData.sp=sp;const c1=TECH[b.combo[0]].col,c2=TECH[b.combo[1]].col,v=COMBO.findIndex(c=>c.t===b.id);
