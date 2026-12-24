@@ -595,3 +595,4 @@
 | v31.2 (12-21) | 새 전체 다듬기: 소품 1.5배·깨알 빼기, 16종 따로 조정(js/birdfix.js, ?bfx=0 예전) | docs/design/birdfix_v31.2_1~7.jpg · birdfix_v31.2_focus.jpg |
 | v31.3 (12-21) | 귀여운 소품 시험 8종(?cute=1): 헤어롤 병아리·식빵 닭둘기·안대 올빼미·바가지 도도·털모자 펭귄·얼음 냉동펭귄·풍선껌 거위·밀짚모자 오리 | docs/design/cute_v31.3.jpg |
 | v31.4 (12-21) | 헤어롤 병아리·털모자 펭귄·밀짚모자 오리 기본 적용(?cute=0 예전) | docs/design/cute_v31.3.jpg |
+| v35.1 (12-24) | 2인 초반 작전 새 2종(길잡이 깃발·벌집 조각, 엄살왕 목발·붕대) · 타워 정보 줄 고침 전후 | docs/design/early_birds_20261224.jpg · ib_tree_fix_20261224.jpg |
