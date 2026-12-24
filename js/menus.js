@@ -61,11 +61,11 @@ const MNU={on:!/[?&]mnu=0/.test(location.search)};
  $('dexb').addEventListener('click',e=>{const c=e.target.closest('.mn-d');if(!c)return;const o=c.classList.toggle('mn-op');c.querySelector('.mn-mo').textContent=o?'접기':'자세히'});
 
  /* ---------- ⑦ 광장 ---------- */
- /* 이름표: 나 → AI → 가까운 새 순서로 자리 잡기. 겹치면 위로, 세 번 올려도 겹치면 그 이름표는 쉼(말하는 새는 계속 보임). 화면 밖으로 잘리지 않게 옆으로 당김 */
+ /* 이름표: 나 → AI → 가까운 새 순서로 자리 잡기. 겹치면 위로, 세 번 올려도 겹치면 그 이름표는 쉼. 내 새 얼굴을 덮는 이름표도 쉼. 화면 밖으로 잘리지 않게 옆으로 당김 */
  pzDeclut=function(){const W=LR._w||innerWidth,G=$('plog'),P=G&&G.offsetHeight?[[G.offsetLeft+G.offsetWidth/2,G.offsetTop+G.offsetHeight,G.offsetWidth,G.offsetHeight]]:[],me=PZ.me,L=PZ.b.filter(b=>b.el.style.display!=='none').sort((a,b)=>(b===me)-(a===me)||(b.say>0)-(a.say>0)||(!!b.ai)-(!!a.ai)||Math.hypot(a.x-me.x,a.y-me.y)-Math.hypot(b.x-me.x,b.y-me.y));
   for(const b of L){const e=b.el,n=e.lastChild,w=b._nw||(b._nw=n.offsetWidth||70),h=b._nh||(b._nh=n.offsetHeight||20),sp=b.say>0,bw=sp?Math.max(w,b.bb.offsetWidth):w,bh=sp?h+b.bb.offsetHeight+9:h;if(b._sx<-10||b._sx>W+10){e.style.visibility='hidden';continue}
    const x=Math.max(bw/2+4,Math.min(W-bw/2-4,b._sx));let y=b._sy,k=0,hit;while((hit=P.find(q=>Math.abs(q[0]-x)<(q[2]+bw)/2+4&&y-bh<q[1]+3&&y>q[1]-q[3]-3))&&k<3){y=hit[1]-hit[3]-4;k++}
-   const off=b!==me&&(!!hit||y-(sp?h:bh)<2);e.style.visibility=off?'hidden':'';if(off)continue;P.push([x,y,bw,bh]);e.style.left=x+'px';e.style.top=y+'px'}};
+   const face=b!==me&&!sp&&Math.abs(x-me._sx)<(bw+58)/2&&y-bh<me._sy+88&&y>me._sy;const off=b!==me&&(!!hit||face||y-(sp?h:bh)<2);e.style.visibility=off?'hidden':'';if(off)continue;P.push([x,y,bw,bh]);e.style.left=x+'px';e.style.top=y+'px'}};
  const _l=lobFit;lobFit=function(cam){const r=_l.apply(this,arguments);if(PZ&&cam===PZ.cam&&cam.aspect<1.1){const x=PZ.me.x*.9,y=PZ.me.y*.9,k=Math.max(.76,Math.min(1,(LR._h||600)/600));cam.position.set(x,y-6.9*k,5.7*k);cam.lookAt(x,y+.55,0);cam.updateMatrixWorld()}return r};
  const _ph=pzHead;pzHead=function(){const r=_ph.apply(this,arguments);safe(()=>{if(SV.pzh||$('mnT')||!PZ||!PZ.me||!$('plv'))return;SV.pzh=1;svSave();const e=document.createElement('div');e.id='mnT';e.innerHTML=`${si('tapf')}땅을 톡 하면 걸어가요`;$('plv').append(e);const x=()=>{e.remove();$('plv').removeEventListener('pointerdown',x,true)};$('plv').addEventListener('pointerdown',x,true)});return r};
 
