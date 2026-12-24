@@ -171,7 +171,7 @@ function pose(dt){const p=S.pl[view];if(!p)return;const us=p.units;
   if(sz!==1||ex||ey){m.scale.x*=sx;m.scale.y*=sx;m.scale.z*=sz;m.position.x+=ex;m.position.y+=ey}m.rotation.x=rx;m.rotation.y=ry});
  for(let i=RE.length-1;i>=0;i--){const r=RE[i];r.t+=dt;const m=um.get(r.u.id),Lm=m&&m.userData.L;if(!m||r.t>.3){if(Lm&&r.w&&!(r.u.hit>0))Lm.emissiveIntensity=0;RE.splice(i,1);continue}
   if(r.t<0){if(Lm&&r.u.hit>0)Lm.emissiveIntensity=0;continue}/* 탄이 닿기 전엔 하얘지지 않게 */
-  if(Lm){Lm.emissiveIntensity=r.t<.09?.6:0;r.w=1}const f=Math.exp(-r.t*13),o=Math.cos(r.t*22);if(m.userData.tfs!==CK){m.userData.tfs=CK;FX2.push([m,m.scale.x,m.scale.y,m.scale.z])}m.position.x+=r.ux*.17*r.a*f;m.position.y+=r.uy*.17*r.a*f;const s=.2*r.a*f*o;m.scale.x*=1+s;m.scale.y*=1-s*.7;m.scale.z*=1-s}
+  if(Lm){Lm.emissiveIntensity=r.t<.09?.6:0;r.w=1}/* 청소기 속(크기 .01)에서 맞으면 그 크기를 원래 크기로 기억해 뱉은 뒤에도 안 보였음(12-24) */if(m.userData.hs!=null)continue;const f=Math.exp(-r.t*13),o=Math.cos(r.t*22);if(m.userData.tfs!==CK){m.userData.tfs=CK;FX2.push([m,m.scale.x,m.scale.y,m.scale.z])}m.position.x+=r.ux*.17*r.a*f;m.position.y+=r.uy*.17*r.a*f;const s=.2*r.a*f*o;m.scale.x*=1+s;m.scale.y*=1-s*.7;m.scale.z*=1-s}
  for(let i=CO.length-1;i>=0;i--)if(corpse(CO[i],dt)){rmM(CO[i].m);CO.splice(i,1)}}
 function endCo(){for(const c of CO)rmM(c.m);CO.length=0}
 function tint(c,h,e){const L=c.L;if(!L||!L.color)return;L.color.setHex(h);if(L.emissiveIntensity!=null)L.emissiveIntensity=e}
