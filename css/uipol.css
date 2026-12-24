@@ -55,13 +55,12 @@
 .u35 .sh button:not(.pic)>i[data-ph]{font-size:0;display:flex;align-items:center;justify-content:center;width:30px;height:30px;margin:0 auto 1px}
 .u35 .sh button:not(.pic)>i[data-ph]:before,#aug q,#wn q{content:attr(data-ph);display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--u-in,#121020);border:var(--u-b2,2px solid #000);box-sizing:border-box;color:var(--u-sub,#CBD5E1);font:800 var(--u-t3,13px)/1 system-ui,sans-serif;quotes:none}
 #aug q:before,#aug q:after,#wn q:before,#wn q:after{content:none}
-/* 속성 카드: 타워 그림 + 이름 */
-.u35 .augc .u35p{gap:4px;margin:2px 0 4px;padding:0}.u35 .augc .u35p>span{display:flex;align-items:center;gap:4px;padding:0;height:34px;white-space:normal;overflow:visible}.u35 .augc .u35p>span:before{content:none}
-.u35 .u35p img,.u35 #aug .u35p q{flex:none;width:34px;height:34px;object-fit:contain}.u35 #aug .u35p q{width:28px;height:28px;margin:3px}
-.u35 .augc .u35p b{flex:1;min-width:0;font:600 var(--u-t2,12px)/1.15 system-ui,sans-serif;color:#fff;text-align:left;word-break:keep-all;letter-spacing:-.3px}
+/* 속성 카드: 대표 타워 2개를 크게 + 전용 새 */
+.u35 .augc .u35p{display:flex;flex-direction:column;align-items:center;gap:3px;margin:2px 0 4px;padding:0}.u35 .augc .u35p>span{display:flex;flex-direction:column;align-items:center;gap:0;padding:0;white-space:normal;overflow:visible}.u35 .augc .u35p>span:before{content:none}
+.u35 .u35p img,.u35 #aug .u35p q{flex:none;width:62px;height:62px;object-fit:contain;margin:-4px 0 -3px}.u35 #aug .u35p q{width:44px;height:44px;margin:6px}
+.u35 .augc .u35p b{font:800 var(--u-t3,13px)/1.2 system-ui,sans-serif;color:#fff;text-align:center;word-break:keep-all;letter-spacing:-.3px}.u35 .augc .u35p small{font-size:var(--u-t2,12px);color:var(--u-sub,#CBD5E1)}
 .u35 .augc em.u35b{display:flex;align-items:center;gap:3px;width:100%;box-sizing:border-box;padding:3px 4px;margin-top:auto}.u35 .u35b img,.u35 #aug .u35b q{flex:none;width:32px;height:32px;object-fit:contain}.u35 .u35b>span{flex:1;min-width:0;text-align:left}
 .u35 #aug .augw:not(.stgcd) .augc s{min-height:0}
-@media (max-height:700px){.u35 #aug .augc p.u35p{display:flex;flex-direction:row;justify-content:center;gap:0}.u35 #aug .augc .u35p b{display:none}.u35 #aug .augc .u35p>span{height:24px}.u35 .u35p img{width:23px;height:23px}.u35 #aug .u35p q{width:20px;height:20px;margin:1px}}
 /* 바뀐 점 3가지 */
 #wn{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:16px;background:var(--u-dim,#000000B3)}
 #wn>div{position:relative;width:100%;max-width:340px;box-sizing:border-box;padding:16px 14px 14px;background:var(--u-win,#1D1B2C);border:var(--u-b,3px solid #000);border-radius:var(--u-r1,20px);box-shadow:var(--u-s1,0 6px 0 #000);animation:upNw .22s ease-out}@keyframes upNw{from{transform:translateY(14px);opacity:0}}
@@ -90,8 +89,8 @@
 .u35 #netA .m{color:var(--u-sub,#CBD5E1)}.u35 #netA .nring{max-height:min(300px,38vh);overflow:hidden;border-radius:var(--u-r2,12px)}
 .u35 .nsl:has(.nslot:nth-child(3)) .nslot b .si{display:none}.u35 .plog{background:#1D1B2CE6;border:var(--u-b2,2px solid #000);border-radius:var(--u-r2,12px)}.u35 .bb{min-width:max-content}.u35 .bb:not(.em){min-width:min(124px,34vw)}
 /* 속성 카드: 판 높이가 낮은 폰(360x740 등)에선 한 단계 작게 */
-@media (max-height:800px){.u35 #aug .augw:not(.stgcd) .augc{padding:5px 5px 6px;gap:2px}.u35 #aug .augw:not(.stgcd) .augc>i{font-size:28px;line-height:1}.u35 #aug .augw:not(.stgcd)>h2{margin:0 0 3px;font-size:var(--u-t6,22px)}.u35 .augc .u35p{gap:1px}.u35 .augc .u35p>span{height:29px}.u35 .u35p img{width:28px;height:28px}.u35 #aug .u35p q{width:24px;height:24px;margin:2px}.u35 .augc em.u35b{padding:2px 4px;line-height:1.15}.u35 .u35b img,.u35 #aug .u35b q{width:28px;height:28px}.u35 .u35b s{line-height:1.1}.u35 #aug .augc:has(.cb) em s{display:none}.u35 #aug .augc em.cb:before{content:'조합 '}.u35 #aug .augr,.u35 #aug .augx{margin-top:8px}}
-@media (max-height:700px){.u35 #aug .augc .u35p>span{height:24px}.u35 .u35p img{width:23px;height:23px}.u35 #aug .u35p q{width:20px;height:20px;margin:1px}}
+@media (max-height:800px){.u35 #aug .augw:not(.stgcd) .augc{padding:5px 5px 6px;gap:2px}.u35 #aug .augw:not(.stgcd) .augc>i{font-size:28px;line-height:1}.u35 #aug .augw:not(.stgcd)>h2{margin:0 0 3px;font-size:var(--u-t6,22px)}.u35 .augc .u35p{gap:0}.u35 .u35p img{width:52px;height:52px}.u35 #aug .u35p q{width:38px;height:38px;margin:3px}.u35 .augc .u35p b{font-size:var(--u-t2,12px)}.u35 .augc em.u35b{padding:2px 4px;line-height:1.15}.u35 .u35b img,.u35 #aug .u35b q{width:28px;height:28px}.u35 .u35b s{line-height:1.1}.u35 #aug .augc:has(.cb) em s{display:none}.u35 #aug .augc em.cb:before{content:'조합 '}.u35 #aug .augr,.u35 #aug .augx{margin-top:8px}.u35 #aug .augc:has(.cb) .u35p small{display:none}}
+@media (max-height:700px){.u35 #aug .augc p.u35p{display:flex;flex-direction:row;justify-content:center;gap:0}.u35 #aug .augc .u35p b,.u35 #aug .augc .u35p small{display:none}.u35 .u35p img{width:40px;height:40px}.u35 #aug .u35p q{width:28px;height:28px;margin:2px}}
 .u35 #ncopy{flex:none;white-space:nowrap}
 .uip #shopm #shopmsg:empty{display:none}.uip #shopm .shopnote{margin:2px 0 0;text-wrap:balance;word-break:keep-all}
 /* ---------- v35.1 메인 배경(js/plaza2.js, 끄기 ?pz2=0) ---------- */
@@ -102,3 +101,15 @@
 @keyframes skW{0%{visibility:visible}50%{visibility:hidden}}@keyframes skF{from{transform:translate(9%,6%) scale(.86)}to{transform:translate(-7%,-3%) scale(1.06)}}
 .sky2 .lobby:before{opacity:0}
 @media (prefers-reduced-motion:reduce){#lsky2 *{animation:none!important}#lsky2 .w1{visibility:hidden}}
+/* ---------- v35.1 전투 화면(js/ui35.js ⑥, #game.hud2) ---------- */
+.hud2 .bar{gap:6px;padding:6px 8px 4px;align-items:stretch}.hud2 .bar>span{display:flex;align-items:center;gap:3px;min-height:38px;box-sizing:border-box;padding:0 9px;border-radius:var(--u-r2)}
+.hud2 .bar>span .si{width:22px;height:22px;margin:0}.hud2 .bar>span>b{font:400 var(--u-t5) var(--u-font)!important}
+.hud2 .bar .lfb{position:relative;overflow:hidden;background:linear-gradient(90deg,#B91C1C var(--q,100%),var(--u-in) var(--q,100%));color:#fff}.hud2 .bar .lfb b{text-shadow:0 2px 0 #000}.hud2 .bar .lfb.low{animation:lfLow .7s ease-in-out infinite alternate}@keyframes lfLow{to{box-shadow:0 0 0 3px var(--u-yl)}}
+.nxt{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;min-height:38px;padding:2px 10px;text-align:left;border:var(--u-b2);border-radius:var(--u-r2);background:var(--u-btn);color:#fff;font-family:inherit;line-height:1.1}
+.nxt small{font-size:var(--u-t1);font-weight:700;opacity:.85}.nxt b{font-size:var(--u-t4);font-weight:900;white-space:nowrap;letter-spacing:-.4px}.hud2 .nxt:not(.sm) b{font:400 var(--u-t5)/1.1 var(--u-font)}.nxt.go b{color:var(--u-yl)}.nxt.bad{background:var(--u-bad)}.nxt.wait{background:var(--u-in)}.nxt.wait b{color:var(--u-sub)}.nxt:active{transform:translateY(2px)}
+.hud2 .st.u35o{display:none}.hud2 .st{box-sizing:border-box}.st.u35i,.st.u35d{display:none}.hud2 .st.u35i,.hud2 .st.u35d{display:flex;align-items:center;justify-content:center;gap:5px;padding:3px 5px;min-height:28px;font-size:var(--u-t2);font-weight:700;white-space:nowrap}#game.hud2:has(#t1.on) .side .st:has(#dm),#game.hud2:has(#t2.on) .st.u35d{display:none}.u35d>span:first-child:before{content:'길'}.u35i b{font-size:var(--u-t4)}.u35i>span{display:flex;align-items:baseline;gap:2px}.u35i small{font-size:var(--u-t1)!important}.u35d .si{width:15px;height:15px;margin:0}.u35d>span{display:flex;align-items:center;gap:2px}
+.hud2 .lane .lt{display:flex;flex-direction:column;align-items:center;gap:0;white-space:normal;line-height:1.2;padding:2px 0}.hud2 .lane .lt b{font:400 var(--u-t4) var(--u-font);color:var(--u-yl)}.hud2 .lane .lt i{font-style:normal;font-size:var(--u-t2);max-width:100%;text-align:center;word-break:keep-all;letter-spacing:-.4px;color:#fff}
+.hud2 #stgI .sw{font:400 var(--u-t6) var(--u-font)}.hud2 #stgI .sw .si{width:24px;height:24px}.hud2 #stgI .sl{font-size:var(--u-t4)}
+.u35f{animation:u35F .55s ease-in-out 3!important}@keyframes u35F{50%{box-shadow:0 0 0 4px var(--u-yl)}}
+/* 목록은 늘 두 줄이 가격까지 다 보이게 */
+.hud2 .sh{grid-auto-rows:80px;height:179px;padding:7px 6px 7px;box-sizing:border-box}.hud2 .sh button{height:80px;box-sizing:border-box;overflow:visible}.hud2 .sh button>u{margin-top:auto}
