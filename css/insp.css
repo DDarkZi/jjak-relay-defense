@@ -22,3 +22,7 @@
 #game.ispb.isp1:not(.ispt) #ispN{opacity:0}#game.ispb #ispN{transition:opacity .2s}
 /* 누르는 칸은 보이는 것보다 위아래로 조금 넓게 */#game.ispb.isp1 #ispU,#game.ispb.isp1 #ispD{position:relative}#ispU:after,#ispD:after{content:'';position:absolute;inset:-5px 0 -3px}
 @media (max-width:380px){#game.ispb.isp1:not(.duom) #ispD .si{display:none}#game.ispb.isp1 #ispD{padding:1px 4px;text-align:center}#game.ispb.isp1:not(.duom) #ispU .si{width:18px;height:18px}}
+/* 강화(오른쪽 끝, 엄지 자리)와 철거를 떼어 놓음: 돈 · 철거 · 목숨 · 강화 (제미나이 비교 지적 12-24) */
+#game.ispb.isp1 .bar>*{order:3}#game.ispb.isp1 .bar>:first-child{order:1}#game.ispb.isp1 .bar>#ispD{order:2;margin-left:0}#game.ispb.isp1 .bar>#ispU{order:4}
+#game.ispb.isp1.duom .bar>#ispU,#game.ispb.isp1.dun .bar>#ispU{margin-left:14px}
+#game.ispb.isp1 #ispD.arm{outline:2px solid #fff;outline-offset:-4px}
