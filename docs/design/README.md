@@ -44,6 +44,7 @@
 | `airbirds_vote_20261223.jpg` | 공중 새 예전·예전 세우기·지금 비교(회의용, 사용자 고르기 전) |
 | `airbirds_old7_v33.6_20261223.jpg` | v33.6 공중 새 7종 예전 그림으로(실제 게임 화면 전·후). 표 `NB.KO`(js/newbirds.js) |
 | `parrot_pirate_old_v35.6_20261224.jpg` | v35.6 앵무새·북극해적갈매기 예전 그림 + 고개 들기(왼쪽 전, 오른쪽 후). 표 `NB.HU`(js/newbirds.js) |
+| `humbee_old_v35.6_20261224.jpg` | v35.6 벌새 예전 그림 + 고개 들기(왼쪽 전, 가운데 후, 오른쪽 게임판) |
 | `mastery_v33.5_20261223.jpg` | v33.7 숙련 나무 새 화면 전·후(js/mastery4.js, 끄기 ?ms4=0) |
 | `birds_v33.5_20261223.jpg` | v33.8 비싼 새 19종 다듬기 전·후(js/birdfusion.js, 끄기 ?fu5=0) |
 | `stage_fun_v33.5_20261223.jpg` | v33.9 스테이지 장치·보물새(js/stgfun.js, 끄기 ?fun=0) |
