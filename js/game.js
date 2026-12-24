@@ -1381,6 +1381,8 @@ const TALKT={};function talkTex(b,i){const k=b.id+i;if(TALKT[k])return TALKT[k];
  x.lineTo(290,136);x.lineTo(256,170);x.lineTo(222,136);x.lineTo(40,136);x.quadraticCurveTo(10,136,10,106);x.lineTo(10,40);x.quadraticCurveTo(10,10,40,10);x.closePath();x.fill();x.stroke();
  const t=b.talk[i];let fs=64;x.fillStyle='#111';x.textAlign='center';x.textBaseline='middle';do{x.font=`900 ${fs}px Jua, "Black Han Sans", sans-serif`;fs-=4}while(x.measureText(t).width>460&&fs>24);x.fillText(t,256,75)};dr();const tx=TALKT[k]=new THREE.CanvasTexture(cv);
  try{const f='900 40px Jua';if(document.fonts&&!document.fonts.check(f,b.talk[i]))document.fonts.load(f,b.talk[i]).then(()=>{dr();tx.needsUpdate=true}).catch(()=>{})}catch(e){}return tx}
+/* 🗼 v35.3 판 위 타워 크기(사용자 12-24 '타워가 조금 큰 느낌, 맵에 너무 가득 차'). 그림만 — 길·사거리·수치 그대로. 예전은 ?tws=1(1성 1배, 4성 1.45배) */
+const TWS={b:.86,g:.09,k(t){return this.b*(1+(t.lv-1)*this.g)}};{const q=/[?&]tws=([\d.]+)(?:,([\d.]+))?/.exec(location.search);if(q){TWS.b=+q[1];TWS.g=q[2]?+q[2]:q[1]==='1'?.15:TWS.g}}
 function mkTowerMesh(b,lv){const m=artFx('towerMesh',{b,lv:lv||1})||towerMesh3(b);artFx('tower',{m,b,lv:lv||1});return m}
 const NEWT=['snack','pylon','net','cctv','ember','lava','sun','frost','bliz','static','storm','breeze','twister','acid'];
 function comboTowerMesh(b){const g=new THREE.Group(),sp=[];g.userData.sp=sp;const c1=TECH[b.combo[0]].col,c2=TECH[b.combo[1]].col,v=COMBO.findIndex(c=>c.t===b.id);
@@ -1494,14 +1496,14 @@ function lodApply(m,lv){const ud=m.userData;if(ud.lodV===lv||(lv===0&&!ud.lodL))
 let talkN=0;function sync3(dt){try{prevUpd()}catch(e){}try{guideUpd()}catch(e){}sync3.talkOn=talkN;talkN=0;try{heroBoard(dt)}catch(e){}if(typeof PFX!=='undefined')PFX.update(dt);PXS.update(dt);if(typeof newsUpd==='function')newsUpd(dt);const p=S.pl[view],seen=new Set();
  p.grid.forEach((row,y)=>row.forEach((t,x)=>{if(!t)return;const k=y*16+x;seen.add(k);let m=tm.get(k);
   if(!m||m.userData.t!==t||m.userData.lv0!==t.lv){if(m)rmM(m);m=mkTowerMesh(t.bp,t.lv);m.userData.t=t;m.userData.lv0=t.lv;Sc.add(m);tm.set(k,m)}
-  m.position.set(cellX(x,y),BH-cellY(y),0);const s=1+(t.lv-1)*.15;if(t.carrier){const cu=t.carrier;m.position.set(cu.x,BH-cu.y,1.25+Math.sin(S.t*6)*.05);craneCone(t,cellX(x,y),BH-cellY(y))}m.scale.set(s/XK,s,s);if(t.kick>0){t.kick=Math.max(0,t.kick-dt*7);const k=t.kick*t.kick;m.scale.set(s/XK*(1+.1*k),s*(1+.1*k),s*(1-.16*k))}/* 쏠 때 움찔 반동 */
+  m.position.set(cellX(x,y),BH-cellY(y),0);const s=TWS.k(t);if(t.carrier){const cu=t.carrier;m.position.set(cu.x,BH-cu.y,1.25+Math.sin(S.t*6)*.05);craneCone(t,cellX(x,y),BH-cellY(y))}m.scale.set(s/XK,s,s);if(t.kick>0){t.kick=Math.max(0,t.kick-dt*7);const k=t.kick*t.kick;m.scale.set(s/XK*(1+.1*k),s*(1+.1*k),s*(1-.16*k))}/* 쏠 때 움찔 반동 */
   m.rotation.z=t.carrier?Math.sin(S.t*3)*.15:t.dis>0?Math.sin(S.t*30)*.2:0;if(t.carrier)m.scale.multiplyScalar(.62);{const pk=t.popT!=null?(S.t-t.popT)/(t.lv>=4?.9:.5):9;if(pk>=0&&pk<1){m.scale.multiplyScalar(1+(t.lv>=4?.45:.22)*Math.sin(PI*pk));if(t.lv>=4)m.rotation.z+=PI*2*(1-(1-pk)*(1-pk))}}/* 🎉 v18.7 업그레이드 뿅·Lv4 한 바퀴 변신 */
   {const em=t.emo&&t.emo.u>S.t?t.emo.i:null;let es=m.userData.emoS;if(em&&(!es||es.userData.i!==em)){if(es)m.remove(es);es=new THREE.Sprite(new THREE.SpriteMaterial({map:emoTexC(em),depthWrite:false,depthTest:false,transparent:true}));es.scale.set(.6,.6,1);es.renderOrder=8;es.userData.i=em;m.add(es);m.userData.emoS=es}
    if(es){es.visible=!!em;es.position.set(0,0,1.6+Math.sin(S.t*6)*.06)}/* 💢 삐짐 · 😵 눈부심 */
    let pp=m.getObjectByName('poop');const on=t.poop>S.t;if(on&&!pp){pp=new THREE.Group();pp.name='poop';[[0,0,0,.17],[.11,.07,.02,.09],[-.09,.08,.03,.07],[.03,-.1,.01,.06]].forEach(([x,y,z,r])=>{const q=new THREE.Mesh(new THREE.SphereGeometry(r,10,6),new THREE.MeshStandardMaterial({color:0xffffff,roughness:.5}));q.scale.z=.35;q.position.set(x,y,z);pp.add(q)});pp.position.z=1.05;m.add(pp)}if(pp)pp.visible=on}/* 💩 똥 얼룩 */
   if(t.bp.cctv){const r=t.r/s,a=m.getObjectByName('scan'),w=m.getObjectByName('scanw');if(a){a.scale.set(r,r,1);w.scale.set(r,r,1);w.rotation.z=S.t*1.6}}
   if(t.bp.id!=='wall'&&m.userData.lv!==t.lv){const old=m.getObjectByName('lvE');if(old){m.remove(old);old.traverse(o=>{if(o.material)o.material.dispose()})}const eg=new THREE.Group();eg.name='lvE';
-   if(t.lv>=2){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:starTex(t.lv),transparent:true,depthWrite:false}));sp.geometry.userData.cached=1;sp.scale.set(.4,.4,1);sp.position.set(.42,-.4,1.1)/* v31.10 별이 타워 얼굴을 가리지 않게 */;sp.renderOrder=6;eg.add(sp)}m.add(eg);m.userData.lv=t.lv}
+   if(t.lv>=2){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:starTex(t.lv),transparent:true,depthWrite:false}));sp.geometry.userData.cached=1;sp.scale.set(.46,.46,1);sp.position.set(.42,-.4,1.1)/* v31.10 별이 타워 얼굴을 가리지 않게 */;sp.renderOrder=6;eg.add(sp)}m.add(eg);m.userData.lv=t.lv}
   (m.userData.sp||[]).forEach(o=>o.rotation.z+=dt*o.userData.v*(t.dis>0?0:1))}));
  tm.forEach((m,k)=>{if(!seen.has(k)){rmM(m);tm.delete(k)}});craneCone(null);
  const us=new Set();
@@ -1590,7 +1592,9 @@ function hud(){const me=S.pl[0];st('tm',fmt(S.t));st('gd',Math.floor(me.gold)+'G
 const tierOf=c=>c>=1000?'lg':c>=500?'ep':c>=250?'rr':'cm';
 /* 👆 길게 누르기: 타워 카드는 정보, 유닛 카드는 0.45초 뒤부터 0.15초마다 연속 전송(돈이 떨어지면 멈춤) */
 function lpBind(e,onLong,onRep){let t0=null,iv=null;const stop=()=>{clearTimeout(t0);clearInterval(iv);t0=iv=null};
- e.addEventListener('pointerdown',()=>{stop();t0=setTimeout(()=>{e._lp=1;if(onLong){onLong();haptic(12)}if(onRep){if(onRep()===false)return stop();iv=setInterval(()=>{if(onRep()===false)stop()},150)}},450)});
+ /* v35.3 목록을 내리려고 문지르는데 폰이 느리면 '길게 누르기'로 알고 새를 보내 돈이 나갔음 → 손가락이 8px 넘게 움직이거나 목록이 내려가면 취소, 시간이 되면 한 박자 더 기다려 밀린 움직임을 확인 */
+ let sx=0,sy=0,s0=0,bx=null;const mv=()=>bx&&Math.abs(bx.scrollTop-s0)>2;e.addEventListener('pointermove',ev=>{if((t0||iv)&&Math.hypot(ev.clientX-sx,ev.clientY-sy)>8)stop()});
+ e.addEventListener('pointerdown',ev=>{stop();sx=ev.clientX;sy=ev.clientY;bx=e.closest?e.closest('.sh'):null;s0=bx?bx.scrollTop:0;t0=setTimeout(()=>{t0=setTimeout(()=>{if(mv())return stop();e._lp=1;if(onLong){onLong();haptic(12)}if(onRep){if(onRep()===false)return stop();iv=setInterval(()=>{if(mv()||onRep()===false)stop()},150)}},50)},400)});
  ['pointerup','pointerleave','pointercancel'].forEach(k=>e.addEventListener(k,stop));e.addEventListener('contextmenu',ev=>ev.preventDefault())}
 function infoTip(t){const e=$('tip');const me=S&&S.pl[0];setH(e,`${t.ic} <b>${t.n}</b> · ${me?tcost(me,t):t.c}G${t.d?` · 공격 ${t.d}`:''}${t.glob?' · 사거리 판 전체':t.r?` · 사거리 ${t.r}`:''}${t.cd&&t.d?` · ${(+t.cd).toFixed(1)}초마다`:''}${t.x?`<br><small>${t.x}</small>`:''}`);e.className='tip bot';e.style.display='block';infoTip.u=performance.now()+3200;clearTimeout(infoTip.t);infoTip.t=setTimeout(()=>{e.style.display='none';infoTip.u=0},3200)}
 function build(){T.forEach(t=>{const e=document.createElement('button');e.classList.add('tr-'+tierOf(t.c));e.innerHTML=`<i>${t.ic}</i><span>${t.n}</span><u>${t.c}G</u>`;

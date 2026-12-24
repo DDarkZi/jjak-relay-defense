@@ -15,7 +15,9 @@ const U35={on:!/[?&]ui35=0/.test(location.search),wn:35,out:[.5,.52,.6],stone:[1
  const ph=()=>[...T,...U].forEach(x=>{const i=x.el&&x.el.querySelector('i');if(i)i.dataset.ph=[...x.n][0]});ph();
  let f=0;const _t=shopThumbTick;shopThumbTick=function(){if(!SHQd){_t();if(!SHQd)return}
   for(let i=SHQ.length;i--;)if(DXC['s_'+SHQ[i]]!==undefined)put(SHQ.splice(i,1)[0]);
-  if(!SHQ.length||(!augOn&&!(S.cdn>0)&&S.t>4&&f++%2))return;let j=SHQ.findIndex(k=>{const x=item(k);return x&&x.el&&x.el.offsetParent});const k=SHQ.splice(j<0?0:j,1)[0];shot(k);put(k)};
+  /* v35.3 지금 눈에 보이는 칸(내린 자리 기준)이 먼저, 안 보이는 칸은 네 프레임에 하나, 카드를 누르고 있으면 쉼 → 시작 직후 버벅임을 줄임 */
+  if(!SHQ.length||U35.hold||(!augOn&&!(S.cdn>0)&&S.t>4&&f++%2))return;let j=SHQ.findIndex(k=>{const x=item(k),e=x&&x.el;if(!e||!e.offsetParent)return false;const q=e.parentNode,y=e.offsetTop-(q.offsetTop||0)-(e.offsetParent===q?-q.offsetTop:0)-q.scrollTop;return y>-40&&y<q.clientHeight});if(j<0&&f%8>1)return;const k=SHQ.splice(j<0?0:j,1)[0];shot(k);put(k)};
+ for(const i of ['shB','shU']){const e=$(i);e.addEventListener('pointerdown',()=>{U35.hold=1});for(const k of ['pointerup','pointercancel','pointerleave'])e.addEventListener(k,()=>{U35.hold=0})}
  /* 메인 화면에서 쉴 때만 한 장씩(판·창이 열리면 멈춤) */
  const idle=window.requestIdleCallback?g=>requestIdleCallback(g,{timeout:700}):g=>setTimeout(g,60);let wq=null;
  const warm=()=>{if(!wq)wq=[...T.filter(t=>!t.tech&&!t.combo&&!t.hidden).map(t=>'t_'+t.id),...U.filter(u=>!u.hidden).slice(0,6).map(u=>'u_'+u.id),...T.filter(t=>t.tech&&!t.combo).map(t=>'t_'+t.id)];if(S&&!over)return;
