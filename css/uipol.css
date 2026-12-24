@@ -89,7 +89,7 @@
 .u35 #netA .m{color:var(--u-sub,#CBD5E1)}.u35 #netA .nring{max-height:min(300px,38vh);overflow:hidden;border-radius:var(--u-r2,12px)}
 .u35 .nsl:has(.nslot:nth-child(3)) .nslot b .si{display:none}.u35 .plog{background:#1D1B2CE6;border:var(--u-b2,2px solid #000);border-radius:var(--u-r2,12px)}.u35 .bb{min-width:max-content}.u35 .bb:not(.em){min-width:min(124px,34vw)}
 /* 속성 카드: 판 높이가 낮은 폰(360x740 등)에선 한 단계 작게 */
-@media (max-height:800px){.u35 #aug .augw:not(.stgcd) .augc{padding:5px 5px 6px;gap:2px}.u35 #aug .augw:not(.stgcd) .augc>i{font-size:28px;line-height:1}.u35 #aug .augw:not(.stgcd)>h2{margin:0 0 3px;font-size:var(--u-t6,22px)}.u35 .augc .u35p{gap:0}.u35 .u35p img{width:52px;height:52px}.u35 #aug .u35p q{width:38px;height:38px;margin:3px}.u35 .augc .u35p b{font-size:var(--u-t2,12px)}.u35 .augc em.u35b{padding:2px 4px;line-height:1.15}.u35 .u35b img,.u35 #aug .u35b q{width:28px;height:28px}.u35 .u35b s{line-height:1.1}.u35 #aug .augc:has(.cb) em s{display:none}.u35 #aug .augc em.cb:before{content:'조합 '}.u35 #aug .augr,.u35 #aug .augx{margin-top:8px}.u35 #aug .augc:has(.cb) .u35p small{display:none}}
+@media (max-height:800px){.u35 #aug .augw:not(.stgcd) .augc{padding:5px 5px 6px;gap:2px}.u35 #aug .augw:not(.stgcd) .augc>i{font-size:28px;line-height:1}.u35 #aug .augw:not(.stgcd)>h2{margin:0 0 3px;font-size:var(--u-t6,22px)}.u35 .augc .u35p{gap:0}.u35 .u35p img{width:46px;height:46px}.u35 #aug .u35p q{width:38px;height:38px;margin:3px}.u35 .augc .u35p b{font-size:var(--u-t2,12px)}.u35 .augc em.u35b{padding:2px 4px;line-height:1.15}.u35 .u35b img,.u35 #aug .u35b q{width:28px;height:28px}.u35 .u35b s{line-height:1.1}.u35 #aug .augc:has(.cb) em s{display:none}.u35 #aug .augc em.cb:before{content:'조합 '}.u35 #aug .augr,.u35 #aug .augx{margin-top:8px}.u35 #aug .augc .u35p small{display:none}}
 @media (max-height:700px){.u35 #aug .augc p.u35p{display:flex;flex-direction:row;justify-content:center;gap:0}.u35 #aug .augc .u35p b,.u35 #aug .augc .u35p small{display:none}.u35 .u35p img{width:40px;height:40px}.u35 #aug .u35p q{width:28px;height:28px;margin:2px}}
 .u35 #ncopy{flex:none;white-space:nowrap}
 .uip #shopm #shopmsg:empty{display:none}.uip #shopm .shopnote{margin:2px 0 0;text-wrap:balance;word-break:keep-all}
@@ -113,3 +113,9 @@
 .u35f{animation:u35F .55s ease-in-out 3!important}@keyframes u35F{50%{box-shadow:0 0 0 4px var(--u-yl)}}
 /* 목록은 늘 두 줄이 가격까지 다 보이게 */
 .hud2 .sh{grid-auto-rows:80px;height:179px;padding:7px 6px 7px;box-sizing:border-box}.hud2 .sh button{height:80px;box-sizing:border-box;overflow:visible}.hud2 .sh button>u{margin-top:auto}
+/* 새 카드의 받을 인컴은 오른쪽 위로(이름이 안 잘리게) */
+.hud2 #shU button>s{position:absolute;right:3px;top:2px;margin:0;font-weight:800;line-height:1.3;padding:0 3px;border-radius:var(--u-r3);background:#121020CC}
+@media (max-height:700px){.hud2 .sh{height:162px}}
+.u35 #aug .augc:has(.cb) .u35p small{display:none}
+@media (max-width:380px){.hud2 #shU button>span{letter-spacing:-1px}}
+@media (max-height:800px){.u35 #aug .augc:has(.cb) .u35p img{width:40px;height:40px}}@media (max-height:700px){.u35 #aug .augc:has(.cb) .u35p img{width:30px;height:30px}.u35 #aug .augc:has(.cb)>i{display:none}}
