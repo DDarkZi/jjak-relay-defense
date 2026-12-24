@@ -1,0 +1,14 @@
+/* 🎯 v35.4 전투 화면 한눈에(js/focus.js, #game.foc, 끄기 ?foc=0). 색·크기는 unify.css 변수만 */
+/* 스테이지 오른쪽 열: 카운트다운이 정보 칸을 덮어 흐리게 하지 않게(대비 2.5 → 4.5 이상) */
+#game.foc.stgm #cdn{background:none}
+#game.foc.stgm #cdn b{text-shadow:0 3px 0 #000,0 0 6px #000}
+#game.foc.stgm #cdn small{background:var(--u-in);border:var(--u-b2);border-radius:var(--u-r2);padding:4px 8px;color:#fff}
+/* 작은 안내는 큰 안내가 쓰는 자리를 나눠 씀(동시에 안 나옴) → 스킬 칸을 안 덮음 */
+#game.foc.stgm #toast{top:62px!important;max-height:112px;overflow:hidden;background:var(--u-in);border:var(--u-b2)}
+/* 못 쓰는 스킬 칸도 글자는 또렷하게 */
+#game.foc .skb.off{opacity:1}#game.foc .skb.off i{filter:grayscale(.6);opacity:.75}#game.foc .skb.off b,#game.foc .skb.off small{color:#C9C5DC}
+/* 2인 대전 아랫줄: 숫자 16이 무엇인지 */
+#game.foc:not(.hud2) .bar #pl:before{content:'길 ';font-size:var(--u-t2)}
+/* 카드·속성을 고르는 동안 아래 칸은 뒤로 */
+#game.foc.pick footer .sh,#game.foc.pick footer .tabs{opacity:.38;transition:opacity .15s}
+@media (max-height:700px){#game.foc.stgm #toast{top:56px!important;max-height:96px}}
