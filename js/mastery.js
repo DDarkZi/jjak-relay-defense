@@ -80,8 +80,9 @@ function msCast(id){const st=S&&S.stg&&S.stg.ms;if(!st||st.cd>0||over||S.cdn>0)r
 function msBar(force){const st=S.stg&&S.stg.ms;if(!st||!msV())return;let e=$('msAW');const ids=[...new Set(S.pl[0].grid.flat().filter(t=>t&&t.bp&&msAwOK(t.bp.id)).map(t=>t.bp.id))];
  if(!e){const mn=document.querySelector('#game main');if(!mn)return;e=document.createElement('div');e.id='msAW';mn.append(e)}
  const key=ids.join()+'|'+Math.ceil(st.cd);if(!force&&e._k===key)return;e._k=key;e.style.display=ids.length?'flex':'none';
- e.innerHTML=ids.map(id=>{const A=MS_D[id].aw;return`<button data-i="${id}"${st.cd>0?' disabled':''}><b>${A.n}</b>${st.cd>0?`<small>${Math.ceil(st.cd)}초</small>`:'<small>마법!</small>'}</button>`}).join('');
- e.querySelectorAll('button').forEach(b=>b.onclick=()=>msCast(b.dataset.i))}
+ /* 🎯 v35.7 쉬는 시간은 모두 같으니 하나로 합침(전엔 똑같은 초가 4개 떠서 잘림), 준비되면 타워 그림 단추 */const pic=id=>{const k='s_t_'+id;try{if(typeof thumbOne==='function'&&!DXC[k])thumbOne('t_'+id)}catch(x){}return DXC[k]?`<img src="${DXC[k]}" alt="">`:''};
+ e.innerHTML=st.cd>0?`<button class="rest" disabled>${si('sparkle')}<b>각성 마법</b><small>${Math.ceil(st.cd)}초 뒤</small></button>`:ids.map(id=>`<button data-i="${id}">${pic(id)}<b>${MS_D[id].aw.n}</b></button>`).join('');
+ e.querySelectorAll('button[data-i]').forEach(b=>b.onclick=()=>msCast(b.dataset.i))}
 
 /* ---------- 판 시작·끝 연결 ---------- */
 function msStart(){if(!S||!S.stg)return;const T={};Object.keys(MS_D).forEach(id=>{const x=msTraits(id);if(x.length)T[id]=x});S.stg.ms={xp:{},kc:{},T,pt:[],om:[],q:[],cd:20,used:0};const e=$('msAW');if(e){e.style.display='none';e._k=''}}
