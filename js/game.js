@@ -515,7 +515,7 @@ function fossilLand(p,u){const cs=[];for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x
   p.grid.forEach((row,ty)=>row.forEach((t,tx)=>{if(t&&t.bp.d&&Math.hypot(cellX(tx,ty)-u.x,cellY(ty)-u.y)<1.8&&ctrlHit(t,'land',2))t.dis=Math.max(t.dis||0,2)}));
   if(p.id===view&&!S.sim){sfx('hatch',{to:'hatch_dino'});u.popT=S.t+.5;/* 1) 하늘의 돌 화석이 금 가며 깨짐 → 2) 내려온 칸에 뼈 화석 돌판 → 3) 그 위에서 깨어난 시조새 */if(PXS.has('nature/fossil-crack')){PXS.play('nature/fossil-crack',ax,BH-ay,.6,{fit:3})}else PXS.play('impacts/ground-slam',u.x,BH-u.y,0,{fit:3.6});artFx('smoke',{x:u.x,y:BH-u.y,r:1.8,col:0xd6c7a1});setTimeout(()=>artFx('hatch',{u}),500);if(p.id===0)toast('🦖 화석이 깨지고 시조새가 깨어났어요! · 주변 타워 2초 기절')}return}}
 function refreshPaths(p){p.units.forEach(u=>{if(u.bp.t!=='G')return;const c=nearCell(u.x,u.y),np=bfs(p.grid,c.x,c.y);if(np){u.path=np;u.pi=0}})}
-function toast(m){if(/골드가 부족/.test(m)){const q=$('gd');if(q){q.classList.remove('no31');void q.offsetWidth;q.classList.add('no31');setTimeout(()=>q.classList.remove('no31'),320)}}const e=$('toast');let pos='b';try{pos=SV.toastPos||'b'}catch(e){}if(pos==='off'&&S&&!S.sim&&$('game').style.display!=='none'){e.style.display='none';return}/* 📢 알림: 아래(기본)·위·끄기 — 게임판 첫 줄을 가리지 않게 */e.className=pos==='t'?'top':'bot';e.textContent=m;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2400)}
+function toast(m){if(/골드가 부족/.test(m)){const q=$('gd');if(q){q.classList.remove('no31');void q.offsetWidth;q.classList.add('no31');setTimeout(()=>q.classList.remove('no31'),320)}}const e=$('toast');let pos='b';try{pos=SV.toastPos||'b'}catch(e){}if(pos==='off'&&S&&!S.sim&&$('game').style.display!=='none'){e.style.display='none';return}/* 📢 알림: 아래(기본)·위·끄기 — 게임판 첫 줄을 가리지 않게 *//* 출구 가까이에 새가 있으면 그때만 위로: 가장 급한 새를 안내 띠가 덮던 것(심사 12-24) */if(pos==='b')try{const q=S&&!S.sim&&S.pl[view];if(q&&q.units.some(u=>u.hp>0&&u.y>BH*.78))pos='t'}catch(x){}e.className=pos==='t'?'top':'bot';e.textContent=m;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2400)}
 
 // 🌐 행동은 '누가(pid)' 하는지 받아요: 0번은 이 기기, 그 밖은 온라인 손님(방장이 대신 처리)
 const netG=()=>!!(S&&S.net==='guest'),say=(pid,m)=>{if(pid===0&&!(typeof NET!=='undefined'&&NET.srv))toast(m);else if(typeof NET!=='undefined')NET.tell(pid,m)};
@@ -950,7 +950,7 @@ async function recShare(){let L=[];try{L=JSON.parse(localStorage.getItem(REC_KEY
  const d=new Date(),nm=`jjak_rec_${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}_${L.length}.json`,txt=JSON.stringify({app:'jjak',v:1,recs:L});
  try{const file=new File([txt],nm,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'새떼 주의보 플레이 기록'});return}}catch(e){if(e&&e.name==='AbortError')return}
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'application/json'}));a.download=nm;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);toast('📋 기록 파일을 저장했어요 · 개발자에게 보내 주세요')}
-function step(dt){const D=DIFF[diff];S.t+=dt;S.inc+=dt;recTick();if(S.stg&&typeof stgTick==='function')stgTick(dt);/* 🗺️ v25.0 스테이지 웨이브 */if(!S.sim&&(S.lkF=(S.lkF||0)+dt)>=.5){S.lkF=0;lkFlush()}
+let TWN=null;function step(dt){const D=DIFF[diff];S.t+=dt;S.inc+=dt;recTick();if(S.stg&&typeof stgTick==='function')stgTick(dt);/* 🗺️ v25.0 스테이지 웨이브 */if(!S.sim&&(S.lkF=(S.lkF||0)+dt)>=.5){S.lkF=0;lkFlush()}
  {if(!S.sim&&!S.stg&&typeof newsBird==='function'){const pw=[[BAL.late1-30,BAL.lm1],[BAL.late2-30,BAL.lm2]].find(([t])=>S.t>=t&&S.t<t+1&&S.pw!==t);if(pw){S.pw=pw[0];newsBird(`30초 뒤 탈출 피해 ${pw[1]}배!`)}}
   const lm=lateMul();if(lm!==S.lm){S.lm=lm;sfx('alarm',{mul:lm});if(!S.sim){if(typeof newsBird==='function'&&typeof Sc!=='undefined'&&Sc)newsBird(`${Math.floor(S.t/60)}분 돌파! 탈출 피해 ${lm}배!`);else toast(`⏰ ${Math.floor(S.t/60)}분 돌파! 이제 탈출한 새의 피해가 ${lm}배예요`)}}}
  S.pl.forEach(p=>{if(p.skCD>0)p.skCD-=dt;if(p.boost>0)p.boost-=dt;if(p.reveal>0)p.reveal-=dt});
@@ -1037,7 +1037,7 @@ function step(dt){const D=DIFF[diff];S.t+=dt;S.inc+=dt;recTick();if(S.stg&&typeo
   if(p.snacks&&p.snacks.length)p.snacks=p.snacks.filter(s=>!s.e&&(s.life-=dt)>0);
   if(p.clouds&&p.clouds.length){p.clouds=p.clouds.filter(c=>(c.life-=dt)>0);for(const c of p.clouds){c.tk-=dt;if(c.tk>0)continue;c.tk=.5;for(const u of p.units)if(!im(u,'poison')&&Math.hypot(u.x-c.x,u.y-c.y)<=c.r)addPois(u,c.pv,c.src)}}
   tornTick(p,dt);
-  p.pyT=(p.pyT||0)+dt;if(p.pyT>=.25){const dtp=p.pyT;p.pyT=0;const W=pyWires(p);let zapped=0,mx=1;
+  TWN=null;/* 지금 쏘는 타워(js/early.js 치료비) */p.pyT=(p.pyT||0)+dt;if(p.pyT>=.25){const dtp=p.pyT;p.pyT=0;const W=pyWires(p);let zapped=0,mx=1;
    p.grid.forEach(r=>r.forEach(t=>{if(t&&t.bp&&t.bp.pylon&&t.dis>0)t.dis-=dtp}));
    /* 🔗 v21.30 전깃줄 공유: 이어진 전봇대 중 하나가 제어(쪼기·정전·삐짐 등)를 받으면 같은 덩어리 전부가 남은 시간만큼 같이 멈춤(들려 올라간 99는 제외) */{const c=p.pyc,mx={};p.grid.forEach((r,y)=>r.forEach((t,x)=>{if(t&&t.bp&&t.bp.pylon&&t.dis>0&&t.dis<50){const k=c.id[x+','+y];if(k!==undefined)mx[k]=Math.max(mx[k]||0,t.dis)}}));if(Object.keys(mx).length)p.grid.forEach((r,y)=>r.forEach((t,x)=>{if(t&&t.bp&&t.bp.pylon&&!(t.dis>=50)){const k=c.id[x+','+y];if(k!==undefined&&mx[k]>(t.dis||0))t.dis=mx[k]}}))}
    const hid=u=>u.bur>0||(u.vl>0||u.bp.stealth&&u.y<BH*u.bp.stealth)&&!(p.reveal>0)&&!u.seen,air=u=>(u.bp.t==='A'||u.fl>0)&&!(u.gr>0),PY=BAL.py;
@@ -1058,7 +1058,7 @@ function step(dt){const D=DIFF[diff];S.t+=dt;S.inc+=dt;recTick();if(S.stg&&typeo
    if(t.dis>0){t.dis-=dt;continue}
    if(t.cd>0){t.cd-=dt;continue}
    const b=t.bp,cx=cellX(x,y),cy=cellY(y),vis=o=>!(o.bur>0)&&(!b.t||b.t===(o.gr>0?'G':o.fl>0?'A':o.bp.t))&&(p.reveal>0||o.seen||!(o.bp.stealth&&o.y<BH*o.bp.stealth));
-   if(b.glob){spGlob(p,t,b,cx,cy,vis);if(S.stg&&!p.id&&typeof MS2!=='undefined'&&MS2.on&&MS2.h.length)msHit(p,t,b,MS2.h[0][1],[MS2.h[0][1]],cx,cy);continue}
+   TWN={t,p};if(b.glob){spGlob(p,t,b,cx,cy,vis);if(S.stg&&!p.id&&typeof MS2!=='undefined'&&MS2.on&&MS2.h.length)msHit(p,t,b,MS2.h[0][1],[MS2.h[0][1]],cx,cy);continue}
    let tg=null,my=-1e9;for(const u of p.units){if(vis(u)&&Math.hypot(u.x-cx,u.y-cy)<=trng(t)&&prg(u)>my){my=prg(u);tg=u}}
    if(t.foc&&t.foc.u>S.t&&t.foc.o.hp>0&&vis(t.foc.o)&&Math.hypot(t.foc.o.x-cx,t.foc.o.y-cy)<=trng(t))tg=t.foc.o;/* v32.0 CCTV 레이저 포인터 */
    if(tg){if(p._tt!==S.t){p._tt=S.t;p._tn=p.units.some(o=>o.bp.tnt&&o.hp>0)}if(p._tn&&!tg.bp.tnt){const ta=(tg.bp.t==='A'||tg.fl>0)&&!(tg.gr>0);let tq=null,td=1e9;for(const o of p.units){const T=o.bp.tnt;if(!T||o.hp<=0||!vis(o)||!(ta||T.all)||(T.d&&S.t-(o.t0||0)>T.d))continue;/* 📱 v30.9 all: 땅 새도 · d: 들어온 뒤 d초만 */const dd=Math.hypot(o.x-tg.x,o.y-tg.y);if(dd<=o.bp.tnt.R&&dd<td&&Math.hypot(o.x-cx,o.y-cy)<=trng(t)){td=dd;tq=o}}if(tq){tg=tq;if(S.st)S.st.tnt=(S.st.tnt||0)+1;if(p.id===view&&!S.sim&&S.t>(tq.tpT||0)){tq.tpT=S.t+3;popTxt(tq,tq.bp.tnt.all?'폰 보는 중…':'여기 봐!')}}}}/* 🌠 v30.8 오로라 덕후 어그로: 근처 공중 새 대신 맞음 */

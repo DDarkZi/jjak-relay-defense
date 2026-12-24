@@ -1,6 +1,7 @@
 /* 🪟 화면 다듬기 3차(js/uipol.js, 끄기 ?up=0). 색·모서리는 unify.css 변수만 */
 /* 타워 정보 줄 */
-.uip #ib{height:66px}
+.uip #ib{height:66px!important;flex-wrap:nowrap!important}.uip #ib>.mst2w{display:none}
+.uip #ib .upx.upms{display:flex;gap:4px;overflow:auto hidden;scrollbar-width:none;text-overflow:clip}.uip .upms .mst2{flex:none;font-size:var(--u-t1,11px);padding:2px 5px;border:1.5px solid #000;border-radius:6px}
 .uip #ib>.upi{display:flex!important;flex-direction:column;justify-content:center;gap:2px;line-height:1.25;max-height:none;overflow:hidden;cursor:pointer}
 .uip .upi>span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .uip .upi .upn{display:flex;align-items:center;gap:6px;font-size:var(--u-t4,15px);font-weight:800;color:#fff}

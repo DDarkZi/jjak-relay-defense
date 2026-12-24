@@ -76,8 +76,8 @@ footer{background:var(--u-win);border-top:var(--u-b)}.bar>span{background:var(--
 
 /* 6. 타워 정보 칸: 단추에 검은 테두리, 빛 번짐 없음 */
 #ib{background:var(--u-card);border-top:var(--u-b2);border-bottom:var(--u-b2)}
-#ib>span:last-child>button{border:var(--u-b2);border-radius:10px;box-shadow:0 2px 0 #000}
-#ib>span:last-child>button:last-child:not(.up):not(.rm){background:var(--u-btn)}
+#ib>span:nth-child(2)>button{border:var(--u-b2);border-radius:10px;box-shadow:0 2px 0 #000}
+#ib>span:nth-child(2)>button:last-child:not(.up):not(.rm){background:var(--u-btn)}
 #ib .up{padding:4px 6px 4px 3px}#ib .rm{padding:4px 7px}
 #ib .up:not(.no):not(.mx){background:var(--u-main);color:var(--u-ink)}#ib .up:not(.no):not(.mx) small{color:var(--u-ink)}#ib .rm{background:var(--u-bad)}
 
@@ -119,4 +119,4 @@ footer{background:var(--u-win);border-top:var(--u-b)}.bar>span{background:var(--
 #dif .dk .dm,.evo small,.sh button span.l3,.lt,.nslot small,.labc button:disabled small{font-size:var(--u-t1)}
 #stgx,#labx,.mbox>.mx,.dexh>button.x30{font-size:var(--u-t6)}
 #ncopy{background:var(--u-main)!important;color:var(--u-ink)!important}
-header button,#tm,.st,.sh button,#stgI button,#stgBB,.lplay,.mc,.hpv,.ndifw .row button,.shfree,.shpk,.shcd,.shmk,#modeH,#ib>span:last-child>button,.nring,.stggf{border-radius:var(--u-r2)}
+header button,#tm,.st,.sh button,#stgI button,#stgBB,.lplay,.mc,.hpv,.ndifw .row button,.shfree,.shpk,.shcd,.shmk,#modeH,#ib>span:nth-child(2)>button,.nring,.stggf{border-radius:var(--u-r2)}
