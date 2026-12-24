@@ -137,10 +137,12 @@
 #shpv img{width:54px;height:54px;object-fit:contain}#shpv span{display:flex;flex-direction:column;gap:2px}#shpv b{font:400 var(--u-t5)/1.15 var(--u-font);word-break:keep-all}#shpv em{font-style:normal;font-weight:800;font-size:var(--u-t3);color:var(--u-yl)}#shpv i{font-style:normal;color:#4ADE80}
 
 /* v35.7 타워 칸 색 = 속성, 비싼 정도 색은 안 씀 */
-#game.s3 #shB button:not(.tch){background:linear-gradient(#4A4568,var(--u-card));box-shadow:0 3px 0 #000}#game.s3 #shB button:not(.tch)::after{content:none}
+#game.s3 #shB button:not(.tch){background:linear-gradient(#4A4568,var(--u-card));box-shadow:0 3px 0 #000}#game.s3 #shB button:not(.tch):not(.lkd)::after{content:none}
 #game.s3 #shB button[data-el=fire]{background:linear-gradient(#8A3B24,#4A2320)}#game.s3 #shB button[data-el=ice]{background:linear-gradient(#2F6E96,#1F3F5C)}#game.s3 #shB button[data-el=thunder]{background:linear-gradient(#8A6B1C,#4A3B1A)}#game.s3 #shB button[data-el=wind]{background:linear-gradient(#1F7D74,#1B4648)}#game.s3 #shB button[data-el=dark]{background:linear-gradient(#5E7A26,#36451F)}#game.s3 #shB button[data-el=mix]{background:linear-gradient(#6D4AA6,#3C2C63)}
 /* 각성 마법 단추 */
 #msAW{gap:4px;padding-bottom:4px;scrollbar-width:none}#msAW button{flex:1 0 52px;max-width:66px;min-height:60px;padding:2px 3px 4px;justify-content:flex-end;border-radius:var(--u-r2);background:var(--u-main);box-shadow:var(--u-s2);animation:none}#msAW button img{width:34px;height:34px;margin:-2px 0 0}#msAW button b{font-size:var(--u-t1);line-height:1.1;white-space:normal;word-break:keep-all;text-align:center}
 #msAW button.rest{flex:none;max-width:none;min-height:0;flex-direction:row;align-items:center;gap:5px;padding:5px 10px;background:var(--u-win);color:var(--u-sub);box-shadow:var(--u-s2)}#msAW button.rest b{white-space:nowrap;font-size:var(--u-t2)}#msAW button.rest small{font-size:var(--u-t2);color:var(--u-yl)}#msAW button.rest .si{width:16px;height:16px}
 #toast{word-break:keep-all}
 @media(min-width:380px){.lob2 .mstg em{font-size:18px;padding:12px 14px 13px}}.u35 .pemo button{min-width:44px;height:44px}
+/* v35.8 타워를 고른 동안엔 '다음 할 일' 줄을 쉬게(강화 단추가 둘이라 헷갈림) */
+#game.insp.hud2 #nxt{display:none}#game.insp.hud2 .bar>*{flex:1 1 0}

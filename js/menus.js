@@ -40,7 +40,8 @@ const MNU={on:!/[?&]mnu=0/.test(location.search)};
  /* ---------- ④ 정찰새 ---------- */
  const hb=document.querySelector('#herom .mbox');if(hb)hb.insertAdjacentHTML('afterbegin','<span class="mn-cn"></span>');
  const _h=heroOpt;heroOpt=function(){const r=_h.apply(this,arguments);safe(()=>{const c=document.querySelector('#herom .mn-cn');if(c){c.innerHTML=`${si('feather')}<b>${SV.coins}</b>`;c.setAttribute('aria-label','보유 깃털 '+SV.coins)}
-   $('hopt').querySelectorAll('button.hlk').forEach(b=>{const u=UB[b.dataset.v],s=b.querySelector('small');b.insertAdjacentHTML('beforeend',`<u class="mn-lk">${si('lock')}</u>`);if(u&&s&&!b.classList.contains('hboss')&&!b.classList.contains('hcus')){const p=heroPrice(u);s.className='mn-pr'+(SV.coins<p?' no':'');s.innerHTML=`${si('feather')}${p}`}})});return r};
+   $('hopt').querySelectorAll('button.hlk').forEach(b=>{const u=UB[b.dataset.v],s=b.querySelector('small');b.insertAdjacentHTML('beforeend',`<u class="mn-lk">${si('lock')}</u>`);if(u&&s&&!b.classList.contains('hboss')&&!b.classList.contains('hcus')){const p=heroPrice(u);s.className='mn-pr'+(SV.coins<p?' no':'');s.innerHTML=`${si('feather')}${p}`}});
+   /* 가진 새: 딱지로 알려 줌(가격도 자물쇠도 없어 헷갈림, 심사 12-24) */$('hopt').querySelectorAll('button[data-v]:not(.hlk)').forEach(b=>b.insertAdjacentHTML('beforeend',`<small class="mn-ow${b.classList.contains('on')?' on':''}">${b.classList.contains('on')?'사용 중':'보유'}</small>`))});return r};
 
  /* ---------- ⑤ 상점: 법카요정 까치가 주인 ---------- */
  MNU.kp='magpie';

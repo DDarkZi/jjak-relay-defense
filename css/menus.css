@@ -87,3 +87,15 @@
 @media (max-height:800px){.mn-ch{margin-bottom:8px}.mn-ch .b{width:84px;height:84px}.u35 #aug .augw:not(.stgcd) .mn-a>i{height:60px}.mn-a>i .si{width:60px!important;height:60px!important}.u35 #aug .mn-a .u35p img{width:52px;height:46px}#aug .mn-a>b{font-size:var(--u-t5,18px)}.u35 #aug .augw:not(.stgcd) .mn-a{gap:2px;padding:7px 5px 6px}.u35 #aug .mn-a .u35p{margin:2px 0}#aug .augw:not(.stgcd)>small{margin:0 0 6px}}
 @media (max-height:700px){.u35 #aug .augw:not(.stgcd) .mn-a{padding:5px 4px 5px;gap:1px}.u35 #aug .augw:not(.stgcd) .mn-a>i{height:40px}.mn-a>i .si{width:40px!important;height:40px!important}#aug .augw:not(.stgcd)>small{margin:0 0 5px}.u35 #aug .augw:not(.stgcd) .mn-a .u35p{flex-direction:column;margin:0}.u35 #aug .mn-a .u35p img{width:36px;height:36px;margin:0}.u35 #aug .mn-a .u35p b{display:block;font-size:var(--u-t2,12px);line-height:1.1}.u35 #aug .augc.mn-a:has(.cb)>i{display:flex}.u35 #aug .mn-a em.u35b{display:none}#aug .augc.mn-a em.cb{padding:2px;line-height:1.1;margin-top:auto}.mnu #end.stgr #eT .si{width:54px;height:54px}#end.stgr #eH{margin:0 0 6px!important}#end.stgr .rw.cdrw{margin-bottom:6px}#end.stgr>div{padding:12px 12px 14px!important}#end.stgr #stgN{margin-bottom:8px}}
 @media (prefers-reduced-motion:reduce){.mn-ch .b>i{animation:none}}
+
+/* v35.8 결과창: 큰 단추는 늘 초록, 카드 고르기 전엔 카드가 노랗게 숨쉬기, 별 뒤 햇살·깃털 */
+.mnu #end.stgr.mnp #stgN,.mnu #end.stgr.lose.mnp #again{background:var(--u-go,#4ADE80)!important;color:var(--u-ink,#1C1917)!important}
+#end.stgr.mnp .cdc:not(.pk) .cdf{border-color:var(--u-yl,#FFD23F)!important;animation:mnPick 1.1s ease-in-out infinite alternate}.cdc:nth-child(2) .cdf{animation-delay:.2s!important}.cdc:nth-child(3) .cdf{animation-delay:.4s!important}@keyframes mnPick{to{transform:translateY(-5px)}}
+.mnu #end.stgr:not(.lose)>div::before{content:'';position:absolute;left:0;right:0;top:0;height:330px;border-radius:17px 17px 0 0;background:radial-gradient(circle at 50% 34%,#0000 0,#1D1B2C 74%),repeating-conic-gradient(from 0deg at 50% 34%,#FFD23F3d 0 10deg,#0000 10deg 24deg);pointer-events:none}.mnu #end.stgr>div>*{position:relative}.mnu #end.stgr>div>#eInfo{position:absolute}
+.mnu .mn-ch .b{width:146px;height:146px}.mnu #end.stgr #ew{margin-bottom:0}
+@media(max-height:800px){.mnu .mn-ch .b{width:104px;height:104px}}@media(max-height:700px){.mnu .mn-ch .b{width:84px;height:84px}}
+@media(prefers-reduced-motion:reduce){#end.stgr.mnp .cdc .cdf{animation:none}}
+/* 지도 시작 단추 48px */.mn-go{min-height:46px;padding:6px 16px 6px 10px}
+/* 정찰새: 새를 크게 */.mnu #herom .hpv{background:radial-gradient(ellipse at 50% 88%,#7C5CE0 0,#0000 46%),linear-gradient(#241d5c,#5b3fa8 70%,#3a2a78)}
+#hopt small.mn-ow{display:inline-block;margin-top:3px;padding:2px 8px;border-radius:99px;background:var(--u-btn,#3D3958);color:#fff;font-size:var(--u-t1,11px);font-weight:800}#hopt small.mn-ow.on{background:var(--u-yl,#FFD23F);color:var(--u-ink,#1C1917)}.mnu #hopt button.hlk>i{filter:brightness(.62) saturate(.8)}.mnu #hopt button.hlk.on>i{filter:none}
+/* 다시 뽑기는 카드보다 약하게(카드보다 더 단추 같아 보임, 심사 12-24) */.mnu #aug .augr{background:var(--u-btn,#3D3958)}

@@ -28,7 +28,7 @@ for(const id in SW)for(const[s,r,j,ic,e]of SW[id]){const D=MS_D[id],o=D&&D.tr&&D
 
 /* ================= 나무 화면 ================= */
 (function(){if(!MS4.on)return;
-let HT=464;const Y=[322,248,174,100],TOP=31,BH4=446,LV=[3,6,9,12],LAST=4,ROW=['특기','진화','잔가지','마무리'];
+let HT=464;const Y=[354,280,206,132],TOP=50,BH4=478,LV=[3,6,9,12],LAST=4,ROW=['특기','진화','잔가지','마무리'];
 /* 속성 테마: sky 하늘, bk 고른 가지 색, bl 그 밝은 줄, br 다른 가지 색, lf 잎 그림, fall 떠다니는 것, gd 땅 [바탕, 윗줄] */
 const TH={
 base:{fs:'#ff8f4a,#ffc861 46%,#fff0a8',sky:'#1d2c5e,#35597f 48%,#6fa36f',bk:'#a5632c',bl:'#e9a75c',br:'#7a4a24',gd:['#2f8a4c','#5cc46f'],an:'fall'},
