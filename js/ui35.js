@@ -9,6 +9,14 @@ const U35={on:!/[?&]ui35=0/.test(location.search),wn:35,out:[.5,.52,.6],stone:[1
  let bm=[];const _up=ART.update;ART.update=function(a){const r=_up.apply(this,arguments);try{if(S&&!S.sim&&!NEST&&(!bm.length||!bm[0].parent))U35.board(a.view||0)}catch(e){}return r};
  U35.board=v=>{bm=[];Sc.traverse(o=>{if(o.isInstancedMesh&&o.renderOrder===-1&&o.instanceColor)bm.push(o)});const ch=S.stg&&STG_CH[S.stg.d.c],st=((v+(S.off||0))%8)%5===2&&!(ch&&(ch.snow||ch.night)),/* 눈·밤 챕터는 푸른빛이 맞음 */O=U35.out,G=U35.stone;
   bm.forEach(m=>{const M=m.instanceMatrix.array,C=m.instanceColor.array;for(let i=0;i<m.count;i++){const k=Math.hypot(M[i*16],M[i*16+1])<.985?(st?G:null):O;if(k)for(let j=0;j<3;j++)C[i*3+j]*=k[j]}m.instanceColor.needsUpdate=true})};
+ /* ①-2 v35.4 바닥 물 빼기(심사 12-24: 주황·붉은 바닥이 타워와 새를 묻음): 짙은 색일수록 회색 쪽으로 섞고 살짝 밝게. 입구·출구 줄(제 색이 있는 칸)은 그대로. 끄기 ?flo=0 */
+ U35.flo=/[?&]flo=0/.test(location.search)?0:.52;
+ const _h3=ART.update;ART.update=function(){const r=_h3.apply(this,arguments);if(U35.flo&&!U35.fm&&bm.length){const m=U35.fm=bm[0].material,o=m.onBeforeCompile;m.onBeforeCompile=function(q){if(o)o.apply(this,arguments);q.fragmentShader=q.fragmentShader.replace('#include <tonemapping_fragment>',`{vec3 fc=gl_FragColor.rgb;float mx=max(fc.r,max(fc.g,fc.b)),mn=min(fc.r,min(fc.g,fc.b)),sa=mx>.001?(mx-mn)/mx:0.;float wr=smoothstep(.0,.25,fc.r-fc.g);float k=${U35.flo.toFixed(2)}*smoothstep(.35,.8,sa)*(.45+.55*wr)+.2*smoothstep(.28,.5,fc.r-fc.g)*step(.6,sa);
+#ifdef USE_COLOR
+k*=1.-smoothstep(.12,.3,max(vColor.r,max(vColor.g,vColor.b))-min(vColor.r,min(vColor.g,vColor.b)));
+#endif
+float lm=dot(fc,vec3(.36,.5,.14));gl_FragColor.rgb=mix(fc,vec3(lm)*mix(vec3(1.02,1.,.94),vec3(1.08,.99,.8),wr),k);}
+#include <tonemapping_fragment>`)};m.customProgramCacheKey=()=>'u35flo';m.needsUpdate=true}return r};
  /* ② 사진 */
  const item=k=>k[0]==='u'?UB[k.slice(2)]:TB[k.slice(2)],shot=k=>{if(!DXC['s_'+k])try{thumbOne(k)}catch(e){DXC['s_'+k]=''}return DXC['s_'+k]};
  const put=k=>{const x=item(k),p=DXC['s_'+k],i=x&&x.el&&x.el.querySelector('i');if(i&&p){i.innerHTML=`<img src="${p}" alt="">`;x.el.classList.add('pic')}};

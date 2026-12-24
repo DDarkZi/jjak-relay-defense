@@ -13,7 +13,7 @@ const SH3={ok:!/[?&]sh3=0/.test(location.search),y:{}};
   /* 판마다 새로 붙는 칸(소풍 도시락·신작 타워)에도 짧은 이름 */for(const e of A.children){if(e.classList.contains('tch'))continue;const q=e.querySelector('span');if(q&&!q.dataset.w)q.dataset.w=SH3.w({n:q.textContent})}
   SH3.hint(A);SH3.hint(B)};
  const _u=ui;ui=function(){const r=_u.apply(this,arguments);try{SH3.fit()}catch(e){if(!SH3.er){SH3.er=1;console.error(e)}}return r};
- /* 칸에는 이름 끝말(종류)만: 심쿵 삐약이 → 삐약이, 알까기 새총 → 새총 */SH3.nm={'전자레인지':'레인지포','도시락':'도시락','냉온탕':'냉온탕','철거':'철거반','재채기':'재채기','투명망토':'투명망토','눈사람':'눈사람','태풍 독수리':'태풍수리','초특급':'초특급','고무장갑':'고무장갑','방귀':'방귀통','에어컨 18도':'에어컨','삼형제':'펭귄','얼음땡':'얼음땡','해적갈매기':'해적','벌새 떼':'벌새'};SH3.w=b=>{for(const k in SH3.nm)if(b.n.includes(k))return SH3.nm[k];const a=b.n.replace(/[★↩]/g,'').trim().split(' ');let w=a.pop();if(w.length<2&&a.length)w=a.pop()+w;return w.length>5?w.slice(-5):w};
+ /* 칸에는 이름 끝말(종류)만: 심쿵 삐약이 → 삐약이, 알까기 새총 → 새총 */SH3.nm={'슬리퍼':'슬리퍼','인형뽑기':'인형뽑기','전자레인지':'레인지포','도시락':'도시락','냉온탕':'냉온탕','철거':'철거반','재채기':'재채기','투명망토':'투명망토','눈사람':'눈사람','태풍 독수리':'태풍수리','초특급':'초특급','고무장갑':'고무장갑','방귀':'방귀통','에어컨 18도':'에어컨','삼형제':'펭귄','얼음땡':'얼음땡','해적갈매기':'해적','벌새 떼':'벌새'};SH3.w=b=>{for(const k in SH3.nm)if(b.n.includes(k))return SH3.nm[k];const a=b.n.replace(/[★↩]/g,'').trim().split(' ');let w=a.pop();if(w.length<2&&a.length)w=a.pop()+w;return w.length>5?w.slice(-5):w};
  [...T,...U].forEach(b=>{if(b.el&&b.el.setAttribute){b.el.setAttribute('aria-label',`${b.n} ${b.c}G`);const s=b.el.querySelector('span');if(s)s.dataset.w=SH3.w(b)}});
  /* 누르는 동안 카드 위에 큰 사진·이름 */
  const V=document.createElement('div');V.id='shpv';V.setAttribute('aria-hidden','true');G.append(V);let tm=0;
