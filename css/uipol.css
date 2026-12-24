@@ -146,3 +146,5 @@
 @media(min-width:380px){.lob2 .mstg em{font-size:18px;padding:12px 14px 13px}}.u35 .pemo button{min-width:44px;height:44px}
 /* v35.8 타워를 고른 동안엔 '다음 할 일' 줄을 쉬게(강화 단추가 둘이라 헷갈림) */
 #game.insp.hud2 #nxt{display:none}#game.insp.hud2 .bar>*{flex:1 1 0}
+#game.dun.hud2 .bar .lfb{display:none}
+#game.hud2:not(.stgm) .st.u35i,#game.stgm .st.u35i{letter-spacing:-.6px;padding:3px 2px;gap:2px}.hud2 .u35i b{font-size:var(--u-t3)}

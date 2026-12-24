@@ -68,9 +68,9 @@ float lm=dot(fc,vec3(.36,.5,.14));gl_FragColor.rgb=mix(fc,vec3(lm)*mix(vec3(1.02
    if(u&&A.length>=4)return['타워 강화','go',up2,iU];
    if(can)return['타워 더 짓기','go',pick(can),iB];
    const w=!me.tech2&&g>TECH2C*.5?['둘째 속성까지',TECH2C-g]:['타워까지',Math.min(...T.filter(t=>t.d>0&&!t.cctv&&techOK(me,t)).map(t=>tcost(me,t)))-g];return[`${w[0]} ${Math.max(1,Math.ceil(w[1]/10)*10)}G`,'wait',null]};
-  const _as=actSend;actSend=function(p){if(!p)U35.sT=S.t;return _as.apply(this,arguments)};
+  U35.duoN=!/[?&]dun=0/.test(location.search);const _as=actSend;actSend=function(p){if(!p)U35.sT=S.t;return _as.apply(this,arguments)};
   let act=null,nT=0,nW=0,S0=null;N.onclick=()=>{if(act&&S&&!over){haptic(8);act();nT=0}};
-  const _hd=hud;hud=function(){const r=_hd.apply(this,arguments);if(!S||S.sim)return r;if(S0!==S){S0=S;U35.sT=0;nT=0}place(!!S.duo);if(S.duo)return r;const n=performance.now();if(n-nT<250)return r;nT=n;
+  const _hd=hud;hud=function(){const r=_hd.apply(this,arguments);if(!S||S.sim)return r;if(S0!==S){S0=S;U35.sT=0;nT=0}/* v35.9 1대1에도 '다음 할 일'(목숨은 위 이름판에 있어 여기선 숨김) */place(!!S.duo&&!U35.duoN);$('game').classList.toggle('dun',!!S.duo&&U35.duoN);if(S.duo&&!U35.duoN)return r;const n=performance.now();if(n-nT<250)return r;nT=n;
    const me=S.pl[0],m=S.stg&&S.stg.l0||100,q=Math.max(0,Math.min(1,me.life/m));L.style.setProperty('--q',(q*100).toFixed(0)+'%');L.classList.toggle('low',me.life<=30);
    try{const x=U35.next();act=x[2];const o=x[3]||{},b=NB1,ns=o.s||'다음 할 일';if(NS.textContent!==ns)NS.textContent=ns;if(N._im!==(o.im||'')){N._im=o.im||'';NI.innerHTML=o.im?`<img src="${o.im}" alt="">`:'';nW=0}N.setAttribute('aria-label','다음 할 일: '+x[0]);['t1','t2'].forEach(k=>$(k).classList.toggle('u35t',o.tab===k&&!$(k).classList.contains('on')));const c='nxt '+x[1];if(b.textContent!==x[0]||nW!==innerWidth){nW=innerWidth;b.textContent=x[0];N.className=c;if(b.scrollWidth>b.parentNode.clientWidth)N.classList.add('sm')}else if(!N.classList.contains(x[1]))N.className=c+(N.classList.contains('sm')?' sm':'')}catch(e){console.error(e)}return r};
   /* 상대 판 제목: 번호는 크게, 이름은 다음 줄에(잘리던 것) */
