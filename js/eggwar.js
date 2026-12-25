@@ -45,6 +45,7 @@ EGW.hp=1.25;EGW.hk=.2;EGW.atk=.75;EGW.sd0=3;EGW.sdk=10;EGW.pow=()=>EGW.hp*(1+EGW
    for(const d of p.drops.slice()){d.t-=dt;if(d.a&&(d.a-=dt)<=0){EGW.back(p,d,1);continue}if(d.t<=0){EGW.back(p,d);continue}
     const u=p.units.find(u=>u.owner!==i&&!u.egb&&u.hp>0&&!(u.bur>0)&&Math.hypot(u.x-d.x,u.y-d.y)<.5);if(u){p.drops.splice(p.drops.indexOf(d),1);grab(p,u,d.n)}}}
   const e=S.egw,a=S.pl[0],b=S.pl[O];
+  if(!e.md&&(EGW.mad(0)||EGW.mad(O))){e.md=1;if(!S.sim)stgBan(EGW.mad(0)?'우리 새가 화났어요!':'상대 새가 화났어요!',EGW.mad(0)?'뒤지는 동안 알을 더 많이 물어 와요':'상대가 뒤지는 동안 알을 더 많이 물어 가요')}/* 규칙을 한 판에 한 번만 알림 */
   if(!e.lw&&S.t>=EGW.T-EGW.last){e.lw=1;if(!S.sim){stgBan('막판 1분!','새가 알을 하나씩 더 들고 가요');sfx('alarm',{mul:2})}}
   if(!e.sd&&S.t>=EGW.T){if(a.eggs===b.eggs){e.sd=1;if(!S.sim){stgBan('동점!','다음 알을 훔치면 이겨요!<br>새가 점점 세져요');sfx('alarm',{mul:3})}}else{(a.eggs<b.eggs?a:b).life=0;e.to=1}}};
  /* 헷갈린(스컹크) 하늘 도둑: 뒤로 = 둥지 쪽(원래 코드는 위로 보내서 오히려 빨리 달아남) */
