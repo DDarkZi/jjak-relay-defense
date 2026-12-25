@@ -1018,7 +1018,7 @@ let TWN=null;function step(dt){const D=DIFF[diff];S.t+=dt;S.inc+=dt;recTick();if
     if(b.rage&&u.hp<b.hp*.35)sp*=1.6;if(S.t<(u.hsU||0))sp*=1+u.hsP;if(b.dash){u.dsT=(u.dsT??2)-dt;if(u.dsT<=0){u.dsT=b.dash.ev;u.dsD=b.dash.d}if(u.dsD>0){u.dsD-=dt;sp*=b.dash.m}}
     if(b.leap){u.lp=(u.lp??2)-dt;if(u.lp<=0&&u.path&&u.pi<u.path.length-1){u.lp=b.leap;u.jt=.5}}
     if(u.jt>0){u.jt-=dt;sp=Math.max(sp,5);if(u.jt<=0){u.jt=0;/* 🩰 착지: 주변 타워 1초 흔들림 */for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){const t=p.grid[y][x];if(t&&t.bp.d&&Math.hypot(cellX(x,y)-u.x,cellY(y)-u.y)<1.5&&ctrlHit(t,'shake',.6))t.dis=Math.max(t.dis||0,.6)}if(p.id===view&&!S.sim)PXS.play('impacts/ground-slam',u.x,BH-u.y,0,{fit:2})}}
-    if(u.spr>0){const k=u.spr/.4;u.x+=u.bvx*k*dt;u.y=Math.max(cellY(0),u.y+u.bvy*k*dt);u.spr-=dt}else if(u.lx!=null&&Math.abs(u.lx-u.x)>.02){const d=u.lx-u.x;u.x+=Math.sign(d)*Math.min(Math.abs(d),2.2*dt)}if(u.spr!=null)u.x=Math.max(.35,Math.min(COLS+.15,u.x));/* 🐦 5형제 퍼지기 */
+    if(u.spr>0){const k=u.spr/.4;u.x+=u.bvx*k*dt;u.y=Math.max(cellY(0),u.y+u.bvy*k*dt);u.spr-=dt}else if(u.lx!=null&&!NEST/* 둥지 판에선 옆줄로 당기는 힘 때문에 둥지에 못 닿고 영영 맴돌았음 */&&Math.abs(u.lx-u.x)>.02){const d=u.lx-u.x;u.x+=Math.sign(d)*Math.min(Math.abs(d),2.2*dt)}if(u.spr!=null)u.x=Math.max(.35,Math.min(COLS+.15,u.x));/* 🐦 5형제 퍼지기 */
     if(u.cnf>0){u.cnf-=dt;cnfMove(u,b,sp,dt)}
     else if(b.t==='A'||b.over){const s=sp*dt*(b.over?BAL.ovs:.9);if(NEST){/* 🪺 둥지 판: 하늘 새는 둥지로 곧장(알을 들면 가운데 줄로) */const dx=u.egb?0:NEST.X-u.x,dy=u.egb?-9:NEST.Y-u.y,d=Math.hypot(dx,dy)||1,m=Math.min(s,d);u.x+=dx/d*m;u.y+=dy/d*m}else u.y+=s}
     else if(u.path&&u.pi<u.path.length){const n=u.path[u.pi],tx=cellX(n.x,n.y),ty=cellY(n.y),d=Math.hypot(tx-u.x,ty-u.y),s=sp*dt;
