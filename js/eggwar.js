@@ -5,11 +5,12 @@
    - 새가 둥지에 닿으면 알을 들고(u.egb 개) 가운데로 되돌아 뜀. 가운데를 넘어야 훔친 것. 타워는 도둑을 먼저 쏨(prg)
    - 도둑을 잡으면 알이 떨어짐(EGW.dropT초 뒤 저절로 돌아감, 주인이 누르면 바로, 다른 새가 지나가면 주워 감)
    - 둥지마다 알 EGW.N개, 다 잃으면 짐. EGW.T초가 되면 알이 많이 남은 쪽 승, 같으면 다음 한 알. 마지막 EGW.last초는 한 마리가 알을 하나씩 더 듦
+   - 지고 있는 쪽 새는 알을 더 묾: 3개 뒤질 때마다 하나씩, 많아야 3개(EGW.mdN·mdM)
    - p.life = 남은 알 비율×100(컴퓨터 판단이 목숨 0~100을 보므로). 알 회복 없음. smoke egw */
 const EGW={on:/[?&](egw|try)=1/.test(typeof location!=='undefined'?location.search:''),sel:0,pend:0,N:20,T:240,last:60,dropT:6,slow:1,
  L:{1:{C:11,R:7,n:'넓은 판'},2:{C:7,R:11,n:'긴 판'}},ai:{N:4.6,M:3.4,H:2.6,X:1.9,Z:1.4,A:1.6},
- want:u=>{const d=u.cp?1:u.bp.dm||1;return(d>=13?5:d>=9?4:d>=4?3:d>=2?2:1)+(S.t>=EGW.T-EGW.last?1:0)+(EGW.mad(u.owner)?1:0)},
- mdN:3,mad:i=>{const a=S.pl[i],b=S.pl[i===0?DUO.opp:0];return EGW.mdN>0&&b.eggs-a.eggs>=EGW.mdN}/* 지고 있는 쪽(알 mdN개 이상 뒤짐) 새는 화나서 알을 하나 더 묾 */};
+ want:u=>{const d=u.cp?1:u.bp.dm||1;return(d>=13?5:d>=9?4:d>=4?3:d>=2?2:1)+(S.t>=EGW.T-EGW.last?1:0)+EGW.mad(u.owner)},
+ mdN:3,mdM:3,mad:i=>{const a=S.pl[i],b=S.pl[i===0?DUO.opp:0];return EGW.mdN>0?Math.max(0,Math.min(EGW.mdM,Math.floor((b.eggs-a.eggs)/EGW.mdN))):0}/* 지고 있는 쪽 새는 화나서 알을 더 묾: mdN개 뒤질 때마다 하나씩, 많아야 mdM개 */};
 /* 판 크기·둥지: start 안에서 판을 만들기 바로 전에 불림(js/game.js) */
 EGW.board=function(sim){const k=EGW.pend;if(!k){if(NEST&&NEST.two){NEST=null;setBoard(7,16)}return}
  if(!R&&!sim){const s0=S;S=null;try{init3()}catch(e){console.error(e)}finally{S=s0}}/* 둘레 장식은 네모 판 크기로 한 번 만들어 둠 */
@@ -17,7 +18,7 @@ EGW.board=function(sim){const k=EGW.pend;if(!k){if(NEST&&NEST.two){NEST=null;set
  const nx=C>>1;NEST={two:k,cx:nx,cy:Q-1,X:cellX(nx,Q-1),Y:cellY(Q-1),R:Q*HH,m,nb,ent:Array.from({length:C},(_,x)=>[x,0]),on:C,eg:[k===1?nx-1:nx,Q-3]}};
 EGW.up=function(p,x,y){/* 알 들고 가운데 줄로 가는 길 */const g=p.grid,q=[[x,y]],par={},seen=new Set([x+','+y]);for(let i=0;i<q.length;i++){const[a,b]=q[i];if(b===0){const o=[];let c=[a,b];while(c){o.unshift({x:c[0],y:c[1]});c=par[c[0]+','+c[1]]}o.up=1;return o}
   for(const[dx,dy]of NBR[b&1]){const nx=a+dx,ny=b+dy,k=nx+','+ny;if(nx<0||nx>=COLS||ny<0||ny>=ROWS||seen.has(k)||(g[ny][nx]&&!g[ny][nx].carrier&&!g[ny][nx].ice))continue;seen.add(k);par[k]=[a,b];q.push([nx,ny])}}return null};
-EGW.hp=1.4;EGW.hk=0;EGW.sdk=4;EGW.pow=()=>EGW.hp*(1+EGW.hk*S.t/60)*(S.t>EGW.T?1+EGW.sdk*(S.t-EGW.T)/60:1);
+EGW.hp=1.25;EGW.hk=.2;EGW.atk=.75;EGW.sd0=3;EGW.sdk=10;EGW.pow=()=>EGW.hp*(1+EGW.hk*S.t/60)*(S.t>EGW.T?EGW.sd0*2**((S.t-EGW.T)/EGW.sdk):1);
 (function(){if(typeof DUO==='undefined'||!DUO.on)return;
  const O=DUO.opp,TH=new Map(),isT=()=>!!(S&&S.egw);
  const thief=b=>{let q=TH.get(b);if(!q){q=Object.create(b);q.sp=b.sp*EGW.slow;q.stealth=0;q.over=0;q.bur=null;q.egO=b;TH.set(b,q)}return q};/* 도둑은 숨지 못함(속도 EGW.slow배) */
@@ -55,8 +56,10 @@ EGW.hp=1.4;EGW.hk=0;EGW.sdk=4;EGW.pow=()=>EGW.hp*(1+EGW.hk*S.t/60)*(S.t>EGW.T?1+
  const _s=step;step=function(dt){if(!isT())return _s.apply(this,arguments);if(duoHeld()||over)return _s.apply(this,arguments);
   const was={0:S.pl[0].units.filter(u=>u.egb),[O]:S.pl[O].units.filter(u=>u.egb)};if(!S.sim)VWH=p=>{const o=p.id===O;view=o?O:0;EGW.M=o};
   try{_s.apply(this,arguments)}finally{VWH=null;EGW.M=false;if(!S.sim)view=0}if(!over&&S.cdn<=0)tick(dt,was)};
- /* 막판·동점: 새로 보내는 새가 점점 세짐(EGW.sdk·hk = 1분마다 늘어나는 체력) → 꽉 막힌 판도 끝이 남 */
+ /* 새로 보내는 새가 시간이 갈수록 세짐: hp 처음 배율, hk 1분마다 늘어나는 비율(2분 뒤 타워가 다 막아 알이 안 움직이던 것) · 동점 연장은 sd0배에서 시작해 sdk초마다 두 배 → 60초 안에 끝남. 두 쪽 똑같이 적용 */
  const _sp=spawn;spawn=function(t,b,ow,hp,ex){if(!isT()||hp!==undefined)return _sp.apply(this,arguments);const n=t.units.length,q=_sp.apply(this,arguments),k=EGW.pow();for(let i=n;i<t.units.length;i++){const u=t.units[i];if(u.bp.talk)u.tkN=9;/* 판이 좁아 새 말풍선은 끔 */u.mh=(u.mh||u.hp)*k;u.hp*=k}return q};
+ /* 컴퓨터 판단(돈·체력 보너스 아님): 동점 연장이거나 막판에 지고 있으면 지키기만 하지 않고 가진 돈으로 새부터 보냄 */
+ const _ai=aiTick;aiTick=function(p){if(isT()&&p.cfg&&S.t>=EGW.T-EGW.last&&(S.egw.sd||p.eggs<S.pl[p.id===0?O:0].eggs)&&Math.random()<EGW.atk&&buyU(p,phaseG(p),true))return;return _ai.apply(this,arguments)};
  /* 컴퓨터 미로: 이 판 크기에 맞춘 가로 뱀(원래 설계도는 7×16용) */
  const _mz=mazeOrder;mazeOrder=function(p){if(!(NEST&&NEST.two))return _mz.apply(this,arguments);if(p.mzo)return p.mzo;const o=[],fl=Math.random()<.5;for(let r=2,i=0;r<=ROWS-2;r+=2,i++)for(let x=0;x<COLS;x++)if(x!==((i%2===0)===fl?COLS-1:0))o.push([x,r]);p.mzK='hsnake';p.mzName='가로 뱀';p.mzDem=false;return p.mzo=o};
  /* ---------- 상대 판 효과를 위쪽 판 자리로 옮기기(계산하는 동안만 EGW.M) ---------- */
