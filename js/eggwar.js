@@ -47,7 +47,7 @@ EGW.hp=1.25;EGW.hk=.2;EGW.atk=.75;EGW.sd0=3;EGW.sdk=10;EGW.pow=()=>EGW.hp*(1+EGW
   const e=S.egw,a=S.pl[0],b=S.pl[O];
   if(!e.md&&(EGW.mad(0)||EGW.mad(O))){e.md=1;if(!S.sim)stgBan(EGW.mad(0)?'우리 새가 화났어요!':'상대 새가 화났어요!',EGW.mad(0)?'뒤지는 동안 알을 더 많이 물어 와요':'상대가 뒤지는 동안 알을 더 많이 물어 가요')}/* 규칙을 한 판에 한 번만 알림 */
   if(!e.lw&&S.t>=EGW.T-EGW.last){e.lw=1;if(!S.sim){stgBan('막판 1분!','새가 알을 하나씩 더 들고 가요');sfx('alarm',{mul:2})}}
-  if(!e.sd&&S.t>=EGW.T){if(a.eggs===b.eggs){e.sd=1;if(!S.sim){stgBan('동점!','다음 알을 훔치면 이겨요!<br>새가 점점 세져요');sfx('alarm',{mul:3})}}else{(a.eggs<b.eggs?a:b).life=0;e.to=1}}};
+  if(!e.sd&&S.t>=EGW.T){if(a.eggs===b.eggs){e.sd=1;if(!S.sim){stgBan('동점!','다음 알을 훔치면 이겨요! <br>새가 점점 세져요');sfx('alarm',{mul:3})}}else{(a.eggs<b.eggs?a:b).life=0;e.to=1}}};
  /* 헷갈린(스컹크) 하늘 도둑: 뒤로 = 둥지 쪽(원래 코드는 위로 보내서 오히려 빨리 달아남) */
  const _cf=cnfMove;cnfMove=function(u,b,sp,dt){if(u.egb&&b.t==='A'){u.y=Math.min(NEST.Y,u.y+sp*.7*dt);return}return _cf.apply(this,arguments)};
  /* 도둑을 복사한 새(메추라기)는 도둑 옷을 벗고 나옴 */
@@ -83,18 +83,22 @@ EGW.hp=1.25;EGW.hk=.2;EGW.atk=.75;EGW.sd0=3;EGW.sdk=10;EGW.pow=()=>EGW.hp*(1+EGW
 })();
 EGW.tile=(c,r,inB)=>{if(!inB)return[.36,.44,.42];const me=r>=0,q=me?r:-r-1;if(q===ROWS-1&&Math.abs(cellX(c,r)-(COLS+.5)/2)<.6)return[1,.84,.5];if(q===0)return me?[.95,.95,.85]:[1,.86,.78];if(q===ROWS-1)return me?[.62,.64,.62]:[.72,.5,.48];const d=(r+c)%2?0:.07;return me?[.76+d,.76+d,.78+d]:[.88+d,.64+d,.6+d]};
 /* 카메라: 두 판이 화면에 꽉 차게(살짝 기울임) */
-EGW.cam=function(w,h){const a=w/h,v=new THREE.Vector3(),W=COLS+.5,H=2*BH;Cam.aspect=a;let xk=1;
+EGW.cam=function(w,h){try{const g=$('game'),q=document.querySelector('#game main');g.style.setProperty('--egt',(q.getBoundingClientRect().top-g.getBoundingClientRect().top)+'px')}catch(e){}const a=w/h,v=new THREE.Vector3(),W=COLS+.5,H=2*BH;Cam.aspect=a;let xk=1;
  const set=(z,k,cy)=>{Cam.position.set(W/2*k,cy-z*.13,z);Cam.lookAt(W/2*k,cy-.1,0);Cam.updateProjectionMatrix();Cam.updateMatrixWorld()},ext=k=>{let X=0,T=-9,B=9;for(const[x,y]of[[-.05,-.12],[W+.05,-.12],[-.05,H+(NEST.two===1?.62:.5)],[W+.05,H+(NEST.two===1?.62:.5)]]){v.set(x*k,y,0).project(Cam);X=Math.max(X,Math.abs(v.x));T=Math.max(T,v.y);B=Math.min(B,v.y)}return[X,T,B]};
  let z=20,cy=H/2;for(let i=0;i<14;i++){set(z,xk,cy);const[X,T,B]=ext(xk),hs=(T-B)/2;z*=Math.max(hs,X)/.995;cy+=(T+B)/2*hs*0+((T+B)/2)*z*Math.tan(Cam.fov*Math.PI/360);if(i>4&&X<.98)xk=Math.min(1.35,xk*(.995/X)**.7)}
  XK=xk;Sc.scale.x=XK;set(z,xk,cy)};
 /* ---------- 화면 ---------- */
 EGW.egg=(c='#FFF7E0')=>`<svg class="eggi" viewBox="0 0 40 48"><path d="M20 3c9 0 17 14.5 17 25a17 17 0 0 1-34 0C3 17.5 11 3 20 3z" fill="${c}" stroke="#000" stroke-width="4"/><path d="M12 15c1.5-3.5 4-6 6.5-6.5" stroke="#fff" stroke-width="3.5" stroke-linecap="round" fill="none"/></svg>`;
-EGW.off=function(){const g=$('game');if(!g||!g.classList)return;if(EGW.gp){Sc.remove(EGW.gp);EGW.gp.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose()});EGW.gp=null}if(EGW.skP){EGW.skP.append($('skb'));EGW.skP=null}g.classList.remove('egw','egw1','egw2');document.querySelectorAll('.egn').forEach(e=>e.remove())};
+EGW.off=function(){const g=$('game');if(!g||!g.classList)return;if(EGW.gp){Sc.remove(EGW.gp);EGW.gp.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose()});EGW.gp=null}if(EGW.skP){const k=$('skb');EGW.skP.append(k);EGW.skP=null}if(EGW.nxP){const n=$('nxt');if(n)EGW.nxP.append(n);EGW.nxP=null}if(EGW.mk3){EGW.mk3.visible=false;Sc.remove(EGW.mk3);EGW.mk3=null}EGW.dn=null;g.classList.remove('egw','egw1','egw2');document.querySelectorAll('.egn,#egI,#egT').forEach(e=>e.remove())};
 EGW.view=function(){const g=$('game');g.classList.add('egw','egw'+S.egw.k);g.classList.remove('swp');try{ART.nestMode&&ART.nestMode(true)}catch(e){}
  const k=$('skb');if(k&&!EGW.skP){EGW.skP=k.parentNode;(S.egw.k===2?document.querySelector('#game footer'):document.querySelector('#game .bar')).append(k)}
+ /* 머리줄 왼쪽 = 안내 자리(다음 할 일·안내 말·타워 이름표가 모두 여기에 나옴 → 판을 안 가림), 시계는 두 이름 칸 사이, 인컴은 돈 옆 */
+ const hd=document.querySelector('#game header'),bar=document.querySelector('#game .bar');EGW.nx=()=>{const n=$('nxt');if(n&&n.parentNode!==hd){EGW.nxP=bar;hd.prepend(n)}};EGW.nx();
+ if(!$('egI')){const i=document.createElement('span');i.id='egI';i.innerHTML='<small>인컴</small><b></b>';bar.insertBefore(i,bar.children[1]||null)}
+ if(!$('egT')){const t=document.createElement('b');t.id='egT';const w=document.querySelector('#duoV>i');if(w)w.append(t)}
  const m=document.querySelector('#game main');for(const w of['op','me']){const e=document.createElement('div');e.className='egn '+w;m.append(e)}
  {const t=$('t2');if(t)t._e2=null}EGW.nests();try{resize()}catch(e){console.error(e)}duoHud(1);
- if(!(SV.egwN>2)){SV.egwN=(SV.egwN||0)+1;setTimeout(()=>{if(S&&S.egw&&!over)stgBan('알을 훔쳐라!','새가 상대 알을 물고<br>가운데 줄을 넘으면 성공')},900)}};
+ if(!(SV.egwN>2)){SV.egwN=(SV.egwN||0)+1;setTimeout(()=>{if(S&&S.egw&&!over)stgBan('알을 훔쳐라!','새가 상대 알을 물고 <br>가운데 줄을 넘으면 성공')},900)}};
 /* 둥지 두 개 + 떨어진 알 자리 */
 EGW.nests=function(){const G=EGW.gp=new THREE.Group(),std=(c,o)=>new THREE.MeshStandardMaterial({color:c,roughness:.75,...(o||{})}),bk=new THREE.MeshBasicMaterial({color:0x15101f,side:THREE.BackSide});
  const eg=new THREE.SphereGeometry(.165,16,12);eg.scale(1,1,1.28);eg.userData.cached=1;EGW.g3={eg,bk,em:[std(0xe8cf98),std(0xe89a86)]};
@@ -118,13 +122,27 @@ EGW.fx=function(p,u,k,n){const o=p.id!==0,x=o?COLS+.5-u.x:u.x,y=o?-u.y:u.y,M=EGW
   else if(k==='drop'){artFx('smoke',{x,y:BH-y,r:.5,col:0xfff1c4});if(!o&&!(SV.egwD>2)){SV.egwD=(SV.egwD||0)+1;toast('떨어진 알을 누르면 바로 되찾아요!')}}
   else if(k==='tap'){artFx('smoke',{x,y:BH-y,r:.6,col:0xffe680});if(!o){popTxt(q,'되찾았다!');sfx('click');haptic(12)}}}catch(e){}EGW.M=M};
 (function(){if(typeof document==='undefined'||!$('cv')||!$('cv').addEventListener)return;
- $('cv').addEventListener('pointerdown',e=>{if(!S||!S.egw||over||!Cam)return;const r=$('cv').getBoundingClientRect(),p=new THREE.Vector3();ray.setFromCamera({x:(e.clientX-r.left)/r.width*2-1,y:-((e.clientY-r.top)/r.height)*2+1},Cam);if(!ray.ray.intersectPlane(pln,p))return;const x=p.x/XK,y=BH-p.y;
-  if(y<0){e.stopImmediatePropagation();const c=nearCell(COLS+.5-x,-y),t=S.pl[DUO.opp].grid[c.y][c.x];if(t&&c.d<.62)toast(`상대 ${t.bp.n}${t.lv>1?' Lv'+t.lv:''}`);return}
-  let b=null,bd=.85;for(const d of S.pl[0].drops){const q=Math.hypot(d.x-x,d.y-y);if(q<bd){bd=q;b=d}}if(b){e.stopImmediatePropagation();EGW.back(S.pl[0],b,1)}},true);
+ const cv=$('cv'),at=e=>{const r=cv.getBoundingClientRect(),p=new THREE.Vector3();ray.setFromCamera({x:(e.clientX-r.left)/r.width*2-1,y:-((e.clientY-r.top)/r.height)*2+1},Cam);return ray.ray.intersectPlane(pln,p)?{x:p.x/XK,y:BH-p.y}:null};
+ /* 누르기 도우미(칸이 34px로 작음): 살짝 빗나가면 하려던 칸으로. 미리보기 칸 → 고른 게 없으면 옆 타워 → 짓는 중이면 옆 빈칸 */
+ EGW.pick=(x,y)=>{const G=S.pl[0].grid,L=[];for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){const d=Math.hypot(cellX(c,r)-x,cellY(r)-y);if(d<.75)L.push({x:c,y:r,d,t:G[r][c]})}L.sort((a,b)=>a.d-b.d);const n=L[0];if(!n)return null;const q=L.filter(c=>c.d<.72);
+  if(sel){if(pend&&pend.id===sel.id){const k=q.find(c=>c.x===pend.x&&c.y===pend.y);if(k)return k}const ok=c=>!c.t&&c.y>0&&c.y<ROWS-1;if(!ok(n)&&!(n.t&&n.d<.36))return q.find(ok)||n;return n}
+  return n.t?n:q.find(c=>c.t)||n};
+ const mark=c=>{let m=EGW.mk3;if(!c){if(m)m.visible=false;return}if(!m){const R=(a,b,h,o)=>{const q=new THREE.Mesh(new THREE.RingGeometry(a,b,6,1,Math.PI/6),new THREE.MeshBasicMaterial({color:h,transparent:true,opacity:o,depthTest:false,depthWrite:false}));q.renderOrder=o<1?8:9;return q};m=EGW.mk3=new THREE.Group();m.add(R(.5,.86,0x111111,.8),R(.56,.8,0xffffff,1));Sc.add(m)}m.visible=true;m.position.set(cellX(c.x,c.y),BH-cellY(c.y),.06)};
+ cv.addEventListener('pointerdown',e=>{if(!S||!S.egw||over||!Cam)return;e.stopImmediatePropagation();const q=at(e);if(!q||EGW.dn)return;const{x,y}=q;
+  if(y<0){const c=nearCell(COLS+.5-x,-y),t=S.pl[DUO.opp].grid[c.y][c.x];if(t&&c.d<.62)toast(`상대 ${t.bp.n}${t.lv>1?' Lv'+t.lv:''}`);else if(!sel&&insp){insp=null;ui()}return}
+  let b=null,bd=.85;for(const d of S.pl[0].drops){const k=Math.hypot(d.x-x,d.y-y);if(k<bd){bd=k;b=d}}if(b)return EGW.back(S.pl[0],b,1);
+  EGW.dn={id:e.pointerId,S,c:EGW.pick(x,y)};mark(EGW.dn.c)},true);
+ /* 누른 채 움직이면 칸을 고쳐 고를 수 있고, 손을 떼는 칸으로 정해짐 */
+ addEventListener('pointermove',e=>{const d=EGW.dn;if(!d||d.id!==e.pointerId)return;if(d.S!==S||over){EGW.dn=null;return mark()}const q=at(e),c=q&&q.y>-.4?EGW.pick(q.x,q.y):null,k=c&&d.c&&c.x===d.c.x&&c.y===d.c.y;if(k)return;d.c=c;mark(c);if(c)haptic(4)});
+ const end=go=>e=>{const d=EGW.dn;if(!d||d.id!==e.pointerId)return;EGW.dn=null;mark();if(go&&d.c&&d.S===S&&S.egw&&!over)cell(d.c.x,d.c.y)};addEventListener('pointerup',end(1));addEventListener('pointercancel',end(0));
+ /* 새 탭으로 가면 짓던 타워는 놓음(판에 초록 원이 남아 도둑을 가리던 것) */
+ {const t=$('t2'),f=t.onclick;t.onclick=function(){if(S&&S.egw&&(sel||insp)){sel=null;pend=null;insp=null;ui()}return f&&f.apply(this,arguments)}}
+ /* 이 판엔 목숨 대신 알 */{const f=toast;toast=function(m){if(S&&S.egw&&!S.sim&&typeof m==='string'&&/목숨 30/.test(m))arguments[0]=`알이 ${S.pl[0].eggs}개 남았어요! 수비를 보강하세요`;return f.apply(this,arguments)}}
+ document.addEventListener('click',e=>{if(S&&S.egw&&e.target.closest&&e.target.closest('#duoV .dus'))e.stopPropagation()},true);
  /* 위쪽 이름 칸: 목숨 대신 알, 시계는 남은 시간 */
  const _d=duoHud;duoHud=function(f){const r=_d.apply(this,arguments);if(!S||!S.egw)return r;const v=$('duoV');if(!v)return r;[[0,'.me'],[DUO.opp,'.op']].forEach(([i,c])=>{const p=S.pl[i],e=v.querySelector(c),m=e.querySelector('em'),h=`${EGW.egg()}${p.eggs}`;if(m._h!==h||m.querySelector('.si')){m.innerHTML=h;m._h=h}e.querySelector('u').style.width=p.eggs/EGW.N*100+'%';e.classList.remove('vw')});return r};
- const _h=hud;hud=function(){const r=_h.apply(this,arguments);if(S&&S.egw){const t=EGW.T-S.t;st('tm',S.egw.sd?'동점!':fmt(Math.max(0,Math.ceil(t))));$('tm').classList.toggle('egl',t<EGW.last)}else if($('tm').classList.contains('egl'))$('tm').classList.remove('egl');return r};
- const _r=resultUI;resultUI=function(){const r=_r.apply(this,arguments);if(S&&S.egw&&!S.sim)try{const a=S.pl[0],b=S.pl[DUO.opp],e=$('eres'),R=e.querySelectorAll('table.dut tr');const w=(tr,n,x,y)=>{tr.innerHTML=`<td class="${x>y?'dw':''}">${x}</td><th>${n}</th><td class="${y>x?'dw':''}">${y}</td>`};w(R[1],'남은 알',a.eggs,b.eggs);w(R[3],'훔친 알',S.egw.st[0],S.egw.st[DUO.opp]);w(R[4],'막은 새',a.kills||0,b.kills||0);const t=e.querySelector('.dug text[y="109"]');if(t)t.textContent='남은 알 흐름'}catch(x){console.error(x)}return r};
+ const _h=hud;hud=function(){const r=_h.apply(this,arguments);if(S&&S.egw){const t=EGW.T-S.t;const T=$('egT'),I=$('egI');if(T){st('egT',S.egw.sd?'동점!':fmt(Math.max(0,Math.ceil(t))));T.classList.toggle('egl',t<EGW.last)}if(I){const b=I.lastChild,v='+'+S.pl[0].income;if(b.textContent!==v)b.textContent=v;I.style.setProperty('--q',Math.round(Math.min(1,S.inc/TICK)*100)+'%')}if(EGW.nx)EGW.nx()}return r};
+ const _r=resultUI;resultUI=function(){const r=_r.apply(this,arguments);if(S&&S.egw&&!S.sim)try{const a=S.pl[0],b=S.pl[DUO.opp],e=$('eres'),R=e.querySelectorAll('table.dut tr');const w=(tr,n,x,y)=>{tr.innerHTML=`<td class="${x>y?'dw':''}">${x}</td><th>${n}</th><td class="${y>x?'dw':''}">${y}</td>`};w(R[1],'남은 알',a.eggs,b.eggs);w(R[3],'훔친 알',S.egw.st[0],S.egw.st[DUO.opp]);w(R[4],'막은 새',a.kills||0,b.kills||0);const t=e.querySelector('.dug text[y="109"]');if(t)t.textContent='남은 알 흐름';e.querySelectorAll('.dug text').forEach(q=>{const m=/^승부처 -(\d+)/.exec(q.textContent);if(m)q.textContent=`승부처 알 -${Math.round(m[1]/100*EGW.N)}`})}catch(x){console.error(x)}return r};
  /* 난이도 창에서 판 고르기 */
  const _w=duoWin;duoWin=function(){const r=_w.apply(this,arguments);let b=$('egwS');const on=EGW.on&&!!DUO.win;if(!b&&on){b=document.createElement('div');b.id='egwS';b.innerHTML='<b></b>'+[[0,'원래 판','목숨 100'],[1,'알 훔치기','넓은 판'],[2,'알 훔치기','긴 판']].map(([k,n,d])=>`<button type="button" data-k="${k}">${k?EGW.egg():si('heart')}<span>${n}<small>${d}</small></span></button>`).join('');b.firstChild.textContent='어떤 판에서 할까요?';const m=$('mPlay');m.parentNode.insertBefore(b,m);b.onclick=e=>{const q=e.target.closest('button');if(!q)return;EGW.sel=+q.dataset.k;try{sfx('click')}catch(x){}duoWin()}}
   if(b){b.style.display=on?'':'none';b.querySelectorAll('button').forEach(q=>q.classList.toggle('on',+q.dataset.k===EGW.sel))}return r};
