@@ -1,7 +1,7 @@
 /* 🧹 v30.0 화면 통일(사용자 12-16 '메인 화면 다듬고 다른 화면도 통일, 이모티콘 같은 AI 느낌은 다 빼기'). 맨 마지막에 로드.
    ① 이모티콘 지우개: 화면 글자(DOM 텍스트)에서 그림 문자 이모티콘을 지움. 꼭 필요한 아이콘은 si('키') SVG로(js/stgicon.js).
       예외: class="emo-ok" 안쪽, 입력칸. 끄기 ?emo=1(옛 모습 보기)
-   ② 메인 화면 모드 카드 4장(스테이지·8인 대전·수상한 알·무한의 새 떼) + 아래 메뉴 줄. 옛 버튼 #go·#modeb·#stgb는 지우지 않고 숨김(스크립트가 붙잡고 있음)
+   ② 메인 화면 모드 카드(스테이지·8인 대전·2인 대전·알 훔치기, v39.1부터 수상한 알·무한은 숨김) + 아래 메뉴 줄. 옛 버튼 #go·#modeb·#stgb는 지우지 않고 숨김(스크립트가 붙잡고 있음)
    ③ 상점: 깃털 팩(현금, 첫 구매 2배) + 숙련도 카드(깃털로 골라 사기, 오늘의 할인 3칸) + 하루 무료 선물. 확률형 뽑기 없음. 실제 결제는 SHOP_OPEN·플레이 콘솔 상품 등록 뒤 */
 /* v30.1 (사용자 12-17 '없애기만 하면 어떡해'): 화살표(→←↑↓)는 글자라 그대로 두고, 뜻이 있는 이모티콘은 지우지 않고 제미나이가 그린 SVG 아이콘(EMAP → js/stgicon.js SI)으로 바꿈. 표에 없는 것만 지움 */
 const EMOF={on:!/[?&]emo=1/.test(location.search),re:/(?:[\u{1F000}-\u{1FAFF}\u{1F1E6}-\u{1F1FF}\u2600-\u2604\u2607-\u2712\u2717-\u27BF\u2B00-\u2B1F\u2B22-\u2BFF\u2300-\u23FF\u2122\u2139\u3030\u303D\u3297\u3299]\uFE0F?(?:\u200D[\u{1F000}-\u{1FAFF}\u2600-\u27BF]\uFE0F?)*|[\uFE0F\u200D\u20E3])[ \u00A0]?/gu};
@@ -23,20 +23,21 @@ function emoHtml(s){let hit=0,out='',i=0;const E=t=>t.replace(/[&<>]/g,c=>({'&':
 
 /* ---------- 메인 화면 ---------- */
 /* 🖼 모드 카드 그림: 사용자가 assets/ui/mode/{stage,vs8,egg,inf}.webp 를 넣으면 여기에 이름을 적기(없는 그림을 부르면 404 오류) */
-const MODE_ART=['stage','vs8','duo','egg','inf'].filter(k=>k!=='duo'||!/[?&]lob=0/.test(location.search));/* ⚔ v34.1 duo.webp는 게임 3D 새로 만든 임시 그림(512x768). 사용자 그림이 오면 같은 이름으로 덮어쓰면 됨 *//* v30.1 사용자가 만든 그림 4장 */
+const MODE_ART=['stage','vs8','duo','heist','egg','inf'].filter(k=>(k!=='duo'||!/[?&]lob=0/.test(location.search))&&(!(k==='egg'||k==='inf')||MODES.show[k]));/* ⚔ v34.1 duo.webp는 게임 3D 새로 만든 임시 그림(512x768). 사용자 그림이 오면 같은 이름으로 덮어쓰면 됨 *//* v30.1 사용자가 만든 그림 4장 */
 function lobModes(){try{const H=SV.hero||{},ic=$('lhic');if(ic&&ic._id!==H.id){ic._id=H.id;ic.innerHTML=si('scope')}
  const sv=SV.stg||{},n=Object.entries(sv).reduce((a,[k,v])=>a+(k[0]==='H'?0:v),0),cur=typeof stgCur==='function'?stgCur(0):[0,0];
  const S1=$('mStgS');if(S1)S1.innerHTML=`${si('star')} ${n}/${STG_CH.length*STG_N*3}`;const B=$('mStgB');if(B)B.innerHTML=n?`${si('play')} ${cur[0]+1}-${cur[1]+1} 이어하기`:`${si('play')} 1-1 시작`;
  const vs=$('mVsS');if(vs)vs.textContent=`AI ${DIFF[diff].n.split(' ').pop()}`;
  const eg=$('mEgg'),es=$('mEggS');if(eg&&es&&MODES.soon&&MODES.soon.egg){eg.classList.add('lk','soon');es.innerHTML=`${si('time')} 준비 중`}else if(eg&&es){const o=modeOpen('egg'),d=eggSV();eg.classList.toggle('lk',!o);eg.classList.toggle('done',o&&d.g>=EGGD.cap);es.innerHTML=o?(d.g>=EGGD.cap?'오늘 보상 끝':`${si('feather')} 오늘 ${d.g}/${EGGD.cap}`):`${si('lock')} 1-5 깨면`}
  const inf=$('mInf'),is=$('mInfS');if(inf&&is){const o=modeOpen('inf'),sn=MODES.soon&&MODES.soon.inf;inf.classList.toggle('lk',!o);inf.classList.toggle('soon',!!sn);is.innerHTML=sn?`${si('time')} 준비 중`:o?(MODES.lab&&MODES.lab.inf?`${si('lab')} 실험 중${infSV().best?' · '+infSV().best:''}`:`최고 ${infSV().best}웨이브`):`${si('lock')} 1-5 깨면`}
- MODE_ART.forEach(k=>{const e=$({stage:'mStg',vs8:'mVs',duo:'mDuo',egg:'mEgg',inf:'mInf'}[k]);if(e&&!e._art){e._art=1;e.classList.add('art');e.style.backgroundImage=`linear-gradient(0deg,#000c,#0000 62%),url(assets/ui/mode/${k}.webp)`}});const md=$('lmodes');if(md)md.style.display=MODES.on?'':'none';document.body.classList.toggle('lob30',MODES.on)}catch(e){console.error(e)}}
+ MODE_ART.forEach(k=>{const e=$({stage:'mStg',vs8:'mVs',duo:'mDuo',heist:'mHst',egg:'mEgg',inf:'mInf'}[k]);if(e&&!e._art){e._art=1;e.classList.add('art');e.style.backgroundImage=`linear-gradient(0deg,#000c,#0000 62%),url(assets/ui/mode/${k}.webp)`}});const md=$('lmodes');if(md)md.style.display=MODES.on?'':'none';document.body.classList.toggle('lob30',MODES.on)}catch(e){console.error(e)}}
 (function(){if(!MODES.on)return;const lb=document.querySelector('#title .lbot');if(!lb||$('lmodes'))return;
  lb.insertAdjacentHTML('afterbegin',`<div id="lmodes" class="lmodes">
   <button id="mStg" class="mc mstg"><span class="mci">${si('map')}</span><span class="mct"><b>스테이지</b><small id="mStgS"></small></span><em id="mStgB"></em></button>
   <div class="mrow"><button id="mVs" class="mc mvs"><span class="mci">${si('vs8')}</span><b>8인 대전</b><small id="mVsS"></small></button>
   <button id="mEgg" class="mc megg"><span class="mci">${si('egg')}</span><b>수상한 알</b><small id="mEggS"></small></button>
   <button id="mInf" class="mc minf"><span class="mci">${si('inf')}</span><b>무한의 새 떼</b><small id="mInfS"></small></button></div></div>`);
+ ['mEgg','mInf'].forEach((i,j)=>$(i).classList.toggle('gone',!MODES.show[j?'inf':'egg']));
  $('mStg').onclick=()=>{try{sfx('click')}catch(e){}stgMenu()};$('mVs').onclick=()=>{try{sfx('click')}catch(e){}openMode()};
  $('mEgg').onclick=()=>{if(MODES.soon&&MODES.soon.egg)return stT0(`${si('time')} 수상한 알은 준비 중이에요. 조금만 기다려 주세요!`);if(!modeOpen('egg'))return stT0(`${si('lock')} 스테이지 1-5 보스를 깨면 열려요`);modeStart('egg')};
  $('mInf').onclick=()=>{try{sfx('click')}catch(e){}if(MODES.soon&&MODES.soon.inf)return stT0(`${si('time')} 무한의 새 떼는 준비 중이에요. 조금만 기다려 주세요!`);if(!modeOpen('inf'))return stT0(`${si('lock')} 스테이지 1-5 보스를 깨면 열려요`);modeStart('inf')};
@@ -54,7 +55,7 @@ const SHOP2={free:1,dk:.6,packs:[{sku:'feather_30',f:30,p:'₩1,200',n:'깃털 �
 function shopDay(){const t=new Date().toDateString();SV.shp=SV.shp||{};if(SV.shp.d!==t)SV.shp={d:t,fr:0,dl:{}};return SV.shp}
 function shopDeals(){const ids=typeof mscIds==='function'?mscIds():[];if(!ids.length)return[];const d=new Date(),k=d.getFullYear()*400+d.getMonth()*31+d.getDate();let s=k*9301+49297;const R=()=>{s=(s*16807)%2147483647;return s/2147483647};const a=ids.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,3)}/* 날짜로 정해지는 3칸(누구나 같은 날 같은 3개, 무작위 뽑기 아님) */
 let SHOPT='f';
-/* 수상한 알이 '준비 중'이면 안내에서 뺌 */const shEgg=()=>MODES.soon&&MODES.soon.egg?'':'·수상한 알';
+
 shopUI=function(){const box=$('shopl');if(!box)return;$('shopn').textContent=SV.coins;const sd=shopDay(),C=(typeof MSC!=='undefined'&&MSC.on&&typeof mscIds==='function');
  const hd=document.querySelector('#shopm .mhd');if(hd)hd.innerHTML=`${si('shop')} 상점`;
  const tb=`<div class="shtab"><button data-t="f" class="${SHOPT==='f'?'on':''}">${si('feather')} 깃털</button>${C?`<button data-t="c" class="${SHOPT==='c'?'on':''}">${si('cards')} 숙련도 카드</button>`:''}</div>`;
@@ -64,13 +65,13 @@ shopUI=function(){const box=$('shopl');if(!box)return;$('shopn').textContent=SV.
   const mk=null/* v30.3 영웅 제작권 판매 중단(사용자 12-19) */;if(mk)h+=`<details class="shmk"><summary>${si('scope')} 영웅 제작권</summary><p class="m">${deEmo(mk.d)} · <a href="hero_make.html" target="_blank">만드는 법 · 약관</a></p></details>`}
  else{const dl=shopDeals(),row=(id,deal)=>{const L=msLv(id),n=mscCnt(id),mx=L>=MS_MAX,pr=deal?Math.round(MSC.pkF*SHOP2.dk):MSC.pkF,used=deal&&sd.dl[id],img=typeof msShotT==='function'?msShotT(id):'';
    return `<div class="shcd${deal?' deal':''}"><span class="shci">${img?`<img src="${img}" alt="">`:si('tower')}</span><div><b>${TB[id].n}</b><small>Lv${L} · ${si('card')} ${mx?'최대':`${n}/${msNeed(L+1)}`}${deal?`<i class="sdk">-${Math.round((1-SHOP2.dk)*100)}%</i>`:''}</small></div><button data-id="${id}" data-d="${deal?1:0}"${mx||used||SV.coins<pr?' disabled':''}>${mx?'최대':used?'오늘 삼':`${si('cards')}${MSC.pk}장 ${si('feather')}${deal?`<s>${MSC.pkF}</s>`:''}${pr}`}</button></div>`};
-  h+=`<p class="m shsub">${si('tip')} 원하는 타워 카드를 골라서 사요(뽑기 없음). 숙련도는 스테이지${shEgg()}·무한 모드에서만 힘을 써요</p><div class="shh">${si('time')} 오늘의 할인 (${Math.round((1-SHOP2.dk)*100)}%, 하루 한 번씩)</div>`+dl.map(id=>row(id,1)).join('')+`<div class="shh">${si('tower')} 모든 타워</div>`+mscIds().map(id=>row(id,0)).join('')}
+  h+=`<p class="m shsub">${si('tip')} 원하는 타워 카드를 골라서 사요(뽑기 없음). 숙련도는 스테이지에서만 힘을 써요</p><div class="shh">${si('time')} 오늘의 할인 (${Math.round((1-SHOP2.dk)*100)}%, 하루 한 번씩)</div>`+dl.map(id=>row(id,1)).join('')+`<div class="shh">${si('tower')} 모든 타워</div>`+mscIds().map(id=>row(id,0)).join('')}
  box.innerHTML=tb+h;
  box.querySelectorAll('.shtab button').forEach(b=>b.onclick=()=>{SHOPT=b.dataset.t;shopUI()});
  const fr=$('shFr');if(fr)fr.onclick=()=>{const s=shopDay();if(s.fr)return;s.fr=1;SV.coins+=SHOP2.free;svSave();try{sfx('buy')}catch(e){}try{lobUI();renderTitle()}catch(e){}shopUI()};
  box.querySelectorAll('.shcd button').forEach(b=>b.onclick=()=>{const id=b.dataset.id,deal=b.dataset.d==='1',s=shopDay(),pr=deal?Math.round(MSC.pkF*SHOP2.dk):MSC.pkF;if(SV.coins<pr||msLv(id)>=MS_MAX||(deal&&s.dl[id]))return;SV.coins-=pr;if(deal)s.dl[id]=1;const q=mscAdd(id,MSC.pk);svSave();
   try{if(q.l1>q.l0)msSfx('ms_lvup');else sfx('buy')}catch(e){}$('shopmsg').innerHTML=`${si('cards')} ${TB[id].n} 카드 +${MSC.pk}${q.l1>q.l0?` · Lv${q.l1}!`:''}`;try{lobUI();renderTitle()}catch(e){}shopUI()});
- const nt=document.querySelector('#shopm .shopnote');if(nt)nt.textContent=SHOP_OPEN?'8인 대전은 돈으로 강해지지 않아요(숙련도는 혼자 하는 모드에서만 효과). 확률형 뽑기는 없어요. 구매한 깃털은 이 기기에 저장돼요(앱을 지우면 사라질 수 있어요).':'깃털은 스테이지'+shEgg()+'에서 모으고, 숙련도 카드는 원하는 타워를 골라서 사요. 확률형 뽑기는 없어요.';
+ const nt=document.querySelector('#shopm .shopnote');if(nt)nt.textContent=SHOP_OPEN?'8인 대전은 돈으로 강해지지 않아요(숙련도는 혼자 하는 모드에서만 효과). 확률형 뽑기는 없어요. 구매한 깃털은 이 기기에 저장돼요(앱을 지우면 사라질 수 있어요).':'깃털은 스테이지에서 모으고, 숙련도 카드는 원하는 타워를 골라서 사요. 확률형 뽑기는 없어요.';
  const tp=document.querySelector('#shopm .mbox>p.m');if(tp&&!tp.classList.contains('shsub'))tp.innerHTML=`${si('feather')} 보유 <b id="shopn">${SV.coins}</b>`};
 
 /* ---------- 🧹 v30.3 출시 정리(사용자 12-19 출시 점검 회의 docs/meetings/2026-12-19-출시점검회의.md) ---------- */

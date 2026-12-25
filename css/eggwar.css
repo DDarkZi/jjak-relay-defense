@@ -4,7 +4,7 @@
 #game.egw .dus em{display:flex;align-items:center;justify-content:center}
 .egn{position:absolute;left:0;top:0;z-index:4;pointer-events:none;min-width:26px;text-align:center;font:400 25px/1 var(--u-font,"Black Han Sans");color:#fff;-webkit-text-stroke:6px #000;paint-order:stroke}
 .egn.low{color:#FFD23F}#egT.egl{color:#FF7A6B}
-#egwS{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}#egwS>b{grid-column:1/-1;font-size:var(--u-t3,13px);text-align:left}
+#egwS{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin:10px 0}#egwS>b{grid-column:1/-1;font-size:var(--u-t3,13px);text-align:left}
 #egwS button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px;border:var(--u-b,3px solid #000);border-radius:var(--u-r2,12px);background:var(--u-btn,#3D3958);color:#fff;font:800 var(--u-t3,13px)/1.2 inherit;font-family:inherit;box-shadow:var(--u-s2,0 3px 0 #000)}
 #egwS button.on{background:var(--u-main,#FFB81F);color:var(--u-ink,#1C1917)}#egwS small{display:block;font-size:var(--u-t2,12px);opacity:.85}#egwS .eggi,#egwS .si{width:22px;height:26px;margin:0}
 /* ---------- 머리줄: 왼쪽 = 안내 자리, 시계는 두 이름 칸 사이 ---------- */
@@ -43,3 +43,10 @@
 #game.egw2.isp1 .bar>#ispU,#game.egw2.isp1 .bar>#ispD{position:absolute!important;top:auto;left:4px;right:4px;width:auto;z-index:8;outline:5px solid var(--u-win,#1D1B2C);outline-offset:0}#game.egw2.isp1 .bar>#ispU{bottom:6px;height:52px}#game.egw2.isp1 .bar>#ispD{bottom:68px;height:42px}
 @media (max-width:380px){#game.egw2{grid-template-columns:minmax(0,1fr) 106px}}
 #game.egw2 #shU button:not(.k4){gap:0 1px}#game.egw2 #shU button:not(.k4)>u:after,#game.egw2 #shU button>s:after{letter-spacing:-.8px;margin-left:0}
+
+/* v39.1 메인 카드·판 고르기 그림 */
+.gone{display:none!important}
+.mrow.m4>#mHst{grid-column:1/-1;min-height:84px;align-items:flex-start;padding-left:14px;text-align:left;background-color:#c2410c;background-image:linear-gradient(90deg,#000c,#0000 42%),url(../assets/ui/mode/heist.webp)!important;background-size:cover!important;background-position:center 40%!important}
+@media(max-height:800px){.mrow.m4>#mHst{min-height:66px}}@media(max-height:700px){.lob2 .mrow.m4>#mHst{min-height:52px}}
+#egwS button{flex-direction:row;justify-content:center;gap:10px;padding:8px 4px;min-height:60px;text-align:left}
+.ebd{position:relative;flex:none;display:block;border:2px solid #000;border-radius:4px;background:linear-gradient(#F08A4B 0 46%,#FFF3B0 46% 54%,#1FA97C 54%)}.ebd.e1{width:38px;height:28px;box-shadow:0 11px 0 -2px #8f88b8;margin-bottom:10px}.ebd.e2{width:26px;height:42px;box-shadow:11px 0 0 -2px #8f88b8;margin-right:10px}

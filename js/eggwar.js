@@ -1,5 +1,5 @@
-/* 🥚 v39.0 시험판: 1대1 '알 훔치기'(사용자 12-25 "상대방 둥지의 알을 훔치는 것 · 맵을 자연스럽게 붙이고 · 오른쪽 미니맵 빈 공간까지 전부 게임 맵으로"). 회의 docs/meetings/2026-12-25-알훔치기.md
-   기본 꺼짐. 켜기 ?egw=1 (또는 ?try=1) → 2인 대전 난이도 창에서 판을 고름: 1 넓은 판(상점 아래) · 2 긴 판(상점 오른쪽). 컴퓨터 상대만(온라인은 아직)
+/* 🥚 v39.0 1대1 '알 훔치기'(사용자 12-25 "상대방 둥지의 알을 훔치는 것 · 맵을 자연스럽게 붙이고 · 오른쪽 미니맵 빈 공간까지 전부 게임 맵으로"). 회의 docs/meetings/2026-12-25-알훔치기.md
+   v39.1부터 메인 화면 '알 훔치기' 카드로 들어감(사용자 12-25, 수상한 알·무한 카드 자리). 끄기 ?egw=0. 난이도 창에서 판을 고름: 1 넓은 판(상점 아래) · 2 긴 판(상점 오른쪽). 컴퓨터 상대만(온라인은 아직)
    - 판: 계산은 지금처럼 두 사람 판을 따로 하고, 그림만 상대 판을 180도 돌려 위에 붙임. 상대 칸 (c,r) = 내 판 좌표의 (COLS-1-c, -r-1) → 육각 칸이 빈틈없이 이어짐
    - 둥지는 판 끝 줄 가운데 한 칸. 길 찾기는 둥지 판(NEST)을 빌림(NEST.two=1), ent = 가운데 줄 모든 칸
    - 새가 둥지에 닿으면 알을 들고(u.egb 개) 가운데로 되돌아 뜀. 가운데를 넘어야 훔친 것. 타워는 도둑을 먼저 쏨(prg)
@@ -7,7 +7,7 @@
    - 둥지마다 알 EGW.N개, 다 잃으면 짐. EGW.T초가 되면 알이 많이 남은 쪽 승, 같으면 다음 한 알. 마지막 EGW.last초는 한 마리가 알을 하나씩 더 듦
    - 지고 있는 쪽 새는 알을 더 묾: 3개 뒤질 때마다 하나씩, 많아야 3개(EGW.mdN·mdM)
    - p.life = 남은 알 비율×100(컴퓨터 판단이 목숨 0~100을 보므로). 알 회복 없음. smoke egw */
-const EGW={on:/[?&](egw|try)=1/.test(typeof location!=='undefined'?location.search:''),sel:0,pend:0,N:20,T:240,last:60,dropT:6,slow:1,
+const EGW={on:!/[?&]egw=0/.test(typeof location!=='undefined'?location.search:''),sel:0,pend:0,N:20,T:240,last:60,dropT:6,slow:1,
  L:{1:{C:11,R:7,n:'넓은 판'},2:{C:7,R:11,n:'긴 판'}},ai:{N:4.6,M:3.4,H:2.6,X:1.9,Z:1.4,A:1.6},
  want:u=>{const d=u.cp?1:u.bp.dm||1;return(d>=13?5:d>=9?4:d>=4?3:d>=2?2:1)+(S.t>=EGW.T-EGW.last?1:0)+EGW.mad(u.owner)},
  mdN:3,mdM:3,mad:i=>{const a=S.pl[i],b=S.pl[i===0?DUO.opp:0];return EGW.mdN>0?Math.max(0,Math.min(EGW.mdM,Math.floor((b.eggs-a.eggs)/EGW.mdN))):0}/* 지고 있는 쪽 새는 화나서 알을 더 묾: mdN개 뒤질 때마다 하나씩, 많아야 mdM개 */};
@@ -143,8 +143,11 @@ EGW.fx=function(p,u,k,n){const o=p.id!==0,x=o?COLS+.5-u.x:u.x,y=o?-u.y:u.y,M=EGW
  const _d=duoHud;duoHud=function(f){const r=_d.apply(this,arguments);if(!S||!S.egw)return r;const v=$('duoV');if(!v)return r;[[0,'.me'],[DUO.opp,'.op']].forEach(([i,c])=>{const p=S.pl[i],e=v.querySelector(c),m=e.querySelector('em'),h=`${EGW.egg()}${p.eggs}`;if(m._h!==h||m.querySelector('.si')){m.innerHTML=h;m._h=h}e.querySelector('u').style.width=p.eggs/EGW.N*100+'%';e.classList.remove('vw')});return r};
  const _h=hud;hud=function(){const r=_h.apply(this,arguments);if(S&&S.egw){const t=EGW.T-S.t;const T=$('egT'),I=$('egI');if(T){st('egT',S.egw.sd?'동점!':fmt(Math.max(0,Math.ceil(t))));T.classList.toggle('egl',t<EGW.last)}if(I){const b=I.lastChild,v='+'+S.pl[0].income;if(b.textContent!==v)b.textContent=v;I.style.setProperty('--q',Math.round(Math.min(1,S.inc/TICK)*100)+'%')}if(EGW.nx)EGW.nx()}return r};
  const _r=resultUI;resultUI=function(){const r=_r.apply(this,arguments);if(S&&S.egw&&!S.sim)try{const a=S.pl[0],b=S.pl[DUO.opp],e=$('eres'),R=e.querySelectorAll('table.dut tr');const w=(tr,n,x,y)=>{tr.innerHTML=`<td class="${x>y?'dw':''}">${x}</td><th>${n}</th><td class="${y>x?'dw':''}">${y}</td>`};w(R[1],'남은 알',a.eggs,b.eggs);w(R[3],'훔친 알',S.egw.st[0],S.egw.st[DUO.opp]);w(R[4],'막은 새',a.kills||0,b.kills||0);const t=e.querySelector('.dug text[y="109"]');if(t)t.textContent='남은 알 흐름';e.querySelectorAll('.dug text').forEach(q=>{const m=/^승부처 -(\d+)/.exec(q.textContent);if(m)q.textContent=`승부처 알 -${Math.round(m[1]/100*EGW.N)}`})}catch(x){console.error(x)}return r};
- /* 난이도 창에서 판 고르기 */
- const _w=duoWin;duoWin=function(){const r=_w.apply(this,arguments);let b=$('egwS');const on=EGW.on&&!!DUO.win;if(!b&&on){b=document.createElement('div');b.id='egwS';b.innerHTML='<b></b>'+[[0,'원래 판','목숨 100'],[1,'알 훔치기','넓은 판'],[2,'알 훔치기','긴 판']].map(([k,n,d])=>`<button type="button" data-k="${k}">${k?EGW.egg():si('heart')}<span>${n}<small>${d}</small></span></button>`).join('');b.firstChild.textContent='어떤 판에서 할까요?';const m=$('mPlay');m.parentNode.insertBefore(b,m);b.onclick=e=>{const q=e.target.closest('button');if(!q)return;EGW.sel=+q.dataset.k;try{sfx('click')}catch(x){}duoWin()}}
-  if(b){b.style.display=on?'':'none';b.querySelectorAll('button').forEach(q=>q.classList.toggle('on',+q.dataset.k===EGW.sel))}return r};
+ /* 메인 화면 '알 훔치기' 카드 → 2인 대전과 같은 난이도 창에서 판(넓은·긴)을 고름. 온라인은 아직이라 '친구와' 줄은 숨김 */
+ const _om=openMode;openMode=function(d){EGW.win=d===3&&EGW.on?1:0;EGW.sel=EGW.win?(SV.egwK===1?1:2):0;return _om.call(this,EGW.win?2:d)};
+ const _w=duoWin;duoWin=function(){const r=_w.apply(this,arguments);let b=$('egwS');const on=!!(EGW.win&&DUO.win),n=$('netb');if(!b&&on){b=document.createElement('div');b.id='egwS';b.innerHTML='<b></b>'+[[1,'넓은 판','상점은 아래'],[2,'긴 판','상점은 오른쪽']].map(([k,n,d])=>`<button type="button" data-k="${k}"><i class="ebd e${k}"></i><span>${n}<small>${d}</small></span></button>`).join('');b.firstChild.textContent='상대 알을 물고 가운데 줄을 넘으면 성공!';const m=$('mPlay');m.parentNode.insertBefore(b,m);b.onclick=e=>{const q=e.target.closest('button');if(!q)return;EGW.sel=SV.egwK=+q.dataset.k;try{svSave();sfx('click')}catch(x){}duoWin()}}
+  if(n)n.classList.toggle('gone',on);if(b){b.style.display=on?'':'none';b.querySelectorAll('button').forEach(q=>q.classList.toggle('on',+q.dataset.k===EGW.sel))}if(on){const h=document.querySelector('#modem .mhd'),p=$('mPlay');if(h)h.innerHTML=`${EGW.egg()} 알 훔치기`;if(p)p.innerHTML=`${si('play')} 컴퓨터와 알 훔치기 시작`}return r};
+ {const row=document.querySelector('#lmodes .mrow'),d=$('mDuo');if(EGW.on&&row&&d&&!$('mHst')){const b=document.createElement('button');b.id='mHst';b.className='mc mhst';b.innerHTML='<b>알 훔치기</b><small id="mHstS"></small>';d.after(b);b.onclick=()=>{try{sfx('click')}catch(e){}openMode(3)};
+  const _lm=lobModes;lobModes=function(){const r=_lm.apply(this,arguments),e=$('mHstS'),q=duoSV(1);if(e)e.textContent=q.w+q.l?`${q.w}승 ${q.l}패`:'상대 알을 훔쳐요';return r};lobModes()}}
  const hm=$('home');if(hm){const o=hm.onclick;hm.onclick=function(){const r=o&&o.apply(this,arguments);EGW.off();if(EGW.setOv)EGW.setOv(0);if(NEST&&NEST.two){/* 처음 화면으로 나가면 바로 7×16 */NEST=null;setBoard(7,16)}return r}}
 })();
