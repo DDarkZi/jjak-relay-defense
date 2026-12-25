@@ -57,7 +57,7 @@ float lm=dot(fc,vec3(.36,.5,.14));gl_FragColor.rgb=mix(fc,vec3(lm)*mix(vec3(1.02
   /* [글, 종류(go 지금·bad 급함·wait 모으기), 누르면 할 일, {im 그 타워 사진, s 값, tab 가야 할 탭}] */
   U35.next=()=>{const me=S.pl[0],g=me.gold,A=tws(me).filter(q=>q.t.bp.d>0),low=me.life<=30,t1=()=>$('t1').click(),fl=e=>{if(e){e.classList.remove('u35f');void e.offsetWidth;e.classList.add('u35f');setTimeout(()=>e.classList.remove('u35f'),1700)}},pick=b=>()=>{t1();sel=b;insp=null;ui();b.el.scrollIntoView({block:'nearest'});fl(b.el)};
    if(!me.alive||S.spec)return['구경하는 중','wait',null];
-   const can=T.filter(t=>t.d>0&&!t.cctv&&techOK(me,t)&&tcost(me,t)<=g).sort((a,b)=>tcost(me,b)-tcost(me,a))[0],u=A.filter(q=>q.t.lv<4&&upc(q.t,me)<=g).sort((a,b)=>b.t.lv-a.t.lv||b.t.bp.c-a.t.bp.c)[0],up2=u&&(()=>{view=0;sel=null;insp={t:u.t,x:u.x,y:u.y};ui();fl($('ib'))}),sk=$('skb'),iB=can&&{im:ph(can),s:tcost(me,can)+'G',tab:'t1'},iU=u&&{im:ph(u.t.bp),s:`Lv${u.t.lv}→${u.t.lv+1} ${upc(u.t,me)}G`};
+   const can=T.filter(t=>t.d>0&&!t.cctv&&techOK(me,t)&&tcost(me,t)<=g).sort((a,b)=>tcost(me,b)-tcost(me,a))[0],u=A.filter(q=>q.t.lv<4&&upc(q.t,me)<=g).sort((a,b)=>b.t.lv-a.t.lv||b.t.bp.c-a.t.bp.c)[0],up2=u&&(()=>{view=0;sel=null;insp={t:u.t,x:u.x,y:u.y};ui();fl(document.querySelector('#game.ispb #ispU')||$('ib'))}),sk=$('skb'),iB=can&&{im:ph(can),s:tcost(me,can)+'G',tab:'t1'},iU=u&&{im:ph(u.t.bp),s:`Lv${u.t.lv}→${u.t.lv+1} ${upc(u.t,me)}G`};
    if(!me.tech)return['첫 속성 고르기','go',()=>augOpen()];
    if(low&&(u||can))return[u?'위험해요! 타워 강화':'위험해요! 타워 짓기','bad',u?up2:pick(can),u?iU:iB];
    if(A.length<4&&can)return['타워 짓기','go',pick(can),iB];
@@ -68,9 +68,9 @@ float lm=dot(fc,vec3(.36,.5,.14));gl_FragColor.rgb=mix(fc,vec3(lm)*mix(vec3(1.02
    if(u&&A.length>=4)return['타워 강화','go',up2,iU];
    if(can)return['타워 더 짓기','go',pick(can),iB];
    const w=!me.tech2&&g>TECH2C*.5?['둘째 속성까지',TECH2C-g]:['타워까지',Math.min(...T.filter(t=>t.d>0&&!t.cctv&&techOK(me,t)).map(t=>tcost(me,t)))-g];return[`${w[0]} ${Math.max(1,Math.ceil(w[1]/10)*10)}G`,'wait',null]};
-  const _as=actSend;actSend=function(p){if(!p)U35.sT=S.t;return _as.apply(this,arguments)};
+  U35.duoN=!/[?&]dun=0/.test(location.search);const _as=actSend;actSend=function(p){if(!p)U35.sT=S.t;return _as.apply(this,arguments)};
   let act=null,nT=0,nW=0,S0=null;N.onclick=()=>{if(act&&S&&!over){haptic(8);act();nT=0}};
-  const _hd=hud;hud=function(){const r=_hd.apply(this,arguments);if(!S||S.sim)return r;if(S0!==S){S0=S;U35.sT=0;nT=0}place(!!S.duo);if(S.duo)return r;const n=performance.now();if(n-nT<250)return r;nT=n;
+  const _hd=hud;hud=function(){const r=_hd.apply(this,arguments);if(!S||S.sim)return r;if(S0!==S){S0=S;U35.sT=0;nT=0}/* v35.9 1대1에도 '다음 할 일'(목숨은 위 이름판에 있어 여기선 숨김) */place(!!S.duo&&!U35.duoN);$('game').classList.toggle('dun',!!S.duo&&U35.duoN);if(S.duo&&!U35.duoN)return r;const n=performance.now();if(n-nT<250)return r;nT=n;
    const me=S.pl[0],m=S.stg&&S.stg.l0||100,q=Math.max(0,Math.min(1,me.life/m));L.style.setProperty('--q',(q*100).toFixed(0)+'%');L.classList.toggle('low',me.life<=30);
    try{const x=U35.next();act=x[2];const o=x[3]||{},b=NB1,ns=o.s||'다음 할 일';if(NS.textContent!==ns)NS.textContent=ns;if(N._im!==(o.im||'')){N._im=o.im||'';NI.innerHTML=o.im?`<img src="${o.im}" alt="">`:'';nW=0}N.setAttribute('aria-label','다음 할 일: '+x[0]);['t1','t2'].forEach(k=>$(k).classList.toggle('u35t',o.tab===k&&!$(k).classList.contains('on')));const c='nxt '+x[1];if(b.textContent!==x[0]||nW!==innerWidth){nW=innerWidth;b.textContent=x[0];N.className=c;if(b.scrollWidth>b.parentNode.clientWidth)N.classList.add('sm')}else if(!N.classList.contains(x[1]))N.className=c+(N.classList.contains('sm')?' sm':'')}catch(e){console.error(e)}return r};
   /* 상대 판 제목: 번호는 크게, 이름은 다음 줄에(잘리던 것) */

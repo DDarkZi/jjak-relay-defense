@@ -28,7 +28,7 @@ for(const id in SW)for(const[s,r,j,ic,e]of SW[id]){const D=MS_D[id],o=D&&D.tr&&D
 
 /* ================= 나무 화면 ================= */
 (function(){if(!MS4.on)return;
-let HT=464;const Y=[322,248,174,100],TOP=31,BH4=446,LV=[3,6,9,12],LAST=4,ROW=['특기','진화','잔가지','마무리'];
+let HT=464;const Y=[354,280,206,132],TOP=50,BH4=478,LV=[3,6,9,12],LAST=4,ROW=['특기','진화','잔가지','마무리'];
 /* 속성 테마: sky 하늘, bk 고른 가지 색, bl 그 밝은 줄, br 다른 가지 색, lf 잎 그림, fall 떠다니는 것, gd 땅 [바탕, 윗줄] */
 const TH={
 base:{fs:'#ff8f4a,#ffc861 46%,#fff0a8',sky:'#1d2c5e,#35597f 48%,#6fa36f',bk:'#a5632c',bl:'#e9a75c',br:'#7a4a24',gd:['#2f8a4c','#5cc46f'],an:'fall'},
@@ -90,12 +90,12 @@ MS3.sky=function(id,L,row,fresh,pv){defs();const D=MS_D[id],b=MS3.br(id),s=b[0],
  nd+=node(t.s,0,s,fl(CX));[1,2,3].forEach(r=>t.r[r-1].forEach((o,j)=>nd+=node(o,r,j,fl(rows[r][j]))));
  /* 다음에 열릴 칸은 판 하나로 묶음(점선이 이름을 가로지르지 않게) */
  {const r=LV.indexOf(nx);if(r>=0){const X=(r===0?[CX]:r===1?EX:[...BX,82]).map(fl),w=r===1?16:12,a=Math.min(...X)-w,z=Math.max(...X)+w;nd=`<i class="m4nx" style="left:${Math.max(1,a)}%;width:${Math.min(99,z)-Math.max(1,a)}%;top:${Y[r]-33}px"></i>`+nd}}
- LV.forEach((l,r)=>nd+=`<em class="m4v${L>=l?' on':l===nx?' nx':''}${td[0]===r?' td':''}" style="top:${Y[r]}px;left:${fl(r===0?17:r===1?40:82)}%">${L>=l?'':si('lock')}Lv${l}</em>`);
- nd+=`<button class="m3s m4s${td.includes(0)?' new':''}" style="${s?'left':'right'}:0;top:${Y[1]-14}px" data-s="${1-s}" aria-label="${ot.s.n} 가지로 바꾸기"><u>다른 가지</u>${ic(id,ot.s)}<b>${ot.s.n}</b><small>${L<3?'구경하기':td.includes(0)?'고르기':'바꾸기'}</small></button>`;
- nd+=`<button class="m3n m4n aw ${full?'on pk':'lk'}${row===LAST?' cur':''}" style="left:50%;top:${TOP}px;--tg:#ffd23f" data-r="4"><i class="m4i">${si('crown')}</i><span>${full?'':si('lock')}각성: ${D.aw.n}</span></button>`;
+ LV.forEach((l,r)=>nd+=`<em class="m4v${L>=l?' on':l===nx?' nx':''}${td[0]===r?' td':''}" style="top:${Y[r]}px;left:${fl(78)}%">${L>=l?'':si('lock')}Lv${l}</em>`);
+ nd+=`<button class="m3s m4s${td.includes(0)?' new':''}" style="${s?'left':'right'}:0;top:${Y[1]+22}px" data-s="${1-s}" aria-label="${ot.s.n} 가지로 바꾸기"><u>다른 가지</u>${ic(id,ot.s)}<b>${ot.s.n}</b><small>${L<3?'구경하기':td.includes(0)?'고르기':'바꾸기'}</small></button>`;
+ nd+=`<button class="m3n m4n aw ${full?'on pk':'lk'}${row===LAST?' cur':''}" style="left:50%;top:${TOP}px;--tg:#ffd23f" data-r="4"><i class="m4i">${si('crown')}</i>${full?`<b class="m4k">${si('check')}</b>`:''}<span>${full?'':si('lock')}각성: ${D.aw.n}</span></button>`;
  /* 땅에 놓인 이 타워의 물건 */
  const its=[...new Set([MS3.ic(id,D.tr[0].s),MS3.ic(id,D.tr[1].s),MS3.ic(id,D.tr[s].r[0][my[0]])])];const gi=its.map((q,i)=>`<i class="m4o" style="left:${fl([15,62,76][i])}%;bottom:${[9,12,3][i]}px;--r:${[-14,10,18][i]}deg">${si(q)}</i>`).join('');
- const pa=(full?[0,1,2,3,4,5]:[]).map(i=>`<i class="m4d" style="left:${6+i*17}%;animation-delay:${-i*1.3}s">${si(its[i%its.length])}</i>`).join('')+[...Array(7)].map((_,i)=>`<i class="m4a ${K.an}" style="left:${4+i*14.5}%;top:${20+(i*97)%300}px;animation-delay:${-i*.9}s"></i>`).join('');
+ const pa=(full?[...Array(14).keys()]:[]).map(i=>`<i class="m4d" style="left:${4+i*7}%;animation-delay:${-(i*37%14)*.56}s;--k:${['#ffd23f','#fff','#ff8fa3','#7dd3fc'][i%4]}"></i>`).join('')/* v37 축하 때 떨어지던 특기 그림이 칸 뒤에 반쯤 가려져 '오류처럼' 보였음(제미나이 둘 다) → 작은 색종이 */+[...Array(7)].map((_,i)=>`<i class="m4a ${K.an}" style="left:${4+i*14.5}%;top:${20+(i*97)%300}px;animation-delay:${-i*.9}s"></i>`).join('');
  /* 맨 위 줄: 지금 할 일 */
  const have=(msSV().xp[id]||0),n0=msNeed(L),n1=msNeed(Math.min(MS_MAX,L+1)),tg=nx?msNeed(nx):0,f0=nx?msNeed(LV.concat(MS_MAX)[LV.concat(MS_MAX).indexOf(nx)-1]||0):0,pc=nx?Math.max(3,Math.min(100,Math.round((have-f0)/(tg-f0)*100))):100,left=Math.max(1,Math.ceil(tg-have));
  const go=td.length?`<div class="m4g do"><b class="lv">Lv${L}</b><div><b>${ROW[td[0]]}를 하나 골라요!</b><small>${td.length>1?`고를 칸 ${td.length}개 · `:''}반짝이는 그림을 눌러요</small></div>${si('hand')}</div>`:full?`<div class="m4g fu">${si('trophy')}<div><b>${D.t}</b><small>'${t.r[2][my[2]].n}' 나무를 다 키웠어요!</small></div>${si('trophy')}</div>`:`<div class="m4g"><b class="lv">Lv${L}</b><div><b>다음 Lv${nx} ${nx===MS_MAX?'각성':ROW[LV.indexOf(nx)]}</b><span><i style="width:${pc}%"></i></span></div><em>${fm(left)}</em></div>`;

@@ -12,3 +12,5 @@
 /* 카드·속성을 고르는 동안 아래 칸은 뒤로 */
 #game.foc.pick footer .sh,#game.foc.pick footer .tabs{opacity:.38;transition:opacity .15s}
 @media (max-height:700px){#game.foc.stgm #toast{top:56px!important;max-height:96px}}
+/* v37 고르는 동안 위 단추 줄·돈 줄도 같이 어둡게(카드보다 밝아서 눈을 뺏음 — 심사 두 곳 모두 지적). 돈은 읽을 수 있게 조금만 */
+#game.foc.pick header{opacity:.45;transition:opacity .15s}#game.foc.pick footer .bar{opacity:.6;transition:opacity .15s}#game.foc.pick footer #nxt{visibility:hidden}

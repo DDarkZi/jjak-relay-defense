@@ -1,0 +1,28 @@
+/* 🔧 v36.0 타워 곁 강화·철거 단추(js/insp.js). 아래 한 줄(#ib)은 자리를 차지하지 않게 숨김 */
+#game.isp #ib{position:absolute!important;visibility:hidden!important;pointer-events:none;left:0;right:0;height:0!important;overflow:hidden;border:0;padding:0}
+#ispU,#ispD,#ispN{display:none}
+#game.isp1 #ispU,#game.isp1 #ispD{position:absolute;left:0;top:0;z-index:7;display:flex;align-items:center;justify-content:center;gap:4px;min-width:84px;height:48px;padding:2px 10px 2px 6px;border:3px solid #000;border-radius:14px;box-shadow:0 3px 0 #000;font-family:inherit;line-height:1.1;touch-action:manipulation;text-align:left;white-space:nowrap}
+#game.isp1 #ispU{background:var(--u-main);color:var(--u-ink)}#game.isp1 #ispD{min-width:72px;height:44px;background:var(--u-btn);color:#fff}
+#game.isp1 #ispU.no{background:var(--u-btn);color:var(--u-sub)}#game.isp1 #ispU.mx{background:var(--u-card);color:var(--u-yl)}
+#game.isp1 #ispD.arm{background:var(--u-bad)}
+#ispU span,#ispD span{display:flex;flex-direction:column}#ispU b,#ispD b{font-size:var(--u-t4);font-weight:800}#ispU small,#ispD small{font-size:var(--u-t2);font-weight:700;color:inherit}
+#ispU .si{width:26px;height:26px;margin:0}#ispD .si{width:22px;height:22px;margin:0}
+#ispU:active,#ispD:active{box-shadow:0 0 0 #000;margin-top:3px}
+#game.isp1 .bar #nxt{display:none}
+#game.isp1 #ispN{display:flex;flex-direction:column;justify-content:center;flex:1 1 0;min-width:0;min-height:36px;padding:1px 8px;text-align:left;border:var(--u-b2);border-radius:var(--u-r2);background:var(--u-btn);color:#fff;font-family:inherit;line-height:1.2;overflow:hidden}
+#ispN>span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+#ispN .upn{display:flex;align-items:center;gap:6px;font-size:var(--u-t3);font-weight:800}#ispN .upn s{display:flex;gap:2px;text-decoration:none}#ispN .upn u{width:7px;height:7px;border-radius:2px;background:#57536F;border:1px solid #000}#ispN .upn u.on{background:var(--u-yl)}
+#ispN .upv{font-size:var(--u-t2);color:var(--u-sub)}#ispN .upv b{color:#fff}#ispN .upv i{font-style:normal;font-weight:800;color:#4ADE80}#ispN .upx{display:none}#ispN .upx.upms{display:flex;gap:3px}#ispN .upms .mst2w{display:contents}#ispN .upms .mst2{flex:none;margin:0;font-size:10.5px;line-height:13px;padding:0 4px;border:1px solid #000;border-radius:5px;color:#111;background:var(--tc)}#ispN .upms .upq{display:none}
+/* D안: 아랫줄 '다음 할 일' 자리가 강화·철거로 */
+#game.ispb.isp1 #ispU,#game.ispb.isp1 #ispD{position:static;transform:none!important;height:40px;min-width:0;padding:1px 7px 1px 4px;border:var(--u-b2);border-radius:var(--u-r2);box-shadow:0 2px 0 #000}
+#game.ispb.isp1 #ispU{flex:1.5 1 0}#game.ispb.isp1 #ispD{flex:1 1 0;margin-left:4px}
+#game.ispb.isp1 #ispU .si{width:22px;height:22px}#game.ispb.isp1 #ispD .si{width:18px;height:18px}
+#game.ispb.isp1.hud2 .bar>*{flex:none}#game.ispb.isp1.hud2 .bar>#ispU{flex:1.5 1 0}#game.ispb.isp1.hud2 .bar>#ispD{flex:1 1 0}
+#game.ispb.isp1 #ispN{position:absolute;left:0;top:0;z-index:6;flex:none;pointer-events:none;width:max-content;max-width:210px;min-height:0;padding:3px 8px;background:#1D1B2Ce6}
+#game.ispb.isp1:not(.ispt) #ispN{opacity:0}#game.ispb #ispN{transition:opacity .2s}
+/* 누르는 칸은 보이는 것보다 위아래로 조금 넓게 */#game.ispb.isp1 #ispU,#game.ispb.isp1 #ispD{position:relative}#ispU:after,#ispD:after{content:'';position:absolute;inset:-5px 0 -3px}
+@media (max-width:380px){#game.ispb.isp1:not(.duom) #ispD .si{display:none}#game.ispb.isp1 #ispD{padding:1px 4px;text-align:center}#game.ispb.isp1:not(.duom) #ispU .si{width:18px;height:18px}}
+/* 강화(오른쪽 끝, 엄지 자리)와 철거를 떼어 놓음: 돈 · 철거 · 목숨 · 강화 (제미나이 비교 지적 12-24) */
+#game.ispb.isp1 .bar>*{order:3}#game.ispb.isp1 .bar>:first-child{order:1}#game.ispb.isp1 .bar>#ispD{order:2;margin-left:0}#game.ispb.isp1 .bar>#ispU{order:4}
+#game.ispb.isp1.duom .bar>#ispU,#game.ispb.isp1.dun .bar>#ispU{margin-left:14px}
+#game.ispb.isp1 #ispD.arm{outline:2px solid #fff;outline-offset:-4px}
