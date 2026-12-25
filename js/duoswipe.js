@@ -4,7 +4,7 @@
    누르기와 구분: 손가락이 12px 넘게 위아래로 가면 밀기, 아니면 손을 뗄 때 원래 누르기(짓기·고르기)를 그대로 보냄. load: duo.js 뒤, net.js 앞. smoke swp */
 const SWP={on:/[?&](swp|try)=1/.test(location.search),min:12,go:.2,ms:200,d:null,pass:0};
 (function(){if(typeof DUO==='undefined'||!DUO.on||!$('cv')||!$('cv').addEventListener)return;
- const cv=$('cv'),ok=()=>SWP.on&&S&&S.duo&&!S.sim&&!over&&R&&Cam&&S.pl[0].alive&&S.pl[DUO.opp].alive;
+ const cv=$('cv'),ok=()=>SWP.on&&S&&S.duo&&!S.egw&&!S.sim&&!over&&R&&Cam&&S.pl[0].alive&&S.pl[DUO.opp].alive;
  const shot=()=>{const e=R.domElement,c=document.createElement('canvas');c.width=e.width;c.height=e.height;sync3(0);c.getContext('2d').drawImage(e,0,0);c.className='swpS';return c};/* 그린 바로 뒤에 찍어야 빈 그림이 안 됨 */
  const setV=v=>{view=v;insp=null;if(v)sel=null;try{ui()}catch(e){}duoHud(1);sync3(0)};
  const put=y=>{const d=SWP.d;d.y=y;d.s.style.transform=`translateY(${y}px)`;R.domElement.style.transform=`translateY(${y-d.k*d.H}px)`;d.b.style.transform=`translateY(${d.k>0?y:y+d.H}px)`};
@@ -21,5 +21,5 @@ const SWP={on:/[?&](swp|try)=1/.test(location.search),min:12,go:.2,ms:200,d:null
  addEventListener('pointerup',up);addEventListener('pointercancel',up);
  /* 판 가장자리 손잡이: 어느 쪽으로 밀면 되는지(세 번 밀고 나면 글은 사라지고 화살표만) */
  const tab=()=>{let e=$('swpT');const on=ok()&&!SWP.d&&!(S.cdn>0)&&!S.hold;if(!on){if(e)e.style.display='none';return}if(!e){e=document.createElement('div');e.id='swpT';cv.parentNode.append(e)}const k=(view?1:0)+((SV.swpN||0)<3?2:0);if(e._k!==k||e.style.display==='none'){e._k=k;e.className=view?'dn':'';e.innerHTML=`<i></i>${k&2?`<span>${view?'위로 밀면 내 판':'당기면 상대 판'}</span>`:''}`;e.style.display=''}};
- SWP.tab=tab;const _h=duoHud;duoHud=function(){const r=_h.apply(this,arguments);try{const g=$('game');if(g)g.classList.toggle('swp',!!(SWP.on&&S&&S.duo));if(SWP.d&&SWP.d.s&&(over||SWP.d.S!==S))clean();tab()}catch(e){}return r};
+ SWP.tab=tab;const _h=duoHud;duoHud=function(){const r=_h.apply(this,arguments);try{const g=$('game');if(g)g.classList.toggle('swp',!!(SWP.on&&S&&S.duo&&!S.egw));if(SWP.d&&SWP.d.s&&(over||SWP.d.S!==S))clean();tab()}catch(e){}return r};
  const _f=finish;finish=function(){if(SWP.d)clean();const e=$('swpT');if(e)e.style.display='none';return _f.apply(this,arguments)}})();

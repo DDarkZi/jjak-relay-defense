@@ -7,7 +7,7 @@
    - 계산은 방장만(step). 손님은 스냅샷 de로 받음(js/net.js). S.deg.pos는 +가 0번(나) 쪽. */
 const DEG={on:!/[?&]degg=0/.test(typeof location!=='undefined'?location.search:''),t0:105,gap:52,gapD:{X:72,Z:72}/* 이미 바쁜 난이도는 뜸하게 */,warn:12,dur:18,roll:8,k0:40,back:1.2,ln:.3,lnM:.6,win:.12,gN:6,zT:5,hN:10,ai:{N:.3,M:.5,H:.7,X:.85,Z:1,A:.9},
  K:{g:{n:'돈 알',c:'#FFD23F',i:'gold',x:'인컴 6번치 골드'},z:{n:'잠 알',c:'#7DD3FC',i:'moon',x:'상대 타워 5초 재우기'},h:{n:'하트 알',c:'#FF7A9A',i:'heart',x:'상대 목숨 10 깎기'}}};
-const degOn=()=>!!(DEG.on&&S&&S.duo);
+const degOn=()=>!!(DEG.on&&S&&S.duo&&!S.egw);/* 알 훔치기 판(js/eggwar.js)엔 황금알 없음 */
 /* 상대 판에 살아 있는 내 새의 값: 무리 새는 마릿수로 나누고, 대이동 새·복사된 새는 빼고, 다친 새는 덜 침 */
 const degV=(i,j)=>{let v=0;for(const u of S.pl[j].units)if(u.owner===i&&!u.mig&&!u.cp&&u.hp>0){const b=u.src&&UB[u.src]||u.bp,c=b.cntR?(b.cntR[0]+b.cntR[1])/2:(b.count||1);v+=(b.c||60)/c*(.4+.6*Math.min(1,u.hp/(u.mh||u.bp.hp)))}return v};
 function degNext(e){if(!e.q.length){e.q=['z','h','g'].sort(()=>Math.random()-.5);if(e.q[0]===e.k)e.q.push(e.q.shift())}return e.q.shift()}
@@ -28,7 +28,7 @@ function degAI(p){const e=S.deg;if(!e||!e.st||!e.go[p.id]||!p.cfg)return 0;const
  const m=p.id?-1:1,me=p.id?e.b:e.a,ot=p.id?e.a:e.b;if(e.pos*m>.75||(e.pos*m>.2&&me>ot*1.3))return 0;if(e.pos*m<-.7&&ot>me*3){e.go[p.id]=false;return 0}/* 졌다 싶으면 포기하고 수비 */
  let n=0;while(n<3&&buyU(p,p.cfg,true))n++;return n?1:0}
 (function(){if(!DEG.on||typeof DUO==='undefined'||!DUO.on)return;
- const _s=step;step=function(dt){if(!S||!S.duo)return _s.apply(this,arguments);const h=duoHeld(),r=_s.apply(this,arguments);if(!h&&!over&&S&&S.duo&&S.pl[0].alive&&S.pl[DUO.opp].alive)degTick(dt);return r};
+ const _s=step;step=function(dt){if(!S||!S.duo)return _s.apply(this,arguments);const h=duoHeld(),r=_s.apply(this,arguments);if(!h&&!over&&S&&S.duo&&!S.egw&&S.pl[0].alive&&S.pl[DUO.opp].alive)degTick(dt);return r};
  const _a=aiTick;aiTick=function(p){if(degOn()&&degAI(p))return;return _a.apply(this,arguments)};
  const _h=hud;hud=function(){const r=_h.apply(this,arguments);try{degUI()}catch(e){console.error(e)}return r};
  if(typeof SFX!=='undefined'&&SFX.add){const A=SFX.add;A('degw',(H,t)=>{[784,988,1319].forEach((f,i)=>H.tone(t+i*.09,{type:'triangle',f,dur:.22,v:.16}))});

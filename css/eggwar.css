@@ -1,0 +1,21 @@
+/* 🥚 v39 알 훔치기 시험판(js/eggwar.js): 두 판을 이어 붙인 화면. egw1 = 상점 아래, egw2 = 상점 오른쪽 */
+#game.egw #lane,#game.egw .side,#game.egw #degR,#game.egw #advB{display:none!important}
+.eggi{width:17px;height:21px;vertical-align:-4px;margin-right:3px}
+#game.egw .dus em{display:flex;align-items:center;justify-content:center}
+.egn{position:absolute;left:0;top:0;z-index:4;pointer-events:none;min-width:26px;text-align:center;font:400 22px/1 var(--u-font,"Black Han Sans");color:#fff;-webkit-text-stroke:5px #000;paint-order:stroke}
+.egn.low{color:#FFD23F}#tm.egl{color:#FF7A6B!important}
+#egwS{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}#egwS>b{grid-column:1/-1;font-size:var(--u-t3,13px);text-align:left}
+#egwS button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px;border:var(--u-b,3px solid #000);border-radius:var(--u-r2,12px);background:var(--u-btn,#3D3958);color:#fff;font:800 var(--u-t3,13px)/1.2 inherit;font-family:inherit;box-shadow:var(--u-s2,0 3px 0 #000)}
+#egwS button.on{background:var(--u-main,#FFB81F);color:var(--u-ink,#1C1917)}#egwS small{display:block;font-size:var(--u-t2,12px);opacity:.85}#egwS .eggi,#egwS .si{width:22px;height:26px;margin:0}
+/* 조합 스킬 단추는 판 밖으로 */
+#game.egw #skb{position:static;flex:none;width:44px;min-width:44px;height:40px;min-height:0;padding:0;overflow:hidden;font-size:0;margin:0}#game.egw #skb small{display:none}#game.egw #skb .si{width:28px;height:28px;margin:0}
+/* 2안: 상점을 오른쪽 세로줄로 */
+#game.egw2{display:grid!important;grid-template:auto auto minmax(0,1fr)/minmax(0,1fr) 112px}
+#game.egw2 header,#game.egw2 #duoV{grid-column:1/-1}#game.egw2 main{grid-column:1;grid-row:3}
+#game.egw2 footer{grid-column:2;grid-row:3;display:flex;flex-direction:column;min-height:0;height:auto;max-height:none;width:auto;margin:0;padding:5px 4px;gap:5px;border-top:0;border-left:3px solid #000;box-sizing:border-box;overflow:hidden}
+#game.egw2 footer .bar{display:flex;flex-direction:column;gap:5px;padding:0;margin:0;height:auto;flex:none}#game.egw2 footer .bar>*{width:100%;box-sizing:border-box;margin:0!important}
+#game.egw2 .tabs{display:flex;flex-direction:row;gap:4px;margin:0;padding:0;flex:none}#game.egw2 .tabs button{flex:1;min-width:0;min-height:44px;padding:0;font-size:12px;line-height:1.15;overflow:hidden}
+#game.egw2 .sh{grid-template-columns:1fr 1fr!important;max-height:none!important;height:auto!important;flex:1 1 0;min-height:0;overflow-y:auto;margin:0;padding:0 0 4px;gap:4px!important;align-content:start}
+#game.egw2 .tabs button{font-size:0!important;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:3px!important;height:50px}#game.egw2 .tabs button>*{display:none!important}
+#game.egw2 .tabs button>.si:first-child{display:block!important;width:26px;height:26px;margin:0}#game.egw2 .tabs button::after{display:block;font-size:13px;font-weight:800;line-height:15px;content:"타워"}#game.egw2 .tabs #t2::after{content:"새"}
+#game.egw2 .bar #nxt{padding:3px 5px!important;min-height:44px}#game.egw2 #nxt b{font-size:14px!important;white-space:normal!important;line-height:1.1;overflow:visible!important;letter-spacing:-.5px}#game.egw2 #nxt::after,#game.egw2 #nxt>i{display:none}
