@@ -6,7 +6,7 @@
    - 도둑을 잡으면 알이 떨어짐(EGW.dropT초 뒤 저절로 돌아감, 주인이 누르면 바로, 다른 새가 지나가면 주워 감)
    - 둥지마다 알 EGW.N개, 다 잃으면 짐. EGW.T초가 되면 알이 많이 남은 쪽 승, 같으면 다음 한 알. 마지막 EGW.last초는 한 마리가 알을 하나씩 더 듦
    - p.life = 남은 알 비율×100(컴퓨터 판단이 목숨 0~100을 보므로). 알 회복 없음. smoke egw */
-const EGW={on:/[?&](egw|try)=/.test(typeof location!=='undefined'?location.search:''),sel:0,pend:0,N:20,T:240,last:60,dropT:6,slow:1,
+const EGW={on:/[?&](egw|try)=1/.test(typeof location!=='undefined'?location.search:''),sel:0,pend:0,N:20,T:240,last:60,dropT:6,slow:1,
  L:{1:{C:11,R:7,n:'넓은 판'},2:{C:7,R:11,n:'긴 판'}},ai:{N:4.6,M:3.4,H:2.6,X:1.9,Z:1.4,A:1.6},
  want:u=>{const d=u.cp?1:u.bp.dm||1;return(d>=13?5:d>=9?4:d>=4?3:d>=2?2:1)+(S.t>=EGW.T-EGW.last?1:0)+(EGW.mad(u.owner)?1:0)},
  mdN:3,mad:i=>{const a=S.pl[i],b=S.pl[i===0?DUO.opp:0];return EGW.mdN>0&&b.eggs-a.eggs>=EGW.mdN}/* 지고 있는 쪽(알 mdN개 이상 뒤짐) 새는 화나서 알을 하나 더 묾 */};
@@ -20,22 +20,25 @@ EGW.up=function(p,x,y){/* 알 들고 가운데 줄로 가는 길 */const g=p.gri
 EGW.hp=1.4;EGW.hk=0;EGW.sdk=4;EGW.pow=()=>EGW.hp*(1+EGW.hk*S.t/60)*(S.t>EGW.T?1+EGW.sdk*(S.t-EGW.T)/60:1);
 (function(){if(typeof DUO==='undefined'||!DUO.on)return;
  const O=DUO.opp,TH=new Map(),isT=()=>!!(S&&S.egw);
- const thief=b=>{let q=TH.get(b);if(!q){q=Object.create(b);q.sp=b.sp*EGW.slow;q.stealth=0;q.over=0;TH.set(b,q)}return q};/* 도둑은 숨지 못함(속도 EGW.slow배) */
+ const thief=b=>{let q=TH.get(b);if(!q){q=Object.create(b);q.sp=b.sp*EGW.slow;q.stealth=0;q.over=0;q.bur=null;q.egO=b;TH.set(b,q)}return q};/* 도둑은 숨지 못함(속도 EGW.slow배) */
  const nestN=p=>p.eggs-p.units.reduce((s,u)=>s+(u.egb||0),0)-p.drops.reduce((s,d)=>s+d.n,0);EGW.nestN=nestN;
  const setLife=p=>{p.life=Math.max(0,Math.round(p.eggs/EGW.N*100))};
- const grab=(p,u,n)=>{u.egb=(u.egb||0)+n;if(!u.bp0){u.bp0=u.bp;u.bp=thief(u.bp)}u.path=null;u.pi=0;u.utd=1;if(p.id===0&&!S.sim){try{sfx('alarm')}catch(e){}EGW.fx(p,u,'grab')}else if(!S.sim)EGW.fx(p,u,'grab')};
- const _st=start;start=function(gs){EGW.pend=DUO.pend&&EGW.sel&&(gs||EGW.on)&&!EGW.net()?EGW.sel:0;if(!gs)EGW.off();try{return _st.apply(this,arguments)}finally{EGW.pend=0}};
+ /* 도둑 옷: 도중에 새가 바뀌면(알 부화·시조새 착륙) 새 몸에 다시 입힘 */const dress=u=>{if(u.bp.egO)return;u.bp0=u.bp;u.bp=thief(u.bp);u.bur=0/* 알을 들면 땅굴에도 못 숨음 */};
+ const letGo=(p,u)=>{if(u.carry)craneDrop(p,u,false)};/* 타워를 든 채 사라지면 그 타워가 영영 안 돌아옴 */
+ const grab=(p,u,n)=>{u.egb=(u.egb||0)+n;dress(u);u.path=null;u.pi=0;u.utd=1;if(p.id===0&&!S.sim){try{sfx('alarm')}catch(e){}EGW.fx(p,u,'grab')}else if(!S.sim)EGW.fx(p,u,'grab')};
+ const _st=start;start=function(gs){EGW.pend=DUO.pend&&EGW.sel&&(gs||EGW.on)&&!EGW.net()?EGW.sel:0;if(!gs)EGW.off();if(!EGW.pend)EGW.setOv(0);try{const r=_st.apply(this,arguments);if(isT()&&!S.sim){/* js/nest.js start가 둘레 장식을 다시 켜 놓은 것 */try{ART.nestMode&&ART.nestMode(true)}catch(e){}resize()}return r}finally{EGW.pend=0}};
+ /* 2인 대전 수치는 이 판 동안만 바꿈(연달아 해도 원래 값을 잃지 않게 한 번만 적어 둠) */EGW.setOv=on=>{if(on&&!EGW.ovS)EGW.ovS=[DUO.ov];if(EGW.ovS)DUO.ov=on?{...(EGW.ovS[0]||{}),mig0:0,late1:1e9,late2:1e9}:EGW.ovS[0];if(!on)EGW.ovS=null};
  EGW.net=()=>typeof NET!=='undefined'&&!!NET.role;
- const _di=duoInit;duoInit=function(){if(EGW.pend){DUO.ov0=DUO.ov;DUO.ov={...(DUO.ov||{}),mig0:0,late1:1e9,late2:1e9};S.egw={k:EGW.pend,st:{},sd:0};[0,O].forEach(i=>{const p=S.pl[i];p.eggs=EGW.N;p.drops=[];S.egw.st[i]=0})}else if(DUO.ov&&DUO.ov.late1===1e9){DUO.ov=DUO.ov0||null}
+ const _di=duoInit;duoInit=function(){EGW.setOv(EGW.pend);if(EGW.pend){S.egw={k:EGW.pend,st:{},sd:0};[0,O].forEach(i=>{const p=S.pl[i];p.eggs=EGW.N;p.drops=[];S.egw.st[i]=0})}
   const r=_di.apply(this,arguments);if(isT()&&!S.sim)EGW.view();return r};
  /* 둥지에 닿음: 알이 있으면 들고 되돌아 뜀(1을 돌려주면 새가 판에 남음) */
- const _es=escape;escape=function(p,u){if(!isT()||p.eggs===undefined)return _es.apply(this,arguments);const n=Math.min(nestN(p),EGW.want(u));if(n<=0)return;grab(p,u,n);return 1};
- const home=(p,u)=>{/* 가운데를 넘음: 훔치기 성공 */const L=p.life,n=u.egb,o=S.pl[p.id===0?O:0];p.eggs=Math.max(0,p.eggs-n);S.egw.st[o.id]+=n;const b=u.bp;u.bp=u.bp0;_es(p,u);u.bp=b;p.lkR=null;o.stR=null;setLife(p);if(S.egw.sd)p.life=0;if(!S.sim)EGW.fx(p,u,'home',n)};
+ const _es=escape;escape=function(p,u){if(!isT()||p.eggs===undefined)return _es.apply(this,arguments);const n=Math.min(nestN(p),EGW.want(u));if(n<=0)return letGo(p,u);grab(p,u,n);return 1};
+ const home=(p,u)=>{/* 가운데를 넘음: 훔치기 성공 */const L=p.life,n=u.egb,o=S.pl[p.id===0?O:0];p.eggs=Math.max(0,p.eggs-n);S.egw.st[o.id]+=n;letGo(p,u);/* 목숨 훔치기는 여기서도 끔(step 밖이라 8인 값이 쓰여 훔친 쪽 목숨이 어긋남) */const b=u.bp,ls=BAL.lsK;u.bp=u.bp0;BAL.lsK=0;try{_es(p,u)}finally{BAL.lsK=ls}u.bp=b;p.lkR=null;o.stR=null;setLife(p);if(S.egw.sd)p.life=0;if(!S.sim)EGW.fx(p,u,'home',n)};
  const drop=(p,u)=>{let c={x:NEST.cx,y:NEST.cy},bd=1e9;for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){if(p.grid[y][x])continue;const d=Math.hypot(cellX(x,y)-u.x,cellY(y)-u.y);if(d<bd){bd=d;c={x,y}}}/* 타워에 가리지 않게 가장 가까운 빈 칸 */p.drops.push({x:cellX(c.x,c.y),y:cellY(c.y),n:u.egb,t:EGW.dropT,a:p.ai?(EGW.ai[diff]||3)*(.7+Math.random()*.6):0});if(!S.sim)EGW.fx(p,u,'drop')};
  EGW.back=(p,d,tap)=>{const i=p.drops.indexOf(d);if(i<0)return;p.drops.splice(i,1);if(!S.sim)EGW.fx(p,d,tap?'tap':'back')};
  const tick=(dt,was)=>{for(const i of[0,O]){const p=S.pl[i];
    for(const u of was[i])if(u.hp<=0&&!p.units.includes(u))drop(p,u);
-   p.units=p.units.filter(u=>{if(!u.egb)return true;const fly=u.bp.t==='A'&&!(u.gr>0);
+   p.units=p.units.filter(u=>{if(!u.egb||u.hp<=0)return true;/* 막 쓰러진 도둑은 못 넘음(다음 순간 알을 떨어뜨림) */dress(u);const fly=u.bp.t==='A'&&!(u.gr>0);
     if(fly?u.y<=cellY(0)+.05:(u.path&&u.path.up&&u.pi>=u.path.length)||u.y<=cellY(0)+.02){home(p,u);return false}
     if(u.bp.t==='G'&&(!u.path||!u.path.up)){const c=nearCell(u.x,u.y),q=EGW.up(p,c.x,c.y);if(q){u.path=q;u.pi=0}}return true});
    for(const d of p.drops.slice()){d.t-=dt;if(d.a&&(d.a-=dt)<=0){EGW.back(p,d,1);continue}if(d.t<=0){EGW.back(p,d);continue}
@@ -43,6 +46,12 @@ EGW.hp=1.4;EGW.hk=0;EGW.sdk=4;EGW.pow=()=>EGW.hp*(1+EGW.hk*S.t/60)*(S.t>EGW.T?1+
   const e=S.egw,a=S.pl[0],b=S.pl[O];
   if(!e.lw&&S.t>=EGW.T-EGW.last){e.lw=1;if(!S.sim){stgBan('막판 1분!','새가 알을 하나씩 더 들고 가요');sfx('alarm',{mul:2})}}
   if(!e.sd&&S.t>=EGW.T){if(a.eggs===b.eggs){e.sd=1;if(!S.sim){stgBan('동점!','다음 알을 훔치면 이겨요!<br>새가 점점 세져요');sfx('alarm',{mul:3})}}else{(a.eggs<b.eggs?a:b).life=0;e.to=1}}};
+ /* 헷갈린(스컹크) 하늘 도둑: 뒤로 = 둥지 쪽(원래 코드는 위로 보내서 오히려 빨리 달아남) */
+ const _cf=cnfMove;cnfMove=function(u,b,sp,dt){if(u.egb&&b.t==='A'){u.y=Math.min(NEST.Y,u.y+sp*.7*dt);return}return _cf.apply(this,arguments)};
+ /* 도둑을 복사한 새(메추라기)는 도둑 옷을 벗고 나옴 */
+ const _sa=spawnAt;spawnAt=function(t,b,...r){return _sa.call(this,t,b.egO||b,...r)};
+ /* 알파고 '사람 설계도'는 7×16 칸 번호라 이 판에선 쉼(넓은 판에서 게임이 멈췄음) */
+ const _hb=hbBuild;hbBuild=function(){return NEST&&NEST.two?null:_hb.apply(this,arguments)};const _hu=hbUp;hbUp=function(){return NEST&&NEST.two?null:_hu.apply(this,arguments)};
  const _s=step;step=function(dt){if(!isT())return _s.apply(this,arguments);if(duoHeld()||over)return _s.apply(this,arguments);
   const was={0:S.pl[0].units.filter(u=>u.egb),[O]:S.pl[O].units.filter(u=>u.egb)};if(!S.sim)VWH=p=>{const o=p.id===O;view=o?O:0;EGW.M=o};
   try{_s.apply(this,arguments)}finally{VWH=null;EGW.M=false;if(!S.sim)view=0}if(!over&&S.cdn<=0)tick(dt,was)};
@@ -51,15 +60,16 @@ EGW.hp=1.4;EGW.hk=0;EGW.sdk=4;EGW.pow=()=>EGW.hp*(1+EGW.hk*S.t/60)*(S.t>EGW.T?1+
  /* 컴퓨터 미로: 이 판 크기에 맞춘 가로 뱀(원래 설계도는 7×16용) */
  const _mz=mazeOrder;mazeOrder=function(p){if(!(NEST&&NEST.two))return _mz.apply(this,arguments);if(p.mzo)return p.mzo;const o=[],fl=Math.random()<.5;for(let r=2,i=0;r<=ROWS-2;r+=2,i++)for(let x=0;x<COLS;x++)if(x!==((i%2===0)===fl?COLS-1:0))o.push([x,r]);p.mzK='hsnake';p.mzName='가로 뱀';p.mzDem=false;return p.mzo=o};
  /* ---------- 상대 판 효과를 위쪽 판 자리로 옮기기(계산하는 동안만 EGW.M) ---------- */
- const PX=new WeakMap();EGW.px=u=>{let q=PX.get(u);if(!q){q=Object.create(u,{x:{get(){return COLS+.5-u.x}},y:{get(){return-u.y}}});PX.set(u,q)}return q};
+ const PX=new WeakMap();EGW.px=u=>{let q=PX.get(u);if(!q){q=Object.create(u,{x:{get(){return COLS+.5-u.x}},y:{get(){return-u.y}},shb:{get(){return u.shb},set(v){u.shb=v}},wgfx:{get(){return u.wgfx},set(v){u.wgfx=v}}});PX.set(u,q)}return q};
  const mx=x=>COLS+.5-x,my=y=>2*BH-y,mU=u=>u&&u.bp&&u.x!==undefined?EGW.px(u):u;
- const _a=artFx;artFx=function(n,a){if(EGW.M&&a){a={...a};if(a.x!=null)a.x=mx(a.x);if(a.y!=null)a.y=my(a.y);if(a.tx!=null)a.tx=mx(a.tx);if(a.ty!=null)a.ty=my(a.ty);if(a.u)a.u=mU(a.u)}return _a.call(this,n,a)};
- if(typeof PXS!=='undefined'&&PXS.play){const f=PXS.play;PXS.play=function(n,x,y,...r){return EGW.M?f.call(this,n,mx(x),my(y),...r):f.apply(this,arguments)}}
- if(typeof PFX!=='undefined'&&PFX.play){const f=PFX.play;PFX.play=function(n,x,y,...r){return EGW.M?f.call(this,n,mx(x),my(y),...r):f.apply(this,arguments)}}
- if(typeof popTxt==='function'){const f=popTxt;popTxt=function(u,...r){return f.call(this,EGW.M?mU(u):u,...r)}}
+ /* 한 번만 뒤집기: 안쪽 그림 함수가 PXS·artFx를 다시 불러도 또 뒤집지 않게 */const one=f=>{const m=EGW.M;EGW.M=false;try{return f()}finally{EGW.M=m}};
+ const _a=artFx;artFx=function(n,a){/* 조금 뒤에 뜨는 그림(부화·착륙)은 계산이 끝난 다음이라 새가 어느 판인지 봄 */const late=!EGW.M&&a&&a.u&&n!=='bird'&&isT()&&!S.sim&&S.pl[O].units.includes(a.u);if((EGW.M||late)&&a){a={...a};if(a.x!=null)a.x=mx(a.x);if(a.y!=null)a.y=my(a.y);if(a.tx!=null)a.tx=mx(a.tx);if(a.ty!=null)a.ty=my(a.ty);if(n==='flame')a.a+=Math.PI;if(a.pts)a.pts=a.pts.map(q=>[mx(q[0]),my(q[1]),q[2]]);if(a.u)a.u=mU(a.u)}return one(()=>_a.call(this,n,a))};
+ if(typeof PXS!=='undefined'&&PXS.play){const f=PXS.play;PXS.play=function(n,x,y,...r){return EGW.M?one(()=>f.call(this,n,mx(x),my(y),...r)):f.apply(this,arguments)}}
+ if(typeof PFX!=='undefined'&&PFX.play){const f=PFX.play;PFX.play=function(n,x,y,...r){return EGW.M?one(()=>f.call(this,n,mx(x),my(y),...r)):f.apply(this,arguments)}}
+ if(typeof popTxt==='function'){const f=popTxt;popTxt=function(u,...r){return EGW.M?one(()=>f.call(this,mU(u),...r)):f.call(this,u,...r)}}
  if(typeof dmgPop==='function'){const f=dmgPop;dmgPop=function(u,...r){if(EGW.M)return;return f.call(this,u,...r)}}
  if(typeof popAt==='function'){const f=popAt;popAt=function(x,y,...r){return EGW.M?undefined:f.call(this,x,y,...r)}}
- {const f=beamU;beamU=function(a,b,c){return EGW.M?f.call(this,mU(a),mU(b),c):f.apply(this,arguments)}}
+ {const f=beamU;beamU=function(a,b,c){return EGW.M?one(()=>f.call(this,mU(a),mU(b),c)):f.apply(this,arguments)}}
  {const S0=typeof SFX!=='undefined'&&SFX.play;if(S0)SFX.play=function(n){if(EGW.M&&!/leak|steal/.test(n))return;return S0.apply(this,arguments)}}
  /* 두 판을 한 번에 그림: 그리는 동안만 내 판에 상대 판의 타워·새를 음수 줄로 더함 */
  const TX=new WeakMap(),tpx=t=>{let q=TX.get(t);if(!q){q=Object.create(t,{carrier:{get(){return t.carrier&&EGW.px(t.carrier)}},kick:{get(){return t.kick},set(v){t.kick=v}}});TX.set(t,q)}return q};
@@ -75,7 +85,7 @@ EGW.cam=function(w,h){const a=w/h,v=new THREE.Vector3(),W=COLS+.5,H=2*BH;Cam.asp
  XK=xk;Sc.scale.x=XK;set(z,xk,cy)};
 /* ---------- 화면 ---------- */
 EGW.egg=(c='#FFF7E0')=>`<svg class="eggi" viewBox="0 0 40 48"><path d="M20 3c9 0 17 14.5 17 25a17 17 0 0 1-34 0C3 17.5 11 3 20 3z" fill="${c}" stroke="#000" stroke-width="4"/><path d="M12 15c1.5-3.5 4-6 6.5-6.5" stroke="#fff" stroke-width="3.5" stroke-linecap="round" fill="none"/></svg>`;
-EGW.off=function(){const g=$('game');if(!g||!g.classList)return;if(EGW.gp){Sc.remove(EGW.gp);EGW.gp=null}if(EGW.skP){const k=$('skb');EGW.skP.append(k);EGW.skP=null}g.classList.remove('egw','egw1','egw2');document.querySelectorAll('.egn').forEach(e=>e.remove())};
+EGW.off=function(){const g=$('game');if(!g||!g.classList)return;if(EGW.gp){Sc.remove(EGW.gp);EGW.gp.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose()});EGW.gp=null}if(EGW.skP){EGW.skP.append($('skb'));EGW.skP=null}g.classList.remove('egw','egw1','egw2');document.querySelectorAll('.egn').forEach(e=>e.remove())};
 EGW.view=function(){const g=$('game');g.classList.add('egw','egw'+S.egw.k);g.classList.remove('swp');try{ART.nestMode&&ART.nestMode(true)}catch(e){}
  const k=$('skb');if(k&&!EGW.skP){EGW.skP=k.parentNode;(S.egw.k===2?document.querySelector('#game footer'):document.querySelector('#game .bar')).append(k)}
  const m=document.querySelector('#game main');for(const w of['op','me']){const e=document.createElement('div');e.className='egn '+w;m.append(e)}
@@ -114,5 +124,5 @@ EGW.fx=function(p,u,k,n){const o=p.id!==0,x=o?COLS+.5-u.x:u.x,y=o?-u.y:u.y,M=EGW
  /* 난이도 창에서 판 고르기 */
  const _w=duoWin;duoWin=function(){const r=_w.apply(this,arguments);let b=$('egwS');const on=EGW.on&&!!DUO.win;if(!b&&on){b=document.createElement('div');b.id='egwS';b.innerHTML='<b></b>'+[[0,'원래 판','목숨 100'],[1,'알 훔치기','넓은 판'],[2,'알 훔치기','긴 판']].map(([k,n,d])=>`<button type="button" data-k="${k}">${k?EGW.egg():si('heart')}<span>${n}<small>${d}</small></span></button>`).join('');b.firstChild.textContent='어떤 판에서 할까요?';const m=$('mPlay');m.parentNode.insertBefore(b,m);b.onclick=e=>{const q=e.target.closest('button');if(!q)return;EGW.sel=+q.dataset.k;try{sfx('click')}catch(x){}duoWin()}}
   if(b){b.style.display=on?'':'none';b.querySelectorAll('button').forEach(q=>q.classList.toggle('on',+q.dataset.k===EGW.sel))}return r};
- const hm=$('home');if(hm){const o=hm.onclick;hm.onclick=function(){const r=o&&o.apply(this,arguments);EGW.off();return r}}
+ const hm=$('home');if(hm){const o=hm.onclick;hm.onclick=function(){const r=o&&o.apply(this,arguments);EGW.off();if(EGW.setOv)EGW.setOv(0);if(NEST&&NEST.two){/* 처음 화면으로 나가면 바로 7×16 */NEST=null;setBoard(7,16)}return r}}
 })();
