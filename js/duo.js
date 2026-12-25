@@ -12,7 +12,7 @@ function duoInc(on){for(const k in DUO.inc){const u=UB[k];if(!u)continue;if(u.in
  const v=UB.voltbat;if(v){if(v.x0===undefined)v.x0=v.x||'';v.x=on?v.x0.replace(/ · 라이프 흡수 3/,''):v.x0}}/* 전기 박쥐: 2인에선 흡혈이 없으니 설명에서도 뺌 */
 /* ❤️ 2인 대전엔 목숨 회복이 없음(사용자 12-24): 뚫을 때 훔치기 lsK 0 · 흡혈 새(game.js escape) · 하트 알(duoegg.js) */
 const duoBal=()=>({lsK:0,...(DUO.bal[S&&S.net?'M':diff]||DUO.bal.M),...(DUO.ov||{})});
-function duoSV(){const d=SV.duo;return SV.duo=d&&typeof d==='object'?d:{w:0,l:0}}
+function duoSV(egw){const k=egw?'egwR':'duo',d=SV[k];return SV[k]=d&&typeof d==='object'?d:{w:0,l:0}}/* egw: 알 훔치기 전적은 따로 */
 /* 판을 만든 뒤(start·손님 gStart) 나머지 여섯 자리를 비움 */
 function duoInit(){S.duo=1;duoInc(1);S.hold=null;REC=null;const nm=p=>String(p.name||'').replace(/^\d+번 /,'').replace(/^[^가-힣A-Za-z0-9]+/,'');
  S.pl.forEach((p,i)=>{if(i===0||i===DUO.opp){p.name=nm(p)||(i?'상대':'나');return}p.alive=false;p.ai=false;p.cfg=null;p.units=[];p.grid.forEach(r=>r.fill(null));p.life=0;p.dieT=0;p.hero=null;p.name=''});
@@ -44,13 +44,13 @@ const duoHeld=()=>!!(S&&S.duo&&S.hold);
   duoHud(1);if(!S.duoY)duoKO(win,draw);return r};
  const _r=rewardUI;rewardUI=function(win){if(!S||!S.duo)return _r.apply(this,arguments);const e=$('ew');if(!e||S.sim||S.rwd)return;S.rwd=1;
   /* 깃털: 이기면 8인 우승의 절반(온라인은 2), 지면 1, 1분 안에 끝나면 없음. 8인 우승 수(SV.wins)는 건드리지 않음 */
-  const d=duoSV(),draw=!win&&!S.pl[0].alive&&!S.pl[DUO.opp].alive,c=S.t<60?0:win?(S.net?2:duoCoin(diff)):1;if(win)d.w++;else if(!draw)d.l++;{const q=DUO.ser||(DUO.ser=[0,0]);if(win)q[0]++;else if(!draw)q[1]++}SV.coins+=c;svSave();
+  const d=duoSV(S.egw),draw=!win&&!S.pl[0].alive&&!S.pl[DUO.opp].alive,c=S.t<60?0:win?(S.net?2:duoCoin(diff)):1;if(win)d.w++;else if(!draw)d.l++;{const q=DUO.ser||(DUO.ser=[0,0]);if(win)q[0]++;else if(!draw)q[1]++}SV.coins+=c;svSave();
   e.innerHTML=`<div class="rw">${c?`${si('feather')} 깃털 +${c} · `:''}2인 대전 ${d.w}승 ${d.l}패</div>`};
  const _u=resultUI;resultUI=function(){if(!S||!S.duo)return _u.apply(this,arguments);const e=$('eres');if(!e||S.sim)return;const a=S.pl[0],b=S.pl[DUO.opp],q=s=>{const n=document.createElement('span');n.textContent=s;return n.innerHTML};
   const row=(n,x,y,f)=>`<tr><td class="${x>y?'dw':''}">${f?f(x):x}</td><th>${n}</th><td class="${y>x?'dw':''}">${f?f(y):y}</td></tr>`;
   e.innerHTML=`<table class="dut"><tr class="nmr"><td class="me${a.alive?' win':''}">${q(a.name)}</td><th>${DUO.ser&&DUO.ser[0]+DUO.ser[1]>1?`<b class="dus2">${DUO.ser[0]} : ${DUO.ser[1]}</b>`:'대'}</th><td class="op${b.alive?' win':''}">${q(b.name)}</td></tr>`+
    row('남은 목숨',Math.max(0,Math.round(a.life)),Math.max(0,Math.round(b.life)))+row('인컴',a.income,b.income,v=>'+'+v)+row('준 피해',Math.round(a.dealt||0),Math.round(b.dealt||0))+(typeof DEG!=='undefined'&&DEG.on?row('황금알',(S.dle||[]).filter(e=>e[1]===0).length,(S.dle||[]).filter(e=>e[1]===DUO.opp).length):row('막은 새',a.kills||0,b.kills||0))+'</table>'+duoGraph()+'<p id="duoM" class="m"></p>'};
- const _ae=aiEnd;aiEnd=function(win){if(!S||!S.duo)return _ae.apply(this,arguments);const w=SV.wins;SV.wins=win&&duoSV().w===1?1:2;try{return _ae.apply(this,arguments)}finally{SV.wins=w}};
+ const _ae=aiEnd;aiEnd=function(win){if(!S||!S.duo)return _ae.apply(this,arguments);const w=SV.wins;SV.wins=win&&duoSV(S.egw).w===1?1:2;try{return _ae.apply(this,arguments)}finally{SV.wins=w}};
  const ag=$('again');if(ag){const o=ag.onclick;ag.onclick=function(){if(S&&S.duo){if(!S.net){$('end').style.display='none';DUO.pend=1;DUO.re=DUO.now;return start()}if(NET.again()){ag.disabled=true;ag.innerHTML='상대를 기다려요';return}return duoRe(-1)}return o&&o.apply(this,arguments)}}
  const hm=$('home');if(hm){const o=hm.onclick;hm.onclick=function(){const d=S&&S.duo,r=o.apply(this,arguments);DUO.ser=DUO.re=null;if(d||$('game').classList.contains('duom'))duoOff();const a=$('again'),E=$('end');if(a&&a._t0){a.innerHTML=a._t0;a.disabled=false}E.classList.remove('duor','lose');return r}}
  {const f0=finish;finish=function(){const a=$('again');if(a&&a._t0&&!(S&&S.duo)){a.innerHTML=a._t0;a.disabled=false}return f0.apply(this,arguments)}}
