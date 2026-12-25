@@ -3,19 +3,43 @@
 .eggi{width:17px;height:21px;vertical-align:-4px;margin-right:3px}
 #game.egw .dus em{display:flex;align-items:center;justify-content:center}
 .egn{position:absolute;left:0;top:0;z-index:4;pointer-events:none;min-width:26px;text-align:center;font:400 22px/1 var(--u-font,"Black Han Sans");color:#fff;-webkit-text-stroke:5px #000;paint-order:stroke}
-.egn.low{color:#FFD23F}#tm.egl{color:#FF7A6B!important}
+.egn.low{color:#FFD23F}#egT.egl{color:#FF7A6B}
 #egwS{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}#egwS>b{grid-column:1/-1;font-size:var(--u-t3,13px);text-align:left}
 #egwS button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px;border:var(--u-b,3px solid #000);border-radius:var(--u-r2,12px);background:var(--u-btn,#3D3958);color:#fff;font:800 var(--u-t3,13px)/1.2 inherit;font-family:inherit;box-shadow:var(--u-s2,0 3px 0 #000)}
 #egwS button.on{background:var(--u-main,#FFB81F);color:var(--u-ink,#1C1917)}#egwS small{display:block;font-size:var(--u-t2,12px);opacity:.85}#egwS .eggi,#egwS .si{width:22px;height:26px;margin:0}
-/* 조합 스킬 단추는 판 밖으로 */
-#game.egw #skb{position:static;flex:none;width:44px;min-width:44px;height:40px;min-height:0;padding:0;overflow:hidden;font-size:0;margin:0}#game.egw #skb small{display:none}#game.egw #skb .si{width:28px;height:28px;margin:0}
-/* 2안: 상점을 오른쪽 세로줄로 */
+/* ---------- 머리줄: 왼쪽 = 안내 자리, 시계는 두 이름 칸 사이 ---------- */
+#game.egw header{padding:4px 6px;gap:6px}#game.egw header>span:not(:last-child),#game.egw #snd,#game.egw #dxb{display:none}#game.egw header>span:last-child{flex:none;display:flex;gap:6px}
+#game.egw header #nxt{display:flex;flex:1 1 0;height:44px}
+#game.egw #duoV{grid-template-columns:1fr 62px 1fr;padding:4px 6px;gap:3px}#game.egw #duoV>i .si{display:none}#egT{font:400 var(--u-t6,22px)/1 var(--u-font,"Black Han Sans");color:var(--u-yl,#FFD23F);font-style:normal;white-space:nowrap}
+#game.egw .dus{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:4px;align-items:center;padding:2px 6px 4px;cursor:default}#game.egw .dus.op{grid-template-columns:auto minmax(0,1fr)}#game.egw .dus p{grid-row:1;grid-column:1}#game.egw .dus.op p{grid-column:2}#game.egw .dus small{grid-row:1;grid-column:2;letter-spacing:-.4px}#game.egw .dus.op small{grid-column:1}#game.egw .dus .dul{grid-column:1/-1}#game.egw .dus .dte .si+.si{margin-left:-3px}
+/* 안내 말·타워 이름표·누르는 카드 이름은 모두 머리줄 왼쪽 칸에(둥지·가운데 줄·도둑을 안 가리게). --egt = 판 위쪽까지의 높이 */
+#game.egw main{overflow:visible}#game.egw #cv{touch-action:none}#game.egw #cdn{background:none}
+#game.egw main>#toast,#game.egw main>#tip,#game.egw main>#ispN,#game.egw main>#stgB{position:absolute;left:5px!important;right:auto!important;top:calc(4px - var(--egt,100px))!important;bottom:auto!important;transform:none!important;width:calc(100% - 114px)!important;max-width:none!important;height:auto;min-height:46px;margin:0;padding:3px 8px;box-sizing:border-box;border:var(--u-b2,2px solid #000);border-radius:var(--u-r2,12px);background:var(--u-in,#121020);color:#fff;opacity:1;box-shadow:none;text-align:left;font-size:var(--u-t2,12px);line-height:1.3;white-space:normal;word-break:keep-all;pointer-events:none}
+#game.egw main>#toast[style*="block"],#game.egw main>#tip[style*="block"]{display:flex!important;flex-wrap:wrap;align-items:center;align-content:center;column-gap:3px}
+#game.egw main>#tip{z-index:8}#game.egw main>#ispN{z-index:9;background:var(--u-in,#121020)!important;transition:none!important}#game.egw main>#toast{z-index:10;border-color:var(--u-yl,#FFD23F)}
+#game.egw:not(.ispt) main>#ispN{visibility:hidden}
+#game.egw main>#stgB{z-index:11;display:flex;flex-direction:column;justify-content:center;background:var(--u-bad,#B91C1C);text-shadow:none;animation:none;visibility:hidden}#game.egw main>#stgB.on{animation:egB 3.2s linear forwards}#game.egw #stgB b{font-size:var(--u-t5,18px);line-height:1.1}#game.egw #stgB small{font-size:var(--u-t2,12px);line-height:1.2;margin:1px 0 0}#game.egw #stgB br{display:none}
+@keyframes egB{0%{visibility:visible;scale:.9}6%{scale:1.04}12%{scale:1}99%{visibility:visible}100%{visibility:hidden}}
+#game.egw #shpv{left:5px!important;top:4px!important;z-index:12;width:calc(100% - 112px);height:46px;box-sizing:border-box;padding:0 8px}#game.egw #shpv img{height:42px;width:42px}
+/* ---------- 돈 줄: 돈 · 인컴(다음 돈까지 차오르는 줄) · 조합 스킬 ---------- */
+#egI{position:relative;overflow:hidden;gap:4px!important;color:#34D399}#egI small{font-size:var(--u-t2,12px);font-weight:800;color:#A7F3D0}#egI::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:var(--q,0);background:#34D399}
+#game.egw #skb{position:relative;inset:auto;transform:none;flex:1 1 0;width:auto;min-width:44px;height:40px;min-height:0;margin:0;padding:0 6px 0 3px;display:grid;grid-template:1fr 1fr/28px minmax(0,1fr);column-gap:4px;align-items:center;text-align:left;overflow:hidden}
+#game.egw #skb i{grid-row:1/3;margin:0;line-height:1}#game.egw #skb .si{width:26px;height:26px;margin:0}#game.egw #skb b{align-self:end;font-size:var(--u-t2,12px);line-height:14px;white-space:nowrap;overflow:hidden;text-overflow:clip}#game.egw #skb small{align-self:start;display:block;margin:0;font-size:var(--u-t1,11px);line-height:13px;white-space:nowrap;overflow:hidden}#game.egw #skb small .si{width:12px;height:12px}
+/* ---------- 1안: 판은 폭에 꼭 맞는 높이만, 남는 높이는 상점이 씀 ---------- */
+#game.egw1 main{flex:0 1 auto;width:100%;aspect-ratio:390/420}#game.egw1 footer{flex:1 0 276px;min-height:0;margin:0 auto;display:flex;flex-direction:column}#game.egw1.s3 .sh{flex:1 1 0;height:auto;min-height:0}
+#game.egw1.isp1 #egI{display:none!important}#game.egw1.isp1 #skb{flex:0 0 40px;min-width:0;padding:0 4px;grid-template:1fr/28px}#game.egw1.isp1 #skb b,#game.egw1.isp1 #skb small{display:none}#game.egw1.isp1 #skb i{grid-row:1}
+/* ---------- 2안: 상점을 오른쪽 세로줄로 ---------- */
 #game.egw2{display:grid!important;grid-template:auto auto minmax(0,1fr)/minmax(0,1fr) 112px}
-#game.egw2 header,#game.egw2 #duoV{grid-column:1/-1}#game.egw2 main{grid-column:1;grid-row:3}
-#game.egw2 footer{grid-column:2;grid-row:3;display:flex;flex-direction:column;min-height:0;height:auto;max-height:none;width:auto;margin:0;padding:5px 4px;gap:5px;border-top:0;border-left:3px solid #000;box-sizing:border-box;overflow:hidden}
-#game.egw2 footer .bar{display:flex;flex-direction:column;gap:5px;padding:0;margin:0;height:auto;flex:none}#game.egw2 footer .bar>*{width:100%;box-sizing:border-box;margin:0!important}
-#game.egw2 .tabs{display:flex;flex-direction:row;gap:4px;margin:0;padding:0;flex:none}#game.egw2 .tabs button{flex:1;min-width:0;min-height:44px;padding:0;font-size:12px;line-height:1.15;overflow:hidden}
-#game.egw2 .sh{grid-template-columns:1fr 1fr!important;max-height:none!important;height:auto!important;flex:1 1 0;min-height:0;overflow-y:auto;margin:0;padding:0 0 4px;gap:4px!important;align-content:start}
-#game.egw2 .tabs button{font-size:0!important;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:3px!important;height:50px}#game.egw2 .tabs button>*{display:none!important}
-#game.egw2 .tabs button>.si:first-child{display:block!important;width:26px;height:26px;margin:0}#game.egw2 .tabs button::after{display:block;font-size:13px;font-weight:800;line-height:15px;content:"타워"}#game.egw2 .tabs #t2::after{content:"새"}
-#game.egw2 .bar #nxt{padding:3px 5px!important;min-height:44px}#game.egw2 #nxt b{font-size:14px!important;white-space:normal!important;line-height:1.1;overflow:visible!important;letter-spacing:-.5px}#game.egw2 #nxt::after,#game.egw2 #nxt>i{display:none}
+#game.egw2 header,#game.egw2 #duoV{grid-column:1/-1}#game.egw2 main{grid-column:1;grid-row:3}#game.egw2 main>#toast,#game.egw2 main>#tip,#game.egw2 main>#ispN,#game.egw2 main>#stgB{width:calc(100% - 2px)!important}
+#game.egw2 footer{position:relative;grid-column:2;grid-row:3;display:flex;flex-direction:column;min-height:0;height:auto;max-height:none;width:auto;margin:0;padding:4px 4px 6px;gap:5px;border-top:0;border-left:3px solid #000;box-sizing:border-box;overflow:hidden}
+#game.egw2 footer .bar{position:static;display:flex;flex-direction:column;gap:4px;padding:0;margin:0;height:auto;flex:none}#game.egw2 footer .bar>*{width:100%;box-sizing:border-box;margin:0!important;flex:none}#game.egw2 .bar>#egI{min-height:28px;justify-content:center}#game.egw2 #egI b{font-size:16px!important}
+#game.egw2 .tabs{display:flex;flex-direction:row;gap:4px;margin:0;padding:0;flex:none}#game.egw2 .tabs button{flex:1;min-width:0;height:46px;padding:2px 0 0!important;font-size:0!important;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;overflow:hidden}#game.egw2 .tabs button>*{display:none!important}
+#game.egw2 .tabs button>.si:first-child{display:block!important;width:24px;height:24px;margin:0}#game.egw2 .tabs button::after{display:block;font-size:13px;font-weight:800;line-height:14px;content:"타워"}#game.egw2 .tabs #t2::after{content:"새"}
+#game.egw2.s3 .sh{grid-template-columns:1fr 1fr!important;grid-auto-rows:49px;max-height:none!important;height:auto!important;flex:1 1 0;min-height:0;overflow-y:auto;margin:0;padding:0 0 4px!important;gap:4px!important;align-content:start}
+#game.egw2.s3 .sh button{height:49px}#game.egw2.s3 .sh button.pic>i{height:21px}#game.egw2.s3 .sh button.pic>i img{width:27px;height:27px;margin:0 0 -5px}
+#game.egw2 #skb{flex:none;width:100%;padding:0 2px;grid-template-columns:24px minmax(0,1fr);column-gap:3px}#game.egw2 #skb .si{width:23px;height:23px}#game.egw2 #skb b,#game.egw2 #skb small{letter-spacing:-.7px}#game.egw2 #skb small .si{display:none}#game.egw2.s3 .sh button.tch>i{height:27px}#game.egw2.s3 .sh button.tch>i .si{width:25px;height:25px}#game.egw2.s3 .sh button.tch.tchA>span{font-size:0}#game.egw2.s3 .sh button.tch.tchA>span::after{content:"다시 보기";font-size:11px;letter-spacing:-.6px}
+#game.egw2.isp1 #skb{visibility:hidden}
+/* 2안에서 타워를 고르면 강화·철거가 세로줄 맨 아래(엄지 자리)에 겹쳐 뜸 → 상점·판 크기가 안 바뀜 */
+#game.egw2.isp1 .bar>#ispU,#game.egw2.isp1 .bar>#ispD{position:absolute!important;top:auto;left:4px;right:4px;width:auto;z-index:8;outline:5px solid var(--u-win,#1D1B2C);outline-offset:0}#game.egw2.isp1 .bar>#ispU{bottom:6px;height:52px}#game.egw2.isp1 .bar>#ispD{bottom:68px;height:42px}
+@media (max-width:380px){#game.egw2{grid-template-columns:minmax(0,1fr) 106px}}
+#game.egw2 #shU button:not(.k4){gap:0 1px}#game.egw2 #shU button:not(.k4)>u:after,#game.egw2 #shU button>s:after{letter-spacing:-.8px;margin-left:0}
