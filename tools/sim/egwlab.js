@@ -1,10 +1,17 @@
-/* 알 훔치기(js/eggwar.js) 판 길이·알 흐름. node tools/sim/egwlab.js 판(1|2) 판수 난이도 ['EGW.N=25;…'] > 줄마다 한 판(JSON) */
+/* 알 훔치기(js/eggwar.js) 판 길이·알 흐름. node tools/sim/egwlab.js 판(1|2) 판수 난이도 ['EGW.N=25;…'] > 줄마다 한 판(JSON) → 요약은 python3 tools/sim/egwan.py 파일…
+   환경변수: SAME=1 두 쪽이 같은 성향(실력 차이를 없애고 눈덩이만 봄) · TIE=1 끝나기 직전에 알을 똑같이 맞춰 일부러 동점 연장을 만듦(연장 길이 재기) · A=작전 B=작전(0번·4번): cheap 100G까지의 새만 · mid 100~280G · big 280G부터 · +새이름(예 +chick·+duck) 돈을 SW(800)G까지 모아 그 새만 한꺼번에 · 빈칸=평소 AI. 한 판마다 두 작전의 자리를 바꿈
+   나오는 값: t 끝난 때 · ext 동점 연장 길이 · lead 앞선 쪽이 바뀐 횟수 · mx 가장 크게 벌어진 차이 · back 떨어진 알이 돌아간 횟수(tap은 주인이 누름) · us 새마다 [쓴 돈, 훔친 알] · R 30초마다 [시각, 알0, 알4, 인컴0, 인컴4, 새 수] */
 process.env.DATA_DIR=process.env.DATA_DIR||require('os').tmpdir();const {makeGame}=require('../../server/server.js');
 const K=+process.argv[2]||1,N=+process.argv[3]||4,D0=process.argv[4]||'M',g=makeGame(),w=g.w;w.eval(process.argv[5]||'0');
-w.eval(`window.__sim=(d,k)=>{over=false;diff=d;const D=DIFF[d],alp=d==='A',L=(alp?AIP.filter(a=>a.alpha&&!a.ret&&!a.labo):AIP.filter(a=>(!a.hell||d==='X'||d==='Z')&&!a.aonly)).slice().sort(()=>Math.random()-.5);
- const mk=c=>aiLearn({...mutG(c.g,.07),tech:c.g.tech,tech2:c.g.tech2,fav:c.fav,efav:c.g.efav,pn:c.n,fl:c.fl},c.alpha?0:D.learn||0,c.n),gs=[];for(let i=0;i<8;i++)gs.push(mk(L[i%L.length]));
- EGW.sel=k;DUO.pend=1;start(gs);if(!S.egw)return 'NO EGW';S.cdn=0;const a=S.pl[0],b=S.pl[4],R=[];let nx=30,g0=0,dr=0,tap=0,ld=0,lc=0;const bk=EGW.back;EGW.back=function(p,d,t){tap++;return bk.apply(this,arguments)};
- const has=new Set();while(!over&&S.t<900){step(.05);for(const p of[a,b])for(const u of p.units)if(u.egb&&!has.has(u)){has.add(u);g0++}const s=Math.sign(a.eggs-b.eggs);if(s&&ld&&s!==ld)lc++;if(s)ld=s;if(S.t>=nx){nx+=30;R.push([Math.round(S.t),a.eggs,b.eggs,a.income,b.income,a.units.length+b.units.length])}}EGW.back=bk;
- const tw=p=>p.grid.reduce((n,r)=>n+r.filter(Boolean).length,0),pl=bfs(a.grid,COLS>>1,0);return JSON.stringify({d,k,N:EGW.N,t:Math.round(S.t),to:S.egw.to||0,sd:S.egw.sd,e:[a.eggs,b.eggs],w:a.alive?0:4,grab:g0,back:tap,lead:lc,tw:[tw(a),tw(b)],path:pl&&pl.length,R})}`);
-for(let i=0;i<N;i++)try{console.log(w.__sim(D0,K))}catch(e){console.error(String(e.stack).slice(0,600))}
+w.eval(`window.__plan=[null,null];window.__sw=${+process.env.SW||800};window.__tie=${process.env.TIE?1:0};{const f=buyU,R0={cheap:[0,101],mid:[101,280],big:[280,1e9]};buyU=function(p){const pk=S&&S.egw&&__plan[p.id===0?0:1],r=R0[pk];if(pk&&pk[0]==='+'){if(p.gold<__sw)return false;let n=0;while(buyOne(p,UB[pk.slice(1)]))n++;return n>0}if(!r)return f.apply(this,arguments);const h=U.filter(u=>!u.hidden&&(u.c<r[0]||u.c>=r[1]));h.forEach(u=>u.hidden=1);try{return f.apply(this,arguments)}finally{h.forEach(u=>{u.hidden=0})}}}
+window.__sim=(d,k,same,pl0)=>{__plan=pl0;over=false;diff=d;const D=DIFF[d],alp=d==='A',L=(alp?AIP.filter(a=>a.alpha&&!a.ret&&!a.labo):AIP.filter(a=>(!a.hell||d==='X'||d==='Z')&&!a.aonly)).slice().sort(()=>Math.random()-.5);
+ const mk=c=>aiLearn({...mutG(c.g,same?.0001:.07),tech:c.g.tech,tech2:c.g.tech2,fav:c.fav,efav:c.g.efav,pn:c.n,fl:c.fl},c.alpha?0:D.learn||0,c.n),gs=[];for(let i=0;i<8;i++)gs.push(mk(L[same?0:i%L.length]));
+ EGW.sel=k;DUO.pend=1;start(gs);if(!S.egw)return 'NO EGW';S.cdn=0;const a=S.pl[0],b=S.pl[4],R=[],us={};let nx=30,g0=0,bk0=0,tap=0,ld=0,lc=0,mx=0,sdT=0;const bk=EGW.back;EGW.back=function(p,d,t){bk0++;if(t)tap++;return bk.apply(this,arguments)};
+ const sp=spawn;spawn=function(t,b,ow,hp){if(hp===undefined&&t.id!==ow){const q=us[b.id]||(us[b.id]=[0,0]);q[0]+=Math.round(ucost(S.pl[ow],b)/cntOf(b))}return sp.apply(this,arguments)};
+ const has=new Set();try{while(!over&&S.t<900){const E=[a.eggs,b.eggs],c=[];if(__tie&&!S.egw.sd&&S.t>=EGW.T-.2&&S.t<EGW.T){const e=Math.max(4,E[0]+E[1]>>1);a.eggs=b.eggs=e;a.life=b.life=Math.round(e/EGW.N*100)}for(const p of[a,b])for(const u of p.units)if(u.egb)c.push([p,u,u.egb]);step(.05);if(S.egw.sd&&!sdT)sdT=S.t;
+   for(const[p,u,n]of c)if(u.hp>0&&!p.units.includes(u)){const q=us[u.bp.id]||(us[u.bp.id]=[0,0]);q[1]+=n}
+   for(const p of[a,b])for(const u of p.units)if(u.egb&&!has.has(u)){has.add(u);g0++}const df=a.eggs-b.eggs,s=Math.sign(df);mx=Math.max(mx,Math.abs(df));if(s&&ld&&s!==ld)lc++;if(s)ld=s;if(S.t>=nx){nx+=30;R.push([Math.round(S.t),a.eggs,b.eggs,a.income,b.income,a.units.length+b.units.length])}}}finally{EGW.back=bk;spawn=sp}
+ const tw=p=>p.grid.reduce((n,r)=>n+r.filter(Boolean).length,0),pl=bfs(a.grid,COLS>>1,0);return JSON.stringify({d,k,N:EGW.N,t:Math.round(S.t),to:S.egw.to||0,sd:S.egw.sd,ext:sdT?Math.round(S.t-sdT):0,e:[a.eggs,b.eggs],w:a.alive?0:4,grab:g0,back:bk0,tap,lead:lc,mx,tw:[tw(a),tw(b)],path:pl&&pl.length,pn:[a.cfg.pn,b.cfg.pn],plan:pl0,us,R})}`);
+const P=[process.env.A||null,process.env.B||null];
+for(let i=0;i<N;i++)try{console.log(w.__sim(D0,K,!!process.env.SAME,i%2?[P[1],P[0]]:P))}catch(e){console.error(String(e.stack).slice(0,600))}
 process.exit(0);
