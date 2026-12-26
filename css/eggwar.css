@@ -3,7 +3,7 @@
 .eggi{width:17px;height:21px;vertical-align:-4px;margin-right:3px}
 #game.egw .dus em{display:flex;align-items:center;justify-content:center}
 .egn{position:absolute;left:0;top:0;z-index:4;pointer-events:none;min-width:26px;text-align:center;font:400 25px/1 var(--u-font,"Black Han Sans");color:#fff;-webkit-text-stroke:6px #000;paint-order:stroke}
-.egn.low{color:#FFD23F}#egT.egl{color:#FF7A6B}
+.egn.low{color:#FFD23F}#egT.egl{color:#FF7A6B}#duoV>i:has(#egB){flex-direction:column;align-items:center}#egB{font:400 14px/1 var(--u-font,"Black Han Sans");color:#FFB02E;font-style:normal;white-space:nowrap;margin-top:3px}#egB:empty{display:none}
 #egwS{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin:10px 0}#egwS>b{grid-column:1/-1;font-size:var(--u-t3,13px);text-align:left}
 #egwS button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px;border:var(--u-b,3px solid #000);border-radius:var(--u-r2,12px);background:var(--u-btn,#3D3958);color:#fff;font:800 var(--u-t3,13px)/1.2 inherit;font-family:inherit;box-shadow:var(--u-s2,0 3px 0 #000)}
 #egwS button.on{background:var(--u-main,#FFB81F);color:var(--u-ink,#1C1917)}#egwS small{display:block;font-size:var(--u-t2,12px);opacity:.85}#egwS .eggi,#egwS .si{width:22px;height:26px;margin:0}

@@ -382,13 +382,13 @@ const NBR=[[[1,0],[-1,0],[-1,-1],[0,-1],[-1,1],[0,1]],[[1,0],[-1,0],[0,-1],[1,-1
 function nearCell(x,y){const r0=Math.max(0,Math.min(ROWS-1,Math.round(y/HH-.5)));let b=[0,r0],bd=1e9;
  for(let r=Math.max(0,r0-1);r<=Math.min(ROWS-1,r0+1);r++)for(let c=0;c<COLS;c++){const d=Math.hypot(x-cellX(c,r),y-cellY(r));if(d<bd){bd=d;b=[c,r]}}
  return{x:b[0],y:b[1],d:bd}}
-function bfs(g,sx,sy){const q=[[sx,sy]],par={},seen=new Set([sx+','+sy]),NB=Math.random()<.5?NBR:NBR2;
+function bfs(g,sx,sy){if(NEST&&NEST.sh&&sy===0&&g[0][sx]){/* 땅 규칙: 입구 칸에 타워가 있으면 가장 가까운 빈 입구에서 */let b=-1;for(let x=0;x<COLS;x++)if(!g[0][x]&&!(g.pk&&g.pk.has(x))&&(b<0||Math.abs(x-sx)<Math.abs(b-sx)))b=x;if(b>=0)sx=b}const q=[[sx,sy]],par={},seen=new Set([sx+','+sy]),NB=Math.random()<.5?NBR:NBR2;
  for(let i=0;i<q.length;i++){const[x,y]=q[i];
   if(NEST?(x===NEST.cx&&y===NEST.cy):y===ROWS-1){const p=[];let c=[x,y];while(c){p.unshift({x:c[0],y:c[1]});c=par[c[0]+','+c[1]]}return p}
   for(const[dx,dy]of NB[y&1]){const nx=x+dx,ny=y+dy,k=nx+','+ny;
    if(nx<0||nx>=COLS||ny<0||ny>=ROWS||seen.has(k)||(NEST&&!NEST.m[ny][nx])||(g[ny][nx]&&!g[ny][nx].carrier&&!g[ny][nx].ice))continue;/* ❄️ v25.8 스테이지 흰매 '얼음 다리': 얼린 타워 칸은 잠깐 길 *//* 두루미가 들고 간 타워 자리는 지나갈 수 있음 */seen.add(k);par[k]=[x,y];q.push([nx,ny])}}
  return null}
-const allOK=g=>{let s=0;if(NEST){for(const[x,y]of NEST.ent){const p=bfs(g,x,y);if(!p)return 0;s+=p.length}return s}for(let x=0;x<COLS;x++){const p=bfs(g,x,0);if(!p)return 0;s+=p.length}return s};
+const allOK=g=>{let s=0;if(NEST){let n=0;for(const[x,y]of NEST.ent){if(NEST.sh&&(g[y][x]||g.pk&&g.pk.has(x)))continue;const p=bfs(g,x,y);if(!p)return 0;s+=p.length;n++}return NEST.sh&&(n<3||!NEST.sh(g))?0:s}for(let x=0;x<COLS;x++){const p=bfs(g,x,0);if(!p)return 0;s+=p.length}return s};
 const mk=b=>({bp:b,lv:1,d:b.d,r:b.r,inv:b.c,cd:0,dis:0});
 const upc=(t,p)=>Math.floor(t.bp.c*BAL.upk*t.lv*(1+BAL.upg*(t.lv-1))*1);
 const tcost=(p,b)=>b.c,ucost=(p,b)=>b.c,refR=p=>.7,mkR=(b,p)=>mk(b);/* 종족전 삭제(v22.2): 예전 종족 할인 자리만 남김 */
@@ -396,7 +396,7 @@ const tcost=(p,b)=>b.c,ucost=(p,b)=>b.c,refR=p=>.7,mkR=(b,p)=>mk(b);/* 종족전
 const jo=(w,a,b)=>{const c=String(w).replace(/[^가-힣0-9A-Za-z]+$/,'').slice(-1),k=c.charCodeAt(0);if(k>=0xAC00&&k<=0xD7A3)return w+((k-0xAC00)%28?a:b);return w+(/[136780LMNRlmnr]$/.test(c)?a:b)};
 const has=(p,k)=>p.tech===k||p.tech2===k,techOK=(p,x)=>(!x.tech||has(p,x.tech))&&(!x.combo||(has(p,x.combo[0])&&has(p,x.combo[1])))&&(!x.ord||(p.tech===x.ord[0]&&p.tech2===x.ord[1]&&(!p.ai||MEGA_AI))),hasBat=p=>has(p,'dark');
 /* 🛡 보호막이 남아 있으면 독·화상·감속에 안 걸림 */const SHIM={poison:1,burn:1,slow:1},im=(u,k)=>(u.sh>0&&!!SHIM[k])||!!(u.bp.imm&&u.bp.imm.includes(k)),comboOf=(a,b)=>COMBO.find(c=>c.k.includes(a)&&c.k.includes(b)),tIcons=p=>(p.tech?TECH[p.tech].ic:'')+(p.tech2?TECH[p.tech2].ic:'');
-const cnt=g=>g.flat().filter(Boolean).length;
+const cnt=g=>g.flat().filter(t=>t&&!t.gh).length;/* gh: 땅 규칙에서 상대 타워가 차지한 칸 표시(js/eggland.js) */
 let LAB=false;/* 🧪 v19.9 실험실: 실제 난이도는 A(알파고)와 같고, 자리만 실험 알파고 7명 + 전원 기록 */let pend=null,S=null,diff='M',sel=null,view=0,insp=null,spd=1,paused=false,over=false,uid=0;
 
 /* 💖 v21.33 부활(광고 보고 1번): 출시 때 REVIVE_OPEN=true + 실제 광고(window.__showRewardedAd(cb))를 붙이면 켜져요. 지금은 주소 뒤에 ?revive=1을 붙여야 테스트용(광고 대신 3초 대기)으로 보여요. 온라인 대전·실험실은 불가 */
@@ -407,11 +407,11 @@ const cctvN=p=>p.grid.flat().filter(t=>t&&t.bp&&t.bp.cctv).length,cctvOK=p=>(p.s
 function spawnAt(t,b,owner,hp,x,y,ex){const c=nearCell(x,y);if(b.stealth&&!t.sawSt&&owner!==t.id){t.sawSt=1;if(t.id===0&&!S.sim){toast('🦉 은신 새 목격! 이제 부엉이 CCTV를 지을 수 있어요');sfx('unlock',{k:'cctv'});try{ui()}catch(e){}}}
  const u={id:++uid,bp:b,owner,hp:hp??b.hp,x,y,path:b.t==='G'?(bfs(t.grid,c.x,c.y)||[]):null,pi:0,slow:0,stun:0,pois:0,pd:0,amp:0,hit:0,sh:b.shield||0,rv:b.revive?1:0,pk:1,hatch:0,hd:0,gold:0,col:0};
  if(ex)Object.assign(u,ex);if(u.t0==null)u.t0=S.t;t.units.push(u);return u}
-function spawn(t,b,owner,hp,ex){const x=Math.floor(Math.random()*COLS),first=hp===undefined,ne=NEST?NEST.ent[Math.floor(Math.random()*NEST.on)]:null;if(owner!==t.id){if(b.grab)t.crSeen=S.t;const m=Math.floor(S.t/60);t.inN=(t.inN||0)+1;if(REC&&t.id===0){const k=b.id,q=REC.cin;q[k]=(q[k]||0)+1}(t.mIn=t.mIn||[])[m]=(t.mIn[m]||0)+1;(t.rIn=t.rIn||[]).push(S.t)}/* 📊 들어온 새 수(분별·최근) */if(hp===undefined&&S.pl[owner]&&S.pl[owner].ai){const uh=DIFF[diff].uh;if(uh)hp=b.hp*uh}const gk=first&&BAL.grw?1+BAL.grw*Math.max(0,(S.t-BAL.grw0)/60):1;if(gk>1)hp=(hp??b.hp)*gk;/* 💪 v22.3 후반 성장: grw0초부터 1분마다 새로 보낸 새 체력 +grw (보내기 한도로 수는 줄고 한 마리는 세짐) */
+function spawn(t,b,owner,hp,ex){const x=Math.floor(Math.random()*COLS),first=hp===undefined,ne=NEST?NEST.en?NEST.en(t):NEST.ent[Math.floor(Math.random()*NEST.on)]:null;if(owner!==t.id){if(b.grab)t.crSeen=S.t;const m=Math.floor(S.t/60);t.inN=(t.inN||0)+1;if(REC&&t.id===0){const k=b.id,q=REC.cin;q[k]=(q[k]||0)+1}(t.mIn=t.mIn||[])[m]=(t.mIn[m]||0)+1;(t.rIn=t.rIn||[]).push(S.t)}/* 📊 들어온 새 수(분별·최근) */if(hp===undefined&&S.pl[owner]&&S.pl[owner].ai){const uh=DIFF[diff].uh;if(uh)hp=b.hp*uh}const gk=first&&BAL.grw?1+BAL.grw*Math.max(0,(S.t-BAL.grw0)/60):1;if(gk>1)hp=(hp??b.hp)*gk;/* 💪 v22.3 후반 성장: grw0초부터 1분마다 새로 보낸 새 체력 +grw (보내기 한도로 수는 줄고 한 마리는 세짐) */
  if(t.id===0&&owner!==0&&b.c>=280&&!S.sim&&!(ex&&ex.mig)&&S.t-(S.la||-9)>4){S.la=S.t;toast(`🚨 ${S.pl[owner].name}의 ${b.n} 접근!`)}
  if(b.flock){/* 💃 찌르레기단: 1초 안에 같이 들어온 멤버는 2줄 대형으로 붙어서 */let f=t._fk;if(!f||f.b!==b||f.o!==owner||S.t-f.t>1)f=t._fk={b,o:owner,t:S.t,x:Math.max(1,Math.min(COLS-2,x)),k:0,e:ne};else f.k=(f.k+1)%8;f.t=S.t;const u=spawnAt(t,b,owner,hp,(f.e?cellX(f.e[0],f.e[1]):cellX(f.x,0))+((f.k%4)-1.5)*.3,(f.e?cellY(f.e[1]):cellY(0))-Math.floor(f.k/4)*.32,ex);if(u&&gk>1)u.mh=u.hp;return u}
  const u=spawnAt(t,b,owner,hp,ne?cellX(ne[0],ne[1]):cellX(x,0),ne?cellY(ne[1]):cellY(0),ex);if(u&&gk>1)u.mh=u.hp;return u}
-const gainInc=(p,b)=>Math.max(1,Math.round(b.inc*BAL.ui*(BAL.incMin+(1-BAL.incMin)*BAL.incS/(BAL.incS+Math.max(0,p.income-BAL.incF)))))/* v19.7: 인컴 incF(500)까지는 깎임 없이 표시값 그대로, 그 뒤부터 줄어듦(6분 2000 근처는 예전과 비슷) */,lateMul=()=>S.stg?1:S.t>=BAL.late2?BAL.lm2:S.t>=BAL.late1?BAL.lm1:1;
+const gainInc=(p,b)=>Math.max(1,Math.round(b.inc*BAL.ui*(typeof GIK==='function'?GIK():1)*(BAL.incMin+(1-BAL.incMin)*BAL.incS/(BAL.incS+Math.max(0,p.income-BAL.incF)))))/* v19.7: 인컴 incF(500)까지는 깎임 없이 표시값 그대로, 그 뒤부터 줄어듦(6분 2000 근처는 예전과 비슷) */,lateMul=()=>S.stg?1:S.t>=BAL.late2?BAL.lm2:S.t>=BAL.late1?BAL.lm1:1;
 /* 🚦 v22.3 보내기 한도(Line Tower Wars 재고 방식): 새마다 재고 stkMax마리, stkR초마다 1마리씩 다시 참. 싼 새는 많이·빨리, 비싼 새는 적게·천천히. 무리 새(벌새 등)는 한 번 보내기 = 재고 1 */
 const MIG=['duck','pigeon','goose','eagle','owl','dodo'];/* 🌪 철새 대이동 순서(1분마다 다음 새) */
 const stkMax=b=>Math.max(1,Math.min(BAL.skMax,Math.floor(BAL.skB/b.c))),stkR=b=>Math.max(BAL.skR0,Math.min(BAL.skR1,b.c/BAL.skG));
@@ -546,7 +546,7 @@ function cell(x,y){
  if(S.cdn>0){sel=null;ui();return toast('⏱ 카운트다운 중엔 속성만 고를 수 있어요')}
  if(!techOK(me,sel)){sel=null;ui();return toast('선택한 테크의 타워만 지을 수 있어요')}
  if(sel.cctv&&!cctvOK(me)){const m=cctvN(me)>=2?'부엉이 CCTV는 최대 2개까지예요':'🔒 은신 새를 한 번 목격하거나 4분이 지나야 지을 수 있어요';sel=null;ui();return toast(m)}
- if(y===0||y===ROWS-1)return toast('⚠️ 첫 줄과 마지막 줄에는 건설할 수 없어요');
+ if(NEST&&NEST.sh?NEST.nb[y][x]:y===0||y===ROWS-1)return toast('⚠️ 첫 줄과 마지막 줄에는 건설할 수 없어요');
  if(me.gold<tcost(me,sel)){sel=null;ui();return toast('골드가 부족해요')}
  if(SV.two!==0&&!(pend&&pend.x===x&&pend.y===y&&pend.id===sel.id)){/* 👆 2단계 설치: 첫 탭은 미리보기(사거리 원), 같은 칸을 한 번 더 누르면 설치 */me.grid[y][x]=mkR(sel,me);const ok=allOK(me.grid);me.grid[y][x]=null;if(!ok){pend=null;return toast('⚠️ 길이 막혀서 건설할 수 없어요')}pend={x,y,id:sel.id};haptic(8);if(!SV.twoTip){SV.twoTip=1;svSave();toast('👆 한 번 더 누르면 설치 · ⏸에서 끄기')}return ui()}
  pend=null;
@@ -986,7 +986,7 @@ let TWN=null;function step(dt){const D=DIFF[diff];S.t+=dt;S.inc+=dt;recTick();if
    if(b.id==='egg_legs'&&u.hatch&&!u.hd&&(u.ha=(u.ha||0)+dt)>=BAL.hatchT){/* 🐣 보낸 지 BAL.hatchT(6)초면 부화(예전엔 판 중간 45% 지점이라 미로에서 거의 못 감, 2026-11-17 사용자 요청) */u.hd=1;const nb=hatchOf(u),r=Math.min(1,u.hp/(u.mh||b.hp)),mx=nb.hp+(u.eb||0)*BAL.eggHatchK;/* 🐣 알 보너스 체력의 2배를 병아리에게 */u.bp=nb;u.mh=mx;u.hp=mx*r;u.col=0;if(nb.t==='A')u.path=null;
     if(p.id===view){sfx('hatch',{to:nb.id});artFx('hatch',{u});popTxt(u,'들켰다!')}}
    if(b.lay){u.lt=(u.lt||0)+dt;if(u.lt>=3){u.lt=0;lay.push(u)}}
-   if(b.heal){u.ht=(u.ht||0)+dt;if(u.ht>=(b.hlT||1)){u.ht=0;const sw=Math.floor(S.t);p.units.forEach(o=>{if((o!==u||b.hlS)&&o.hp>0&&Math.hypot(o.x-u.x,o.y-u.y)<1.8){/* hlS: 자신도 회복 *//* 🩹 한 새가 1초에 받는 회복 상한 50% */if(o.hw!==sw){o.hw=sw;o.hq=0}const add=Math.min(o.bp.hp*(b.hlA||.06)*(S.t<(o.hcT||0)?.25:1)/* 🌫️ v20.9 독안개 풍차에 맞으면 4초 동안 회복 75% 감소 */,o.bp.hp*.5-o.hq);if(add>0){o.hq+=add;o.hp=Math.max(o.hp,Math.min(o.mh||o.bp.hp,o.hp+add))}}})}}
+   if(b.heal){u.ht=(u.ht||0)+dt;if(u.ht>=(b.hlT||1)){u.ht=0;const sw=Math.floor(S.t);p.units.forEach(o=>{if((o!==u||b.hlS)&&o.hp>0&&Math.hypot(o.x-u.x,o.y-u.y)<1.8){/* hlS: 자신도 회복 *//* 🩹 한 새가 1초에 받는 회복 상한 50% */if(o.hw!==sw){o.hw=sw;o.hq=0}const add=Math.min(o.bp.hp*(b.hlA||.06)*(u.egc??1)*(S.t<(o.hcT||0)?.25:1)/* 🌫️ v20.9 독안개 풍차에 맞으면 4초 동안 회복 75% 감소 */,o.bp.hp*.5-o.hq);if(add>0){o.hq+=add;o.hp=Math.max(o.hp,Math.min(o.mh||o.bp.hp,o.hp+add))}}})}}
    if(b.peck||b.zap){u.pk-=dt;if(u.pk<=0){const R2=b.peck?1.3:1.8;let near=null,nd=R2;
      for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){const t=p.grid[y][x];if(!t||!t.bp.d)continue;const d=Math.hypot(cellX(x,y)-u.x,cellY(y)-u.y);
       if(d<=R2){if(b.zap){if(ctrlHit(t,'zap',2))t.dis=Math.max(t.dis||0,2)}else if(d<nd){nd=d;near=t}}}
@@ -1004,7 +1004,7 @@ let TWN=null;function step(dt){const D=DIFF[diff];S.t+=dt;S.inc+=dt;recTick();if
    if(b.brk){u.bk=(u.bk??3)-dt;if(u.bk<=0){u.bk=.5;let bt=null,bv=-1;for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){const t=p.grid[y][x];if(!t||!t.bp.d||t.dis>0||t.carrier||!ctrlFree(t,'brk'))continue;if(Math.hypot(cellX(x,y)-u.x,cellY(y)-u.y)>b.brk.R)continue;const v=t.lv*1e4+t.d;if(v>bv){bv=v;bt=t}}
      if(bt&&ctrlHit(bt,'brk',b.brk.d)){u.bk=b.brk.ev;bt.dis=Math.max(bt.dis||0,b.brk.d);bt.emo={i:'🔌',u:S.t+b.brk.d};if(S.st)S.st.brk=(S.st.brk||0)+1;if(p.id===view&&!S.sim)popTxt(u,'딸깍!')}}}/* 🔌 v30.9 두꺼비집 콘도르 */
    if(b.cof){u.cfT=(u.cfT??2)-dt;if(u.cfT<=0){u.cfT=b.cof.ev;let n=0;for(const o of p.units)if(o!==u&&o.hp>0&&Math.hypot(o.x-u.x,o.y-u.y)<=b.cof.R){if(!(S.t<(o.hsU||0)&&o.hsP>b.cof.p)){o.hsU=Math.max(o.hsU||0,S.t+b.cof.d);o.hsP=b.cof.p}n++}if(n&&p.id===view&&!S.sim)popTxt(u,'커피 쏜다!')}}/* ☕ v30.9b 법카요정 까치(사용자 12-20 능력 변경): 법카로 커피 돌리기 = 근처 친구 이속 +p, d초 */
-   if(b.coffee&&u.sh<b.shield){u.cf=(u.cf??4)-dt;if(u.cf<=0){u.cf=4;u.sh=Math.min(b.shield,(u.sh||0)+b.shield*.25);/* ☕ 커피 한 모금 */if(p.id===view&&!S.sim)popTxt(u,'☕ 후루룩')}}
+   if(b.coffee&&u.sh<b.shield){u.cf=(u.cf??4)-dt;if(u.cf<=0){u.cf=4;u.sh=Math.min(b.shield,(u.sh||0)+b.shield*.25*(u.egc??1)/* 알 훔치기 새 판에서만 줄어듦(js/eggnest.js) */);/* ☕ 커피 한 모금 */if(p.id===view&&!S.sim)popTxt(u,'☕ 후루룩')}}
    if(b.wig&&!u.wg&&u.hp<b.hp*.5){u.wg=1;u.wgfx=1;/* 🦅 가발 날리기: 번쩍이는 머리에 근처 타워 2초 눈부심 */for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){const t=p.grid[y][x];if(t&&t.bp.d&&Math.hypot(cellX(x,y)-u.x,cellY(y)-u.y)<2&&ctrlHit(t,'wig',2)){t.dis=Math.max(t.dis||0,2);t.emo={i:'😵',u:S.t+2}}}
     if(p.id===view&&!S.sim)popTxt(u,'✨ 번쩍!')}
    if(b.grab){u.gk=(u.gk===undefined?1.5:u.gk)-dt;/* 🏗 철거반장: 멈춰서 집고 → 4초 이고 걷기 → Lv.2 이하는 빈칸으로 옮기기(미로 안 막음), 아니면 제자리 */
@@ -1014,7 +1014,7 @@ let TWN=null;function step(dt){const D=DIFF[diff];S.t+=dt;S.inc+=dt;recTick();if
    if(b.fossil&&!u.fz&&u.hp<b.hp*.5){u.fz=1;fossilLand(p,u)}
    if(b.t==='A'&&!(u.gr>0)&&(u.eatN||0)<5&&p.snacks&&p.snacks.length){for(const s of p.snacks)if(!s.e&&Math.hypot(s.x-u.x,s.y-u.y)<.75){s.e=1;u.gr=1;u.eatN=(u.eatN||0)+1;if(p.id===view)sfx('eat');break}}
    if(u.gr>0){u.gr-=dt;if(u.gr<=0){u.gr=0;if(u.eatN<5&&p.snacks){const s=p.snacks.find(s=>!s.e&&Math.hypot(s.x-u.x,s.y-u.y)<1.3);if(s){s.e=1;u.x=s.x;u.y=s.y;u.gr=1;u.eatN++;if(p.id===view)sfx('eat')}}}}
-   else if(u.fl>0){}else if(u.stun>0)u.stun-=dt;else{if(b.flock&&!u.solo){u.fk=(u.fk||0)-dt;if(u.fk<=0){u.fk=.5;if(flockOf(p,u).length<4){u.solo=1;u.ctr=0;if(!S.sim&&p.id===view&&S.t-(p.solT||-9)>3){p.solT=S.t;u.tkI=3;u.tkT=S.t+1.6}}}}let sp=b.sp*(u.spm||1)*(u.solo?1.3:1),sf=1;if(u.slow>0){u.slow-=dt;sf=.55}if(u.chl>0){u.chl=Math.max(0,u.chl-dt*.8);sf=Math.min(sf,1-.075*Math.min(6,u.chl))}/* 🧊 냉기: 쌓인 만큼 느려짐(최대 -45%), 감속과는 센 쪽만 */if(u.hrS>S.t)sf=Math.min(sf,HR.slow);/* 🌾 스테이지 영웅 허수아비 근처(js/hero.js) */sp*=sf;
+   else if(u.fl>0){}else if(u.stun>0)u.stun-=dt;else{if(b.flock&&!u.solo){u.fk=(u.fk||0)-dt;if(u.fk<=0){u.fk=.5;if(flockOf(p,u).length<4){u.solo=1;u.ctr=0;if(!S.sim&&p.id===view&&S.t-(p.solT||-9)>3){p.solT=S.t;u.tkI=3;u.tkT=S.t+1.6}}}}let sp=b.sp*(u.spm||1)*(u.auk||1)/* 땅 빠르기(js/eggnest.js) */*(u.solo?1.3:1),sf=1;if(u.slow>0){u.slow-=dt;sf=.55}if(u.chl>0){u.chl=Math.max(0,u.chl-dt*.8);sf=Math.min(sf,1-.075*Math.min(6,u.chl))}/* 🧊 냉기: 쌓인 만큼 느려짐(최대 -45%), 감속과는 센 쪽만 */if(u.hrS>S.t)sf=Math.min(sf,HR.slow);/* 🌾 스테이지 영웅 허수아비 근처(js/hero.js) */sp*=sf;
     if(b.rage&&u.hp<b.hp*.35)sp*=1.6;if(S.t<(u.hsU||0))sp*=1+u.hsP;if(b.dash){u.dsT=(u.dsT??2)-dt;if(u.dsT<=0){u.dsT=b.dash.ev;u.dsD=b.dash.d}if(u.dsD>0){u.dsD-=dt;sp*=b.dash.m}}
     if(b.leap){u.lp=(u.lp??2)-dt;if(u.lp<=0&&u.path&&u.pi<u.path.length-1){u.lp=b.leap;u.jt=.5}}
     if(u.jt>0){u.jt-=dt;sp=Math.max(sp,5);if(u.jt<=0){u.jt=0;/* 🩰 착지: 주변 타워 1초 흔들림 */for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){const t=p.grid[y][x];if(t&&t.bp.d&&Math.hypot(cellX(x,y)-u.x,cellY(y)-u.y)<1.5&&ctrlHit(t,'shake',.6))t.dis=Math.max(t.dis||0,.6)}if(p.id===view&&!S.sim)PXS.play('impacts/ground-slam',u.x,BH-u.y,0,{fit:2})}}
@@ -2139,8 +2139,8 @@ const ART=(()=>{
  function loadHex3(){if(!THREE.GLTFLoader)return;const L=new THREE.GLTFLoader(),names=[...new Set(HX3_TH.flatMap(t=>[t.b,...t.m]))];let n=names.length;const done=()=>{if(--n===0)hex3Ready()};
   names.forEach(nm=>L.load('assets/hex3d/'+nm+'.glb',g=>{g.scene.traverse(o=>{if(o.isMesh&&!HX3.geo[nm]){const geo=o.geometry.clone();geo.applyMatrix4(new THREE.Matrix4().makeRotationX(PI/2));{const pa=geo.attributes.position;let top=0;for(let i=0;i<pa.count;i++){const x=pa.getX(i),y=pa.getY(i),z=pa.getZ(i);if(Math.hypot(x,y)>.45&&z<.3)top=Math.max(top,z)}geo.translate(0,0,-top)}geo.userData.cached=1;HX3.geo[nm]=geo;if(!HX3.mat)HX3.mat=o.material}});done()},undefined,done))}
  function hex3Ready(){if(!HX3.mat||!HX3.geo.grass)return;HX3.ok=true;sc.children.forEach(o=>{if(o.userData&&o.userData.tile)o.visible=false});if(HX3.rims)HX3.rims.visible=false;HX3.theme=-1}
- function hex3Theme(th){if(NEST&&NEST.two)th=0;const key=NEST?th+'n'+COLS+'_'+(NEST.two?'t'+ROWS:NEST.on):th,TW=NEST&&NEST.two;if(!HX3.ok||HX3.theme===key)return;HX3.theme=key;HX3.meshes.forEach(m=>root.remove(m));HX3.meshes=[];const T=HX3_TH[th],G={};
-  for(let r=TW?-ROWS-2:-2;r<ROWS+2;r++)for(let c=NEST?-2:-1;c<COLS+(NEST?2:1);c++){const inB=TW?r>=-ROWS&&r<ROWS&&c>=0&&c<COLS:r>=0&&r<ROWS&&c>=0&&c<COLS&&(!NEST||!!NEST.m[r][c]),hh=(((c+5)*73856093)^((r+5)*19349663))>>>0,nm=inB?TW&&r<0?'sand':T.b:T.m[hh%4];if(!HX3.geo[nm])continue;
+ function hex3Theme(th){if(NEST&&NEST.two)th=0;const key=NEST?th+'n'+COLS+'_'+(NEST.two?'t'+ROWS+(NEST.k2||0):NEST.on):th,TW=NEST&&NEST.two;if(!HX3.ok||HX3.theme===key)return;HX3.theme=key;HX3.meshes.forEach(m=>root.remove(m));HX3.meshes=[];const T=HX3_TH[th],G={};
+  for(let r=TW?-ROWS-2:-2;r<ROWS+2;r++)for(let c=NEST?-2:-1;c<COLS+(NEST?2:1);c++){const inB=TW?r>=(NEST.k2||0)-ROWS&&r<ROWS&&c>=0&&c<COLS:r>=0&&r<ROWS&&c>=0&&c<COLS&&(!NEST||!!NEST.m[r][c]),hh=(((c+5)*73856093)^((r+5)*19349663))>>>0,nm=inB?TW&&r<0?'sand':T.b:T.m[hh%4];if(!HX3.geo[nm])continue;
    const ni=NEST&&!TW&&inB?NEST.ent.findIndex(([ex,ey])=>ex===c&&ey===r):-1,col=TW?EGW.tile(c,r,inB):!inB?(NEST?[.5,.54,.6]:[.8,.8,.82]):NEST?(c===NEST.cx&&r===NEST.cy?[1,.86,.55]:ni>=0?(ni<NEST.on?[.7,.95,.72]:[.95,.8,.6]):NEST.nb[r][c]?[.97,.92,.78]:((r+c)%2?[.8,.82,.8]:[.88,.88,.88])):r===0?[.7,.95,.72]:r===ROWS-1?[1,.55,.5]:((r+c)%2?[.8,.82,.8]:[.88,.88,.88]);(G[nm]=G[nm]||[]).push([cellX(c,r),BH-cellY(r),inB?.97:1,col,inB?0:(hh%6)*PI/3])}
   const mx=new THREE.Matrix4(),q=new THREE.Quaternion(),Z=new THREE.Vector3(0,0,1),cc=new THREE.Color();
   Object.keys(G).forEach(nm=>{const L=G[nm],m=new THREE.InstancedMesh(HX3.geo[nm],HX3.mat,L.length);L.forEach(([x,y,s,col,rot],i)=>{q.setFromAxisAngle(Z,rot);mx.compose(new THREE.Vector3(x,y,0),q,new THREE.Vector3(s,s,1));m.setMatrixAt(i,mx);m.setColorAt(i,cc.setRGB(...col))});
