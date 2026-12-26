@@ -12,6 +12,12 @@ for a in [x for x in sys.argv[1:] if x!='-u']:
         c=[(r,g) for g in L for r in g['R'] if abs(r[0]-T)<=1 and r[1]!=r[2]]
         if c: o.append('%d초 앞선 쪽 승 %d%%(%d판)'%(T,100*sum((r[1]>r[2])==(g['w']==0) for r,g in c)/len(c),len(c)))
     print('    ',' '.join(o))
+    ft=[g for g in L if g.get('f')]
+    if ft:
+        q=lambda k:sum(g['f'][x].get(k,0) for g in ft for x in 'ab'); N=len(ft); kl=sum(g['f']['kl'] for g in ft); dm=sum(g['f']['dm'] for g in ft); th=sum(g['back'] for g in ft)+q('win')
+        print('     싸움: 박치기 %.1f번(이김 %.1f, 되찾은 알 %.1f, 컴퓨터가 노린 것 %.1f) · 지킴이 %.1f마리 앉음(%dG) 막음 %.1f 붙잡음 %.1f | 쓰러진 새 가운데 싸움 몫 %.1f%% · 피해 몫 %.1f%% · 잡힌 도둑 가운데 박치기 몫 %.1f%%'%(q('hit')/N,q('win')/N,q('egg')/N,q('aim')/N,q('seat')/N,q('cost')/N,q('gw')/N,q('hold')/N,100*(q('win')+q('gw'))/max(1,kl),100*(q('dmg')+q('gd'))/max(1,dm+q('dmg')+q('gd')),100*q('win')/max(1,th)))
+        no=[g for g in ft if g['f']['no'] is not None and not any(g['plan'])]
+        if no: w=sum(g['w']!=g['f']['no'] for g in no); print('     새 선택을 쓰는 쪽 승 %d/%d = %d%%'%(w,len(no),100*w/len(no)))
     pl=[g for g in L if g.get('plan') and any(g['plan'])]
     if pl:
         W={}
