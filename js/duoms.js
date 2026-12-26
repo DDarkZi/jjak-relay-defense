@@ -6,7 +6,7 @@
    - 상태는 판마다 S.dms[0], S.dms[4] 하나씩(mastery.js msSt). S.stg는 안 씀. 상대 판 그림·소리는 msB(지금 계산 중인 판)가 보는 판일 때만.
    - 첫 시뮬(12-24, 일반 난이도, 켬·끔 200~400판씩): 돈 벌기 승률 -0.5~-2.0%p, 길이 +3~+8초, 역전은 엇갈림 → 모두 오차 안. 도토리 두 특기는 승률 63·66%지만 피해를 0으로 해도(cap 0) 67·66%라 특기 탓이 아님
    - 시뮬 tools/sim/duomslab.js, 시험 smoke dms */
-const DMS={on:/[?&](dms|deck)=1/.test(typeof location!=='undefined'?location.search:''),eo:!/[?&]dms=1/.test(typeof location!=='undefined'?location.search:''),/* eo 1 = 알 훔치기에서만(?deck=1, js/deck.js) */
+const DMS={on:/[?&](dms|deck)=1/.test(typeof location!=='undefined'?location.search:''),eo:(q=>/[?&]deck=1/.test(q)&&!/[?&]dms=1/.test(q))(typeof location!=='undefined'?location.search:''),/* eo 1 = 알 훔치기에서만(?deck=1, js/deck.js) */
  t:[130,270],/* 고를 수 있는 때(초) */
  g:[800,2000],/* 그 타워 종류에 들인 돈 */
  sub:.5,/* 곁들이는 둘째 종류는 기준의 절반만 넘어도 보기에 나옴 */
