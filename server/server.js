@@ -19,7 +19,7 @@ const CODE_CH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const log=(...a)=>console.log(new Date().toISOString().slice(11,19),...a);
 
 /* ---------- 게임 코드 준비 ---------- */
-const SCRIPTS=['js/pfx_sheets.js','js/game.js','js/stgicon.js','js/stage.js','js/stgbirds.js','js/stgbadge.js','js/mastery_data.js','js/mastery.js','js/mastery2.js','js/heartcard.js','js/modes.js','js/tension.js','js/bigwarn.js','js/revstg.js','js/birdfix.js','js/duo.js','js/duoegg.js','js/flock8.js','js/new24.js','js/early.js','js/eggwar.js','js/eggland.js','js/eggfight.js','js/eggline.js','js/eggidea.js','js/eggtune.js','js/eggnest.js','js/net.js'];
+const SCRIPTS=['js/pfx_sheets.js','js/game.js','js/stgicon.js','js/stage.js','js/stgbirds.js','js/stgbadge.js','js/mastery_data.js','js/mastery.js','js/mastery2.js','js/heartcard.js','js/modes.js','js/tension.js','js/bigwarn.js','js/revstg.js','js/birdfix.js','js/duo.js','js/duoegg.js','js/flock8.js','js/new24.js','js/early.js','js/eggwar.js','js/eggland.js','js/eggfight.js','js/eggline.js','js/eggidea.js','js/eggtune.js','js/eggnest.js','js/egglane.js','js/net.js'];
 const HTML=fs.readFileSync(path.join(ROOT,'index.html'),'utf8').replace(/<script[^>]*src="[^"]*"[^>]*><\/script>/g,'');
 const SRC=SCRIPTS.map(f=>fs.readFileSync(path.join(ROOT,f),'utf8'));
 const STUB="const __mk=()=>new Proxy(function(){},{get:(t,p)=>p===Symbol.toPrimitive?(()=>0):__mk(),apply:()=>__mk(),construct:()=>__mk(),set:()=>true});window.THREE=__mk();window.__mk=__mk;"+
