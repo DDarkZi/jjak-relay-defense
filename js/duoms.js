@@ -6,7 +6,7 @@
    - 상태는 판마다 S.dms[0], S.dms[4] 하나씩(mastery.js msSt). S.stg는 안 씀. 상대 판 그림·소리는 msB(지금 계산 중인 판)가 보는 판일 때만.
    - 첫 시뮬(12-24, 일반 난이도, 켬·끔 200~400판씩): 돈 벌기 승률 -0.5~-2.0%p, 길이 +3~+8초, 역전은 엇갈림 → 모두 오차 안. 도토리 두 특기는 승률 63·66%지만 피해를 0으로 해도(cap 0) 67·66%라 특기 탓이 아님
    - 시뮬 tools/sim/duomslab.js, 시험 smoke dms */
-const DMS={on:/[?&]dms=1/.test(typeof location!=='undefined'?location.search:''),
+const DMS={on:/[?&](dms|deck)=1/.test(typeof location!=='undefined'?location.search:''),eo:(q=>/[?&]deck=1/.test(q)&&!/[?&]dms=1/.test(q))(typeof location!=='undefined'?location.search:''),/* eo 1 = 알 훔치기에서만(?deck=1, js/deck.js) */
  t:[130,270],/* 고를 수 있는 때(초) */
  g:[800,2000],/* 그 타워 종류에 들인 돈 */
  sub:.5,/* 곁들이는 둘째 종류는 기준의 절반만 넘어도 보기에 나옴 */
@@ -41,7 +41,7 @@ const DMS={on:/[?&]dms=1/.test(typeof location!=='undefined'?location.search:'')
  /* 타워 종류마다 지금 판에 서 있는 것에 들인 돈 */
  const spent=F.spent=p=>{const o={};p.grid.forEach(r=>r.forEach(t=>{if(t&&t.bp&&!t.carrier)o[t.bp.id]=(o[t.bp.id]||0)+(t.inv||0)}));return o};
  const mk=()=>({xp:{},kc:{},T:{},pt:[],om:[],q:[],cd:0,used:0,dead:[],en:[],wT:0,bd:{},ex:{},pk:[],of:null,chk:0});
- function init(){if(!F.on||S.net||!S.duo)return;S.dms={};for(const i of SIDE){const st=S.dms[i]=mk();
+ function init(){if(!F.on||S.net||!S.duo||F.eo&&!S.egw)return;S.dms={};for(const i of SIDE){const st=S.dms[i]=mk();
   /* 추가 피해 상한: 고른 뒤 그 종류가 준 피해 × cap 만큼만 */
   st.lim=(id,u,d)=>{const q=(st.bd[id]||0)*F.cap-(st.ex[id]||0);if(!(q>.5))return 0;EX=1;let e=0;try{e=dmgU(u,Math.min(d,q))||0}finally{EX=0}st.ex[id]=(st.ex[id]||0)+e;return e}}SH=null}
  function clean(){if(!S||!S.dms)return;for(const i of SIDE){const st=S.dms[i];if(!st)continue;st.pt.forEach(z=>msKill(z.m));st.en.forEach(e=>e.m2k&&e.m2k());st.om.forEach(msKill);st.pt=[];st.en=[];st.om=[];st.q=[];st.T={};st.of=null}}
@@ -57,8 +57,8 @@ const DMS={on:/[?&]dms=1/.test(typeof location!=='undefined'?location.search:'')
  /* 컴퓨터: 새가 많으면 여럿 특기, 적으면 한 마리 특기. 없으면 첫 보기(돈을 가장 많이 들인 타워) */
  F.aiPick=(p,st)=>{const w=p.units.length>=F.aiN?'m':'s',i=st.of.findIndex(c=>F.row(c)[2]===w);return Math.max(0,i)};
  /* 보는 판의 물건만 보이게 */
- function show(){const v=view,ch=SH!==v;SH=v;for(const i of SIDE){const st=S.dms[i],on=i===v;for(const z of st.pt)if(z.m)z.m.visible=on;for(const e of st.en){if(!e.m)continue;e.m.visible=on;if(ch){e.hd=!on;if(on&&MS2.fe)try{MS2.fe(e.c,e)}catch(q){}}}}}
- F.tick=dt=>{const tw=TWN;for(const i of SIDE){const p=S.pl[i],st=S.dms[i];if(!p.alive)continue;TWN=null;/* 특기 피해가 엄살왕 치료비(js/early.js)를 부르지 않게 */msB=i;try{msTick(dt,p)}catch(e){console.error(e)}finally{msB=null;TWN=tw}
+ function show(){const v=view,ch=SH!==v;SH=v;for(const i of SIDE){const st=S.dms[i],on=i===v||!!S.egw;for(const z of st.pt)if(z.m)z.m.visible=on;for(const e of st.en){if(!e.m)continue;e.m.visible=on;if(ch){e.hd=!on;if(on&&MS2.fe)try{MS2.fe(e.c,e)}catch(q){}}}}}
+ F.tick=dt=>{const tw=TWN;for(const i of SIDE){const p=S.pl[i],st=S.dms[i];if(!p.alive)continue;TWN=null;/* 특기 피해가 엄살왕 치료비(js/early.js)를 부르지 않게 */msB=i;const mr=S.egw&&i&&!S.sim,vw=view;if(mr){EGW.M=true;view=i}try{msTick(dt,p)}catch(e){console.error(e)}finally{msB=null;TWN=tw;if(mr){EGW.M=false;view=vw}}
    if(S.t-st.chk>=.5){st.chk=S.t;if(!st.of){st.of=F.offer(p,st);if(st.of)st.oT=S.t}if(st.of&&(p.cfg||p.ai)&&S.t-st.oT>=F.ai)F.pick(i,F.aiPick(p,st))}}
   if(!S.sim)show()};
  {const _i=duoInit;duoInit=function(){const r=_i.apply(this,arguments);init();return r}}
@@ -94,13 +94,13 @@ const DMS={on:/[?&]dms=1/.test(typeof location!=='undefined'?location.search:'')
   P=document.createElement('div');P.id='dmsS';if(getComputedStyle(f).position==='static')f.style.position='relative';f.append(P)};
  const pic=id=>{const k='s_t_'+id;try{if(!DXC[k]&&typeof thumbOne==='function')thumbOne('t_'+id)}catch(e){}return DXC[k]?`<img src="${DXC[k]}" alt="">`:''};
  const open=on=>{make();if(!P)return;const st=S&&S.dms&&S.dms[0],c=st&&st.of;on=!!(on&&c&&live());P.classList.toggle('on',on);if(!on)return;const more=c.length>F.n;
-  P.innerHTML=`<p><span>특기를 하나 골라요<small>${more?'목숨이 뒤져서 보기가 하나 더 있어요':'이 타워 종류 모두에 붙어요 · 게임은 안 멈춰요'}</small></span><button id="dmsX" aria-label="나중에 고르기">${si('close')}</button></p><div id="dmsC" class="n${c.length}">${c.map((q,i)=>`<button data-i="${i}"><span class="ph">${pic(q.id)}${si(F.row(q)[1])}</span><em>${TB[q.id].n}</em><b>${F.nm(q)}</b><small>${F.row(q)[3]}</small></button>`).join('')}</div>`;
+  P.innerHTML=`<p><span>특기를 하나 골라요<small>${more?(S.egw?'알이':'목숨이')+' 뒤져서 보기가 하나 더 있어요':'이 타워 종류 모두에 붙어요 · 게임은 안 멈춰요'}</small></span><button id="dmsX" aria-label="나중에 고르기">${si('close')}</button></p><div id="dmsC" class="n${c.length}">${c.map((q,i)=>`<button data-i="${i}"><span class="ph">${pic(q.id)}${si(F.row(q)[1])}</span><em>${TB[q.id].n}</em><b>${F.nm(q)}</b><small>${F.row(q)[3]}</small></button>`).join('')}</div>`;
   P.querySelector('#dmsX').onclick=()=>open(false);P.querySelectorAll('#dmsC button').forEach(b=>b.onclick=()=>{if(F.pick(0,+b.dataset.i))open(false)})};
  /* 단추 자리: 오른쪽 줄에 빈칸이 있으면 거기, 없으면(작은 폰) 조합 스킬 왼쪽 아래 */
- const place=()=>{const m=B.parentNode.getBoundingClientRect(),l=$('lane').getBoundingClientRect(),k=(document.querySelector('.skb')||m).getBoundingClientRect(),gap=l.height&&k.height?k.top-l.bottom:0;if(!m.height)return;if(gap>=72){B.style.right='6px';B.style.bottom=Math.round(m.bottom-k.top+(gap-56)/2)+'px'}else{B.style.right=Math.round(m.right-(k.height?k.left:m.right)+8)+'px';B.style.bottom='10px'}};
+ const place=()=>{/* 알 훔치기: 판을 안 가리게 상점 탭 옆 셋째 칸(줄 높이는 그대로) */const eg=!!S.egw,tb=document.querySelector('#game .tabs'),mn=document.querySelector('#game main');if(tb&&(B.parentNode===tb)!==eg){(eg?tb:mn).append(B);B.classList.toggle('tb',eg);B.style.right=B.style.bottom=''}if(tb)tb.classList.toggle('ms3',eg&&B.classList.contains('on'));if(eg)return;const m=B.parentNode.getBoundingClientRect(),l=$('lane').getBoundingClientRect(),k=(document.querySelector('.skb')||m).getBoundingClientRect(),gap=l.height&&k.height?k.top-l.bottom:0;if(!m.height)return;if(gap>=72){B.style.right='6px';B.style.bottom=Math.round(m.bottom-k.top+(gap-56)/2)+'px'}else{B.style.right=Math.round(m.right-(k.height?k.left:m.right)+8)+'px';B.style.bottom='10px'}};
  const icons=(i,nw)=>{const e=document.querySelector(i?'#duoV .op':'#duoV .me');if(!e)return;let q=e.querySelector('.dmsk');const L=S&&S.dms?S.dms[i].pk:[];if(!q){if(!L.length)return;q=document.createElement('span');q.className='dmsk';e.append(q)}q.innerHTML=L.map((c,j)=>`<i class="${nw&&j===L.length-1?'nw':''}" title="${F.nm(c)}">${si(F.row(c)[1])}</i>`).join('')};
  F.ui={open,draw(){make();if(!B)return;[0,O].forEach(i=>icons(i));open(false);this.tick()},
-  tick(){if(!B)return;const st=live()&&S.dms[0],on=!!(st&&st.of);if(on!==B.classList.contains('on')){B.classList.toggle('on',on);if(on){place();try{sfx('unlock',{k:'dms'})}catch(e){}haptic(30)}else P.classList.remove('on')}else if(on&&S.t-(F.ui.pt||0)>1){F.ui.pt=S.t;place()}},
-  got(i,c){icons(i,1);const n=F.nm(c);if(i===0){toast(`${TB[c.id].n}에 '${n}' 특기가 붙었어요`);try{sfx('ms_lvup')}catch(e){}}else toast(`상대가 '${n}' 특기를 골랐어요`)}};
+  tick(){if(!B)return;const st=live()&&S.dms[0],on=!!(st&&st.of);if(on!==B.classList.contains('on')){B.classList.toggle('on',on);if(!on&&B.classList.contains('tb'))B.parentNode.classList.remove('ms3');if(on){place();try{sfx('unlock',{k:'dms'})}catch(e){}haptic(30)}else P.classList.remove('on')}else if(on&&S.t-(F.ui.pt||0)>1){F.ui.pt=S.t;place()}},
+  got(i,c){icons(i,1);if(S.egw){if(i===0)try{sfx('ms_lvup')}catch(e){}return}/* 알 훔치기는 조용히: 이름표 옆 작은 그림만 */const n=F.nm(c);if(i===0){toast(`${TB[c.id].n}에 '${n}' 특기가 붙었어요`);try{sfx('ms_lvup')}catch(e){}}else toast(`상대가 '${n}' 특기를 골랐어요`)}};
  {const _h=hud;hud=function(){const r=_h.apply(this,arguments);if(B)F.ui.tick();return r}}
 })();

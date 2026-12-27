@@ -1,0 +1,12 @@
+/* 🃏 알 훔치기 덱끼리 붙이기(js/deck.js). node tools/sim/decklab.js 판수 난이도 덱A 덱B ['패치']  (덱 = fast·tank·mix·rnd·all 또는 새 id를 쉼표로) → 줄마다 한 판 JSON
+   두 쪽 모두 같은 성향의 컴퓨터(실력 차이를 없앰), 한 판마다 자리를 바꿈. 마지막 줄에 요약: A가 이긴 비율 · 길이 · 앞선 쪽 바뀐 횟수 · 특기 */
+process.env.DATA_DIR=process.env.DATA_DIR||require('os').tmpdir();const {makeGame}=require('../../server/server.js');
+const [,,N,D,A,B,PT]=process.argv,g=makeGame(),w=g.w;w.eval(PT||'0');
+w.eval(`DK.on=true;if(typeof DMS!=='undefined')DMS.on=${process.env.NOMS?'false':'true'};EGN.set(1);tutOpen=()=>{};window.__dk=k=>k==='all'?DK.pool().map(u=>u.id):k==='rnd'?DK.rnd():(DK.P.find(p=>p.k===k)||{c:k.split(',')}).c;
+window.__g=(d,A,B,sw)=>{over=false;diff=d;const L=(d==='A'?AIP.filter(a=>a.alpha&&!a.ret&&!a.labo):AIP.filter(a=>(!a.hell||d==='X'||d==='Z')&&!a.aonly)),c=L[Math.floor(Math.random()*L.length)],D=DIFF[d],mk=()=>aiLearn({...mutG(c.g,.03),tech:c.g.tech,tech2:c.g.tech2,fav:c.fav,efav:c.g.efav,pn:c.n,fl:c.fl},c.alpha?0:D.learn||0,c.n);
+ DK.nx=sw?[__dk(B),__dk(A)]:[__dk(A),__dk(B)];EGW.sel=1;DUO.pend=1;start(Array.from({length:8},mk));S.cdn=0;const a=S.pl[0],b=S.pl[4],us={},ms=[];let ld=0,lc=0,ha=0;const sp=spawn,bad=[];
+ spawn=function(t,u,ow,hp){if(hp===undefined&&t.id!==ow){us[u.id]=(us[u.id]||0)+1;const q=S.pl[ow];if(q.dk&&!q.dk.has(u.id)&&!u.tech&&!u.combo)bad.push(u.id)}return sp.apply(this,arguments)};const iv=[];
+ try{while(!over&&S.t<420){step(.05);const s=Math.sign(a.eggs-b.eggs);if(s&&ld&&s!==ld)lc++;if(s)ld=s;if(S.t>=120&&!ha)ha=s||9;if(iv.length<4&&S.t>=60*(iv.length)+30&&DMS.spent)iv.push(Math.max(0,...Object.values(DMS.spent(a))))}}finally{spawn=sp}
+ const wa=a.alive?(sw?'B':'A'):(sw?'A':'B');return JSON.stringify({w:wa,t:Math.round(S.t),lc,ah:ha===9?0:(ha>0)===a.alive?1:-1,e:[a.eggs,b.eggs],us,bad,iv,ms:S.dms?[0,4].map(i=>S.dms[i].pk.map(c=>c.id+c.j+'@'+Math.round(c.t))):0,pn:c.n})}`);
+const R=[];for(let i=0;i<+N;i++)try{const o=JSON.parse(w.__g(D,A,B,i%2));R.push(o);if(process.env.V)console.log(JSON.stringify(o))}catch(e){console.error(String(e.stack).slice(0,500))}
+const m=f=>R.reduce((s,r)=>s+f(r),0)/R.length;console.log(`${D} ${A}:${B} ${R.length}판 A승 ${(m(r=>r.w==='A')*100).toFixed(0)}% ${m(r=>r.t).toFixed(0)}초 역전 ${m(r=>r.lc).toFixed(1)} 120초앞선쪽 ${(R.filter(r=>r.ah===1).length/Math.max(1,R.filter(r=>r.ah).length)*100).toFixed(0)}% 특기 ${m(r=>r.ms?r.ms.flat().length/2:0).toFixed(1)}개 덱밖 ${R.reduce((s,r)=>s+r.bad.length,0)} 30·90·150·210초 가장 많이 들인 타워 ${[0,1,2,3].map(i=>m(r=>r.iv[i]||0).toFixed(0))}`);process.exit(0);
