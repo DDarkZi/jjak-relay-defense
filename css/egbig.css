@@ -18,8 +18,9 @@
 /* 타워를 골랐을 때 이름표는 시계를 남겨 둠 */
 #game.egw.egv.ispt .dus.me::after{display:none}
 #game.egw.egv main>#ispN{width:calc(100% - 174px)!important}
-/* 돈 옆 '다음 할 일' */
-#game.egw.egv .bar>#nxt{flex:1 1 0;min-width:0}
+/* '다음 할 일'은 없음(사용자 12-27) → 돈과 조합 스킬이 탭처럼 반반 */
+#game.egw.egv #nxt{display:none!important}
+#game.egw1.egv:not(.isp1) .bar>span:first-child{flex:1 1 0;justify-content:center}
 /* 덱 시험판: 상대 칸을 누르면 상대 덱, 고른 특기 그림은 숫자 옆 */
 body.dkon #game.egw.egv .dus.op::after{content:"덱";position:absolute;right:4px;bottom:5px;padding:1px 6px;border:var(--u-b2,2px solid #000);border-radius:var(--u-r3,8px);background:var(--u-btn,#3D3958);font-size:var(--u-t2,12px);font-weight:800;line-height:14px;color:#fff}
 #game.egw.egv .dus .dmsk{position:absolute;right:3px;bottom:5px}body.dkon #game.egw.egv .dus.op .dmsk{display:none}
