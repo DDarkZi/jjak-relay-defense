@@ -62,7 +62,7 @@ EGN.ln=3;EGN.lp=1;EGN.lpA=null;
  const O=DUO.opp,on=()=>!!(S&&S.egw&&!S.sim&&EGL.nn&&EGL.on()),V=EGN.V={rt:[]};
  const COL=[0x2ff08a,0xff4a35],at=(k,x,y)=>k?[COLS+.5-x,BH-EGW.D+y]:[x,BH-y];
  /* 안내 말: 바뀐 규칙에 맞춤 */
- const BAN={'알을 훔쳐라!':'새가 상대 알을 물고 <br>내 둥지까지 돌아오면 성공','막판 1분!':'800G보다 싼 새가 <br>알을 하나 더 물어요','우리 새가 화났어요!':'도둑을 들이받아 되찾고 <br>알도 더 물어 와요','상대 새가 화났어요!':'내 도둑을 들이받아요! <br>알도 더 물어 가요'};
+ const BAN={'알을 훔쳐라!':'상대 알을 물고 <br>내 둥지까지 오면 성공','막판 1분!':'800G보다 싼 새가 <br>알을 하나 더 물어요','우리 새가 화났어요!':'도둑을 들이받아 되찾고 <br>알도 더 물어 와요','상대 새가 화났어요!':'내 도둑을 들이받아요! <br>알도 더 물어 가요'};
  const _b=stgBan;stgBan=function(a){const A=[...arguments];if(on()&&BAN[a]){A[1]=BAN[a];if(a==='막판 1분!'&&EGW.last<60)A[0]=`막판 ${EGW.last}초!`}return _b.apply(this,A)};
  {const f=EGL.why;EGL.why=function(){const r=f.apply(this,arguments);return on()?/개까지만/.test(r)?`상대 쪽 땅엔 ${EGN.cap}개까지만 지어요`:/옆에만/.test(r)?'상대 쪽엔 내 땅이나 내 타워 옆에만 지어요':r:r}}
  /* 타워를 고르면: 상대 새가 올 길(빨강)과 내 새가 갈 길(초록)을 점으로, 칸을 고르면 놓은 뒤 길로 다시 그리고 몇 칸 늘어나는지 */
