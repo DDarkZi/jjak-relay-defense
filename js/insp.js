@@ -23,7 +23,7 @@ const ISP=(()=>{const I={on:!/[?&]isp=0/.test(location.search),bar:!/[?&]isp=a/.
   G.classList.toggle('isp1',s);if(!s)return;const me=S.pl[0],t=insp.t,wl=t.bp.id==='wall',mx=t.lv>=4,c=mx?0:upc(t,me);
   U1.style.display=wl?'none':'';U1.classList.toggle('no',!mx&&me.gold<c);U1.classList.toggle('mx',mx);
   set(U1,mx?`${si('crown')}<span><b>최대</b></span>`:`${si('up')}<span><small>Lv${t.lv}→${t.lv+1}</small><b>${c}G</b></span>`);U1.setAttribute('aria-label',mx?'최대 강화':`강화 ${c}골드`);
-  set(D1,arm?'<span><b>정말?</b></span>':`${si('hammer')}<span><small>철거</small><b>+${Math.floor(t.inv*refR(me))}</b></span>`);
+  set(D1,arm?'<span><b>정말?</b></span>':`${si('hammer')}<span><small>철거</small><b>+${Math.floor(t.inv*refR(me))}G</b></span>`);
   const q=document.querySelector('#ib .upi');/* 숙련 특기 딱지도 함께 */set(N,q?q.innerHTML:`<span class="upn">${tName(t)}</span>`);I.place()};
  /* 이름·숫자 말풍선은 4초 뒤 사라짐(새를 가리지 않게). 고른 타워를 다시 누르면 전체 설명과 함께 다시 */I.tg=()=>{G.classList.add('ispt');clearTimeout(I.tt);I.tt=setTimeout(()=>G.classList.remove('ispt'),4000)};
  const _c=cell;cell=function(x,y){const same=I.show()&&insp.x===x&&insp.y===y,r=_c.apply(this,arguments);if(same&&I.show()){I.tg();try{infoTip(insp.t.bp)}catch(e){}}return r};
