@@ -14,8 +14,11 @@ const EGV={on:!/[?&]egv=0/.test(typeof location!=='undefined'?location.search:''
  /* 칸 글: 큰 숫자만(이름은 css). 아래 초록 줄 = 다음 인컴까지 */
  {const d=duoHud;duoHud=function(){const r=d.apply(this,arguments);if(S&&S.egw&&!S.sim&&on())for(const[i,c]of[[0,'me'],[DUO.opp,'op']]){const e=cell(c),m=e&&e.querySelector('small'),v='+'+S.pl[i].income;if(m&&m.textContent!==v)m.textContent=v}return r}}
  {const h=hud;hud=function(){const r=h.apply(this,arguments);if(S&&S.egw&&!S.sim&&on()){const e=cell('me');if(e)e.style.setProperty('--q',Math.round(Math.min(1,S.inc/TICK)*100)+'%')}return r}}
+ /* 안내 말이 떠 있는 동안 .ntc: 인컴·시계가 한 줄로 줄어 위에 남음(사용자 12-28 "답답해") */
+ const nt=()=>{const b=$('stgB'),v=e=>e&&e.style.display==='block';return!!(G().classList.contains('ispt')||v($('toast'))||v($('tip'))||b&&b.classList.contains('on')&&getComputedStyle(b).visibility==='visible')},G=()=>$('game');EGV.note=()=>{const g=G(),k=!!(S&&S.egw&&!S.sim&&on()&&nt());if(g.classList.contains('ntc')!==k)g.classList.toggle('ntc',k)};
+ {const y=sync3;sync3=function(){const r=y.apply(this,arguments);if(!S||!S.sim)EGV.note();return r};for(const k in y)sync3[k]=y[k]}
  /* 저절로 느는 돈 '+N'도 내 인컴 칸에서 */
  if(typeof EGN!=='undefined'&&EGN.fxI){const f=EGN.fxI;EGN.fxI=function(a){const r=f.apply(this,arguments),c=on()&&cell('me');if(c){let e=c.querySelector('.egp');if(!e){e=document.createElement('i');e.className='egp';c.append(e)}e.textContent='+'+a;e.classList.remove('on');void e.offsetWidth;e.classList.add('on')}return r}}
- {const o=EGW.off;EGW.off=function(){const g=$('game');if(g&&g.classList)g.classList.remove('egv');document.querySelectorAll('#duoV .dus').forEach(e=>{e._k=null});document.querySelectorAll('#duoV .egp').forEach(e=>e.remove());return o.apply(this,arguments)}}
+ {const o=EGW.off;EGW.off=function(){const g=$('game');if(g&&g.classList)g.classList.remove('egv','ntc');document.querySelectorAll('#duoV .dus').forEach(e=>{e._k=null});document.querySelectorAll('#duoV .egp').forEach(e=>e.remove());return o.apply(this,arguments)}}
  {const c=EGW.cam;EGW.cam=function(w,h){const g=$('game');if(g&&g.style)g.style.setProperty('--egm',Math.round(h)+'px');return c.apply(this,arguments)}}
 })();
