@@ -15,9 +15,15 @@
 #game.egw.egv .dus.me::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:var(--q,0);background:#34D399}
 #game.egw.egv #egI{display:none!important}
 #game.egw.egv .dus .egp{position:absolute;right:6px;top:22px;font:900 15px/1 inherit;font-style:normal;color:var(--u-yl,#FFD23F);-webkit-text-stroke:3px #14121f;paint-order:stroke;opacity:0;pointer-events:none}#game.egw.egv .dus .egp.on{animation:egp 1.3s ease-out}
-/* 타워를 골랐을 때 이름표는 시계를 남겨 둠 */
-#game.egw.egv.ispt .dus.me::after{display:none}
-#game.egw.egv main>#ispN{width:calc(100% - 174px)!important}
+/* 안내 말이 떠도 인컴·시계는 늘 보임(사용자 12-28 "답답해"): 칸 높이 46은 그대로, 윗줄 17px에 인컴·시계가 한 줄로 줄고 아랫줄에 안내 말(js/egbig.js가 .ntc를 붙임) */
+#game.egw.egv.ntc #duoV{height:19px;border-bottom:0;border-radius:var(--u-r2,12px) var(--u-r2,12px) 0 0}
+#game.egw.egv.ntc .dus{flex-direction:row;justify-content:flex-start;align-items:center;gap:4px;padding:0 0 0 7px}#game.egw.egv.ntc .dus p{height:15px;line-height:15px}
+#game.egw.egv.ntc .dus.me p::before{content:"나"}#game.egw.egv.ntc .dus.op p::before{content:"상대"}
+#game.egw.egv.ntc .dus small{font-size:var(--u-t4,15px);line-height:16px}#game.egw.egv.ntc .dus p>.dte,#game.egw.egv.ntc .dus .dmsk,#game.egw.egv.ntc .dus.me::after,body.dkon #game.egw.egv.ntc .dus.op::after{display:none}
+#game.egw.egv.ntc .dus .egp{top:1px}#game.egw.egv.ntc #egT{font-size:var(--u-t4,15px)}#game.egw.egv.ntc #egB{display:none}
+#game.egw.egv main>#toast,#game.egw.egv main>#tip,#game.egw.egv main>#ispN,#game.egw.egv main>#stgB{top:calc(21px - var(--egt,100px))!important;min-height:31px;padding:0 7px;line-height:13px;border-radius:0 0 var(--u-r2,12px) var(--u-r2,12px)}
+#game.egw.egv main>#toast[style*="block"],#game.egw.egv main>#tip[style*="block"]{display:block!important;padding:0 7px}#game.egw.egv main>#toast *,#game.egw.egv main>#tip *{line-height:13px!important;margin-top:0;margin-bottom:0;padding-top:0;padding-bottom:0}#game.egw.egv main>#toast .si,#game.egw.egv main>#tip .si{width:14px;height:14px;margin:0 2px 0 0;vertical-align:-3px}
+#game.egw.egv main>#stgB{display:block;padding-top:1px}#game.egw.egv #stgB b{font-size:var(--u-t3,13px);line-height:13px;margin-right:5px;color:var(--u-yl,#FFD23F)}#game.egw.egv #stgB small{display:inline;margin:0;line-height:13px}
 /* '다음 할 일'은 없음(사용자 12-27) → 돈과 조합 스킬이 탭처럼 반반 */
 #game.egw.egv #nxt{display:none!important}
 #game.egw1.egv:not(.isp1) .bar>span:first-child{flex:1 1 0;justify-content:center}
