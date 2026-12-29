@@ -2,7 +2,7 @@
    - 빈 칸 → 방어·둥지·인컴 카드 셋 / 지은 것 → 다음 진화 카드 둘·셋 + 철거(두 번 눌러야). 아래 칸 높이는 늘 같아 판이 안 흔들림(사용자 12-24)
    - '진화 나무' 단추 = 전체 그림(혼자 하는 판이라 보는 동안 멈춤)
    - 판 위에 말풍선·줄을 새로 얹지 않음: 고른 칸 고리와 길 미리보기(예전 것)만 */
-const EVU={s:null,tab:'n',pk:''};
+const EVU={tint:0xada298/* 둥지 위 새 사진은 흐린 색: 날아다니는 진짜 새와 갈리게 */,tw:.86/* 이 모드에서 건물 크기 배율(제미나이 넷 '새와 건물이 안 갈림') */,s:null,tab:'n',pk:''};
 (function(){if(typeof document==='undefined'||typeof EVT==='undefined'||!EVT.live||!EGW.draw||!$('cv'))return;const U1=EVU,E=EVT,N=E.N,O=DUO.opp,G=$('game'),F=document.querySelector('#game footer'),live=()=>E.live()&&!S.sim;
  const R=document.createElement('div');R.id='evU';R.innerHTML=`<div class="evh"><span class="evg">${si('gold')}<span></span></span><span class="evn"></span><button type="button" class="evx"></button><button type="button" class="evt">${si('swarm')}진화 나무</button></div><div class="evc"></div>`;F.append(R);
  const T=document.createElement('div');T.id='evT';G.append(T);const q=s=>R.querySelector(s),gE=q('.evg>span'),nE=q('.evn'),xB=q('.evx'),tB=q('.evt'),C=q('.evc');
@@ -48,6 +48,7 @@ const EVU={s:null,tab:'n',pk:''};
  const tex=b=>{if(TXc[b])return TXc[b];const k='s_u_'+b;if(!DXC[k])try{thumbOne('u_'+b)}catch(e){}if(!DXC[k])return null;const t=TXc[b]=new THREE.TextureLoader().load(DXC[k]);t.anisotropy=4;return t};
  const _m=mkTowerMesh;mkTowerMesh=function(b,lv){if(!b||!b.ev||!NST.geo)return _m.apply(this,arguments);const n=N[b.ev],bird=n.k==='n'?n.b:MB[n.id],kind=n.k==='m'&&!bird?3:n.k==='m'?9:9,l=n.k==='m'?n.st:n.st-1,id=kind+'_'+l;let a=GE[id];if(!a){const g=NST.geo(kind===9?1.5:3,l),o=g.clone(),p=o.attributes.position.array,m=o.attributes.normal.array;for(let j=0;j<p.length;j++)p[j]+=m[j]*.05;g.userData.cached=o.userData.cached=1;a=GE[id]=[g,o]}
   const g=new THREE.Group(),s=n.k==='n'?1+.09*n.st:.95+.08*n.st;const h=new THREE.Group();h.add(new THREE.Mesh(a[0],mv()),new THREE.Mesh(a[1],mb()));h.scale.setScalar(s);g.add(h);
-  if(bird){const t=tex(bird);if(t){const q=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,depthWrite:false}));q.geometry.userData.cached=1;const w=(n.k==='n'?.86:.8)*s;q.scale.set(w,w,1);q.position.set(0,.14,.62);q.renderOrder=5;g.add(q)}}return g};
+  if(bird){const t=tex(bird);if(t){const q=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,depthWrite:false,color:U1.tint}));q.geometry.userData.cached=1;const w=(n.k==='n'?.86:.8)*s;q.scale.set(w,w,1);q.position.set(0,.14,.62);q.renderOrder=5;g.add(q)}}return g};
+ {const f=TWS.k;TWS.k=function(t){const k=f.apply(this,arguments);return E.live()?k*(t&&t.bp&&t.bp.ev&&N[t.bp.ev].k==='n'?1:U1.tw):k}}
  addEventListener('keydown',e=>{if(e.key==='Escape')U1.close()});
 })();
