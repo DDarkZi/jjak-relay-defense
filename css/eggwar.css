@@ -58,3 +58,5 @@
 #modem #dif{margin-top:9px!important}
 @media(max-height:800px){.mrow.m4>#mDk,.mrow.m4>#mNs{min-height:74px}}@media(max-height:700px){.lob2 .mrow.m4>#mDk,.lob2 .mrow.m4>#mNs{min-height:60px;padding-bottom:6px}}
 @media(max-width:380px){#modem.duo .mhd{padding-left:14px;padding-right:14px;letter-spacing:-.6px}}
+/* 난이도 창의 '시작'은 어느 폰에서도 늘 보이게(v40.6: 난이도를 눌러도 시작되지 않으니 이 단추가 꼭 보여야 함) */
+#modem #mPlay{position:sticky;bottom:4px;z-index:3}@media(max-height:700px){#modem.duo .mbox{gap:6px;padding-top:10px;padding-bottom:10px}#modem.duo #egwS{margin:2px 0 0}#modem.duo #dkS{margin:2px 0 4px;padding:6px 10px}#modem.duo #dkS div>span{height:34px}}
