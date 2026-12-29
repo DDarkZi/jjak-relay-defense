@@ -632,7 +632,7 @@ const T={
  let pw;try{pw=require('playwright')}catch(e){console.log('NOT RUN 전체: playwright 없음');process.exit(2)}
  const b=await pw.chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader']}),c=await b.newContext({viewport:{width:390,height:780},serviceWorkers:'block'});const tp=threePath();await c.route('**/three.min.js',r=>r.fulfill({path:tp,contentType:'application/javascript'}));
  const want=(process.argv[2]||Object.keys(T).join(',')).split(','),res=[],errs=[];
- for(const k of want){const t=T[k];if(!t){res.push([k,'NOT RUN','없는 시험 이름']);continue}const p=await c.newPage(),er=[];p.on('pageerror',e=>er.push(String(e).slice(0,200)));p.on('console',m=>{if(m.type()==='error'&&!/favicon/.test(m.text()))er.push(m.text().slice(0,200))});
+ for(const k of want){const t=T[k];if(!t){res.push([k,'NOT RUN','없는 시험 이름']);continue}const p=await c.newPage(),er=[];p.setDefaultNavigationTimeout(60000);/* 여러 개를 이어 돌리면 바깥 글꼴이 20초 넘게 걸림 */p.on('pageerror',e=>er.push(String(e).slice(0,200)));p.on('console',m=>{if(m.type()==='error'&&!/favicon/.test(m.text()))er.push(m.text().slice(0,200))});
   try{await p.goto('http://localhost:'+PORT+'/index.html?v='+Date.now());await p.waitForTimeout(2500);await p.evaluate(()=>{const t=$('tut');if(t)t.remove();try{SV.tut=1}catch(e){}});const [s,why]=await t.f(p);res.push([k,er.length&&s==='PASS'?'FAIL':s,why+(er.length?' · 오류 '+er.length+'개':'')]);er.forEach(e=>errs.push(k+': '+e))}catch(e){res.push([k,'FAIL','시험 중 멈춤: '+String(e).slice(0,150)])}await p.close()}
  await b.close();if(srv)srv.kill();
  console.log('\n| 시험 | 결과 | 내용 |\n|---|---|---|');res.forEach(([k,s,w])=>console.log(`| ${T[k]?T[k].n:k} | ${s==='PASS'?'✅ PASS':s==='FAIL'?'❌ FAIL':'⚪ NOT RUN'} | ${w} |`));
