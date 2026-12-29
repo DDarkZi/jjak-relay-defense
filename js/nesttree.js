@@ -1,4 +1,4 @@
-/* 🌳 알 훔치기 '둥지 나무' 시험판(사용자 12-29 "새 유닛 소환을 둥지 건물을 지어서 자동으로", "2번(새는 전부 자동). 대신 둥지 테크 트리, 해금하는 느낌: 싼 새를 계속 업그레이드 · 점점 좋은 새 · 좋은 새+방어 타워", "월세 둥지·닭장·동전 줍는 까마귀 둥지로 인컴"). **기본 꺼짐, 켜기 ?nest3=1**
+/* 🌳 알 훔치기 '둥지 나무' 시험판(사용자 12-29 "새 유닛 소환을 둥지 건물을 지어서 자동으로", "2번(새는 전부 자동). 대신 둥지 테크 트리, 해금하는 느낌: 싼 새를 계속 업그레이드 · 점점 좋은 새 · 좋은 새+방어 타워", "월세 둥지·닭장·동전 줍는 까마귀 둥지로 인컴"). **v40.6부터 메인 카드 '테크트리 알 훔치기'로 켜짐(js/eggpick.js), 주소 ?nest3=1도 됨**
    - 새는 직접 안 삼. 갈래 넷(NST.B)을 앞 단계부터 해금 → 그 갈래가 sec초마다 지금 단계의 새를 저절로 보냄(단계가 오르면 새가 바뀜). 여러 갈래를 섞어도 됨. 갈 길 고르기(화살표)는 그대로 사람이
    - 파수꾼: 새 + 단계마다 내 타워 힘 NST.gd. 돈: 인컴(inc)·닭장 달걀(egg/eggT초)·까마귀 동전(coin, 판에서 새가 쓰러질 때마다. 여러 마리로 나뉜 새는 나눠서)
    - 두 쪽 같은 값·같은 규칙(컴퓨터도), 앞선 쪽·뒤진 쪽 보너스 없음
@@ -29,7 +29,7 @@ const NST={on:/[?&]nest3=1/.test(typeof location!=='undefined'?location.search:'
  const _a=aiTick;aiTick=function(p){if(live()&&p.ns&&p.alive&&N.ai(p))return;return _a.apply(this,arguments)};
 })();
 /* ---------- 화면: 새 탭 자리에 나무(갈래 4줄 × 5단계, 상점 높이 그대로), 판 끝줄에 둥지 건물. 색은 css/unify.css 변수만 ---------- */
-(function(){if(typeof document==='undefined'||!document.head||!NST.on||typeof EGW==='undefined'||typeof THREE==='undefined'||typeof $!=='function'||!$('shU'))return;const N=NST,O=DUO.opp,G=$('game');
+(function(){if(typeof document==='undefined'||!document.head||!document.head.appendChild||typeof EGW==='undefined'||typeof THREE==='undefined'||typeof $!=='function'||!$('shU'))return;const N=NST,O=DUO.opp,G=$('game');
  const css=document.createElement('style');css.textContent=`#nsT{display:none}#game.ns3 #shU{display:none!important}
 #game.ns3.nsu #nsT{display:grid;grid-template-columns:42px repeat(5,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:4px 7px;height:191px;padding:6px;box-sizing:border-box}
 #nsT .nb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:var(--u-txt);font:400 var(--u-t3)/1 var(--u-font)}#nsT .nb .si{width:20px;height:20px;margin:0}
@@ -41,11 +41,11 @@ const NST={on:/[?&]nest3=1/.test(typeof location!=='undefined'?location.search:'
 #nsT button.ok{background:var(--u-btn);color:var(--u-txt)}#nsT button.ok:not(.now) img{opacity:.55}#nsT button.ok em span{display:none}#nsT button.ok em i{font-size:var(--u-t4);color:var(--u-txt)}#nsT button.now{background:var(--u-go);color:var(--u-ink)}#nsT button.now em i{color:var(--u-ink)}
 #nsT button.nx{background:var(--u-card);color:var(--u-yl);border-color:var(--u-yl);box-shadow:var(--u-s2)}#nsT button.nx.can{background:var(--u-main);color:var(--u-ink)}#nsT button.nx.can em i{color:var(--u-ink)}
 #nsT button.pop{animation:nsp .35s ease-out}@keyframes nsp{40%{transform:scale(1.14)}}@media (max-height:700px){#game.ns3.nsu #nsT{height:175px}#nsT button img{width:25px;height:25px}}@media (prefers-reduced-motion:reduce){#nsT button.pop{animation:none}}`;document.head.appendChild(css);
- const R=document.createElement('div');R.id='nsT';$('shU').after(R);const E=[],IC=['swarm','crown','shield','money'],P3=[['home'],['','rooster'],['','crow'],['shop'],['','eggchief']];
+ const R=document.createElement('div');R.id='nsT';const E=[],IC=['swarm','crown','shield','money'],P3=[['home'],['','rooster'],['','crow'],['shop'],['','eggchief']];
  const pic=(id,e)=>{const k='s_u_'+id;if(DXC[k])e.outerHTML=`<img src="${DXC[k]}" alt="">`;else Q.push([id,e])},Q=[];let qr=0;const pump=()=>{const q=Q.shift();if(!q){qr=0;return}try{if(!DXC['s_u_'+q[0]])thumbOne('u_'+q[0])}catch(e){}if(DXC['s_u_'+q[0]])q[1].outerHTML=`<img src="${DXC['s_u_'+q[0]]}" alt="">`;requestAnimationFrame(pump)};
  const sub=(k,l)=>{const s=N.B[k].s[l];return k===3?s.inc?'+'+s.inc:s.x:'×'+s[1]},name=(k,l)=>{const s=N.B[k].s[l];return k===3?s.n:SH3.w(UB[s[0]])},
   tell=(k,l)=>{const s=N.B[k].s[l];if(k===3)return s.inc?`인컴 +${s.inc}`:s.egg?`${N.eggT}초마다 ${s.egg}G`:`새가 쓰러질 때마다 ${s.coin}G`;return`${N.B[k].sec}초마다 ${s[1]}마리`+(k===2?` · 내 타워 힘 +${Math.round(N.gd[l]*100)}%`:'')};
- const make=()=>{if(E.length)return;N.B.forEach((B,k)=>{const h=document.createElement('div');h.className='nb';h.innerHTML=si(IC[k])+`<span>${B.n}</span>`;R.append(h);E[k]=B.s.map((s,l)=>{const b=document.createElement('button');b.type='button';if(!l)b.className='n1';b.setAttribute('aria-label',`${B.b} ${l+1}단계 ${name(k,l)} ${tell(k,l)} ${N.cost(k,l)}G`);const id=k===3?P3[l][1]:s[0];b.innerHTML=(id?'<span class="ph"></span>':si(P3[l][0]))+`<em>${''}<i>${sub(k,l)}</i><span>${N.cost(k,l)}</span></em>`;if(id)pic(id,b.firstChild);R.append(b);b.onclick=()=>N.tap(k,l);return b})});if(Q.length&&!qr){qr=1;requestAnimationFrame(pump)}};
+ const make=()=>{if(E.length)return;$('shU').after(R);N.B.forEach((B,k)=>{const h=document.createElement('div');h.className='nb';h.innerHTML=si(IC[k])+`<span>${B.n}</span>`;R.append(h);E[k]=B.s.map((s,l)=>{const b=document.createElement('button');b.type='button';if(!l)b.className='n1';b.setAttribute('aria-label',`${B.b} ${l+1}단계 ${name(k,l)} ${tell(k,l)} ${N.cost(k,l)}G`);const id=k===3?P3[l][1]:s[0];b.innerHTML=(id?'<span class="ph"></span>':si(P3[l][0]))+`<em>${''}<i>${sub(k,l)}</i><span>${N.cost(k,l)}</span></em>`;if(id)pic(id,b.firstChild);R.append(b);b.onclick=()=>N.tap(k,l);return b})});if(Q.length&&!qr){qr=1;requestAnimationFrame(pump)}};
  /* 누르면: 다음 칸이면 해금, 아니면 무엇인지 맨 위 칸에 잠깐(상점과 같은 자리) */
  let tm=0;const show=(k,l)=>{const V=$('shpv'),m=E[k][l].querySelector('img');if(!V)return;V.innerHTML=`${m?`<img src="${m.src}" alt="">`:''}<span><b>${N.B[k].b} ${l+1}단계 · ${name(k,l)}</b><em>${tell(k,l)}</em></span>`;V.style.display='flex';clearTimeout(tm);tm=setTimeout(()=>{V.style.display='none'},1800)};
  N.tap=(k,l)=>{if(!N.live()||over)return;const p=S.pl[0];if(p.ns.l[k]===l&&N.buy(p,k)){sfx('build');haptic(12);const b=E[k][l];b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');ui()}show(k,l)};

@@ -4278,7 +4278,7 @@ $('mm').addEventListener('pointerdown',e=>{if(!S)return;const r=$('mm').getBound
  if(Math.hypot(dx,dy)<8){if(!S.pl[0].alive)return toast('💀 내 진영은 탈락했어요');view=0;ui();return}let a=Math.atan2(dy,dx)+Math.PI/2;while(a<0)a+=Math.PI*2;{const v=(Math.floor(a/(Math.PI/4))%8-S.off+8)%8;if(!S.pl[v].alive&&!S.spec)return toast('💀 탈락한 진영이에요 · 관전하면 볼 수 있어요');S.dvw=S.pl[v].alive?null:v;view=v}sel=null;insp=null;ui()});
 /* 🎮 v21.4 난이도 버튼: 단계 색·위험 게이지·우승 깃털 (게임 화면처럼) */$('dif').innerHTML=Object.keys(DIFF).map((k,i)=>{const nm=DIFF[k].n,sp=nm.indexOf(' '),ic=sp>0?nm.slice(0,sp):'',lb=sp>0?nm.slice(sp+1):nm,lv=Math.min(6,i+1),cw=({N:2,M:3,H:4,X:6,Z:10,A:15})[k];return `<button data-k="${k}" class="dk dk-${k}"><i><img src="assets/ui/diff/${k}.png" alt="" onerror="this.replaceWith(document.createTextNode('${ic}'))"></i><b>${lb}</b><span class="dm">${k==='L'?'🧪 실험':'<u>'+'■'.repeat(lv)+'</u>'+'■'.repeat(6-lv)}</span>${cw?`<em>🪶+${cw}</em>`:''}</button>`}).join('');
 function setDiff(k){LAB=k==='L';diff=LAB?'A':k;try{if(SV&&SV.diff!==k){SV.diff=k;svSave()}}catch(e){}[...$('dif').children].forEach(b=>b.classList.toggle('on',b.dataset.k===k));$('dd').textContent='💡 '+DIFF[k].d;/* LAB이면 diff는 A */lobUI()}
-$('dif').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.k){setDiff(b.dataset.k);if($('modem').style.display==='flex'){gameMode='normal';ovl('modem',0);tryStart()}/* 🎯 v21.4 모드 창에서 난이도를 누르면 바로 시작 */}};
+$('dif').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.k){setDiff(b.dataset.k)/* v40.6 (사용자 12-29) 난이도는 고르기만, 시작은 아래 '시작' 단추(#mPlay)로 */;try{sfx('click')}catch(x){}}};
 // ---------- 🪶 깃털 코인 · 모드 ----------
 const SAVE_KEY='jjj_save_v1',COIN_WIN={N:2,M:3,H:4,X:6,Z:10,A:15};
 let SV={coins:0,wins:0},gameMode='normal';

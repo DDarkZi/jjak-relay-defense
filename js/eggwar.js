@@ -99,7 +99,7 @@ EGW.view=function(){const g=$('game');g.classList.add('egw','egw'+S.egw.k);g.cla
  if(!$('egT')){const t=document.createElement('b');t.id='egT';const w=document.querySelector('#duoV>i');if(w)w.append(t)}
  const m=document.querySelector('#game main');for(const w of['op','me']){const e=document.createElement('div');e.className='egn '+w;m.append(e)}
  {const t=$('t2');if(t)t._e2=null}EGW.nests();try{resize()}catch(e){console.error(e)}duoHud(1);
- /* 규칙이 바뀌어서(v39.2) 해 본 사람에게도 새 안내를 세 번 */const nk=typeof EGN!=='undefined'&&EGN.on?'eg3N':'egwN';if(!(SV[nk]>2)){SV[nk]=(SV[nk]||0)+1;setTimeout(()=>{if(S&&S.egw&&!over)stgBan('알을 훔쳐라!','새가 상대 알을 물고 <br>가운데 줄을 넘으면 성공')},900)}};
+ /* 규칙이 바뀌어서(v39.2) 해 본 사람에게도 새 안내를 세 번 */const nk=typeof NST!=='undefined'&&NST.live&&NST.live()?'egnN':typeof EGN!=='undefined'&&EGN.on?'eg3N':'egwN';if(!(SV[nk]>2)){SV[nk]=(SV[nk]||0)+1;setTimeout(()=>{if(S&&S.egw&&!over)stgBan('알을 훔쳐라!','새가 상대 알을 물고 <br>가운데 줄을 넘으면 성공')},900)}};
 /* 둥지 두 개 + 떨어진 알 자리 */
 EGW.nests=function(){const G=EGW.gp=new THREE.Group(),std=(c,o)=>new THREE.MeshStandardMaterial({color:c,roughness:.75,...(o||{})}),bk=new THREE.MeshBasicMaterial({color:0x15101f,side:THREE.BackSide});
  const eg=new THREE.SphereGeometry(.165,16,12);eg.scale(1,1,1.28);eg.userData.cached=1;EGW.g3={eg,bk,em:[std(0xe8cf98),std(0xe89a86)]};

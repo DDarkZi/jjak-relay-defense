@@ -1,4 +1,4 @@
-/* 🃏 알 훔치기 '새 카드 덱' 시험판(사용자 12-26 "새 유닛을 카드로 만들어서 14~21마리 덱", "타워는 숙련도 업그레이드"). **기본 꺼짐, 주소 ?deck=1**
+/* 🃏 알 훔치기 '새 카드 덱' 시험판(사용자 12-26 "새 유닛을 카드로 만들어서 14~21마리 덱", "타워는 숙련도 업그레이드"). **v40.6부터 메인 카드 '덱 짜는 알 훔치기'로 켜짐(js/eggpick.js), 주소 ?deck=1도 됨**
    - 판 시작 전에 새 40종에서 14장을 고르고, 판에서는 그 14장 + 고른 속성의 새만 살 수 있음(p.dk, 거르는 곳은 game.js dkOK 하나). 컴퓨터도 똑같이 덱 14장
    - 200G 이하 새(DK.lo)는 꼭 DK.loN장: 없으면 초반에 할 일이 없음. 모든 새는 처음부터 열려 있음(뽑기·카드 레벨 없음). 8,000G 새는 4분 안에 못 사서 뺌
    - 타워 숙련도는 js/duoms.js '판 안 특기'를 알 훔치기 길이에 맞춰 씀(DK.ms): 둘 다 0에서 시작, 스테이지에서 키운 숙련도 SV.ms는 읽지 않음(사용자 12-26 '1')
@@ -31,7 +31,7 @@ const DK={on:/[?&]deck=1/.test(typeof location!=='undefined'?location.search:'')
  {const _s=spawn;spawn=function(t,b,ow,hp){if(hp===undefined)seen(ow,b);return _s.apply(this,arguments)}}
 })();
 /* ---------- 화면: 난이도 창의 '내 덱' 줄 → 덱 짜기 창. 색은 css/unify.css 변수만, 모양은 css/deck.css ---------- */
-(function(){if(typeof document==='undefined'||!DK.on||typeof EGW==='undefined'||!EGW.on)return;const F=DK,O=DUO.opp;document.body.classList.add('dkon');
+(function(){if(typeof document==='undefined'||typeof EGW==='undefined'||!EGW.on||typeof duoWin!=='function'||!$('modem'))return;const F=DK,O=DUO.opp;/* v40.6 켜고 끄기는 판마다(js/eggpick.js EGK) */if(F.on)document.body.classList.add('dkon');
  /* 새 사진은 화면이 안 멈추게 하나씩 */
  const Q=[];let qr=0;const pump=()=>{const id=Q.shift();if(!id){qr=0;return}try{if(!DXC['s_u_'+id])thumbOne('u_'+id)}catch(e){}document.querySelectorAll(`[data-dk="${id}"] .ph`).forEach(e=>{if(!e.firstChild&&DXC['s_u_'+id])e.innerHTML=`<img src="${DXC['s_u_'+id]}" alt="">`});requestAnimationFrame(pump)};
  const ph=id=>{if(DXC['s_u_'+id])return`<span class="ph"><img src="${DXC['s_u_'+id]}" alt=""></span>`;if(!Q.includes(id))Q.push(id);if(!qr){qr=1;requestAnimationFrame(pump)}return'<span class="ph"></span>'};
@@ -39,8 +39,8 @@ const DK={on:/[?&]deck=1/.test(typeof location!=='undefined'?location.search:'')
  const card=(id,x='')=>{const b=UB[id];return`<button type="button" class="dkc ${b.t==='A'?'a':'g'} ${x}" data-dk="${id}" aria-label="${b.n} ${b.c}G">${ph(id)}<b>${nm(b)}</b><em>${b.c}G</em><i>${eggs(b)}</i></button>`};
  /* 난이도 창: '넓은 판' 하나뿐인 단추 자리에 내 덱 */
  const mini=L=>F.sort(L).map(id=>`<span data-dk="${id}">${ph(id)}</span>`).join(''),deckN=L=>{const s=F.sort(L).join(),p=F.P.find(p=>F.sort(p.c).join()===s);return p?p.n:'내가 짠 덱'};
- const _w=duoWin;duoWin=function(){const r=_w.apply(this,arguments),e=$('egwS'),on=!!(EGW.win&&DUO.win);let b=$('dkS');if(!e)return r;if(!b){b=document.createElement('button');b.type='button';b.id='dkS';b.onclick=()=>{try{sfx('click')}catch(q){}F.open()};e.after(b)}
-  b.style.display=on?'':'none';e.querySelectorAll('button').forEach(q=>q.style.display='none');if(on){const L=F.mine();b.innerHTML=`<p><b>${deckN(L)}</b><small>이 새 ${F.n}장으로 싸워요</small><u>바꾸기</u></p><div>${mini(L)}</div>`}return r};
+ const _w=duoWin;duoWin=function(){const r=_w.apply(this,arguments),e=$('egwS'),on=!!(EGW.win&&DUO.win&&F.on);let b=$('dkS');if(!e||!b&&!on)return r;if(!b){b=document.createElement('button');b.type='button';b.id='dkS';b.onclick=()=>{try{sfx('click')}catch(q){}F.open()};e.after(b)}
+  b.style.display=on?'':'none';if(on){e.querySelectorAll('button').forEach(q=>q.style.display='none');const L=F.mine();b.innerHTML=`<p><b>${deckN(L)}</b><small>이 새 ${F.n}장으로 싸워요</small><u>바꾸기</u></p><div>${mini(L)}</div>`}return r};
  let W=null,L=[],cur=null,sw=null;
  const draw=()=>{const o=W.querySelector('.dkp'),y=o?o.scrollTop:0,w=F.why(L),b=cur&&UB[cur];
   W.innerHTML=`<div class="dkw"><header><b>새 덱 짜기</b><span class="${w?'':'ok'}">${L.length} / ${F.n}장</span><button type="button" class="dkx" aria-label="닫기">${si('close')}</button></header>
