@@ -12,7 +12,7 @@ function duoInc(on){for(const k in DUO.inc){const u=UB[k];if(!u)continue;if(u.in
  const v=UB.voltbat;if(v){if(v.x0===undefined)v.x0=v.x||'';v.x=on?v.x0.replace(/ · 라이프 흡수 3/,''):v.x0}}/* 전기 박쥐: 2인에선 흡혈이 없으니 설명에서도 뺌 */
 /* ❤️ 2인 대전엔 목숨 회복이 없음(사용자 12-24): 뚫을 때 훔치기 lsK 0 · 흡혈 새(game.js escape) · 하트 알(duoegg.js) */
 const duoBal=()=>({lsK:0,...(DUO.bal[S&&S.net?'M':diff]||DUO.bal.M),...(DUO.ov||{})});
-function duoSV(egw){const k=egw?'egwR':'duo',d=SV[k];return SV[k]=d&&typeof d==='object'?d:{w:0,l:0}}/* egw: 알 훔치기 전적은 따로 */
+function duoSV(egw){const k=egw?typeof egw==='string'?egw:egw!==1&&S&&S.dkS?'egwRd':egw!==1&&S&&S.pl[0].ns?'egwRn':'egwR':'duo',d=SV[k];return SV[k]=d&&typeof d==='object'?d:{w:0,l:0}}/* egw: 알 훔치기 전적은 따로 */
 /* 판을 만든 뒤(start·손님 gStart) 나머지 여섯 자리를 비움 */
 function duoInit(){S.duo=1;duoInc(1);S.hold=null;REC=null;const nm=p=>String(p.name||'').replace(/^\d+번 /,'').replace(/^[^가-힣A-Za-z0-9]+/,'');
  S.pl.forEach((p,i)=>{if(i===0||i===DUO.opp){p.name=nm(p)||(i?'상대':'나');return}p.alive=false;p.ai=false;p.cfg=null;p.units=[];p.grid.forEach(r=>r.fill(null));p.life=0;p.dieT=0;p.hero=null;p.name=''});
@@ -60,7 +60,7 @@ const duoHeld=()=>!!(S&&S.duo&&S.hold);
  const _l=laneFit;laneFit=function(){_l.apply(this,arguments);if(!S||!S.duo)return;const m=document.querySelector('main'),sd=document.querySelector('.side'),cv=$('lanec');if(!m||!cv||!cv.style)return;const w=cv.clientWidth||110,ln=$('lane'),sk=document.querySelector('.skb'),ex=ln?ln.offsetHeight-cv.offsetHeight:90,h=Math.max(64,Math.min(Math.round(w*1.86),m.clientHeight-Math.max(74,ex)-Math.max(80,sk?sk.offsetHeight:0)-36));cv.style.height=h+'px';cv.width=224;cv.height=Math.round(224*h/w)};
  const _pm=pmUI;pmUI=function(){const r=_pm.apply(this,arguments);if(S&&S.duo&&S.net)$('pmn').textContent='온라인 대전은 멈추지 않아요 · 나가면 상대가 이겨요';return r};
  const TT=[[3,2,'<b>유닛 전송</b> 탭에서 새를 사면 상대 판으로 달려가요. 보낼 때마다 인컴이 올라서 4초마다 돈이 더 들어와요.'],[4,2,'상대 목숨을 먼저 0으로 만들면 이겨요. 오른쪽 위 작은 판을 누르면 상대 판을 크게 볼 수 있어요.']].map(q=>[...q,TUT[q[0]][q[1]]]);
- const _tu=tutOpen;tutOpen=function(){const d=S&&S.duo;TT.forEach(([i,j,a,b])=>TUT[i][j]=d?a:b);return _tu.apply(this,arguments)};
+ const _tu=tutOpen;tutOpen=function(){const d=S&&S.duo;TT.forEach(([i,j,a,b])=>TUT[i][j]=d?a:b);if(typeof EGK!=='undefined')EGK.tut();return _tu.apply(this,arguments)};
 
  /* ---------- 메인 화면 입구: 난이도 창을 같이 씀 ---------- */
  const _o=openMode;openMode=function(d){DUO.win=d===2?1:0;duoWin();return _o.apply(this,arguments)};
