@@ -1,4 +1,4 @@
-/* 🧬 진화 나무 화면(규칙은 js/evotree.js, 모양 css/evoui.css). 이 화면은 EVT.live()일 때만(#game.evo), 다른 모드는 그대로
+/* 🧬 진화 나무 화면(규칙은 js/evotree.js, 모양 css/evoui.css). 이 화면은 EVT.live()일 때만(#game.evm, .evo는 style.css의 도감 진화 칸 이름이라 쓰지 말 것), 다른 모드는 그대로
    - 빈 칸 → 방어·둥지·인컴 카드 셋 / 지은 것 → 다음 진화 카드 둘·셋 + 철거(두 번 눌러야). 아래 칸 높이는 늘 같아 판이 안 흔들림(사용자 12-24)
    - '진화 나무' 단추 = 전체 그림(혼자 하는 판이라 보는 동안 멈춤)
    - 판 위에 말풍선·줄을 새로 얹지 않음: 고른 칸 고리와 길 미리보기(예전 것)만 */
@@ -15,7 +15,7 @@ const EVU={s:null,tab:'n',pk:''};
  U1.tell=id=>{const n=N[id];return n.k==='n'?`${one(E.sec(n))} ${UB[n.b].n} ${n.c}마리`:n.k==='d'?`${AG[TB[id].t]||'땅·하늘 다'} · ${n.x}`:n.inc?`4초마다 +${n.inc}G`:n.egg?`${E.eggT}초마다 +${n.egg}G`:`판에서 새가 쓰러질 때마다 +${n.coin}G`};
  const card=(id,o)=>{const n=N[id],p=S.pl[0],c=E.cost(p,id),no=o.why||p.gold<c;return`<button type="button" data-id="${id}" class="${no?'no':'can'}" style="--c:${KC[n.k]}" aria-label="${o.n||n.n} ${c}골드"><div class="evp"><i>${pic(id)}${n.k==='n'&&n.c>1?`<u>×${n.c}</u>`:''}</i><em>${c}G<small>${U1.sub(id)}</small></em></div><b>${o.n||n.n}</b><p>${o.why||o.x||n.x}</p></button>`};
  const set=(e,h)=>{if(e._ev!==h){e._ev=h;e.innerHTML=h}};let arm=0,at=null;
- U1.up=()=>{const v=live();if(G.classList.contains('evo')!==v){G.classList.toggle('evo',v);if(!v){U1.s=null;U1.close()}else for(const id in N)pic(id)}if(!v)return;const p=S.pl[0],s=U1.s;set(gE,String(Math.floor(p.gold)));let h='',nm='',x='';
+ U1.up=()=>{const v=live();if(G.classList.contains('evm')!==v){G.classList.toggle('evm',v);if(!v){U1.s=null;U1.close()}else for(const id in N)pic(id)}if(!v)return;const p=S.pl[0],s=U1.s;set(gE,String(Math.floor(p.gold)));let h='',nm='',x='';
   if(s){const t=p.grid[s.y][s.x],id=E.of(t);if(!t){const w=E.can(p,s.x,s.y);nm=`<b>${E.isB(s.y)?LN[E.band(EGL.mir(s.x,s.y)[0])==0?2:E.band(EGL.mir(s.x,s.y)[0])==2?0:1]+' 길로 나가는 자리':'앞쪽 땅'}</b><small>${E.isB(s.y)?'둥지를 지으면 여기서 새가 나와요':'방어 타워만 지을 수 있어요'}</small>`;h=['d','n','m'].map(k=>card(E.D[k],{n:KN[k],x:KX[k],why:w?'길이 막혀요':E.why(p,s.x,s.y,k)})).join('')}
    else if(id){const n=N[id],u=n.up;nm=`<b>${n.n}</b><small>${u.length?`${n.st}단계 · 다음 모습을 골라요`:`${n.st}단계 · 마지막 모습`}</small>`;x=arm?'정말?':`철거 +${Math.floor(t.inv*refR(p))}`;h=u.length?u.map(c=>card(c,{})).join(''):`<div class="evi"><b>${n.x}</b><p>${U1.tell(id)}</p></div>`}else U1.s=null}
   if(!U1.s){nm='<b>빈 칸을 눌러 지어요</b><small>지은 것을 누르면 진화해요</small>';const o={n:0,m:0,d:0},b={};p.grid.forEach(r=>r.forEach(t=>{const id=E.of(t);if(id){o[N[id].k]++;if(!b[N[id].k]||N[id].st>N[b[N[id].k]].st)b[N[id].k]=id}}));
@@ -37,7 +37,7 @@ const EVU={s:null,tab:'n',pk:''};
  {const f=EGW.pick;EGW.pick=function(x,y){if(!live())return f.apply(this,arguments);let b=null,d=.8;for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){const k=Math.hypot(cellX(c,r)-x,cellY(r)-y);if(k<d){d=k;b={x:c,y:r,d:k,t:S.pl[0].grid[r][c]}}}return b}}
  const _u=ui;ui=function(){const r=_u.apply(this,arguments);if(S&&!S.sim)try{U1.up()}catch(e){console.error(e)}return r};
  {const f=start;start=function(){U1.s=null;dis();U1.close();const r=f.apply(this,arguments);if(S&&!S.sim)try{U1.up()}catch(e){console.error(e)}return r}}
- {const f=EGW.off;EGW.off=function(){U1.close();G.classList.remove('evo');return f.apply(this,arguments)}}
+ {const f=EGW.off;EGW.off=function(){U1.close();G.classList.remove('evm');return f.apply(this,arguments)}}
  /* 빈 칸을 고르면 거기 지었을 때 상대 새가 갈 길을 예전 미리보기로 */
  const _g=guideUpd;guideUpd=function(){const s=live()&&U1.s,p=s&&S.pl[0];if(!s||p.grid[s.y][s.x])return _g.apply(this,arguments);sel=TB.egg;pend={x:s.x,y:s.y,id:'egg'};try{return _g.apply(this,arguments)}finally{sel=pend=null}};
  /* 고른 칸 고리 + 타워 사거리 */
