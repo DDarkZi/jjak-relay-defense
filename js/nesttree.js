@@ -1,0 +1,67 @@
+/* 🌳 알 훔치기 '둥지 나무' 시험판(사용자 12-29 "새 유닛 소환을 둥지 건물을 지어서 자동으로", "2번(새는 전부 자동). 대신 둥지 테크 트리, 해금하는 느낌: 싼 새를 계속 업그레이드 · 점점 좋은 새 · 좋은 새+방어 타워", "월세 둥지·닭장·동전 줍는 까마귀 둥지로 인컴"). **기본 꺼짐, 켜기 ?nest3=1**
+   - 새는 직접 안 삼. 갈래 넷(NST.B)을 앞 단계부터 해금 → 그 갈래가 sec초마다 지금 단계의 새를 저절로 보냄(단계가 오르면 새가 바뀜). 여러 갈래를 섞어도 됨. 갈 길 고르기(화살표)는 그대로 사람이
+   - 파수꾼: 새 + 단계마다 내 타워 힘 NST.gd. 돈: 인컴(inc)·닭장 달걀(egg/eggT초)·까마귀 동전(coin, 판에서 새가 쓰러질 때마다. 여러 마리로 나뉜 새는 나눠서)
+   - 두 쪽 같은 값·같은 규칙(컴퓨터도), 앞선 쪽·뒤진 쪽 보너스 없음
+   - 상태 p.ns={l:[갈래마다 단계],t:[다음 새 시각],et 달걀 시각,sp 쓴 돈}. 판 규칙은 여기, 컴퓨터 고르기는 NST.ai, 시뮬 tools/sim/nestlab.js. load: twprice.js 다음, server/server.js에도 */
+const NST={on:/[?&]nest3=1/.test(typeof location!=='undefined'?location.search:''),C:[200,500,1100,2200,4000],CM:[200,350,600,1000,1600],eggT:12,gd:[.08,.16,.24,.32,.4],w:.5,
+ B:[{k:'many',n:'물량',b:'와글와글 둥지',d:'싼 새가 점점 많이',sec:5.5,s:[['kiwi',1],['chick',2],['rooster',3],['goose',4],['humbee',12]]},
+  {k:'good',n:'정예',b:'훈련소 둥지',d:'한 마리씩 점점 센 새',sec:7,s:[['crow',1],['woodpecker',1],['dodo',1],['eagle',1],['crocbird',1]]},
+  {k:'guard',n:'파수꾼',b:'파수꾼 둥지',d:'새 + 내 타워가 세짐',sec:8.5,s:[['e_flop',1],['duck',1],['peacock',1],['flamingo',1],['quail',1]]},
+  {k:'coin',n:'돈',b:'돈 둥지',d:'인컴과 목돈',s:[{n:'월세 둥지',x:'인컴',inc:8},{n:'닭장',x:'달걀',egg:50},{n:'까마귀',x:'동전',coin:12},{n:'월세 빌딩',x:'인컴',inc:38},{n:'황금 닭장',x:'달걀',egg:240}]}]};
+(function(){if(typeof EGN==='undefined'||!EGN.live||typeof DUO==='undefined')return;const N=NST,O=DUO.opp,live=N.live=()=>!!(N.on&&S&&EGN.live()&&S.pl[0].ns),foe=i=>i===0?O:0;
+ N.cost=(k,l)=>(k===3?N.CM:N.C)[l];N.next=(p,k)=>p.ns.l[k]<5?N.cost(k,p.ns.l[k]):0;
+ N.sum=(p,f)=>{let s=0;for(let i=0;i<p.ns.l[3];i++)s+=N.B[3].s[i][f]||0;return s};
+ N.gk=p=>p&&p.ns&&p.ns.l[2]?N.gd[p.ns.l[2]-1]:0;
+ N.buy=(p,k)=>{const c=N.next(p,k);if(!c||p.gold<c||!p.alive||S.cdn>0)return false;const s=p.ns;p.gold-=c;s.sp+=c;s.l[k]++;const l=s.l[k];if(k<3){if(l===1)s.t[k]=S.t+1}else{const q=N.B[3].s[l-1];if(q.inc)p.income+=q.inc;if(q.egg&&!s.et)s.et=S.t+N.eggT}if(!S.sim&&N.fx)N.fx(p,k);return true};
+ {const f=duoInit;duoInit=function(){const r=f.apply(this,arguments);if(N.on&&S.egw&&EGN.on&&!S.net)for(const i of[0,O])S.pl[i].ns={l:[0,0,0,0],t:[0,0,0],et:0,sp:0,got:0};return r}}
+ N.tick=()=>{for(const i of[0,O]){const p=S.pl[i],s=p.ns;for(let k=0;k<3;k++)if(s.l[k]&&S.t>=s.t[k]){const B=N.B[k],[id,n]=B.s[s.l[k]-1];s.t[k]=S.t+B.sec;for(let j=0;j<n;j++)spawn(S.pl[foe(i)],UB[id],i)}
+   if(s.et&&S.t>=s.et){s.et=S.t+N.eggT;const g=N.sum(p,'egg');p.gold+=g;s.got+=g}}};
+ const _s=step;step=function(){if(!live()||over||S.cdn>0||duoHeld())return _s.apply(this,arguments);N.tick();const c=[0,O].map(i=>N.sum(S.pl[i],'coin')),W=c[0]||c[1]?[0,O].map(i=>S.pl[i].units.slice()):0,r=_s.apply(this,arguments);
+  if(W){let n=0;[0,O].forEach((i,k)=>{const L=new Set(S.pl[i].units);for(const u of W[k])if(u.hp<=0&&!L.has(u)&&!u.cp)n+=1/((u.bp0||u.bp).count||1)});if(n)[0,O].forEach((i,k)=>{const g=c[k]*n;S.pl[i].gold+=g;S.pl[i].ns.got+=g})}return r};
+ /* 파수꾼: 내 타워가 상대 새에게 주는 피해 */{const _d=dmgU;dmgU=function(u,d){if(d>0&&S&&S.egw&&S.pl[0].ns){const g=N.gk(S.pl[foe(u.owner)]);if(g)arguments[1]=d*(1+g)}return _d.apply(this,arguments)}}
+ /* 새 직접 보내기는 쉼 */
+ {const a=actSend;actSend=function(){if(live())return;return a.apply(this,arguments)};const b=buyOne;buyOne=function(){return live()?false:b.apply(this,arguments)};const c=buyU;buyU=function(){return live()?false:c.apply(this,arguments)}}
+ /* 컴퓨터: 판마다 으뜸 갈래 하나(m)·돈 갈래 몇 단계(e)·둘째 갈래(o), 둥지에 쓸 몫(w). 몫이 모자라면 돈을 모으고, 급하면 타워 */
+ N.plan=p=>{const m=Math.floor(Math.random()*3);return{m,o:(m+1+Math.floor(Math.random()*2))%3,e:Math.floor(Math.random()*4),w:N.w-.1+Math.random()*.2}};
+ N.pick=p=>{const P=p.ns.P,l=p.ns.l,L=[[P.m,1],...(P.e>0?[[3,Math.min(2,P.e)]]:[]),[P.m,2],...(P.e>2?[[3,P.e]]:[]),[P.m,3],[P.o,2],[P.m,5],[P.o,5],[3-P.m-P.o,5]];for(const[k,n]of L)if(l[k]<n&&!(k===3&&S.t>240))return k;return-1};
+ N.ai=p=>{const s=p.ns;s.P=s.P||N.plan(p);for(let q=0;q<3;q++){const k=N.pick(p);if(k<0)return 0;let tw=0,n=0;for(const r of p.grid)for(const t of r)if(t&&t.bp&&!t.gh){tw+=t.inv;n++}
+   const fl=Math.min(30,3+S.t/9),hot=p.units.filter(u=>u.owner!==p.id&&u.hp>0&&u.y>BH*.5).length>4;if(s.sp&&(n<fl||s.sp/(s.sp+tw+1)>s.P.w))return 0;if(N.buy(p,k))continue;return hot?0:1}return 1};
+ const _a=aiTick;aiTick=function(p){if(live()&&p.ns&&p.alive&&N.ai(p))return;return _a.apply(this,arguments)};
+})();
+/* ---------- 화면: 새 탭 자리에 나무(갈래 4줄 × 5단계, 상점 높이 그대로), 판 끝줄에 둥지 건물. 색은 css/unify.css 변수만 ---------- */
+(function(){if(typeof document==='undefined'||!document.head||!NST.on||typeof EGW==='undefined'||typeof THREE==='undefined'||typeof $!=='function'||!$('shU'))return;const N=NST,O=DUO.opp,G=$('game');
+ const css=document.createElement('style');css.textContent=`#nsT{display:none}#game.ns3 #shU{display:none!important}
+#game.ns3.nsu #nsT{display:grid;grid-template-columns:42px repeat(5,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:4px 7px;height:191px;padding:6px;box-sizing:border-box}
+#nsT .nb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:var(--u-txt);font:400 var(--u-t3)/1 var(--u-font)}#nsT .nb .si{width:20px;height:20px;margin:0}
+#nsT button{position:relative;display:flex;align-items:center;justify-content:center;gap:1px;min-width:0;height:100%;padding:0 1px;margin:0;border:var(--u-b2);border-radius:var(--u-r3);background:var(--u-in);color:var(--u-sub);box-shadow:none}
+#nsT button:not(.n1)::before{content:"";position:absolute;left:-9px;width:9px;top:50%;height:4px;margin-top:-2px;background:var(--u-btn)}#nsT button.ok::before,#nsT button.nx::before{background:var(--u-yl)}
+#nsT button img{width:30px;height:30px;object-fit:contain;flex:none;margin:0 -3px 0 -3px}#nsT button>.si{width:22px;height:22px;margin:0;flex:none}
+#nsT button em{font:800 var(--u-t2)/1.1 system-ui,sans-serif;letter-spacing:-.7px;text-align:left}#nsT button em i{display:block;font-style:normal;color:var(--u-sub);font-size:var(--u-t1)}
+#nsT button.lk img,#nsT button.lk>.si{filter:brightness(.28) saturate(.2)}#nsT button.lk em{opacity:.62}
+#nsT button.ok{background:var(--u-btn);color:var(--u-txt)}#nsT button.ok:not(.now) img{opacity:.55}#nsT button.ok em span{display:none}#nsT button.ok em i{font-size:var(--u-t4);color:var(--u-txt)}#nsT button.now{background:var(--u-go);color:var(--u-ink)}#nsT button.now em i{color:var(--u-ink)}
+#nsT button.nx{background:var(--u-card);color:var(--u-yl);border-color:var(--u-yl);box-shadow:var(--u-s2)}#nsT button.nx.can{background:var(--u-main);color:var(--u-ink)}#nsT button.nx.can em i{color:var(--u-ink)}
+#nsT button.pop{animation:nsp .35s ease-out}@keyframes nsp{40%{transform:scale(1.14)}}@media (max-height:700px){#game.ns3.nsu #nsT{height:175px}#nsT button img{width:25px;height:25px}}@media (prefers-reduced-motion:reduce){#nsT button.pop{animation:none}}`;document.head.appendChild(css);
+ const R=document.createElement('div');R.id='nsT';$('shU').after(R);const E=[],IC=['swarm','crown','shield','money'],P3=[['home'],['','rooster'],['','crow'],['shop'],['','eggchief']];
+ const pic=(id,e)=>{const k='s_u_'+id;if(DXC[k])e.outerHTML=`<img src="${DXC[k]}" alt="">`;else Q.push([id,e])},Q=[];let qr=0;const pump=()=>{const q=Q.shift();if(!q){qr=0;return}try{if(!DXC['s_u_'+q[0]])thumbOne('u_'+q[0])}catch(e){}if(DXC['s_u_'+q[0]])q[1].outerHTML=`<img src="${DXC['s_u_'+q[0]]}" alt="">`;requestAnimationFrame(pump)};
+ const sub=(k,l)=>{const s=N.B[k].s[l];return k===3?s.inc?'+'+s.inc:s.x:'×'+s[1]},name=(k,l)=>{const s=N.B[k].s[l];return k===3?s.n:SH3.w(UB[s[0]])},
+  tell=(k,l)=>{const s=N.B[k].s[l];if(k===3)return s.inc?`인컴 +${s.inc}`:s.egg?`${N.eggT}초마다 ${s.egg}G`:`새가 쓰러질 때마다 ${s.coin}G`;return`${N.B[k].sec}초마다 ${s[1]}마리`+(k===2?` · 내 타워 힘 +${Math.round(N.gd[l]*100)}%`:'')};
+ const make=()=>{if(E.length)return;N.B.forEach((B,k)=>{const h=document.createElement('div');h.className='nb';h.innerHTML=si(IC[k])+`<span>${B.n}</span>`;R.append(h);E[k]=B.s.map((s,l)=>{const b=document.createElement('button');b.type='button';if(!l)b.className='n1';b.setAttribute('aria-label',`${B.b} ${l+1}단계 ${name(k,l)} ${tell(k,l)} ${N.cost(k,l)}G`);const id=k===3?P3[l][1]:s[0];b.innerHTML=(id?'<span class="ph"></span>':si(P3[l][0]))+`<em>${''}<i>${sub(k,l)}</i><span>${N.cost(k,l)}</span></em>`;if(id)pic(id,b.firstChild);R.append(b);b.onclick=()=>N.tap(k,l);return b})});if(Q.length&&!qr){qr=1;requestAnimationFrame(pump)}};
+ /* 누르면: 다음 칸이면 해금, 아니면 무엇인지 맨 위 칸에 잠깐(상점과 같은 자리) */
+ let tm=0;const show=(k,l)=>{const V=$('shpv'),m=E[k][l].querySelector('img');if(!V)return;V.innerHTML=`${m?`<img src="${m.src}" alt="">`:''}<span><b>${N.B[k].b} ${l+1}단계 · ${name(k,l)}</b><em>${tell(k,l)}</em></span>`;V.style.display='flex';clearTimeout(tm);tm=setTimeout(()=>{V.style.display='none'},1800)};
+ N.tap=(k,l)=>{if(!N.live()||over)return;const p=S.pl[0];if(p.ns.l[k]===l&&N.buy(p,k)){sfx('build');haptic(12);const b=E[k][l];b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');ui()}show(k,l)};
+ const t2=$('t2'),t1=$('t1');for(const t of[t1,t2]){const f=t.onclick;t.onclick=function(){const r=f.apply(this,arguments);G.classList.toggle('nsu',t===t2);return r}}
+ const _u=ui;ui=function(){const r=_u.apply(this,arguments);if(S&&S.sim)return r;const v=N.live();if(G.classList.contains('ns3')!==v){G.classList.toggle('ns3',v);G.classList.toggle('nsu',v&&t2.className==='on');if(v)make()}
+  if(v){const p=S.pl[0],s=p.ns;N.B.forEach((B,k)=>B.s.forEach((_,l)=>{const L=s.l[k],b=E[k][l],c=(l?'':'n1 ')+(l<L?'ok'+(l===L-1&&k<3?' now':''):l===L?'nx'+(p.gold>=N.cost(k,l)&&!(S.cdn>0)?' can':''):'lk');if(b._c!==c){b._c=c;b.className=c}}));if(!/둥지 나무/.test(t2.textContent))t2.innerHTML=si('nest')+' 둥지 나무'}else if(/둥지 나무/.test(t2.textContent)){t2.textContent='';t2._e2=null;for(const k in t2)if(k==='_t'||k==='_h')t2[k]=null}return r};
+ /* 판 끝줄 건물: 조각을 하나로 합쳐 하나에 그리기 두 번(몸·검은 테) */
+ const geo=(k,l)=>{const L=[],c=new THREE.Color(),add=(g,col,x,y,z,rx=0,ry=0,rz=0)=>{g=g.index?g.toNonIndexed():g;g.applyMatrix4(new THREE.Matrix4().compose(new THREE.Vector3(x,y,z),new THREE.Quaternion().setFromEuler(new THREE.Euler(rx,ry,rz)),new THREE.Vector3(1,1,1)));L.push([g,col])},T3=THREE,egg=(x,y,z,s,col)=>{const g=new T3.SphereGeometry(s,10,8);g.scale(1,1,1.25);add(g,col,x,y,z)};
+   if(k<3){add(new T3.TorusGeometry(.34,.13,6,14),0x9a6633,0,0,.13);add(new T3.CylinderGeometry(.34,.34,.06,14),0x5f3d1e,0,0,.06,Math.PI/2);for(let i=0;i<8;i++){const a=i*.785;add(new T3.CylinderGeometry(.03,.03,.32,4),i%2?0xd6ae6c:0x7a4f26,Math.cos(a)*.4,Math.sin(a)*.4,.2,Math.PI/2,0,a+.8)}}
+   if(k===0)for(let i=0;i<l+1;i++){const a=i*2.4,r=i?.17:0;egg(Math.cos(a)*r,Math.sin(a)*r,.3+(i?0:.08),.12,i%2?0xffe3a3:0xfff6e0)}
+   else if(k===1){add(new T3.CylinderGeometry(.04,.04,.8,6),0x7a4f26,0,.22,.42);add(new T3.BoxGeometry(.42,.28,.06),l>3?0xffd23f:l>1?0x3b82f6:0xe5484d,.23,.46,.44);egg(-.02,-.1,.3,.16,0xfff6e0);if(l>2)add(new T3.CylinderGeometry(.09,.09,.05,5),l>3?0xe5484d:0xffd23f,.23,.46,.5,Math.PI/2)}
+   else if(k===2){const sh=q=>{const f=new T3.Shape();f.moveTo(-q,q*.8);f.lineTo(0,q);f.lineTo(q,q*.8);f.quadraticCurveTo(q,-q*.5,0,-q);f.quadraticCurveTo(-q,-q*.5,-q,q*.8);return new T3.ExtrudeGeometry(f,{depth:.06,bevelEnabled:false})};add(sh(.36),0xe2e8f0,0,.04,.36);add(sh(.27),l>3?0xffd23f:l>1?0x7c3aed:0x2563eb,0,.04,.41);add(new T3.BoxGeometry(.08,.34,.04),0xffffff,0,.04,.49);add(new T3.BoxGeometry(.3,.08,.04),0xffffff,0,.1,.49)}
+   else{/* 위에서 내려다보는 판이라 집은 앞면이 화면을 보게 눕힘 */const h=.34+.05*l,w=.6;add(new T3.BoxGeometry(w,h,.3),l>3?0xffd23f:l>1?0xf59e0b:0xf3d9a4,0,h/2-.32,.2);const f=new T3.Shape();f.moveTo(-w*.68,0);f.lineTo(w*.68,0);f.lineTo(0,.36);f.closePath();add(new T3.ExtrudeGeometry(f,{depth:.3,bevelEnabled:false}),l>2?0xdc2626:0xb45309,0,h-.32,.1);add(new T3.BoxGeometry(.17,.22,.05),0x5b2c0f,0,-.21,.36);if(l>1)for(const x of[-.18,.18])add(new T3.BoxGeometry(.1,.1,.05),0x7dd3fc,x,-.02,.36);for(let i=0;i<=l;i++)add(new T3.CylinderGeometry(.12,.12,.07,12),i%2?0xffe680:0xffc400,.4+(i%2)*.06,-.26+i*.1,.3+i*.02,Math.PI/2)}
+   let n=0;for(const[g]of L)n+=g.attributes.position.count;const P=new Float32Array(n*3),M=new Float32Array(n*3),C=new Float32Array(n*3);let o=0;for(const[g,col]of L){P.set(g.attributes.position.array,o*3);M.set(g.attributes.normal.array,o*3);c.setHex(col);for(let i=0;i<g.attributes.position.count;i++){C[(o+i)*3]=c.r;C[(o+i)*3+1]=c.g;C[(o+i)*3+2]=c.b}o+=g.attributes.position.count;g.dispose()}
+   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(P,3));g.setAttribute('normal',new THREE.BufferAttribute(M,3));g.setAttribute('color',new THREE.BufferAttribute(C,3));return g};
+ N.X=[1,2,8,9];const V={};N.V=V;const _d=EGW.draw;EGW.draw=function(){const r=_d.apply(this,arguments),g=EGW.gp;if(!g||!N.live())return r;if(V.g!==g){V.g=g;V.m={}}
+  [0,O].forEach((i,q)=>N.B.forEach((_,k)=>{const l=S.pl[i].ns.l[k],key=q+''+k;let m=V.m[key];if(m&&m.l!==l){g.remove(m);m.children.forEach(e=>{e.geometry.dispose();e.material.dispose()});m=V.m[key]=null}if(!m&&l){m=V.m[key]=new THREE.Group();m.l=l;const a=geo(k,l),b=a.clone(),p=b.attributes.position.array,n=b.attributes.normal.array;for(let j=0;j<p.length;j++)p[j]+=n[j]*.045;
+    m.add(new THREE.Mesh(a,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.7})),new THREE.Mesh(b,new THREE.MeshBasicMaterial({color:0x15101f,side:THREE.BackSide})));const x=N.X[k],y=q?0:ROWS-1,z=.82+.05*l;m.position.set(cellX(x,y),BH-cellY(y),0);m.scale.set(z/XK,z,z);g.add(m)}}));return r};
+})();
