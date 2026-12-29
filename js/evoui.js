@@ -1,0 +1,53 @@
+/* 🧬 진화 나무 화면(규칙은 js/evotree.js, 모양 css/evoui.css). 이 화면은 EVT.live()일 때만(#game.evo), 다른 모드는 그대로
+   - 빈 칸 → 방어·둥지·인컴 카드 셋 / 지은 것 → 다음 진화 카드 둘·셋 + 철거(두 번 눌러야). 아래 칸 높이는 늘 같아 판이 안 흔들림(사용자 12-24)
+   - '진화 나무' 단추 = 전체 그림(혼자 하는 판이라 보는 동안 멈춤)
+   - 판 위에 말풍선·줄을 새로 얹지 않음: 고른 칸 고리와 길 미리보기(예전 것)만 */
+const EVU={s:null,tab:'n',pk:''};
+(function(){if(typeof document==='undefined'||typeof EVT==='undefined'||!EVT.live||!EGW.draw||!$('cv'))return;const U1=EVU,E=EVT,N=E.N,O=DUO.opp,G=$('game'),F=document.querySelector('#game footer'),live=()=>E.live()&&!S.sim;
+ const R=document.createElement('div');R.id='evU';R.innerHTML=`<div class="evh"><span class="evg">${si('gold')}<span></span></span><span class="evn"></span><button type="button" class="evx"></button><button type="button" class="evt">${si('swarm')}진화 나무</button></div><div class="evc"></div>`;F.append(R);
+ const T=document.createElement('div');T.id='evT';G.append(T);const q=s=>R.querySelector(s),gE=q('.evg>span'),nE=q('.evn'),xB=q('.evx'),tB=q('.evt'),C=q('.evc');
+ const KN={n:'둥지',d:'방어',m:'인컴'},KC={n:'#4ADE80',d:'#60A5FA',m:'#FFD23F'},KX={n:'새가 저절로 나감',d:'오는 새를 막음',m:'돈을 더 벎'},LN=['왼쪽','가운데','오른쪽'],MB={mr:'',m1:'',m11:'',m2:'rooster',m21:'eggchief',m3:'crow',m31:'crow'};
+ /* 그림: 없으면 한 프레임에 하나씩 그려 두고 끼움 */
+ const key=id=>{const n=N[id];return n.k==='d'?'t_'+id:n.k==='n'?'u_'+n.b:MB[id]?'u_'+MB[id]:''},Q=[];let qr=0;const pump=()=>{const k=Q.shift();if(!k){qr=0;return}if(!DXC['s_'+k])try{thumbOne(k)}catch(e){}if(DXC['s_'+k])document.querySelectorAll(`#game [data-ev="${k}"]`).forEach(e=>{e.outerHTML=`<img src="${DXC['s_'+k]}" alt="">`});requestAnimationFrame(pump)};
+ const pic=id=>{const k=key(id);if(!k)return si('home');if(DXC['s_'+k])return`<img src="${DXC['s_'+k]}" alt="">`;{const i=Q.indexOf(k);if(i>=0)Q.splice(i,1);Q.unshift(k)}if(!qr){qr=1;requestAnimationFrame(pump)}return`<span data-ev="${k}"></span>`};
+ const AG={A:'하늘 새만',G:'땅 새만'},one=v=>(Math.round(v*10)/10)+'초마다';
+ U1.sub=id=>{const n=N[id];return n.k==='n'?`${one(E.sec(n))}<br>${n.c}마리`:n.k==='d'?AG[TB[id].t]||'땅·하늘 다':n.inc?`4초마다<br>+${n.inc}G`:n.egg?`${E.eggT}초마다<br>+${n.egg}G`:`새 하나에<br>+${n.coin}G`};
+ U1.tell=id=>{const n=N[id];return n.k==='n'?`${one(E.sec(n))} ${UB[n.b].n} ${n.c}마리`:n.k==='d'?`${AG[TB[id].t]||'땅·하늘 다'} · ${n.x}`:n.inc?`4초마다 +${n.inc}G`:n.egg?`${E.eggT}초마다 +${n.egg}G`:`판에서 새가 쓰러질 때마다 +${n.coin}G`};
+ const card=(id,o)=>{const n=N[id],p=S.pl[0],c=E.cost(p,id),no=o.why||p.gold<c;return`<button type="button" data-id="${id}" class="${no?'no':'can'}" style="--c:${KC[n.k]}" aria-label="${o.n||n.n} ${c}골드"><div class="evp"><i>${pic(id)}${n.k==='n'&&n.c>1?`<u>×${n.c}</u>`:''}</i><em>${c}G<small>${U1.sub(id)}</small></em></div><b>${o.n||n.n}</b><p>${o.why||o.x||n.x}</p></button>`};
+ const set=(e,h)=>{if(e._ev!==h){e._ev=h;e.innerHTML=h}};let arm=0,at=null;
+ U1.up=()=>{const v=live();if(G.classList.contains('evo')!==v){G.classList.toggle('evo',v);if(!v){U1.s=null;U1.close()}else for(const id in N)pic(id)}if(!v)return;const p=S.pl[0],s=U1.s;set(gE,String(Math.floor(p.gold)));let h='',nm='',x='';
+  if(s){const t=p.grid[s.y][s.x],id=E.of(t);if(!t){const w=E.can(p,s.x,s.y);nm=`<b>${E.isB(s.y)?LN[E.band(EGL.mir(s.x,s.y)[0])==0?2:E.band(EGL.mir(s.x,s.y)[0])==2?0:1]+' 길로 나가는 자리':'앞쪽 땅'}</b><small>${E.isB(s.y)?'둥지를 지으면 여기서 새가 나와요':'방어 타워만 지을 수 있어요'}</small>`;h=['d','n','m'].map(k=>card(E.D[k],{n:KN[k],x:KX[k],why:w?'길이 막혀요':E.why(p,s.x,s.y,k)})).join('')}
+   else if(id){const n=N[id],u=n.up;nm=`<b>${n.n}</b><small>${u.length?`${n.st}단계 · 다음 모습을 골라요`:`${n.st}단계 · 마지막 모습`}</small>`;x=arm?'정말?':`철거 +${Math.floor(t.inv*refR(p))}`;h=u.length?u.map(c=>card(c,{})).join(''):`<div class="evi"><b>${n.x}</b><p>${U1.tell(id)}</p></div>`}else U1.s=null}
+  if(!U1.s){nm='<b>빈 칸을 눌러 지어요</b><small>지은 것을 누르면 진화해요</small>';const o={n:0,m:0,d:0},b={};p.grid.forEach(r=>r.forEach(t=>{const id=E.of(t);if(id){o[N[id].k]++;if(!b[N[id].k]||N[id].st>N[b[N[id].k]].st)b[N[id].k]=id}}));
+   h=['d','n','m'].map(k=>`<div><div class="evp"><i>${pic(b[k]||E.D[k])}</i><em>${o[k]}${k==='d'?'':'/'+E.max[k]}<small>${k==='d'?'개':'채'}</small></em></div><b>${KN[k]}</b><p>${KX[k]}</p></div>`).join('')}
+  set(nE,nm);set(C,h);xB.style.display=x?'':'none';set(xB,x);xB.classList.toggle('arm',!!arm)};
+ const dis=()=>{arm=0;clearTimeout(at)},shake=e=>{e.classList.remove('shk');void e.offsetWidth;e.classList.add('shk');haptic(6)};
+ C.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b||!live()||!U1.s||over)return;const p=S.pl[0],{x,y}=U1.s,id=b.dataset.id,t=p.grid[y][x],ok=t?E.grow(p,x,y,id):E.put(p,x,y,N[id].k);if(!ok)return shake(b);dis();sfx('build');haptic(12);if(t)try{artFx('evolve',{x:cellX(x,y),y:BH-cellY(y),lv:N[id].st,col:N[id].k==='d'?TB[id].col:0xffd23f})}catch(e){}ui()});
+ xB.onclick=()=>{if(!live()||!U1.s)return;if(!arm){arm=1;haptic(8);clearTimeout(at);at=setTimeout(()=>{arm=0;U1.up()},2500);return U1.up()}dis();const{x,y}=U1.s;actDem(0,x,y);E.scan(S.pl[0]);U1.s=null;ui()};
+ /* ---------- 전체 나무 ---------- */
+ let was=false;U1.close=()=>{if(!T.classList.contains('on'))return;T.classList.remove('on');paused=was};
+ U1.open=k=>{if(!T.classList.contains('on')){was=paused;paused=true;T.classList.add('on')}U1.tab=k||U1.tab;U1.tree()};
+ U1.tree=()=>{const k=U1.tab,p=S.pl[0],root=E.D[k],leaf=[];(function w(id){N[id].up.length?N[id].up.forEach(w):leaf.push(id)})(root);const D=Math.max(...leaf.map(i=>N[i].st)),P={};leaf.forEach((id,i)=>P[id]=(i+.5)/leaf.length);(function w(id){const u=N[id].up;if(u.length){u.forEach(w);P[id]=u.reduce((s,c)=>s+P[c],0)/u.length}})(root);const X=id=>(N[id].st-.5)/D*100,cn={};p.grid.forEach(r=>r.forEach(t=>{const id=E.of(t);if(id)cn[id]=(cn[id]||0)+1}));
+  if(!N[U1.pk]||N[U1.pk].k!==k)U1.pk=root;const on=new Set(E.line(U1.pk));let l='',h='';for(const id in P){const n=N[id];for(const c of n.up){const a=X(id),b=X(c),m=(a+b)/2,d=`M${a} ${P[id]*100}C${m} ${P[id]*100} ${m} ${P[c]*100} ${b} ${P[c]*100}`,y=on.has(c);l=y?l+`<path d="${d}" class="y"/>`:`<path d="${d}"/>`+l}h+=`<button type="button" class="etn${cn[id]?' has':''}${id===U1.pk?' pk':''}" data-id="${id}" style="left:${X(id)}%;top:${P[id]*100}%;--h:${leaf.length>6?Math.min(50,Math.floor((T.clientHeight||620)*.066))+'px':'86px'}"><i>${pic(id)}${cn[id]?`<u>${cn[id]}</u>`:''}</i><span>${n.n}</span></button>`}
+  const n=N[U1.pk];T.innerHTML=`<div class="eth">${['n','d','m'].map(i=>`<button type="button" data-k="${i}" class="${i===k?'on':''}">${KN[i]}</button>`).join('')}<button type="button" data-k="x" aria-label="닫기">${si('close')}</button></div><div class="etw"><svg class="etl" viewBox="0 0 100 100" preserveAspectRatio="none" fill="none" stroke="#57536F" stroke-width="3">${l.replace(/ class="y"/g,' stroke="#FFD23F" stroke-width="4"').replace(/\/>/g,' vector-effect="non-scaling-stroke"/>')}</svg>${h}</div><div class="eti"><b>${n.n}</b> <small>${n.st}단계 · ${E.cost(p,n.id)}G</small><br>${n.x}${n.k==='d'?'':` · ${U1.tell(n.id)}`}</div>`};
+ T.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;if(b.dataset.k==='x')return U1.close();if(b.dataset.k)U1.tab=b.dataset.k;else U1.pk=b.dataset.id;U1.tree()});
+ tB.onclick=()=>{if(!live())return;const t=U1.s&&S.pl[0].grid[U1.s.y][U1.s.x],id=E.of(t);if(id)U1.pk=id;U1.open(id?N[id].k:U1.tab)};
+ /* ---------- 판 누르기 ---------- */
+ const _c=cell;cell=function(x,y){if(!live())return _c.apply(this,arguments);sel=insp=pend=null;dis();const p=S.pl[0],t=p.grid[y]&&p.grid[y][x],s=U1.s;if(t&&t.gh)return _c.apply(this,arguments);if(!p.alive)return;if(s&&s.x===x&&s.y===y||!t&&!nestBOK(x,y)){U1.s=null;return ui()}const w=!t&&EGL.why(p,x,y);if(w){U1.s=null;toast(w);return ui()}U1.s={x,y};haptic(5);ui()};
+ {const f=EGW.pick;EGW.pick=function(x,y){if(!live())return f.apply(this,arguments);let b=null,d=.8;for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){const k=Math.hypot(cellX(c,r)-x,cellY(r)-y);if(k<d){d=k;b={x:c,y:r,d:k,t:S.pl[0].grid[r][c]}}}return b}}
+ const _u=ui;ui=function(){const r=_u.apply(this,arguments);if(S&&!S.sim)try{U1.up()}catch(e){console.error(e)}return r};
+ {const f=start;start=function(){U1.s=null;dis();U1.close();const r=f.apply(this,arguments);if(S&&!S.sim)try{U1.up()}catch(e){console.error(e)}return r}}
+ {const f=EGW.off;EGW.off=function(){U1.close();G.classList.remove('evo');return f.apply(this,arguments)}}
+ /* 빈 칸을 고르면 거기 지었을 때 상대 새가 갈 길을 예전 미리보기로 */
+ const _g=guideUpd;guideUpd=function(){const s=live()&&U1.s,p=s&&S.pl[0];if(!s||p.grid[s.y][s.x])return _g.apply(this,arguments);sel=TB.egg;pend={x:s.x,y:s.y,id:'egg'};try{return _g.apply(this,arguments)}finally{sel=pend=null}};
+ /* 고른 칸 고리 + 타워 사거리 */
+ let mk=null,rg=null;const _d=EGW.draw;EGW.draw=function(){const r=_d.apply(this,arguments),g=EGW.gp;if(!g)return r;if(!mk||mk.parent!==g){const M=(a,b,h,o,n)=>{const q=new THREE.Mesh(new THREE.RingGeometry(a,b,n||6,1,n?0:Math.PI/6),new THREE.MeshBasicMaterial({color:h,transparent:true,opacity:o,depthTest:false,depthWrite:false}));q.renderOrder=9;return q};mk=new THREE.Group();mk.add(M(.48,.66,0x111111,.8),M(.51,.62,0xffd23f,1));rg=M(.965,1,0xffffff,.75,64);g.add(mk,rg)}
+  const s=live()&&U1.s;mk.visible=!!s;const t=s&&S.pl[0].grid[s.y][s.x];rg.visible=!!(t&&t.d>0);if(s){mk.position.set(cellX(s.x,s.y),BH-cellY(s.y),.07);rg.position.set(cellX(s.x,s.y),BH-cellY(s.y),.08);if(t&&t.d>0){const k=trng(t);rg.scale.set(k,k,1)}}return r};
+ /* ---------- 건물 모양 ---------- 둥지 = 짚 둥지 + 그 새 사진, 인컴 = 집·닭장·까마귀 둥지 */
+ const GE={},TXc={},mv=()=>new THREE.MeshLambertMaterial({vertexColors:true}),mb=()=>new THREE.MeshBasicMaterial({color:0x120f1c,side:THREE.BackSide});
+ const tex=b=>{if(TXc[b])return TXc[b];const k='s_u_'+b;if(!DXC[k])try{thumbOne('u_'+b)}catch(e){}if(!DXC[k])return null;const t=TXc[b]=new THREE.TextureLoader().load(DXC[k]);t.anisotropy=4;return t};
+ const _m=mkTowerMesh;mkTowerMesh=function(b,lv){if(!b||!b.ev||!NST.geo)return _m.apply(this,arguments);const n=N[b.ev],bird=n.k==='n'?n.b:MB[n.id],kind=n.k==='m'&&!bird?3:n.k==='m'?9:9,l=n.k==='m'?n.st:n.st-1,id=kind+'_'+l;let a=GE[id];if(!a){const g=NST.geo(kind===9?1.5:3,l),o=g.clone(),p=o.attributes.position.array,m=o.attributes.normal.array;for(let j=0;j<p.length;j++)p[j]+=m[j]*.05;g.userData.cached=o.userData.cached=1;a=GE[id]=[g,o]}
+  const g=new THREE.Group(),s=n.k==='n'?1+.09*n.st:.95+.08*n.st;const h=new THREE.Group();h.add(new THREE.Mesh(a[0],mv()),new THREE.Mesh(a[1],mb()));h.scale.setScalar(s);g.add(h);
+  if(bird){const t=tex(bird);if(t){const q=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,depthWrite:false}));q.geometry.userData.cached=1;const w=(n.k==='n'?.86:.8)*s;q.scale.set(w,w,1);q.position.set(0,.14,.62);q.renderOrder=5;g.add(q)}}return g};
+ addEventListener('keydown',e=>{if(e.key==='Escape')U1.close()});
+})();
