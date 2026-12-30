@@ -2,12 +2,12 @@
    - 저장된 숙련도(SV.ms)는 안 읽음: 두 쪽 모두 판에서 지은 연구소로만. 뽑기·확률 없음(네 번째 공격, 처음 일곱 방처럼 정해진 순서)
    - 특성 여부는 p.ev.tr(지금 켜진 갈래 이름 모음). 새는 태어날 때의 특성을 u.evt로 들고 나감 → 연구소를 바꾸면 다음 새부터
    - 수치는 EVX 한곳. load: evotree.js 다음, 시뮬(server/server.js)에도. 시험 smoke evo2 */
-const EVX={tow:1.1/* 이 모드의 타워 힘(두 쪽 모두): 방어 위주도 물량 위주만큼 통하게 */,bomb:{R:1,k:.22},big:{R:1.5,k:.4},pop:{R:1.3,k:.15},glue:.5,ice:{n:18,s:.9},guard:1.5,far:.6,first:2,sky:1.5,wind:1.4,dodge:4,lid:7,heal:{R:2,k:.2},smoke:{R:2,s:.8,cd:5},magic:1};
+const EVX={krg:[1.4,2.3,4]/* 장비 입은 새를 잡으면 단계만큼 더(원래 싼 새라 안 올리면 장비 쪽만 상대에게 돈을 안 줌) */,kr:1.8/* 새를 잡고 받는 돈(두 쪽 똑같이): 방어로 버티는 쪽도 돈이 돌게 */,tow:1.1/* 이 모드의 타워 힘(두 쪽 모두): 방어 위주도 물량 위주만큼 통하게 */,bomb:{R:1,k:.22},big:{R:1.5,k:.4},pop:{R:1.3,k:.15},glue:.4,ice:{n:18,s:.9},guard:1.5,far:.6,first:2,sky:1.5,wind:1.4,dodge:4,lid:7,heal:{R:2,k:.2},smoke:{R:2.2,s:1.2,cd:4},magic:1};
 (function(){if(typeof EVT==='undefined'||!EVT.live)return;const E=EVT,X=EVX,O=DUO.opp,live=E.live;
  /* 망원경: 타워 사거리. 원래 값(evr0)을 기억해 두고 켜고 끌 때마다 다시 */
  E.rng=p=>{const v=p.ev.tr.has('ts')?X.far:0;for(const r of p.grid)for(const t of r)if(t&&t.bp&&!t.gh&&t.d>0&&(t.evr||0)!==v){t.r+=v-(t.evr||0);t.evr=v}};
  /* 새가 태어날 때: 장비와 유닛 특성 */
- E.wear=(p,u,gk,gl)=>{const T=p.ev.tr;const hm=E.hm[u.bp.id];if(hm&&!u.cp){u.mh=(u.mh||u.hp)*hm;u.hp*=hm}for(const k of['ua1','ua2','uh1','uh2','us1','us2'])if(T.has(k))u.evt=k;if(!gk)return;const g=E.GR[gk],i=gl-1;u.evg=gk;u.evl=gl;u.mh=(u.mh||u.hp)*g.hp[i];u.hp*=g.hp[i];if(g.sp)u.evk=g.sp[i];if(g.dr)u.evd=g.dr[i];if(g.eg)u.eve=g.eg[i]};
+ E.wear=(p,u,gk,gl)=>{const T=p.ev.tr;const hm=E.hm[u.bp.id];if(hm&&!u.cp){u.mh=(u.mh||u.hp)*hm;u.hp*=hm}const uh=p.ev.uh;if(uh>1&&!u.cp){u.mh=(u.mh||u.hp)*uh;u.hp*=uh}for(const k of['ua1','ua2','uh1','uh2','us1','us2'])if(T.has(k))u.evt=k;if(!gk)return;const g=E.GR[gk],i=gl-1;u.evg=gk;u.evl=gl;u.evr=X.krg[i];u.mh=(u.mh||u.hp)*g.hp[i];u.hp*=g.hp[i];if(g.sp)u.evk=g.sp[i];if(g.dr)u.evd=g.dr[i];if(g.eg)u.eve=g.eg[i]};
  {const f=EGW.want;EGW.want=function(u){const n=f.apply(this,arguments);return u.eve?Math.max(n,u.eve):n}}
  let ex=0;const near=(p,u,R,f)=>{for(const o of p.units.slice())if(o!==u&&o.hp>0&&Math.hypot(o.x-u.x,o.y-u.y)<=R)f(o)};
  const dead=(p,o,u)=>{u.evx=1;/* 불꽃놀이 */if(p.ev.tr.has('tb2')&&!ex){ex=1;try{near(p,u,X.pop.R,q=>dmgU(q,(u.mh||u.bp.hp)*X.pop.k,0,'ex'))}finally{ex=0}}

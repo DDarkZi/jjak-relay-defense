@@ -8,7 +8,7 @@
      연구소(k 'r')는 타워·유닛 하나씩. 유닛 연구소가 하늘 a·갑옷 h·재주 s면 모든 둥지가 표 ALT의 새로 바뀜(다음에 나오는 새부터) · 장비 GR은 1~2단계 둥지에서 진화 대신 고름(그 새 그대로 3번 키움). 특성 효과는 js/evotrait.js
    - 두 쪽·컴퓨터 같은 규칙. 앞선 쪽·뒤진 쪽 보너스, 뽑기, 누르는 기술 없음
    - 이 파일은 규칙과 컴퓨터(EVT.ai), 화면은 js/evoui.js. 재기 tools/sim/evolab.js. load: nesttree.js 다음, 시뮬(server/server.js)에도. ⚠️ game.js에 전역 EVO(타워 진화 이름)가 이미 있으니 EVT만 쓸 것 */
-const EVT={on:!/[?&]evo=0/.test(typeof location!=='undefined'?location.search:''),H:11,back:7,max:{n:999,m:999,r:2},/* n번째 첫 값 = C + a·n + b·n² */step:{n:[50,8],m:[60,25],r:[0,0]},gap:.7,LV:[1,2,3,4],/* 단계별로 나오는 초에 곱함(앞 단계는 더 자주: 처음 3분 동안 알이 하나도 안 움직이던 것) */ks:[.5,.4,.6,1],/* 처음부터 있는 작은 둥지 자리(둥지에서 몇 줄 앞) */st0:3,/* 연구소마다 나오는 초 배율 */kl:{a:1,h:1,s:1},/* 이 판에서만 체력 배율: 아주 큰 새는 45초에 한 마리도 셌음 → 덜 단단한 대신 자주 */hm:{archaeo:.65,m_tern:.6,m_macaw:.65,starling:.65,m_cassowary:.6,m_kakapo:.8,m_hammer:.8,jay:.65,demcrane:.65,m_pitohui:.6,m_ifrit:.6,pelican:.75,burowl:.7,pcondor:.75},
+const EVT={on:!/[?&]evo=0/.test(typeof location!=='undefined'?location.search:''),H:11,back:7,max:{n:999,m:999,r:2},/* n번째 첫 값 = C + a·n + b·n² */step:{n:[50,8],m:[60,25],r:[0,0]},gap:1,LV:[1,2,3,4],/* 단계별로 나오는 초에 곱함(앞 단계는 더 자주: 처음 3분 동안 알이 하나도 안 움직이던 것) */uc:.6,hpL:{a:.12}/* 하늘 새는 연구소 한 단계마다 체력 +12% */,lab:[2,5]/* 둥지 2채나 타워 5개를 지으면 연구소가 열림 */,gp:.6/* 같은 길로 나가는 새 사이 가장 짧은 초 */,ks:[.5,.4,.6,1],/* 처음부터 있는 작은 둥지 자리(둥지에서 몇 줄 앞) */st0:3,/* 연구소마다 나오는 초 배율 */kl:{a:1,h:1,s:1},/* 이 판에서만 체력 배율: 아주 큰 새는 45초에 한 마리도 셌음 → 덜 단단한 대신 자주 */hm:{archaeo:.65,m_tern:.6,m_macaw:.65,starling:.65,m_cassowary:.6,m_kakapo:.8,m_hammer:.8,jay:.65,demcrane:.65,m_pitohui:.6,m_ifrit:.6,pelican:.75,burowl:.7,pcondor:.75},
  /* 단계별 값: 둥지·인컴 */C:{n:[150,350,1000,2500],m:[120,300,900],r:[150,200,700,1600]},
  D:{n:'nk',d:'egg',m:'mr',r:'r0'},
  N:{
@@ -48,9 +48,9 @@ const EVT={on:!/[?&]evo=0/.test(typeof location!=='undefined'?location.search:''
   r0:{k:'r',n:'작은 연구소',x:'타워나 새를 연구',up:['rt','ru']},
   rt:{k:'r',n:'타워 연구소',x:'내 타워 모두에게',up:['tb','tg','ts']},ru:{k:'r',n:'유닛 연구소',x:'둥지의 새가 바뀜',up:['ua','uh','us']},
   tb:{k:'r',n:'폭탄 연구소',x:'맞은 곳 둘레도 아픔',up:['tb1','tb2']},tg:{k:'r',n:'끈끈이 연구소',x:'맞은 새가 느려짐',up:['tg1','tg2']},ts:{k:'r',n:'망원경 연구소',x:'더 멀리 쏨',up:['ts1','ts2']},
-  ua:{k:'r',n:'하늘 연구소',x:'나는 새로 바뀜',ul:'a',up:['ua1','ua2']},uh:{k:'r',n:'갑옷 연구소',x:'튼튼한 땅 새로 바뀜',ul:'h',up:['uh1','uh2']},us:{k:'r',n:'재주 연구소',x:'타워를 괴롭히는 새로',ul:'s',up:['us1','us2']},
+  ua:{k:'r',n:'하늘 연구소',x:'나는 새, 체력 +24%',ul:'a',up:['ua1','ua2']},uh:{k:'r',n:'갑옷 연구소',x:'튼튼한 땅 새로 바뀜',ul:'h',up:['uh1','uh2']},us:{k:'r',n:'재주 연구소',x:'타워를 방해하는 새',ul:'s',up:['us1','us2']},
   tb1:{k:'r',n:'왕폭탄 공장',x:'폭발이 더 크고 셈'},tb2:{k:'r',n:'불꽃놀이 공장',x:'쓰러진 새가 펑 터짐'},tg1:{k:'r',n:'꽁꽁 공장',x:'많이 맞으면 얼어붙음'},tg2:{k:'r',n:'알 경비 본부',x:'알 문 새에게 1.5배'},ts1:{k:'r',n:'첫 발 사격장',x:'타워마다 첫 발이 2배'},ts2:{k:'r',n:'하늘 감시소',x:'숨은 새 보임·하늘 1.5배'},
-  ua1:{k:'r',n:'순풍 비행장',x:'알 물면 1.4배 빨리'},ua2:{k:'r',n:'곡예 비행단',x:'네 번째 공격은 피함'},uh1:{k:'r',n:'냄비 뚜껑 공방',x:'처음 일곱 방을 막음'},uh2:{k:'r',n:'의리 훈련소',x:'쓰러지며 친구 치료'},us1:{k:'r',n:'연막 연구실',x:'쓰러지며 타워를 멈춤'},us2:{k:'r',n:'마술 연구실',x:'알 물면 1초 무적'}},
+  ua1:{k:'r',n:'순풍 비행장',x:'알 물면 1.4배 빨리, 체력 +36%'},ua2:{k:'r',n:'곡예 비행단',x:'네 번째 공격 피함, 체력 +36%'},uh1:{k:'r',n:'냄비 뚜껑 공방',x:'처음 일곱 방을 막음'},uh2:{k:'r',n:'의리 훈련소',x:'쓰러지며 친구 치료'},us1:{k:'r',n:'연막 연구실',x:'쓰러지며 타워를 멈춤'},us2:{k:'r',n:'마술 연구실',x:'알 물면 1초 무적'}},
  /* 유닛 연구소에 따라 바뀌는 둥지: [새, 마릿수, 초] */
  ALT:{
   a:{nk:['pigeon',1,12.0],n1:['crow',2,12.0],n2:['pirate',1,8.0],n3:['magpie',1,11],n11:['swan',2,10.4],n12:['falcon',1,4.5],n21:['albatross',1,11.2],n22:['plague',1,10.7],n31:['voltbat',1,14.8],n32:['seagull',2,9.9],n111:['blizgull',4,6.8],n112:['parrot',5,20.5],n121:['comet',1,3.3],n122:['stormeagle',1,5.8],n211:['eagle',1,3.3],n212:['pelican',1,36],n221:['uswal',1,23.0],n222:['archaeo',1,38],n311:['thunderbird',1,22],n312:['m_tern',1,36],n321:['m_macaw',1,23.0],n322:['phoenix',1,10.3]},
@@ -69,13 +69,13 @@ const EVT={on:!/[?&]evo=0/.test(typeof location!=='undefined'?location.search:''
  E.of=t=>t&&t.bp&&!t.gh?t.bp.ev||(N[t.bp.id]?t.bp.id:''):'';
  /* 방어 타워를 그 레벨까지 키우는 데 원래 드는 값 */
  E.inv=id=>{const b=TB[id],L=E.LV[N[id].st-1];let s=b.c;for(let l=1;l<L;l++)s+=b.c*BAL.upk*l*(1+BAL.upg*(l-1));return s};
- E.cnt=(p,k)=>{let n=0;for(const r of p.grid)for(const t of r)if(t&&t.bp&&t.bp.ev&&N[t.bp.ev].k===k)n++;return n};
- E.cost=(p,id)=>{const q=N[id];if(q.k==='d')return q.pa?Math.round((E.inv(id)-E.inv(q.pa))/10)*10:TB[id].c;const n=E.cnt(p,q.k),s=E.step[q.k];/* 인컴은 다섯째부터 진화 값도 조금씩 오름(끝없이 짓기가 정답이 되지 않게) */return Math.round((q.pa?E.C[q.k][q.st-1]*(q.k==='m'?1+.12*Math.max(0,n-4):q.k==='r'&&E.line(id)[1]==='rt'?1.5/* 타워 연구소는 타워 수십 개에 걸려서 더 비쌈 */:1):E.C[q.k][0]+s[0]*n+s[1]*n*n)/10)*10};
+ E.cnt=(p,k)=>{let n=0;for(const r of p.grid)for(const t of r){const id=E.of(t);if(id&&N[id].k===k)n++}return n};
+ E.cost=(p,id)=>{const q=N[id];if(q.k==='d')return q.pa?Math.round((E.inv(id)-E.inv(q.pa))/10)*10:TB[id].c;const n=E.cnt(p,q.k),s=E.step[q.k];/* 인컴은 다섯째부터 진화 값도 조금씩 오름(끝없이 짓기가 정답이 되지 않게) */return Math.round((q.pa?E.C[q.k][q.st-1]*(q.k==='m'?1+.12*Math.max(0,n-4):q.k==='r'&&E.line(id)[1]==='rt'?1.9/* 타워 연구소는 타워 수십 개에 걸려서 더 비쌈 */:q.k==='r'&&q.st>2?E.uc/* 유닛 연구소만 지으면 41%로 손해였음 */:1):E.C[q.k][0]+s[0]*n+s[1]*n*n)/10)*10};
  /* 같은 연구소는 하나씩 */E.lock=(p,id)=>{if(id!=='rt'&&id!=='ru')return'';for(const r of p.grid)for(const t of r){const o=E.of(t);if(o&&N[o].k==='r'&&E.line(o).includes(id))return'이미 있어요'}return''};
  E.mk=(p,id)=>{const q=N[id],b=q.bp||TB[id],t=mkR(b,p);if(q.k==='d'){const L=E.LV[q.st-1];for(let l=1;l<L;l++){t.d=Math.floor(t.d*1.6);t.r+=.25}t.lv=L}else t.lv=q.st;return t};
  /* 지을 수 없는 까닭(빈 글이면 됨) */
  E.isB=y=>y>=ROWS-1-E.back&&y<ROWS-1;
- E.why=(p,x,y,k)=>{if(k!=='d'){if(!E.isB(y))return'뒤쪽 땅에만';if(E.cnt(p,k)>=E.max[k])return'타워·유닛 하나씩'}return''};
+ E.why=(p,x,y,k)=>{if(k!=='d'){if(!E.isB(y))return'뒤쪽 땅에만';if(E.cnt(p,k)>=E.max[k])return'타워·유닛 하나씩';if(k==='r'&&E.cnt(p,'n')<E.lab[0]&&E.cnt(p,'d')<E.lab[1])return'둥지2·타워5 뒤'}return''};
  E.can=(p,x,y)=>{/* 칸 자체: 길·땅 규칙 */if(!nestBOK(x,y))return'여기엔 못 지어요';if(p.grid[y][x])return'이미 지은 자리예요';const w=EGL.why(p,x,y);if(w)return w;p.grid[y][x]=E.T0||(E.T0=mk(TB.egg));const ok=allOK(p.grid);p.grid[y][x]=null;return ok?'':'여기를 막으면 새가 갈 길이 없어요'};
  E.put=(p,x,y,k)=>{const id=E.D[k],c=E.cost(p,id);if(!p.alive||S.cdn>0||over||p.gold<c||E.why(p,x,y,k)||E.can(p,x,y))return false;const t=E.mk(p,id);p.grid[y][x]=t;p.gold-=c;t.inv=c;t.popT=S.t;p.ev.sp[k]+=c;E.scan(p);refreshPaths(p);return true};
  E.grow=(p,x,y,id)=>{const t=p.grid[y]&&p.grid[y][x],q=N[id],o=E.of(t);if(!q||!o||q.pa!==o||t.gk||E.lock(p,id)||!p.alive||S.cdn>0||over)return false;const c=E.cost(p,id);if(p.gold<c)return false;const n=E.mk(p,id);n.inv=t.inv+c;n.dis=t.dis;n.zt=t.zt;n.popT=S.t;n.at=t.at;p.grid[y][x]=n;p.gold-=c;p.ev.sp[q.k]+=c;E.scan(p);return true};
@@ -89,14 +89,14 @@ const EVT={on:!/[?&]evo=0/.test(typeof location!=='undefined'?location.search:''
  const VB={},vb=(q,b,k,l)=>b===q.b&&!k?q.bp:VB[q.id+b+(k||'')+(l||'')]||(VB[q.id+b+(k||'')+(l||'')]=Object.assign({},q.bp,{evb:b,evg:k,evl:l}));
  /* 건물 목록과 인컴 합(짓기·진화·철거 뒤와 0.5초마다) */
  E.sec=q=>q.s*E.ks[q.st-1];
- E.scan=p=>{const L=[],tr=new Set();let inc=0,egg=0,coin=0,ul='';p.grid.forEach((r,y)=>r.forEach((t,x)=>{if(!t||!t.bp||!t.bp.ev)return;const q=N[t.bp.ev];if(q.k==='n')L.push({t,x,y,q});else if(q.k==='r'){for(const i of E.line(q.id)){tr.add(i);if(N[i].ul)ul=N[i].ul}}else{inc+=q.inc||0;egg+=q.egg||0;coin+=q.coin||0}}));const e=p.ev;e.L=L;e.ul=ul;e.tr=tr;for(const l of L){const b=vb(l.q,E.spec(p,l.q.id).b,l.t.gk,l.t.gl);if(l.t.bp!==b)l.t=p.grid[l.y][l.x]=Object.assign({},l.t,{bp:b})}if(E.rng)E.rng(p);if(inc!==e.inc){p.income+=inc-e.inc;e.inc=inc}if(egg&&!e.egg)e.et=S.t+E.eggT;e.egg=egg;e.coin=coin};
+ E.scan=p=>{const L=[],tr=new Set();let inc=0,egg=0,coin=0,ul='',us=0;p.grid.forEach((r,y)=>r.forEach((t,x)=>{if(!t||!t.bp||!t.bp.ev)return;const q=N[t.bp.ev];if(q.k==='n')L.push({t,x,y,q});else if(q.k==='r'){for(const i of E.line(q.id)){tr.add(i);if(N[i].ul){ul=N[i].ul;us=q.st}}}else{inc+=q.inc||0;egg+=q.egg||0;coin+=q.coin||0}}));const e=p.ev;e.L=L;e.ul=ul;e.uh=1+(E.hpL[ul]||0)*(us-1);e.tr=tr;for(const l of L){const b=vb(l.q,E.spec(p,l.q.id).b,l.t.gk,l.t.gl);if(l.t.bp!==b)l.t=p.grid[l.y][l.x]=Object.assign({},l.t,{bp:b})}if(E.rng)E.rng(p);if(inc!==e.inc){p.income+=inc-e.inc;e.inc=inc}if(egg&&!e.egg)e.et=S.t+E.eggT;e.egg=egg;e.coin=coin};
  /* 둥지에서 새 한 마리: 그 둥지 칸에서 태어나 제 띠로 */
  E.band=ox=>Math.max(0,EGB.b.findIndex(b=>ox>=b[0]&&ox<=b[1]));
  E.birth=(i,x,y,bid,gk,gl)=>{const f=S.pl[foe(i)],[ox,oy]=EGL.mir(x,y),k=E.band(ox),n=f.units.length,e0=typeof ESP!=='undefined'&&ESP.on;if(e0)ESP.on=false;try{spawn(f,UB[bid],i)}finally{if(e0)ESP.on=true}
   let r=null;for(let j=n;j<f.units.length;j++){const u=f.units[j];u.ln=k;if(u.bp.t==='G'){if(!r){for(const[a,b]of NBR[oy&1]){const X=ox+a,Y=oy+b;if(X<0||X>=COLS||Y<0||Y>=ROWS||!EGB.in(k,X,Y))continue;const t=f.grid[Y][X];if(t&&!t.carrier)continue;const q=EGN.lane(f.grid,X,Y,k,false);if(q&&(!r||q.length<r.length))r=q}}if(!r)continue;/* 둥지 둘레가 다 막혔으면 큰 둥지에서 */u.path=r;u.pi=0;u.lnP=r}u.x=cellX(ox,oy);u.y=cellY(oy);u.evn=1;if(E.wear)E.wear(S.pl[i],u,gk,gl)}};
  E.tick=()=>{for(const i of[0,O]){const p=S.pl[i],e=p.ev;if(S.t>=(e.sc||0)){e.sc=S.t+.5;E.scan(p)}
    for(const{t,x,y,q}of e.L){if(p.grid[y][x]!==t)continue;const z=E.spec(p,q.id,t);if(t.at==null)t.at=S.t+Math.min(2,z.s*.4);if(S.t>=t.at){t.at=Math.max(S.t,t.at)+z.s;for(let j=0;j<z.c;j++)e.Q.push([S.t+j*(z.b==='humbee'?.12:E.gap),x,y,z.b,t.gk,t.gl])}}
-   if(e.Q.length)e.Q=e.Q.filter(q=>{if(q[0]>S.t)return true;if(E.of(p.grid[q[2]][q[1]]))E.birth(i,q[1],q[2],q[3],q[4],q[5]);return false});
+   if(e.Q.length)e.Q=e.Q.filter(q=>{if(q[0]>S.t)return true;if(E.of(p.grid[q[2]][q[1]])){/* 같은 길에서 새가 한 덩이로 겹치지 않게 조금씩 띄움(2초 넘게는 안 기다림) */const k=E.band(EGL.mir(q[1],q[2])[0]),lb=e.lb||(e.lb=[-9,-9,-9]);if(S.t-lb[k]<E.gp&&S.t-q[0]<2)return true;lb[k]=S.t;E.birth(i,q[1],q[2],q[3],q[4],q[5])}return false});
    if(e.egg&&S.t>=e.et){e.et=S.t+E.eggT;p.gold+=e.egg;e.got+=e.egg;if(!S.sim&&!i&&E.fxG)E.fxG(e.egg)}}};
  {const f=EGV.fit;EGV.fit=function(){EGV.R=want()?E.H:8;return f.apply(this,arguments)}}
  {const f=duoInit;duoInit=function(){const r=f.apply(this,arguments),v=!!(want()&&S.egw&&EGN.live()&&!S.net);EGN.lp=v?0:1;if(v)for(const i of[0,O]){const p=S.pl[i];p.ns=null;p.ev={L:[],Q:[],inc:0,egg:0,coin:0,et:0,got:0,sp:{n:0,d:0,m:0,r:0},ul:'',tr:new Set()};p.tOff=null;p.grid.forEach(r=>r.forEach((t,x)=>{if(t&&t.bp&&!t.gh)r[x]=null}));if(E.st0){const t=E.mk(p,'nk');t.inv=0;p.grid[ROWS-1-E.st0][COLS>>1]=t}}return r}}
