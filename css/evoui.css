@@ -1,0 +1,35 @@
+/* 🧬 진화 나무 화면(js/evoui.js). 판 11×22칸을 크게, 아래는 한 줄 카드(높이 그대로). 색·글자는 css/unify.css 변수만 */
+#evU,#evT{display:none}
+#game.evm.egw1.egv main{aspect-ratio:auto;flex:1 1 0;min-height:0}
+#game.evm.egw1 footer{flex:none;min-width:0;overflow:hidden}
+#game.evm footer>*:not(#evU),#game.evm #tip,#game.evm #aug,#game.evm #ispN{display:none!important}
+#game.evm #evU{display:block;padding:5px 6px 7px;box-sizing:border-box;width:100%;height:142px;max-width:480px;margin:auto;overflow:hidden}
+#evU .evh{display:flex;align-items:center;gap:6px;height:34px;margin-bottom:5px}
+#evU .evg{display:flex;align-items:center;gap:3px;min-width:78px;height:100%;box-sizing:border-box;padding:0 9px 0 5px;border:var(--u-b2);border-radius:var(--u-r2);background:var(--u-in);color:var(--u-yl);font:400 var(--u-t5)/1 var(--u-font)}#evU .evg .si{width:20px;height:20px;margin:0}
+#evU .evn{flex:1;min-width:0;color:var(--u-txt);font-size:var(--u-t3);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#evU .evn b{display:block;font:400 var(--u-t4)/1.15 var(--u-font);overflow:hidden;text-overflow:ellipsis}#evU .evn small{color:var(--u-sub);font-size:var(--u-t2)}
+#evU .evh button{display:flex;align-items:center;gap:3px;height:34px;min-width:44px;padding:0 9px;border:var(--u-b2);border-radius:var(--u-r2);background:var(--u-btn);color:var(--u-txt);box-shadow:var(--u-s2);font:800 var(--u-t3)/1 system-ui,sans-serif;white-space:nowrap}#evU .evh .si{width:18px;height:18px;margin:0}#evU .evh button.arm{background:var(--u-bad)}
+#evU .evc{display:flex;gap:6px;height:91px}
+#evU .evc>*{position:relative;flex:1 1 0;min-width:0;box-sizing:border-box;padding:3px 5px 4px;margin:0;border:var(--u-b2);border-radius:var(--u-r2);background:var(--u-card);color:var(--u-txt);text-align:left;font-family:system-ui,sans-serif;overflow:hidden}
+#evU .evc>button{border:var(--u-b);box-shadow:var(--u-s2)}#evU .evc>button.can{border-color:var(--c,var(--u-yl))}
+#evU .evc>.no{filter:grayscale(.55);opacity:.72}#evU .evc>button:active{transform:translateY(2px)}
+#evU .evp{display:flex;align-items:center;gap:4px;height:42px}#evU .evp>i{position:relative;flex:none;width:46px;height:42px;font-style:normal}#evU .evp img{width:46px;height:44px;object-fit:contain}#evU .evp i>.si{width:36px;height:36px;margin:3px 5px}
+#evU .evp i u{position:absolute;right:-3px;bottom:-1px;font:400 var(--u-t4)/1 var(--u-font);text-decoration:none;color:var(--u-txt);-webkit-text-stroke:3px #000;paint-order:stroke}
+#evU .evp em{font-style:normal;min-width:0;font:400 var(--u-t5)/1.05 var(--u-font);color:var(--u-yl);white-space:nowrap}#evU .evp em small{display:block;margin-top:2px;font:700 var(--u-t2)/1.1 system-ui,sans-serif;letter-spacing:-.4px;color:var(--u-sub)}#evU .no .evp em{color:#FF9A8A}
+#evU .evc b{display:block;margin-top:1px;font:400 var(--u-t4)/1.15 var(--u-font);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#evU .evc p{margin:1px 0 0;font-size:var(--u-t2);line-height:1.15;letter-spacing:-.4px;color:var(--u-sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#evU .evc>div.evi{display:flex;flex-direction:column;justify-content:center;gap:3px;background:var(--u-in)}#evU .evi b{white-space:normal}#evU .evi p{white-space:normal;font-size:var(--u-t3);line-height:1.3}#evU .evi p b{display:inline;font:800 var(--u-t3)/1 system-ui,sans-serif;color:var(--u-yl)}
+#evU .shk{animation:evs .25s}@keyframes evs{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+/* 카드가 넷이면(빈 칸·3갈래+장비) 폭 360에서도 안 넘치게 위아래로 */
+#evU .evc.c4{gap:4px}#evU .c4>*{padding:3px 4px 4px;text-align:center}#evU .c4 .evp{flex-direction:column;gap:0;height:54px;justify-content:center}#evU .c4 .evp>i{width:40px;height:34px}#evU .c4 .evp img{width:40px;height:36px}#evU .c4 .evp i>.si{width:32px;height:32px;margin:1px 4px}#evU .c4 .evp em{font-size:var(--u-t4);line-height:1.1}#evU .c4 .evp em small{display:none}#evU .c4>div .evp em small{display:inline;margin-left:2px}#evU .c4 b{font-size:var(--u-t3)}#evU .c4 p{font-size:10px;letter-spacing:-.7px;text-overflow:clip}
+#evU .evc>.evb{flex:0 0 52px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--u-btn)}#evU .evb .si{width:24px;height:24px;margin:0 0 3px}
+/* 진화 나무 전체 */
+#game.evm #evT.on{display:flex;flex-direction:column;align-items:stretch;position:absolute;inset:0;width:100%;height:100%;max-width:none;z-index:40;padding:8px;box-sizing:border-box;background:var(--u-win);color:var(--u-txt)}
+#evT .eth{display:flex;gap:6px;height:44px;flex:none}#evT .eth button{flex:1 1 0;white-space:nowrap;border:var(--u-b2);border-radius:var(--u-r2);background:var(--u-btn);color:var(--u-txt);font:400 var(--u-t5)/1 var(--u-font);display:flex;align-items:center;justify-content:center;gap:4px;box-shadow:var(--u-s2)}#evT .eth button.on{background:var(--u-main);color:var(--u-ink)}#evT .eth button:last-child{flex:0 0 48px}#evT .eth .si{width:22px;height:22px;margin:0}
+#evT .etw{position:relative;flex:1;min-height:0;margin:8px 0}#evT svg.etl{position:absolute;inset:0;width:100%;height:100%}
+#evT .etn{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:translate(-50%,-50%);width:84px;height:var(--h);padding:0;border:0;background:none;color:var(--u-txt)}
+#evT .etn i{position:relative;display:block;flex:none;width:calc(var(--h) - 13px);height:calc(var(--h) - 13px);box-sizing:border-box;border:var(--u-b2);border-radius:50%;background:var(--u-btn)}#evT .etn img{position:absolute;inset:2px;width:calc(100% - 4px);height:calc(100% - 4px);object-fit:contain}#evT .etn i>.si{position:absolute;inset:3px;width:calc(100% - 6px);height:calc(100% - 6px);margin:0}
+#evT .etn span{font:700 11px/13px system-ui,sans-serif;letter-spacing:-.7px;white-space:nowrap}
+#evT .etn.has i{background:var(--u-go);border-color:var(--u-yl)}#evT .etn.pk i{outline:3px solid var(--u-yl)}#evT .etn u{position:absolute;right:-5px;top:-4px;min-width:16px;padding:0 3px;box-sizing:border-box;border:var(--u-b2);border-radius:var(--u-r3);background:var(--u-yl);color:var(--u-ink);font:800 11px/12px system-ui,sans-serif;text-decoration:none}
+#evT .eti{flex:none;min-height:66px;box-sizing:border-box;padding:7px 10px;border:var(--u-b2);border-radius:var(--u-r2);background:var(--u-card);font-size:var(--u-t3);line-height:1.35}#evT .eti b{font:400 var(--u-t5)/1.2 var(--u-font);color:var(--u-yl)}#evT .eti small{color:var(--u-sub);font-size:var(--u-t2)}
+@media (prefers-reduced-motion:reduce){#evU .shk{animation:none}}
+
+#evT .eth{gap:4px}#evT .eti{display:flex;align-items:center;gap:8px}#evT .eti>div:first-child{flex:1;min-width:0}#evT .etv{flex:none;display:flex;gap:3px}#evT .etv>span{width:38px;text-align:center;font:700 10px/12px system-ui,sans-serif;color:var(--u-sub);border-radius:var(--u-r3)}#evT .etv i{display:block;width:36px;height:34px;margin:auto}#evT .etv img{width:36px;height:34px;object-fit:contain}#evT .etv .on{background:var(--u-btn);color:var(--u-yl)}

@@ -12,7 +12,7 @@ function duoInc(on){for(const k in DUO.inc){const u=UB[k];if(!u)continue;if(u.in
  const v=UB.voltbat;if(v){if(v.x0===undefined)v.x0=v.x||'';v.x=on?v.x0.replace(/ · 라이프 흡수 3/,''):v.x0}}/* 전기 박쥐: 2인에선 흡혈이 없으니 설명에서도 뺌 */
 /* ❤️ 2인 대전엔 목숨 회복이 없음(사용자 12-24): 뚫을 때 훔치기 lsK 0 · 흡혈 새(game.js escape) · 하트 알(duoegg.js) */
 const duoBal=()=>({lsK:0,...(DUO.bal[S&&S.net?'M':diff]||DUO.bal.M),...(DUO.ov||{})});
-function duoSV(egw){const k=egw?typeof egw==='string'?egw:egw!==1&&S&&S.dkS?'egwRd':egw!==1&&S&&S.pl[0].ns?'egwRn':'egwR':'duo',d=SV[k];return SV[k]=d&&typeof d==='object'?d:{w:0,l:0}}/* egw: 알 훔치기 전적은 따로 */
+function duoSV(egw){const k=egw?typeof egw==='string'?egw:egw!==1&&S&&S.dkS?'egwRd':egw!==1&&S&&(S.pl[0].ns||S.pl[0].ev)?'egwRn':'egwR':'duo',d=SV[k];return SV[k]=d&&typeof d==='object'?d:{w:0,l:0}}/* egw: 알 훔치기 전적은 따로 */
 /* 판을 만든 뒤(start·손님 gStart) 나머지 여섯 자리를 비움 */
 function duoInit(){S.duo=1;duoInc(1);S.hold=null;REC=null;const nm=p=>String(p.name||'').replace(/^\d+번 /,'').replace(/^[^가-힣A-Za-z0-9]+/,'');
  S.pl.forEach((p,i)=>{if(i===0||i===DUO.opp){p.name=nm(p)||(i?'상대':'나');return}p.alive=false;p.ai=false;p.cfg=null;p.units=[];p.grid.forEach(r=>r.fill(null));p.life=0;p.dieT=0;p.hero=null;p.name=''});
