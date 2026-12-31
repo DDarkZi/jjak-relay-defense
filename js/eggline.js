@@ -4,7 +4,7 @@
 /* m: 알을 하나 더 물 때마다 뒤 새가 더 기다리는 초(줄줄이 3개씩 물고 나가 몇 초 만에 다 털리던 것) */
 const EGQ={sm:0,m:EGF2?1.5:0,q:(m=>m?(+m[1]===1?1.5:+m[1]):EGF2?1.5:0)(/[?&]egq=([\d.]+)/.exec(typeof location!=='undefined'?location.search:''))};
 (function(){if(typeof EGW==='undefined'||typeof DUO==='undefined'||!DUO.on)return;
- const _es=escape;escape=function(p,u){if(!(EGQ.q>0)||!S||!S.egw||p.eggs===undefined||u.egb||S.egw.sd)return _es.apply(this,arguments);
+ const _es=escape;escape=function(p,u){if(!(EGQ.q>0)||!S||!S.egw||p.eggs===undefined||u.egb||S.egw.sd||typeof DK!=='undefined'&&DK.on&&!DK.wait/* 덱 모드도 줄 안 섬(사용자 12-31 '없애') */)return _es.apply(this,arguments);
   /* 눈에 익은 도둑: 방금 집은 것과 같은 종류가 이어서 오면 sm초씩(3번까지 쌓임) 더 기다림 → 한 새만 보내기를 막음 */const same=EGQ.sm>0&&p.nqL===u.bp.id;
   if(S.t<(p.nqT||0)+(same?EGQ.sm*Math.min(3,p.nqS||1):0)){if(!u.nqW){u.nqW=S.t;p.nqN=(p.nqN||0)+1}return 1}
   const r=_es.apply(this,arguments);if(r===1&&u.egb){p.nqT=S.t+EGQ.q+EGQ.m*(u.egb-1);p.nqS=p.nqL===u.bp.id?(p.nqS||1)+1:1;p.nqL=u.bp.id;u.nqW=0}return r};
