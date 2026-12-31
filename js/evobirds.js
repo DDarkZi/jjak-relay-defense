@@ -1,0 +1,43 @@
+/* 🐦 진화 나무 새 유닛 8종 그림(v43.0). 능력·수치는 js/evotree2.js. 그림만(newbirds.js의 표 NB.D에 넣음, 규칙은 거기 머리글). load: birdpolish2.js 다음
+   SG(h, 화면x, 화면y, 깊이, 기울기): 누운 몸에서 화면을 똑바로 보는 자리. 두 덩이 새는 얼굴 앞 .9 · 배 앞 .6, 땅 새는 깊이 .05 아래면 땅에 묻힘 */
+(function(){if(typeof NB==='undefined'||!NB.D||typeof UB==='undefined'||!UB.v_relay)return;
+ const{PI,INK,W0,G,E,H,C,K,B,T,L,X,SH,X2,P,top,shades,eyeG,hand}=NB,GO=0xfacc15,RD=0xdc2626,OR=0xf97316;
+ const SG=(h,x,y,d,rz)=>G(h,x,.814*y-.581*d,.581*y+.814*d,.62,0,rz||0);
+ /* 계주 제비: 빨간 머리띠 + 큰 바통 */
+ X2('v_relay',{c:0x1e3a8a,be:W0,hc:0x1e40af,bk:'tiny',bc:INK,er:.092,tl:'fork',tc:0x1e3a8a,wc:0x172554,ft:0x475569},(h,hd,k)=>{const f=E(hd,0xc2410c,0,-.13,-.1,.17,.12,.1,{o:0});T(hd,RD,0,0,.13,.215,.05);[-1,1].forEach(q=>B(hd,RD,.2+q*.05,.18,.2,.09,.3,.035,{r:[.5,0,-.7+q*.25]}));
+  const b=SG(h,.44,.2,.62,-.35);C(b,GO,0,0,0,.075,.075,.62,{f:1});[-.2,0,.2].forEach(y=>C(b,RD,0,y,0,.079,.079,.09,{f:1,o:0}));E(b,0x172554,-.03,-.06,.07,.09,.08,.07);
+  const n=SG(h,0,.02,.62);X(n,W0,0,0,0,[[-.13,-.1],[.13,-.1],[.13,.1],[-.13,.1]],.03,{o:.013});B(n,RD,.005,0,.034,.04,.15,.01,{o:0});B(n,RD,-.02,.05,.034,.05,.035,.01,{o:0})});
+ /* 경호 흑고니: 검은 양복 + 선글라스 + 이어폰 줄 */
+ X2('v_swan',{c:0x1b1d26,be:0x1b1d26,hc:0x1b1d26,nk:.17,nr:.085,hr:.225,bk:'flat',bc:0xe11d48,ey:'0',ft:INK,wc:0x2b2e3b,tl:'bar',tc:0x1b1d26,t2:W0},(h,hd,k)=>{shades(hd,k,INK,{r:.115,g:0x7dd3fc});[-1,1].forEach(q=>{const g=eyeG(hd,k,q*.105,.04,1.12);T(g,0xcbd5e1,0,0,0,.098,.011,{f:1,o:0})});
+  const v=SG(h,0,.0,.62);X(v,W0,0,0,0,[[-.17,.2],[.17,.2],[0,-.24]],.03,{o:.014});X(v,RD,0,0,.035,[[-.035,.17],[.035,.17],[.06,-.06],[0,-.17],[-.06,-.06]],.025,{o:.011});
+  L(hd,W0,[[.215,-.02,.0],[.27,-.06,-.1],[.21,-.06,-.17],[.27,-.05,-.24],[.21,-.03,-.31]],.021,{o:.011});E(hd,W0,.215,-.04,.02,.05,.05,.05,{o:.012});
+  const s=SG(h,.45,.12,.5);X(s,0x475569,0,0,0,[[-.17,.2],[0,.26],[.17,.2],[.17,-.04,0,-.26],[-.17,-.04,-.17,.2]],.05,{o:.022});X(s,GO,0,.0,.055,SH.star(.1),.02,{o:0})});
+ /* 콜택시 에뮤: 노란 택시 몸통 + 지붕 등 */
+ X2('v_taxi',{c:0x6b4f3a,be:0x7a5c44,hc:0x5b4636,nc:0x60a5fa,lg:.17,nk:.16,nr:.075,hr:.215,er:.095,ex:.1,bk:'flat',bc:0x374151,ft:0x57534e,ck:0x93c5fd},(h,hd,k)=>{const z=k.z0-.02;T(h,GO,0,0,z,.35,.135,{o:.024});for(let i=0;i<10;i++){const a=PI*(1+(i+.5)/10);B(h,i%2?W0:INK,Math.cos(a)*.475,Math.sin(a)*.475,z+.03,.13,.03,.085,{r:[0,0,a+PI/2],o:0})}
+  [-1,1].forEach(q=>{E(h,0xfff7cc,q*.24,-.41,z-.06,.075,.05,.07,{o:.015});});B(h,0x475569,0,-.49,z-.09,.22,.03,.05,{o:.011});
+  const t=top(hd,k,-.3,.86);B(t,INK,0,0,-.02,.36,.14,.04,{o:.012});B(t,GO,0,0,.09,.32,.12,.17,{o:.02});[-1.5,-.5,.5,1.5].forEach((i,j)=>[0,1].forEach(r=>B(t,(j+r)%2?INK:W0,i*.07,-.064,.055+r*.065,.07,.01,.065,{o:0})))});
+ /* 사다리차 황새: 노란 안전모 + 등 뒤 큰 사다리 */
+ X2('v_ladder',{c:W0,be:W0,wc:INK,lg:.15,nk:.06,hr:.23,bk:'long',bl:.34,bc:0xef4444,er:.09,ft:0xef4444,ck:0xfda4af},(h,hd,k)=>{P.hard(top(hd,k,-.4,.62),0xfbbf24);const g=SG(h,.0,.5,.2,-.42);[-1,1].forEach(q=>B(g,OR,q*.14,.02,0,.062,1.35,.07,{o:.02}));for(let i=-4;i<5;i++)B(g,0xfde68a,0,i*.15+.02,.0,.26,.052,.05,{o:.014})});
+ /* 바람 인형: 길쭉한 풍선 몸, 흔드는 팔 */
+ X2('v_doll',{one:1,r:.27,c:0xf43f5e,b:[.92,.85,1.75],er:.1,ex:.105,ez:.16,bk:'0',ft:-1,wg:'-',fz:.05},(h,hd,k)=>{C(h,0x334155,0,0,.07,.25,.29,.15);C(h,0x94a3b8,0,0,.155,.2,.22,.04,{o:.012});[[-1,.62],[1,.95]].forEach(([q,z])=>L(h,0xf43f5e,[[q*.2,-.03,k.z0+.05],[q*.42,-.06,k.z0+.0+z*.2],[q*.45,-.02,k.z0+.18+z*.3],[q*.62,.0,k.z0+.24+z*.4]],.066,{o:.02}));[[-1,.62],[1,.95]].forEach(([q,z])=>[-1,0,1].forEach(i=>K(h,GO,q*.63+i*.06,0,k.z0+.33+z*.4,.03,.15,{r:[0,i*.5+q*.2,0],o:.011})));
+  for(let i=-2;i<3;i++)K(hd,i%2?GO:0x38bdf8,i*.07,.02,.47-Math.abs(i)*.03,.042,.26,{r:[-.2,i*.32,0],o:.013});const m=SG(h,0,.2,.42);X(m,0x7f1d1d,0,-.12,0,[[-.12,.05],[.12,.05],[.1,-.09,0,-.09],[-.1,-.09,-.12,.05]],.02,{o:.012})});
+ /* 호루라기 참새: 형광 조끼 + 멈춤 팻말 */
+ X2('v_sentry',{c:0xa16207,be:0xf5e6c8,hc:0x7c3f12,mk:W0,er:.09,bk:'0',ft:0xf59e0b,wc:0x7c3f12,wt:0xd6a45a},(h,hd,k)=>{[-1,1].forEach(q=>E(eyeG(hd,k,q*.185,-.09),INK,0,-.005,0,.045,.015,.04,{o:0}));const w=G(hd,0,-.29,-.105,-.35,0,0);C(w,RD,.035,-.03,-.01,.07,.07,.1,{f:1,o:.016});B(w,RD,-.05,-.03,.035,.13,.1,.05,{o:.015});C(w,INK,.035,-.084,-.01,.03,.03,.01,{f:1,o:0});
+  T(h,0xa3e635,0,.02,k.z0+.03,.255,.075,{o:.016});T(h,W0,0,.02,k.z0+.03,.325,.02,{o:0});
+  const s=SG(h,.44,.3,.6,-.15);B(s,W0,0,-.24,0,.045,.36,.045);const O8=[];for(let i=0;i<8;i++){const a=PI/8+i*PI/4;O8.push([Math.cos(a)*.24,Math.sin(a)*.24])}X(s,RD,0,.08,0,O8,.05,{o:.022});X(s,W0,0,.08,.052,O8.map(q=>q.map(v=>v*.84)),.006,{o:0});X(s,RD,0,.08,.059,O8.map(q=>q.map(v=>v*.74)),.006,{o:0});B(s,W0,0,.08,.068,.25,.055,.012,{o:0})});
+ /* 압수 도둑갈매기: 사이렌 + 알 담은 잠자리채 */
+ X2('v_skua',{c:0x6b4f3a,be:0xb99b7d,hc:0x4a3527,wc:0x5b4230,wt:W0,wg:'p',bk:'hook',bc:0x374151,ey:'ang',lid:INK,ew:0xfef3c7,er:.095,tl:'bar',tc:0x4a3527,ft:INK},(h,hd,k)=>{const t=top(hd,k,-.3,.8);B(t,INK,0,0,0,.36,.17,.06,{o:.013});B(t,0xef4444,-.088,0,.09,.16,.14,.13,{o:.017});B(t,0x3b82f6,.088,0,.09,.16,.14,.13,{o:.017});B(t,W0,0,-.02,.09,.035,.13,.135,{o:0});[-1,1].forEach(q=>E(t,W0,q*.088-.03,-.075,.115,.03,.012,.03,{o:0}));
+  const n=SG(h,.36,-.02,.68,-.5);B(n,0xd6a45a,0,-.3,0,.05,.42,.05);C(n,0x334155,0,.12,-.03,.2,.2,.03,{o:0});T(n,GO,0,.12,0,.215,.035,{o:.018});E(n,0xfff6e0,0,.11,.02,.125,.165,.1,{o:.02});[[-.05,.17],[.05,.07],[-.03,.03]].forEach(([x,y])=>E(n,0xf59e0b,x,y,.105,.028,.028,.012,{o:0}))});
+ /* 째려보는 넓적부리황새: 나막신만 한 부리 + 노란 눈 + 나비넥타이 */
+ X2('v_shoe',{c:0x7b8fa8,be:0xa9b8ca,hc:0x7b8fa8,lg:.1,nk:.02,hr:.27,ey:'ang',lid:0x475569,ew:0xfde047,er:.1,ex:.13,ez:.1,bk:'0',ft:0x475569,wc:0x64748b,wt:0x475569},(h,hd,k)=>{const y=-.27;E(hd,0xe8b06a,0,y-.13,-.1,.225,.3,.13,{o:.024});E(hd,0xc27f3f,0,y-.11,-.2,.195,.25,.085,{o:.02});K(hd,0xc27f3f,0,y-.42,-.16,.055,.15,{r:[PI*.9,0,0],o:.016});[-1,1].forEach(q=>{E(hd,0x7a4a22,q*.065,y-.22,.022,.02,.035,.01,{o:0});B(eyeG(hd,k,q*.13,.1,1.1),0x334155,0,0,.095,.24,.06,.06,{r:[0,-q*.42,0],o:.014})});
+  [-1,0,1].forEach(i=>K(hd,0x475569,i*.05,.16,.25,.04,.26,{r:[-.9,i*.4,0],o:.013}));const b=SG(h,0,-.16,.66);P.bow(G(b,0,0,0,PI/2,0,0),RD,1.5);T(h,0x334155,0,.0,k.nz-.05,.2,.05,{o:.013})});
+})();
+/* ---------- 판 위 ---------- 지킴이를 새와 같은 자리에서 그림(새 목록엔 안 넣고 그릴 때만), 지킴이·택시 손님 높이, 타워에 걸친 사다리. 이펙트는 새로 안 얹음 */
+(function(){if(typeof document==='undefined'||typeof EVT==='undefined'||!EVT.Z||!EVT.live||!EGW.draw)return;const E=EVT,O=DUO.opp,on=()=>E.live()&&!S.sim;
+ const _y=sync3;sync3=function(dt){if(!S||!S.egw||!on())return _y.apply(this,arguments);const K=[0,O].map(i=>[S.pl[i],S.pl[i].units]);for(const[p,u]of K)if(p.ev.G&&p.ev.G.length)p.units=u.concat(p.ev.G);try{return _y.apply(this,arguments)}finally{for(const[p,u]of K)p.units=u;
+  for(const[p,L]of K){for(const g of p.ev.G||[]){const m=um.get(g.id);if(!m||g.bp.t==='A')continue;const c=nearCell(g.x,g.y),t=p.grid[c.y][c.x],z=t&&Math.hypot(cellX(c.x,c.y)-g.x,cellY(c.y)-g.y)<.55?.95:0;g.gz=(g.gz||0)+(z-(g.gz||0))*Math.min(1,(dt||.016)*9);m.position.z+=g.gz}
+   for(const u of L)if(u.evG&&u.evG.evA==='taxi'){const m=um.get(u.id);if(m)m.position.z+=.55}}}};for(const k in _y)sync3[k]=_y[k];
+ /* 사다리: 타워 위로 비스듬히 */let geo=null,mat=null;const LD=[];const mk=()=>{if(!geo){const a=[];const add=(w,h,d,x,y,z,c)=>{const g=new THREE.BoxGeometry(w,h,d).toNonIndexed();g.translate(x,y,z);const n=g.attributes.position.count,q=new Float32Array(n*3),C=new THREE.Color(c);for(let i=0;i<n;i++)q.set([C.r,C.g,C.b],i*3);a.push([g,q])};for(const s of[-1,1]){add(.14,1.5,.1,s*.24,0,-.02,0x120f1c);add(.085,1.44,.13,s*.24,0,.0,0xf97316)}for(let i=-3;i<4;i++){add(.46,.12,.07,0,i*.2,-.02,0x120f1c);add(.42,.07,.1,0,i*.2,0,0xfde68a)}
+   let n=0;for(const[g]of a)n+=g.attributes.position.count;const P=new Float32Array(n*3),N=new Float32Array(n*3),K=new Float32Array(n*3);let o=0;for(const[g,q]of a){P.set(g.attributes.position.array,o);N.set(g.attributes.normal.array,o);K.set(q,o);o+=q.length}geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(P,3));geo.setAttribute('normal',new THREE.BufferAttribute(N,3));geo.setAttribute('color',new THREE.BufferAttribute(K,3));geo.userData.cached=1;mat=new THREE.MeshLambertMaterial({vertexColors:true})}return new THREE.Mesh(geo,mat)};
+ const _d=EGW.draw;EGW.draw=function(){const r=_d.apply(this,arguments),G=EGW.gp;let n=0;if(G&&on())[0,O].forEach((i,k)=>{for(const q of S.pl[i].ev.ld||[]){let m=LD[n];if(!m||m.parent!==G){m=LD[n]=mk();G.add(m)}n++;m.visible=true;const x=cellX(q.x,q.y),y=cellY(q.y);m.position.set(k?COLS+.5-x:x,k?BH-EGW.D+y:BH-y,1.12);m.rotation.set(.15,0,.45);m.scale.set(1/XK,1,1)}});for(;n<LD.length;n++)LD[n].visible=false;return r};
+})();
