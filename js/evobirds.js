@@ -66,7 +66,9 @@
 })();
 /* ---------- 판 위 ---------- 지킴이를 새와 같은 자리에서 그림(새 목록엔 안 넣고 그릴 때만), 지킴이·택시 손님 높이, 타워에 걸친 사다리. 이펙트는 새로 안 얹음 */
 (function(){if(typeof document==='undefined'||typeof EVT==='undefined'||!EVT.Z||!EVT.live||!EGW.draw)return;const E=EVT,O=DUO.opp,on=()=>E.live()&&!S.sim;
- const _y=sync3;sync3=function(dt){if(!S||!S.egw||!on())return _y.apply(this,arguments);const K=[0,O].map(i=>[S.pl[i],S.pl[i].units]);for(const[p,u]of K)if(p.ev.G&&p.ev.G.length)p.units=u.concat(p.ev.G);try{return _y.apply(this,arguments)}finally{for(const[p,u]of K)p.units=u;
+ /* 완성 새가 쓰러질 때마다 가운데를 덮던 '격추!' 글자는 이 모드에서 안 띄움 */if(typeof killBanner==='function'){const k0=killBanner;killBanner=function(){if(S&&S.egw&&E.live())return;return k0.apply(this,arguments)}}
+ /* 싸우느라 한곳에 모이니 겹친 새를 조금 더 벌려 그림(js/egflock.js의 간격만, 그림만) */const gap=typeof ESP!=='undefined'?[[ESP.D,ESP.M],[1.12,.8]]:0;
+ const _y=sync3;sync3=function(dt){if(gap)[ESP.D,ESP.M]=gap[S&&S.egw&&on()?1:0];if(!S||!S.egw||!on())return _y.apply(this,arguments);const K=[0,O].map(i=>[S.pl[i],S.pl[i].units]);for(const[p,u]of K)if(p.ev.G&&p.ev.G.length)p.units=u.concat(p.ev.G);try{return _y.apply(this,arguments)}finally{for(const[p,u]of K)p.units=u;
   for(const[p,L]of K){for(const g of p.ev.G||[]){const m=um.get(g.id);if(!m||g.bp.t==='A')continue;const c=nearCell(g.x,g.y),t=p.grid[c.y][c.x],z=t&&Math.hypot(cellX(c.x,c.y)-g.x,cellY(c.y)-g.y)<.55?.95:0;g.gz=(g.gz||0)+(z-(g.gz||0))*Math.min(1,(dt||.016)*9);m.position.z+=g.gz}
    for(const u of L.concat(p.ev.G||[]))if(u.pk&&S.t-u.pk<.2&&!(u.wp&&u.wp.k!=='m')){const m=um.get(u.id);if(m){const q=Math.sin((S.t-u.pk)/.2*PI);m.position.z+=q*.22;m.rotation.x=(m.rotation.x||0)}}
    for(const u of L)if(u.evG&&u.evG.evA==='taxi'){const m=um.get(u.id);if(m)m.position.z+=.55}}}};for(const k in _y)sync3[k]=_y[k];
