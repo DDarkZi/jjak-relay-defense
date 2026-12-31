@@ -9,11 +9,11 @@
    - 뽑기·확률 없음(셋째마다, 처음 두 방처럼 정해진 순서). 두 쪽·컴퓨터 같은 규칙. 저장된 숙련도 안 읽음
    - 수치는 EV2 한곳. 새 그림은 js/evobirds.js. load: evotrait.js 다음, 시뮬(server/server.js)에도. 재기 tools/sim/treelab.js, 시험 smoke evo3 */
 const EV2={on:!/[?&]ev2=0/.test(typeof location!=='undefined'?location.search:''),
- /* 물려받기 */lid:2,boost:{k:2,s:3},chick:{ev:3,hp:240},rise:.35,hide:3,cover:{R:1.4,k:.75},stop:{R:1.3,s:1,cd:4},smoke:{R:1.8,s:1,cd:4},heal:{R:1.8,k:.12},grab:2.4,relay:{R:.95,far:2.4,cd:2},doll:{hp:.3,s:2.5},
+ /* 물려받기 */lid:2,boost:{k:2,s:3},chick:{ev:3,hp:240},rise:.35,hide:3,cover:{R:1.4,k:.75},stop:{R:1.3,s:1,cd:4},smoke:{R:1.8,s:1,cd:4},heal:{R:1.8,k:.12},grab:2.4,relay:{R:.95,far:1.7,cd:3},doll:{hp:.3,s:2.5},
  /* 완성형·합체 */hud:{R:1.15,k:.08,n:5},esc:{see:4.5,R:.55,sp:2.2},taxi:1.7,lad:{ev:5,s:6,min:3},puff:{ev:3.5,s:3.5,hp:1000,ah:1.3},call:{ev:5,n:2,b:'crow',hp:616},zap:{ev:5,R:2.4,n:3,s:1.2},dune:{ev:3.2,s:6,min:2},ice:{ev:7,k:.12},rev:.5,
  /* 싸움: see 닿는 칸 + 이만큼에서 알아챔 · camp 상대 둥지 앞에서 버티는 초 · tow 타워 멈춤 · pk 알로 바뀐 새가 더 아픔 · lab 재주 연구소 · th 도둑에게는 이만큼만 */ft:{see:.7,camp:{R:1.7,s:7},tow:{R:1.35,s:1,ev:2.6,cd:4},pk:1.4,lab:1.25,th:.55},
  /* 하늘 연구소: 날아다니는 싸움꾼 체력 · 도둑 나오는 초 */fly:[.7,1.32],
- sk:{n111:0.96,n12:.85,n121:0.78,n122:.85,n13:.95,n131:1.6,n132:1.03,n141:1.17,n142:1.38,n223:0.76,n232:.9,n3:.85,n31:.8,n32:.8,n33:.85,n34:.8,n311:0.5,n312:.55,n321:.68,n322:0.49,n332:.78,n341:.54,n342:.62},
+ sk:{n111:0.96,n12:.85,n121:0.78,n122:.85,n13:.95,n131:1.4,n132:1.03,n141:1.17,n142:1.38,n223:.68,n232:.9,n3:.85,n31:.8,n32:.8,n33:.85,n34:.8,n311:.42,n312:.55,n321:.68,n322:.43,n332:.78,n341:.54,n342:.62},
  /* 지킴이 */gd:{slow:1.2,mark:{R:1.8,s:3,k:1.3},gate:2.6,stare:1.2,rest:.06,lab:{a:1.25,h:1.5}}};
 (function(){if(typeof EVT==='undefined'||!EVT.live||!EVT.reg||typeof EVX==='undefined'||!EV2.on||!EVT.on)return;const E=EVT,N=E.N,X=EV2,O=DUO.opp,foe=i=>i===0?O:0,live=E.live;
  /* ---------- 새 유닛 8종 ---------- U 맨 끝(온라인 번호 유지), 상점·다른 모드엔 안 나옴 */
