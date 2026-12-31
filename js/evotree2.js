@@ -10,10 +10,10 @@
    - 수치는 EV2 한곳. 새 그림은 js/evobirds.js. load: evotrait.js 다음, 시뮬(server/server.js)에도. 재기 tools/sim/treelab.js, 시험 smoke evo3 */
 const EV2={on:!/[?&]ev2=0/.test(typeof location!=='undefined'?location.search:''),
  /* 물려받기 */lid:2,boost:{k:2,s:3},chick:{ev:3,hp:240},rise:.35,hide:3,cover:{R:1.4,k:.75},stop:{R:1.3,s:1,cd:4},smoke:{R:1.8,s:1,cd:4},heal:{R:1.8,k:.12},grab:2.4,relay:{R:.95,far:1.7,cd:3},doll:{hp:.3,s:2.5},
- /* 완성형·합체 */hud:{R:1.15,k:.08,n:5},wait:0,esc:{out:.45,see:4.5,R:.55,sp:2.2},taxi:1.7,lad:{ev:5,s:6,min:3},puff:{ev:3.5,s:3.5,hp:1000,ah:1.3},call:{ev:5,n:2,b:'crow',hp:616},zap:{ev:5,R:2.4,n:3,s:1.2},dune:{ev:3.2,s:6,min:2},ice:{ev:7,k:.12},rev:.5,
+ /* 완성형·합체 */hud:{R:1.15,k:.08,n:5},wait:0,ak:{n312:.74,n311:.87,n322:.92,n131:1.35,n132:1.08},esc:{out:.45,see:4.5,R:.55,sp:2.2},taxi:1.7,lad:{ev:5,s:6,min:3},puff:{ev:3.5,s:3.5,hp:1000,ah:1.3},call:{ev:5,n:2,b:'crow',hp:616},zap:{ev:5,R:2.4,n:3,s:1.2},dune:{ev:3.2,s:6,min:2},ice:{ev:7,k:.12},rev:.5,
  /* 싸움: see 닿는 칸 + 이만큼에서 알아챔 · camp 상대 둥지 앞에서 버티는 초 · tow 타워 멈춤 · pk 알로 바뀐 새가 더 아픔 · lab 재주 연구소 · th 도둑에게는 이만큼만 */ft:{see:.7,camp:{R:1.7,s:7},tow:{R:1.35,s:1,ev:2.6,cd:4},pk:1.4,lab:1.4,th:.55},
  /* 하늘 연구소: 날아다니는 싸움꾼 체력 · 도둑 나오는 초 */fly:[.7,1.32],
- sk:{n111:1.36,n12:.85,n121:.67,n122:.85,n13:.95,n131:1.74,n132:1.11,n141:1.02,n142:1.7,n223:0.61,n232:0.92,n3:.85,n31:.8,n32:.8,n33:.85,n34:.8,n311:0.35,n312:.42,n321:0.55,n322:.31,n332:0.66,n341:.54,n342:.62,n331:0.75,n231:0.93,z33:0.85,z23:0.82,z11:0.92,n222:1.09,n112:1.12,n211:0.88,n212:0.92},
+ sk:{n111:1.36,n12:.85,n121:.67,n122:.85,n13:.95,n131:1.6,n132:1.11,n141:1.02,n142:1.7,n223:0.61,n232:0.92,n3:.85,n31:.8,n32:.8,n33:.85,n34:.8,n311:.33,n312:.34,n321:0.55,n322:.29,n332:0.66,n341:.51,n342:.57,n331:.69,n231:0.93,z33:.77,z23:0.82,z11:1,n222:1.09,n112:1.12,n211:0.88,n212:0.92},
  /* 지킴이 */gd:{slow:1.2,mark:{R:1.8,s:3,k:1.3},gate:2.6,stare:1.2,rest:.06,lab:{a:1.25,h:1.5}}};
 (function(){if(typeof EVT==='undefined'||!EVT.live||!EVT.reg||typeof EVX==='undefined'||!EV2.on||!EVT.on)return;const E=EVT,N=E.N,X=EV2,O=DUO.opp,foe=i=>i===0?O:0,live=E.live;
  /* ---------- 새 유닛 8종 ---------- U 맨 끝(온라인 번호 유지), 상점·다른 모드엔 안 나옴 */
@@ -86,7 +86,7 @@ const EV2={on:!/[?&]ev2=0/.test(typeof location!=='undefined'?location.search:''
  const AL={a:{n13:['s_redstart',3,7],n131:['s_quetzal',2,4.6],n132:['starbro0',4,6.5],n14:['s_nightjar',1,6],n141:['m_kingf',1,9],n142:['m_andes',1,9],n33:['hatch_wind',1,8],n331:['m_swift',1,12],n332:['s_bop',1,12]},
   h:{n13:['hatch_fire',3,7],n131:['hatch_dino',2,4.6],n132:['hatch_ice',4,6.5],n14:['s_sandgrouse',1,6],n141:['s_hornbill',1,9],n142:['m_rrun',1,9],n33:['hatch_dark',1,8],n331:['s_lammergeier',1,12],n332:['s_hoatzin',1,12]},
   s:{n13:['n_oxp',3,7],n131:['e_guide',2,4.6],n132:['hatch_thunder',4,6.5],n14:['s_oyster',1,6],n141:['n_spoon',1,9],n142:['m_bittern',1,9],n33:['e_flop',1,8],n331:['n_cuck',1,12],n332:['m_snowpet',1,12]}};
- for(const l in AL)Object.assign(E.ALT[l],AL[l]);/* 하늘 새는 타워 절반이 못 때리고 미로도 넘으니 조금 드물게 */for(const id in E.ALT.a)E.ALT.a[id]=[...E.ALT.a[id].slice(0,2),E.ALT.a[id][2]*X.fly[1]];
+ for(const l in AL)Object.assign(E.ALT[l],AL[l]);/* 하늘 새는 타워 절반이 못 때리고 미로도 넘으니 조금 드물게 */for(const id in E.ALT.a)E.ALT.a[id]=[...E.ALT.a[id].slice(0,2),E.ALT.a[id][2]*X.fly[1]];/* 연구소를 지으면 나오는 새의 초는 위 표를 안 따라가므로 따로 */for(const id in X.ak)for(const l in E.ALT)if(E.ALT[l][id]){const q=E.ALT[l][id];E.ALT[l][id]=[q[0],q[1],q[2]*X.ak[id]]};
  /* 새가 바뀌어도 하는 일은 같으니 카드 한 줄은 그 둥지의 것 */{const f=E.ds;E.ds=function(p,id,t){return AL.a[id]?N[id].x:f.apply(this,arguments)}}
  /* 물려받는 재주의 짧은 말(전체 나무·둥지 설명) */
  E.TR={n1:'떨어뜨린 알을 곁 친구가 주움',n2:'타워의 처음 두 방을 막음',n3:'처음 만난 타워를 1초 멈춤',n4:'쪼인 새가 느려짐',n11:'셋째마다 병아리가 뒤이음',n12:'나와서 3초 동안 2배 빠름',n13:'알을 앞 친구에게 넘김',n14:'곁의 알 문 친구가 덜 아픔',n21:'한 번 벌떡 일어남',n22:'첫 발이 두 배로 아픔',n23:'적을 쓰러뜨리면 마법이 바로 참',n34:'알 물면 3초 숨음',n31:'쓰러지며 타워를 1초 멈춤',n32:'쓰러지며 곁 친구 치료',n33:'쓰러지며 인형을 남김',n41:'지킴이가 더 빨리 쪼음',n42:'떨어진 알을 주워 옴'};
