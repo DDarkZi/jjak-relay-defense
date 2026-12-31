@@ -44,7 +44,7 @@ EGW.hp=1.25;EGW.hk=.2;EGW.atk=.75;EGW.sd0=3;EGW.sdk=10;EGW.pow=()=>EGW.hp*(1+EGW
     const hy=cellY(EGW.fr||NEST.hr||0);/* 결승선 줄(js/eggidea.js 3번이 막판에 옮김, 평소 0) */if(fly?u.y<=hy+.05:(u.path&&u.path.up&&u.pi>=u.path.length)||u.y<=hy+.02){home(p,u);return false}
     if(u.bp.t==='G'&&(!u.path||!u.path.up)){const c=nearCell(u.x,u.y),q=EGW.up(p,c.x,c.y);if(q){u.path=q;u.pi=0}}return true});
    for(const d of p.drops.slice()){d.t-=dt;if(d.a&&(d.a-=dt)<=0){EGW.back(p,d,1);continue}if(d.t<=0){EGW.back(p,d);continue}
-    const u=p.units.find(u=>u.owner!==i&&!u.egb&&u.hp>0&&!(u.bur>0)&&Math.hypot(u.x-d.x,u.y-d.y)<.5);if(u){p.drops.splice(p.drops.indexOf(d),1);grab(p,u,d.n)}}}
+    const u=p.units.find(u=>u.owner!==i&&!u.egb&&u.rl!=='a'&&u.hp>0&&!(u.bur>0)&&Math.hypot(u.x-d.x,u.y-d.y)<.5);if(u){p.drops.splice(p.drops.indexOf(d),1);grab(p,u,d.n)}}}
   const e=S.egw,a=S.pl[0],b=S.pl[O];
   const mw=EGW.mad(0)?1:EGW.mad(O)?2:0;if(mw&&!((e.md||0)&mw)){e.md=(e.md||0)|mw;if(!S.sim)stgBan(EGW.mad(0)?'우리 새가 화났어요!':'상대 새가 화났어요!',EGW.mad(0)?'뒤지는 동안 알을 더 많이 물어 와요':'상대가 뒤지는 동안 알을 더 많이 물어 가요')}/* 내 쪽·상대 쪽 한 판에 한 번씩만 알림 */
   if(!e.lw&&S.t>=EGW.T-EGW.last){e.lw=1;if(!S.sim){stgBan('막판 1분!','새가 알을 하나씩 더 들고 가요');sfx('alarm',{mul:2})}}
