@@ -43,3 +43,6 @@
 #evR s,#evT s{position:absolute;left:-7px;top:-6px;width:21px;height:21px;box-sizing:border-box;border:var(--u-b2);border-radius:50%;background:var(--u-win);text-decoration:none;z-index:1}#evR s .si,#evT s .si{position:absolute;inset:1px;width:15px;height:15px;margin:0}#evR .rla,#evT .rla{background:var(--u-bad)}#evR .rlg,#evT .rlg{background:var(--u-go)}#evR .rlt,#evT .rlt{background:var(--u-yl)}
 #evT .etb s{left:-9px;top:-1px}#evT .etz .zr{display:inline-flex;gap:1px;margin-right:4px;vertical-align:middle}#evT .etz .zr s{position:relative;left:0;top:0;display:block}#evT .etz small{display:flex;align-items:center}
 #evT .etr{flex:none;display:flex;flex-direction:column;gap:2px;font:600 11px/14px system-ui,sans-serif;color:var(--u-sub);letter-spacing:-.3px}#evT .etr b{font:inherit;color:var(--u-txt)}#evT .etr .on,#evT .etr .on b{color:var(--u-yl)}
+/* 도둑 표시: 얼굴 없는 단순한 알(작은 크기에서 알 그림이 사람 얼굴처럼 보여서) */
+#evR .rlt .si,#evT .rlt .si{display:none}#evR .rlt::after,#evT .rlt::after{content:"";position:absolute;left:50%;top:50%;width:9px;height:12px;transform:translate(-50%,-52%);background:var(--u-txt);border:1.5px solid var(--u-win);border-radius:50% 50% 50% 50%/62% 62% 38% 38%;box-sizing:border-box}
+#evT .eti small{white-space:nowrap;letter-spacing:-.4px}
