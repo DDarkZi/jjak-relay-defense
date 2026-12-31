@@ -11,7 +11,8 @@
 const EV2={on:!/[?&]ev2=0/.test(typeof location!=='undefined'?location.search:''),
  /* 물려받기 */lid:2,boost:{k:2,s:3},chick:{ev:3,hp:240},rise:.35,hide:3,cover:{R:1.4,k:.75},stop:{R:1.3,s:1,cd:4},smoke:{R:1.8,s:1,cd:4},heal:{R:1.8,k:.12},grab:2.4,relay:{R:.95,far:2.4,cd:2},doll:{hp:.3,s:2.5},
  /* 완성형·합체 */hud:{R:1.15,k:.08,n:5},esc:{see:4.5,R:.55,sp:2.2},taxi:1.7,lad:{ev:5,s:6,min:3},puff:{ev:3.5,s:3.5,hp:1000,ah:1.3},call:{ev:5,n:2,b:'crow',hp:616},zap:{ev:5,R:2.4,n:3,s:1.2},dune:{ev:3.2,s:6,min:2},ice:{ev:7,k:.12},rev:.5,
- /* 싸움: see 닿는 칸 + 이만큼에서 알아챔 · camp 상대 둥지 앞에서 버티는 초 · tow 타워 멈춤 · pk 알로 바뀐 새가 더 아픔 · lab 재주 연구소 */ft:{see:.7,camp:{R:1.7,s:9},tow:{R:1.35,s:1,ev:2.6,cd:4},pk:1.4,lab:1.25},
+ /* 싸움: see 닿는 칸 + 이만큼에서 알아챔 · camp 상대 둥지 앞에서 버티는 초 · tow 타워 멈춤 · pk 알로 바뀐 새가 더 아픔 · lab 재주 연구소 · th 도둑에게는 이만큼만 */ft:{see:.7,camp:{R:1.7,s:7},tow:{R:1.35,s:1,ev:2.6,cd:4},pk:1.4,lab:1.25,th:.55},
+ sk:{n12:.85,n121:.8,n122:.85,n13:.95,n131:.9,n3:.85,n31:.8,n32:.8,n33:.85,n34:.8,n311:.65,n312:.75,n321:.75,n322:.65,n341:.65,n342:.7},
  /* 지킴이 */gd:{slow:1.2,mark:{R:1.8,s:3,k:1.3},gate:2.6,stare:1.2,rest:.06,lab:{a:1.25,h:1.5}}};
 (function(){if(typeof EVT==='undefined'||!EVT.live||!EVT.reg||typeof EVX==='undefined'||!EV2.on||!EVT.on)return;const E=EVT,N=E.N,X=EV2,O=DUO.opp,foe=i=>i===0?O:0,live=E.live;
  /* ---------- 새 유닛 8종 ---------- U 맨 끝(온라인 번호 유지), 상점·다른 모드엔 안 나옴 */
@@ -66,19 +67,19 @@ const EV2={on:!/[?&]ev2=0/.test(typeof location!=='undefined'?location.search:''
   z22:{k:'w',r:2.6,cd:2,d:1500,a:1.1,fx:'bomb'},z23:{k:'w',r:2.6,cd:3,d:1100,a:1.2,st:1.2,fx:'ice'},z24:{k:'m',r:1,cd:1,d:1100,ta:1}};
  E.role=id=>N[id].k!=='n'?'':W2[id]?'a':N[id].gd&&!N[id].z||id==='z44'?'g':'t';
  /* 지킴이: mx 한 둥지에 몇 마리 · s 쓰러진 뒤 다시 나오는 초 · hp 체력(공격 새와 싸울 때만 닳음) · d 한 번 아픔 · cd 쪼는 초 · md 하는 일 */
- add('n4','지킴이 둥지','내 땅을 돌며 지킴','v_sentry',1,6,['n41','n42'],{gd:{md:'peck',mx:1,s:6,hp:900,d:45,cd:1}});
- add('n41','순찰대 둥지','도둑을 빨리 쫓음','roadrunner',1,6,['n411','n412'],{gd:{md:'peck',mx:1,s:6,hp:2000,d:120,cd:.8}});
- add('n42','구조대 둥지','떨어진 알을 주워 옴','m_ibis',1,6,['n421','n422'],{gd:{md:'save',mx:1,s:6,hp:2000,d:90,cd:1}});
- add('n411','킥수리 도장','도둑을 뒤로 걷어참','m_secretary',2,6,[],{gd:{md:'kick',mx:2,s:8,hp:3600,d:300,cd:1.5}});
- add('n412','조명탄 발사대','숨은 새도 1.3배 아픔','m_puffin',2,6,[],{gd:{md:'mark',mx:2,s:8,hp:2600,d:170,cd:1.6,r:2.4,fx:'flare'}});
- add('n421','알 압수반','부리에서 알을 낚아챔','v_skua',1,14,[],{gd:{md:'snatch',mx:1,s:9,hp:2600,d:300,cd:13}});
- add('n422','문지기 초소','둥지 앞에서 째려봄','v_shoe',1,6,[],{gd:{md:'gate',mx:1,s:9,hp:5600,d:420,cd:1.2}});
+ add('n4','지킴이 둥지','내 땅을 돌며 지킴','v_sentry',1,6,['n41','n42'],{gd:{md:'peck',mx:1,s:6,hp:1100,d:60,cd:1}});
+ add('n41','순찰대 둥지','도둑을 빨리 쫓음','roadrunner',1,6,['n411','n412'],{gd:{md:'peck',mx:1,s:6,hp:2600,d:155,cd:.8}});
+ add('n42','구조대 둥지','떨어진 알을 주워 옴','m_ibis',1,6,['n421','n422'],{gd:{md:'save',mx:1,s:6,hp:2600,d:120,cd:1}});
+ add('n411','킥수리 도장','도둑을 뒤로 걷어참','m_secretary',2,6,[],{gd:{md:'kick',mx:2,s:8,hp:4600,d:390,cd:1.5}});
+ add('n412','조명탄 발사대','숨은 새도 1.3배 아픔','m_puffin',2,6,[],{gd:{md:'mark',mx:2,s:8,hp:3300,d:230,cd:1.6,r:2.4,fx:'flare'}});
+ add('n421','알 압수반','부리에서 알을 낚아챔','v_skua',1,14,[],{gd:{md:'snatch',mx:1,s:9,hp:3300,d:300,cd:11}});
+ add('n422','문지기 초소','둥지 앞에서 째려봄','v_shoe',1,6,[],{gd:{md:'gate',mx:1,s:9,hp:7200,d:560,cd:1.2}});
  /* 합체: 줄기 짝 → [이름, 한 줄, 새, 재주] */
  E.C.n[4]=4000;E.ks[4]=1;E.st5=10;
  const Z=E.Z={11:['밤의 여왕 궁전','부하를 계속 부름','b_nightowl','call'],22:['태양왕 신전','불덩이를 던짐','b_sunking','rev'],33:['폭풍왕 요새','타워 셋을 멈춤','b_stormking','zap'],12:['우주 기지','미로를 뛰어넘음','b_astro',''],13:['모래폭풍 사막','타워 위로 길을 냄','b_vulture','dune'],23:['얼음 왕궁','둘레를 다 얼림','b_gyr','ice'],
   44:['콘도르 경비대','크고 센 지킴이','m_condor','',{md:'kick',mx:2,s:8,hp:9000,d:650,cd:1.3}],14:['후투티 망루','공격하며 지킴','m_fulmar','call',{md:'peck',mx:1,s:8,hp:5000,d:330,cd:.8}],24:['뇌조 성채','싸우며 지킴','m_ptarm','ice',{md:'kick',mx:1,s:8,hp:7000,d:430,cd:1.4}],34:['솔개 봉화대','방해하며 지킴','m_kite','zap',{md:'mark',mx:1,s:8,hp:5000,d:300,cd:1.4,r:2.4,fx:'flare'}]};
  for(const k in Z){const[n,x,b,a,gd]=Z[k];add('z'+k,n,x,b,1,E.st5,[],{z:1,st:5,pa:'',id:'z'+k,ab:a,gd})}
- E.reg();E.keep=1;/* 하늘 연구소에서는 싸우는 새도 날아다님(몸은 같음) */const BA={};for(const id in W2)if(id[0]==='n'&&id!=='n2')BA[N[id].b]=Object.assign(Object.create(B[N[id].b]),{t:'A'});E.zp=.5;{const f=E.plan,pick=L=>L[Math.floor(Math.random()*L.length)];E.plan=()=>{const P=f(),F=E.fin('n'),R=k=>pick(F.filter(i=>E.role(i)===k)),q=Math.random();P.f=[R('t'),R(q<.45?'a':q<.7?'g':'t')];return P}}
+ E.reg();E.keep=1;/* 역할이 갈린 뒤 다시 맞춘 나오는 초 */for(const id in X.sk)N[id].s*=X.sk[id];/* 멀리서도 역할이 보이게: 싸우는 새는 크게, 도둑은 작게(그림만) */for(const id in N){const b=N[id].k==='n'&&!N[id].z&&!N[id].gd&&B[N[id].b];if(b)b.bs*=W2[id]?1.15:.93}/* 하늘 연구소에서는 싸우는 새도 날아다님(몸은 같음) */const BA={};for(const id in W2)if(id[0]==='n'&&id!=='n2')BA[N[id].b]=Object.assign(Object.create(B[N[id].b]),{t:'A'});E.zp=.5;{const f=E.plan,pick=L=>L[Math.floor(Math.random()*L.length)];E.plan=()=>{const P=f(),F=E.fin('n'),R=k=>pick(F.filter(i=>E.role(i)===k)),q=Math.random();P.f=[R('t'),R(q<.45?'a':q<.7?'g':'t')];return P}}
  /* 연구소마다 바뀌는 새(재주는 둥지 것이라 그대로): 지킴이·합체는 새가 안 바뀌고 E.gk로 세짐 */
  const AL={a:{n13:['s_redstart',3,7],n131:['s_quetzal',2,4.6],n132:['starbro0',4,6.5],n14:['s_nightjar',1,6],n141:['m_kingf',1,9],n142:['m_andes',1,9],n33:['hatch_wind',1,8],n331:['m_swift',1,12],n332:['s_bop',1,12]},
   h:{n13:['hatch_fire',3,7],n131:['hatch_dino',2,4.6],n132:['hatch_ice',4,6.5],n14:['s_sandgrouse',1,6],n141:['s_hornbill',1,9],n142:['m_rrun',1,9],n33:['hatch_dark',1,8],n331:['s_lammergeier',1,12],n332:['s_hoatzin',1,12]},
@@ -142,19 +143,19 @@ const EV2={on:!/[?&]ev2=0/.test(typeof location!=='undefined'?location.search:''
  const G0=p=>p.ev.G||(p.ev.G=[]);E.B2=id=>B[id]||UB[id];
  E.gt=(p,t,x,y,q)=>{const g=q.gd,ul=p.ev.ul;let n=0;for(const o of G0(p))if(o.hx===x&&o.hy===y&&o.nid===q.id)n++;if(n<g.mx&&S.t>=(t.ga||0)){t.ga=S.t+1;const b=B[q.b]||UB[q.b],X0=cellX(x,y),Y0=cellY(y),H0=g.hp*EGW.pow()*(ul==='h'?X.gd.lab.h:1);G0(p).push({id:++uid,bp:b,owner:p.id,hp:H0,mh:H0,rl:'g',x:X0,y:Y0,hx:x,hy:y,nid:q.id,cT:0,ph:(uid%7)*.9,path:null,pi:0,slow:0,stun:0,pois:0,sh:0,t0:S.t,grd:1,pw:p.ev.uh||1});p.ev.gn=(p.ev.gn||0)+1}return !q.z||!!q.z&&q.id==='z44'};
  const hide=(p,u)=>u.bur>0||(u.vl>0||u.bp.stealth&&u.y<BH*u.bp.stealth)&&!u.seen&&!(p.reveal>0);
- /* 그림용 쪽지: 때린 순간만(js/evobirds.js가 그림) */const fx=(b,k,x,y,a,c)=>{if(!S.sim&&E.fx)E.fx.push({b,k,x,y,a,c,t:S.t})};if(typeof document!=='undefined')E.fx=[];
+ /* 그림용 쪽지: 때린 순간만(js/evobirds.js가 그림) */const fx=(b,k,x,y,a,c,o)=>{if(!S.sim&&E.fx)E.fx.push({b,k,x,y,a,c,o,t:S.t})};if(typeof document!=='undefined')E.fx=[];
  const gtick=(p,i,dt)=>{const L=G0(p);if(!L.length)return;const mid=cellY(ROWS>>1)-.6,T=p.units.filter(u=>u.owner!==i&&u.hp>0&&u.y>mid&&!u.evD),V=T.filter(u=>!hide(p,u));
   p.ev.G=L.filter(g=>{const t=p.grid[g.hy]&&p.grid[g.hy][g.hx],q=N[g.nid],gd=q.gd,al=E.of(t)===g.nid&&g.hp>0,HX=cellX(g.hx,g.hy),HY=cellY(g.hy);if(g.hp<=0){if(t)t.ga=Math.max(t.ga||0,S.t+gd.s);p.ev.gk=(p.ev.gk||0)+1;return false}if(!al&&!g.dp)return false;if(g.hit>0)g.hit-=dt;if(g.stun>0){g.stun-=dt;return true}if(g.polT&&S.t>=g.polT)g.polT=0;const v=g.bp.sp*(p.ev.ul==='a'?X.gd.lab.a:1),go=(x,y,k)=>{const d=Math.hypot(x-g.x,y-g.y),m=Math.min(d,v*(k||1)*dt);if(d>.001){g.x+=(x-g.x)/d*m;g.y+=(y-g.y)/d*m}return d-m};
    /* 알을 든 지킴이는 둥지로 */if(g.dp){if(!p.drops.includes(g.dp)){g.dp=null;return true}const d=go(NEST.X,NEST.Y);g.dp.x=g.x;g.dp.y=g.y;g.dp.t=Math.max(g.dp.t,2);g.dp.a=0;if(d<.25){EGW.back(p,g.dp,1);g.dp=null;p.ev.gs=(p.ev.gs||0)+1}return true}
    if((gd.md==='save'||E.trs(g.nid).has('n42'))&&gd.md!=='gate'){let b=null,bd=9;for(const d of p.drops)if(d.y>mid&&!L.some(o=>o!==g&&(o.dp===d||o.wd===d))){const q=Math.hypot(d.x-g.x,d.y-g.y);if(q<bd){bd=q;b=d}}g.wd=b;if(b){if(go(b.x,b.y,1.25)<.2){g.dp=b;g.wd=null}return true}}
    const gate=gd.md==='gate';let b=null,bv=1e9;for(const u of gate?V.filter(u=>Math.hypot(u.x-NEST.X,u.y-NEST.Y)<X.gd.gate):V){if(gd.md==='snatch'&&(!u.egb||S.t<g.cT))continue;const s=Math.hypot(u.x-g.x,u.y-g.y)-(u.egb?gate?1:30:0)+L.filter(o=>o!==g&&o.tg===u).length*1.5+(gate&&u.evst?3:0)-(u.wp&&u.wp.ta?3:0);if(s<bv){bv=s;b=u}}g.tg=b;
    if(!b){if(g.hp<g.mh)g.hp=Math.min(g.mh,g.hp+g.mh*X.gd.rest*dt);const a=S.t*.7+g.ph;if(gate)go(NEST.X+(g.hx<NEST.cx?-1:1)*.9,NEST.Y-1.1,.6);else go(Math.max(.6,Math.min(COLS-.1,HX+Math.cos(a)*1.1)),Math.max(mid+1,Math.min(HY-1.5,cellY(Math.round(ROWS*.72))+Math.sin(a)*.9)),.45);return true}
-   const gr=gd.r||.5,d0=Math.hypot(b.x-g.x,b.y-g.y),d=gd.r&&d0<gr*.85?d0:go(b.x,b.y+.1,1);if(d>gr||S.t<g.cT)return true;g.cT=S.t+gd.cd*(E.trs(g.nid).has('n41')?.85:1);g.pk=S.t;fx(i,gd.fx||'hit',g.x,g.y,b.x,b.y);const pw=EGW.pow()*g.pw*(p.ev.ul==='s'?X.ft.lab:1);
+   const gr=gd.r||.5,d0=Math.hypot(b.x-g.x,b.y-g.y),d=gd.r&&d0<gr*.85?d0:go(b.x,b.y+.1,1);if(d>gr||S.t<g.cT)return true;g.cT=S.t+gd.cd*(E.trs(g.nid).has('n41')?.85:1);g.pk=S.t;fx(i,gd.fx||'hit',g.x,g.y,b.x,b.y,i);const pw=EGW.pow()*g.pw*(p.ev.ul==='s'?X.ft.lab:1);
    if(gd.md==='snatch'){const s=b.stun;b.egb-=1;if(!(b.egb>0))undress(p,b);b.stun=Math.max(s||0,.6);const e={x:g.x,y:g.y,n:1,t:9,a:0};p.drops.push(e);g.dp=e;p.ev.sn=(p.ev.sn||0)+1}
    b.slow=Math.max(b.slow||0,X.gd.slow);
    if(gd.md==='mark')for(const u of T)if(Math.hypot(u.x-b.x,u.y-b.y)<=X.gd.mark.R){u.mkT=S.t+X.gd.mark.s;u.seen=true}
    if(gate&&!b.evst){b.evst=1;b.stun=Math.max(b.stun||0,X.gd.stare)}
-   if(gd.md==='kick'&&S.t>=(b.evKk||0)){b.evKk=S.t+3;b.stun=Math.max(b.stun||0,.35);if(b.path&&b.path.length){const k=Math.max(0,b.pi-2),c=b.path[k];if(c){b.x=cellX(c.x,c.y);b.y=cellY(c.y);b.pi=k}}else b.y=Math.max(cellY(0),b.y+(b.egb?1:-1)*1.1)}
+   if(gd.md==='kick'&&b.rl!=='a'&&S.t>=(b.evKk||0)){b.evKk=S.t+3;b.stun=Math.max(b.stun||0,.35);if(b.path&&b.path.length){const k=Math.max(0,b.pi-2),c=b.path[k];if(c){b.x=cellX(c.x,c.y);b.y=cellY(c.y);b.pi=k}}else b.y=Math.max(cellY(0),b.y+(b.egb?1:-1)*1.1)}
    const h0=b.hp;dmgU(b,gd.d*pw,0,'gd');p.ev.gd=(p.ev.gd||0)+Math.max(0,h0-Math.max(0,b.hp));return true})};
  /* ---------- 공격 새 ---------- 상대 새·지킴이가 닿는 칸에 들면 멈춰 싸움, 도둑은 지나가며 때림. 지나는 길의 타워를 잠깐 멈추고, 상대 둥지 앞에 닿으면 얼마 동안 버티다 돌아감(알은 안 묾)
     i의 공격 새는 상대 판(b)에 있음. 상대 새는 i의 판에 있으니 자리를 돌려 맞춤(두 판은 같은 땅) */
@@ -164,10 +165,10 @@ const EV2={on:!/[?&]ev2=0/.test(typeof location!=='undefined'?location.search:''
   for(const a of L){if(a.polT&&S.t>=a.polT)a.polT=0;if(a.stun>0)continue;const w=a.wp,see=w.r+F.see;let t=null,bv=1e9,td=0,foes=0;for(const o of T){if(!(o.u.hp>0))continue;const d=Math.hypot(o.x-a.x,o.y-a.y);if(d>see)continue;if(o.f)foes++;const v=d+(o.f?0:4)-(o.u.wp&&o.u.wp.ta?3:0)-(w.big?Math.min(3,o.u.hp/2500):0)+(w.po&&o.u.polT>S.t?9:0);if(v<bv){bv=v;t=o;td=d}}
    const nd=Math.hypot(a.x-NEST.X,a.y-NEST.Y);let hold=0;if(t&&t.f){hold=1;if(td>w.r){const m=Math.min(td,a.bp.sp*dt)/td;a.x+=(t.x-a.x)*m;a.y+=(t.y-a.y)*m;a.lnP=null}}
    if(nd<F.camp.R+(w.r>1?.8:0)){hold=1;a.cpT=a.cpT||S.t+F.camp.s;if(S.t>a.cpT){a.gone=1;continue}}setK(a,hold?1e-5:1,'_k3');
-   if(t&&td<=w.r+.05&&S.t>=a.wT){let d=w.d*pw*(a.evA==='rev'?1:1);if(w.rage)d*=1+w.rage*(1-a.hp/(a.mh||a.bp.hp));if(!a.wN++&&a.evi&&a.evi.has('n22'))d*=2;a.wT=S.t+w.cd;a.pk=S.t;fx(b,w.fx||(w.spin?'spin':'hit'),a.x,a.y,t.x,t.y);
+   if(t&&td<=w.r+.05&&S.t>=a.wT){let d=w.d*pw*(a.evA==='rev'?1:1);if(w.rage)d*=1+w.rage*(1-a.hp/(a.mh||a.bp.hp));if(!a.wN++&&a.evi&&a.evi.has('n22'))d*=2;a.wT=S.t+w.cd;a.pk=S.t;fx(b,w.fx||(w.spin?'spin':'hit'),a.x,a.y,t.x,t.y,i);
     const H=w.ch?T.filter(o=>o.u.hp>0&&Math.hypot(o.x-t.x,o.y-t.y)<=1.7).sort((p,q)=>Math.hypot(p.x-t.x,p.y-t.y)-Math.hypot(q.x-t.x,q.y-t.y)).slice(0,w.ch):w.a?T.filter(o=>o.u.hp>0&&Math.hypot(o.x-(w.spin?a.x:t.x),o.y-(w.spin?a.y:t.y))<=w.a):[t];
-    H.forEach((o,k)=>{if(w.ch&&k)fx(b,w.fx,H[k-1].x,H[k-1].y,o.x,o.y);if(w.st)o.u.stun=Math.max(o.u.stun||0,w.st);if(w.po&&o===t){o.u.polT=S.t+w.po;o.u.stun=Math.max(o.u.stun||0,w.po)}const h0=o.u.hp;slay(o,d*(o!==t&&!w.spin?.6:1),a);o0.ev.ad=(o0.ev.ad||0)+Math.max(0,h0-Math.max(0,o.u.hp))})}
-   /* 지나는 길의 타워를 잠깐 멈춤 */if(S.t>=(a.twT||0)){const n=zap(P,a.x,a.y,Math.max(F.tow.R,w.k==='m'?0:w.r*.75),F.tow.s,w.tw?2:1,'a',F.tow.cd);a.twT=S.t+(n?F.tow.ev:.3);if(n){o0.ev.tw=(o0.ev.tw||0)+n;fx(b,w.k==='m'?'hit':w.fx,a.x,a.y,NaN,0)}}}
+    H.forEach((o,k)=>{if(w.ch&&k)fx(b,w.fx,H[k-1].x,H[k-1].y,o.x,o.y,i);if(w.st)o.u.stun=Math.max(o.u.stun||0,w.st);if(w.po&&o===t){o.u.polT=S.t+w.po;o.u.stun=Math.max(o.u.stun||0,w.po)}const h0=o.u.hp;slay(o,d*(o!==t&&!w.spin?.6:1)*(o.f?1:F.th),a);o0.ev.ad=(o0.ev.ad||0)+Math.max(0,h0-Math.max(0,o.u.hp))})}
+   /* 지나는 길의 타워를 잠깐 멈춤 */if(S.t>=(a.twT||0)){const n=zap(P,a.x,a.y,Math.max(F.tow.R,w.k==='m'?0:w.r*.75),F.tow.s,w.tw?2:1,'a',F.tow.cd);a.twT=S.t+(n?F.tow.ev:.3);if(n)o0.ev.tw=(o0.ev.tw||0)+n}}
   if(L.some(a=>a.gone))P.units=P.units.filter(u=>!u.gone)};
  const _s=step;step=function(dt){if(!live()||over||S.cdn>0||duoHeld())return _s.apply(this,arguments);const W=[0,O].map(i=>S.pl[i].units.slice());
   for(const i of[0,O]){const p=S.pl[i],e=p.ev;if(e.ld&&e.ld.length){let n=0;e.ld=e.ld.filter(q=>{if(S.t<q.e&&p.grid[q.y][q.x]===q.t)return true;q.t.ice=0;const g=p.grid[q.y][q.x];if(g)g.ice=0;n=1;return false});if(n)refreshPaths(p)}esc(p,i,dt);for(const u of W[i?1:0])if(u.rv===1&&u.evrk)u.evr1=1}

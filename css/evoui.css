@@ -41,5 +41,5 @@
 #evT .eti em{font-style:normal;color:var(--u-yl)}
 /* 역할 표시 */
 #evR s,#evT s{position:absolute;left:-7px;top:-6px;width:21px;height:21px;box-sizing:border-box;border:var(--u-b2);border-radius:50%;background:var(--u-win);text-decoration:none;z-index:1}#evR s .si,#evT s .si{position:absolute;inset:1px;width:15px;height:15px;margin:0}#evR .rla,#evT .rla{background:var(--u-bad)}#evR .rlg,#evT .rlg{background:var(--u-go)}#evR .rlt,#evT .rlt{background:var(--u-yl)}
-#evT .etb s{left:-9px;top:-1px}#evT .etz s{left:-2px;top:-2px}
+#evT .etb s{left:-9px;top:-1px}#evT .etz .zr{display:inline-flex;gap:1px;margin-right:4px;vertical-align:middle}#evT .etz .zr s{position:relative;left:0;top:0;display:block}#evT .etz small{display:flex;align-items:center}
 #evT .etr{flex:none;display:flex;flex-direction:column;gap:2px;font:600 11px/14px system-ui,sans-serif;color:var(--u-sub);letter-spacing:-.3px}#evT .etr b{font:inherit;color:var(--u-txt)}#evT .etr .on,#evT .etr .on b{color:var(--u-yl)}
