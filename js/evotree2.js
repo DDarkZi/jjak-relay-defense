@@ -35,7 +35,7 @@ const EV2={on:!/[?&]ev2=0/.test(typeof location!=='undefined'?location.search:''
   {id:'v_witch',n:'주문 까먹은 까치',c:620,hp:2400,sp:1.1,t:'G',dm:1,inc:0,col:0x7c3aed,x:'마법. 가장 센 적을 잠깐 알로 바꿔요',fl:'거꾸로 외우면 알이 새가 돼요. 아직 못 외웠어요.'},
   {id:'v_storm',n:'번개 맞은 두루미',c:620,hp:2400,sp:1.1,t:'G',dm:1,inc:0,col:0xfacc15,x:'마법. 번개가 옆으로 튀고 타워도 멈춰요',fl:'수염은 번개를 맞고 나서 생겼어요.'},
   {id:'v_granny',n:'먹고 가라 할미새',c:620,hp:2600,sp:1,t:'G',dm:1,inc:0,col:0xa78bfa,x:'원거리. 과자를 먹여서 다 씹을 때까지 멈추게 해요',fl:'배부르다고 하면 두 봉지를 줘요.'}];
- NU.forEach(u=>{u.hidden=1;u.ev2=1;u.ic='';try{u.el=document.createElement('button');u.el.style.display='none'}catch(e){}UB[u.id]=u;try{NM[u.id]=[u.n,u.fl,u.n]}catch(e){}});U.push(...NU);
+ NU.forEach((u,i)=>{u.hidden=1;u.ev2=i<5?'n1':i<8?'n4':'n2';u.ic='';try{u.el=document.createElement('button');u.el.style.display='none'}catch(e){}UB[u.id]=u;try{NM[u.id]=[u.n,u.fl,u.n]}catch(e){}});U.push(...NU);try{for(const u of NU)DXTH[u.id]=u.t==='A'?'sky':'meadow'}catch(e){}
  /* ---------- 이 나무에서만 쓰는 몸 ---------- 원래 새의 그림에 이 판 체력·값을 입힘: [체력, 잡으면 주는 값, 빠르기, 알 수, 더] */
  const B=E.B={},BD={
   s_bunting:[520,90,1.5,1],v_relay:[640,150,2,1],s_tit:[560,110,1.3,1],s_cormorant:[1700,420,1.1,1],v_swan:[5600,620,1,2],v_taxi:[3800,480,1.5,2],s_booby:[900,260,1.4,1],v_ladder:[2600,420,1.2,2],s_frigate:[3400,420,1.6,2],v_doll:[700,20,.1,1],

@@ -13,14 +13,15 @@ const DX2={on:!/[?&]dx2=0/.test(typeof location!=='undefined'?location.search:''
   ['combo','조합','sparkle','조합 새','두 속성을 모두 골라야 열려요',u=>vis(u)&&u.combo],
   ['ord','8,000G','gem','8,000G 새','속성을 정해진 순서로 골라야 열려요',u=>vis(u)&&u.ord],
   ['stage','스테이지','map','스테이지 새','스테이지에서만 만나요',u=>stg()&&isS(u)],
-  ['duo','2인','swords','2인 대전 새','2인 대전 상점에만 나와요',u=>u.early]];
+  ['duo','2인','swords','2인 대전 새','2인 대전 상점에만 나와요',u=>u.early],
+  /* v43.0 둥지에서 저절로 나오는 새(js/evotree2.js): 값·인컴 칸은 뜻이 없어 뺌 */['evo','둥지','nest','테크트리 새','테크트리 알 훔치기에서 둥지를 키우면 나와요',u=>u.ev2]];
  const CT=[['base','공용','build','공용 타워','처음부터 지을 수 있어요',t=>!t.tech&&!t.combo]].concat(TK.map(k=>[k,TECH[k].n,SK[k]||k,TECH[k].n+' 타워',TECH[k].d,t=>t.tech===k])).concat([['combo','조합','sparkle','조합 타워','두 속성을 모두 골라야 열려요',t=>t.combo]]);
  const el=x=>x.tech?[x.tech]:x.combo||x.ord||[],air=x=>x.t==='A',tgt=t=>!t.d||t.id==='wall'?'':t.t||'AG',g=c=>`${si('gold')}${c.toLocaleString()}`;
  const th=u=>isS(u)?/^b_/.test(u.id)?'stage':DXTH[u.id]||(air(u)?'sky':'meadow'):dxTh(u);
  const pic=(k,th)=>`<span class="ci dp"${th?` data-th="${th}"`:''}>${dxImg(k)}`;
  const agI=s=>`<span class="dg">${s.includes('A')?`<img src="${dxBi('air')}" alt="공중">`:''}${s.includes('G')?`<img src="${dxBi('ground')}" alt="지상">`:''}</span>`;
  const elI=x=>{const e=el(x);return e.length?`<span class="de">${e.map(ek).join('')}</span>`:''};
- const tU=u=>`<button class="dt" data-k="u:${u.id}">${pic('u_'+u.id,th(u))}${elI(u)}${agI(air(u)?'A':'G')}</span><b>${u.n}</b><s>${/^b_/.test(u.id)?si('crown')+'보스':u.id==='n_cuckb'?'':g(u.c)}</s></button>`;
+ const tU=u=>`<button class="dt" data-k="u:${u.id}">${pic('u_'+u.id,th(u))}${elI(u)}${agI(air(u)?'A':'G')}</span><b>${u.n}</b><s>${/^b_/.test(u.id)?si('crown')+'보스':u.id==='n_cuckb'||u.ev2?'':g(u.c)}</s></button>`;
  const tT=t=>`<button class="dt" data-k="t:${t.id}">${pic('t_'+t.id)}${elI(t)}${agI(tgt(t))}</span><b>${t.n}</b><s>${g(t.c)}</s></button>`;
  const tC=c=>{const t=TB[c.t],u=UB[c.u];return `<button class="dt dw" data-k="c:${c.t}"><span class="dce">${c.k.map(ek).join('<i>+</i>')}</span><span class="dcm"><b>${c.n}</b><small>${si('star')}${SKILL[c.t].n}</small></span><span class="ci dp">${dxImg('t_'+t.id)}</span><span class="ci dp" data-th="${th(u)}">${dxImg('u_'+u.id)}</span></button>`};
  const tE=m=>{const ok=EGG.n>=m.n;return `<button class="dt${ok?'':' lk'}" data-k="e:${m.n}"><span class="ci dp">${ok&&m.u?dxImg('u_'+m.u):`<i class="dq">${ok?si('egg'):si('lock')}</i>`}</span><b>${ok?m.t:'???'}</b><s>${si('egg')}${m.n}개</s></button>`};
@@ -40,9 +41,9 @@ const DX2={on:!/[?&]dx2=0/.test(typeof location!=='undefined'?location.search:''
  const abil=(one,L)=>{L=L.filter(s=>s&&s!==one);return `<div class="dab"><b>${one}</b>${L.length&&!(L.length===1&&one.includes(L[0]))?`<ul>${L.map(s=>`<li>${s}</li>`).join('')}</ul>`:''}</div>`};
  const quo=f=>f?`<p class="dfl">${dxQ(f)}</p>`:'',gT=x=>{const e=el(x);return e.length?tag(e.map(ek).join('')+(x.ord?e.map(k=>TECH[k].n).join(' → ')+' 순서':e.map(k=>TECH[k].n).join('+')),'e'):''};
  const spd=v=>v>=2?'빠름':v>=1.2?'보통':'느림';
- function dU(u){const hp=dxHp(u),b=/^b_/.test(u.id),k=tier(u.c),K=(DXK[u.id]||'').split(',').filter(x=>x&&x!=='N'),st=isS(u);
-  return [pic('u_'+u.id,th(u))+'</span>',u.n,[tag(b?'보스':TIERN[k],b?'lg':k),tag(`<img src="${dxBi(air(u)?'air':'ground')}" alt="">${air(u)?'공중':'지상'}`),gT(u),...K.map(x=>tag(`<img src="${dxBi(DXKN[x][0])}" alt="">${DXKN[x][1]}`))],
-   `<div class="dst">${b||st?'':cell('gold','가격',u.c.toLocaleString()+'G')}${st?'':u.hits?cell('heart','체력',`${u.hits}번 맞기`):cell('heart','체력',(hp.h+hp.sh).toLocaleString()+(hp.sh?`<i>보호막 ${hp.sh.toLocaleString()}</i>`:(u.count||1)>1?`<i>${u.count}마리</i>`:''))}${cell('fast','속도',`${u.sp}<i>${spd(u.sp)}</i>`)}${b||st?'':cell('w_inc','인컴','+'+u.inc)}${st?'':cell('heartb','뚫리면',`-${u.dm}`)}</div>`,
+ function dU(u){const hp=dxHp(u),b=/^b_/.test(u.id),k=tier(u.c),K=(DXK[u.id]||'').split(',').filter(x=>x&&x!=='N'),v=u.ev2,st=isS(u)||v&&u.hp<2;
+  return [pic('u_'+u.id,th(u))+'</span>',u.n,[v?tag((u.id==='v_doll'?'미끼':{n4:'지킴이',n1:'도둑'}[v])||'싸움꾼','rr'):tag(b?'보스':TIERN[k],b?'lg':k),tag(`<img src="${dxBi(air(u)?'air':'ground')}" alt="">${air(u)?'공중':'지상'}`),gT(u),...K.map(x=>tag(`<img src="${dxBi(DXKN[x][0])}" alt="">${DXKN[x][1]}`))],
+   `<div class="dst">${b||st||v?'':cell('gold','가격',u.c.toLocaleString()+'G')}${st?'':u.hits?cell('heart','체력',`${u.hits}번 맞기`):cell('heart','체력',(hp.h+hp.sh).toLocaleString()+(hp.sh?`<i>보호막 ${hp.sh.toLocaleString()}</i>`:(u.count||1)>1?`<i>${u.count}마리</i>`:''))}${cell('fast','속도',`${u.sp}<i>${spd(u.sp)}</i>`)}${b||st||v?'':cell('w_inc','인컴','+'+u.inc)}${st||v?'':cell('heartb','뚫리면',`-${u.dm}`)}</div>`,
    abil(MNU.ab(u),lines(u.x)),(K.includes('C')?'<p class="dnt">타워는 풀려난 뒤 1.5초 동안 같은 방해에 안 걸려요.</p>':'')+quo(u.fl)]}
  function dT(t,lv){lv=lv||1;let d=t.d,r=t.r;for(let i=1;i<lv;i++){d=Math.floor(d*1.6);r=+(r+.25).toFixed(2)}const K=(DXT[t.id]||'').split(',').filter(Boolean),k=t.combo?'lg':t.tech?(t.c>=380?'ep':'rr'):'cm',a=tgt(t),w=t.id==='wall';
   const L=[];if(t.d){const h=document.createElement('div');h.innerHTML=tDetail(t);h.querySelectorAll('.cdet>div').forEach(x=>{if(!/레벨업마다/.test(x.textContent))L.push(x.innerHTML)})}else L.push(...lines(t.x));
