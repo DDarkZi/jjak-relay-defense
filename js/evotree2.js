@@ -10,10 +10,10 @@
    - 수치는 EV2 한곳. 새 그림은 js/evobirds.js. load: evotrait.js 다음, 시뮬(server/server.js)에도. 재기 tools/sim/treelab.js, 시험 smoke evo3 */
 const EV2={on:!/[?&]ev2=0/.test(typeof location!=='undefined'?location.search:''),
  /* 물려받기 */lid:2,boost:{k:2,s:3},chick:{ev:3,hp:240},rise:.35,hide:3,cover:{R:1.4,k:.75},stop:{R:1.3,s:1,cd:4},smoke:{R:1.8,s:1,cd:4},heal:{R:1.8,k:.12},grab:2.4,relay:{R:.95,far:1.7,cd:3},doll:{hp:.3,s:2.5},
- /* 완성형·합체 */hud:{R:1.15,k:.08,n:5},que:.2,esc:{out:.45,see:4.5,R:.55,sp:2.2},taxi:1.7,lad:{ev:5,s:6,min:3},puff:{ev:3.5,s:3.5,hp:1000,ah:1.3},call:{ev:5,n:2,b:'crow',hp:616},zap:{ev:5,R:2.4,n:3,s:1.2},dune:{ev:3.2,s:6,min:2},ice:{ev:7,k:.12},rev:.5,
+ /* 완성형·합체 */hud:{R:1.15,k:.08,n:5},wait:0,esc:{out:.45,see:4.5,R:.55,sp:2.2},taxi:1.7,lad:{ev:5,s:6,min:3},puff:{ev:3.5,s:3.5,hp:1000,ah:1.3},call:{ev:5,n:2,b:'crow',hp:616},zap:{ev:5,R:2.4,n:3,s:1.2},dune:{ev:3.2,s:6,min:2},ice:{ev:7,k:.12},rev:.5,
  /* 싸움: see 닿는 칸 + 이만큼에서 알아챔 · camp 상대 둥지 앞에서 버티는 초 · tow 타워 멈춤 · pk 알로 바뀐 새가 더 아픔 · lab 재주 연구소 · th 도둑에게는 이만큼만 */ft:{see:.7,camp:{R:1.7,s:7},tow:{R:1.35,s:1,ev:2.6,cd:4},pk:1.4,lab:1.4,th:.55},
  /* 하늘 연구소: 날아다니는 싸움꾼 체력 · 도둑 나오는 초 */fly:[.7,1.32],
- sk:{n111:1.02,n12:.85,n121:0.71,n122:.85,n13:.95,n131:1.65,n132:1.11,n141:1.02,n142:1.7,n223:0.61,n232:0.92,n3:.85,n31:.8,n32:.8,n33:.85,n34:.8,n311:0.35,n312:0.46,n321:0.55,n322:0.33,n332:0.66,n341:.54,n342:.62,n331:0.75,n231:0.93,z33:0.85,z23:0.82,z11:0.92,n222:1.09,n112:1.06,n211:0.88,n212:0.92},
+ sk:{n111:1.36,n12:.85,n121:.67,n122:.85,n13:.95,n131:1.74,n132:1.11,n141:1.02,n142:1.7,n223:0.61,n232:0.92,n3:.85,n31:.8,n32:.8,n33:.85,n34:.8,n311:0.35,n312:.42,n321:0.55,n322:.31,n332:0.66,n341:.54,n342:.62,n331:0.75,n231:0.93,z33:0.85,z23:0.82,z11:0.92,n222:1.09,n112:1.12,n211:0.88,n212:0.92},
  /* 지킴이 */gd:{slow:1.2,mark:{R:1.8,s:3,k:1.3},gate:2.6,stare:1.2,rest:.06,lab:{a:1.25,h:1.5}}};
 (function(){if(typeof EVT==='undefined'||!EVT.live||!EVT.reg||typeof EVX==='undefined'||!EV2.on||!EVT.on)return;const E=EVT,N=E.N,X=EV2,O=DUO.opp,foe=i=>i===0?O:0,live=E.live;
  /* ---------- 새 유닛 8종 ---------- U 맨 끝(온라인 번호 유지), 상점·다른 모드엔 안 나옴 */
@@ -130,7 +130,7 @@ const EV2={on:!/[?&]ev2=0/.test(typeof location!=='undefined'?location.search:''
    else if(A==='zap'){if(zap(p,u.x,u.y,X.zap.R,X.zap.s,X.zap.n,'z',X.stop.cd))u.evM=S.t+X.zap.ev}
    else if(A==='ice'){u.evM=S.t+X.ice.ev;u.sh=Math.max(u.sh||0,(u.mh||u.bp.hp)*X.ice.k)}
    else if(A==='call'){u.evM=S.t+X.call.ev;for(let q=0;q<X.call.n;q++){const h=X.call.hp*EGW.pow(),c=spawnAt(p,UB[X.call.b],u.owner,h,Math.max(.4,Math.min(COLS+.1,u.x+(q?.45:-.45))),u.y,{cp:1,evn:1,ln:u.ln});c.mh=h}}}};
- /* 둥지 앞 줄(js/eggline.js): 이 나무에서는 새가 저절로 계속 나와 서른 마리까지 밀렸음 → 줄이 길수록 빨리 집음 */{const f=escape;escape=function(p,u){if(!live()||!E.keep||u.egb||!(EGQ.q>0))return f.apply(this,arguments);let n=0;for(const o of p.units)if(o.nqW&&!o.egb&&o.hp>0)n++;const q=EGQ.q,a=EGQ.sm,m=EGQ.m,k=1/(1+X.que*n);EGQ.q*=k;EGQ.sm*=k;EGQ.m*=k;try{return f.apply(this,arguments)}finally{EGQ.q=q;EGQ.sm=a;EGQ.m=m}}}
+ /* 둥지 앞 줄(js/eggline.js)은 이 나무에서 안 씀(사용자 12-31 '새가 알 훔치는데 왜 기다려야 해?'): 한꺼번에 몰아 보내기를 막던 규칙인데 여기선 새가 저절로 하나씩 나옴. 닿으면 바로 물고 감. X.wait=1이면 예전처럼 줄 섬 */{const f=escape;escape=function(){if(X.wait||!live()||!E.keep)return f.apply(this,arguments);const q=EGQ.q;EGQ.q=0;try{return f.apply(this,arguments)}finally{EGQ.q=q}}}
  /* 경호·택시: 알 문 친구를 만나 붙어서 같이 옴 */
  const esc=(p,i,dt)=>{const L=p.units.filter(u=>u.owner!==i&&u.hp>0&&u.evn);for(const w of L){const tx=w.evA==='taxi';if(!tx&&w.evA!=='esc')continue;let c=w.evT;if(c&&(!L.includes(c)||!c.egb||w.egb||w.stun>0)){/* 집까지 데려다줬으면 같이 퇴근(안 그러면 집 앞에 쌓임) */if(w.evS&&!w.egb&&c.hp>0&&!L.includes(c)&&w.y<EGW.D*.25){p.units=p.units.filter(o=>o!==w);continue}c.evG=null;w.evT=c=null;w.evS=0;setK(w,1);path0(p,w)}if(w.egb||w.stun>0)continue;
    if(!c){let b=null,bd=X.esc.see;for(const o of L)if(o.egb&&o.y>EGW.D*X.esc.out/* 집 가까이 다 온 친구는 안 맡음: 집 앞에서 새 친구만 기다리며 스무 마리씩 뭉치던 것 */&&!(o.evG&&o.evG.hp>0)&&o.evA!=='esc'&&o.evA!=='taxi'&&!o.evD){const d=Math.hypot(o.x-w.x,o.y-w.y);if(d<bd){bd=d;b=o}}if(!b)continue;w.evT=c=b;w.evS=0}
