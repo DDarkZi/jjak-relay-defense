@@ -5,6 +5,8 @@
    - 저장 SV.dk = 새 id 14개. 추천 덱 DK.P, 덱끼리 붙여 재기 tools/sim/decklab.js, 시험 smoke deck. load: egteam.js 다음 */
 const DK={on:/[?&]deck=1/.test(typeof location!=='undefined'?location.search:''),n:14,lo:200,loN:4,E:['e_guide','e_flop'],nx:null,/* 시뮬이 정하는 두 덱 [0번, 상대] */
  ms:{t:[45,110],g:[400,1000]},/* 특기를 고를 수 있는 때(초)와 그 종류 타워에 들인 돈 */
+ /* 새가 세지는 곡선(01-01 사용자 '덱 모드 초반 문제도 고쳐줘'): 2분 30초 뒤로 타워가 다 막아 알이 안 움직여서 2분에 앞선 쪽이 83% 이겼음. t초부터 1분마다 r배, 두 쪽 똑같이 · gd = 컴퓨터가 초반에 타워에 들이는 돈의 바닥 [처음, 1초마다, 끝나는 초, 난이도마다 지킬 확률] */
+ grow:{t:90,r:1,a:1},gd:null,
  um:{e_guide:.5},/* 덱 판에서만 새 체력 배율. 꿀잡이새: 이 카드 한 장 차이로 승률 75~80%(깃발 → 싼 새 4마리, 세 덱 모두) → .5면 60% 안팎 */
  P:[{k:'fast',n:'빠른 덱',d:'하늘 새와 빠른 새로 훅 다녀와요',c:['kiwi','turkey','e_guide','rooster','pigeon','parrot','crow','pirate','magpie','humbee','falcon','eagle','mkf','uswal']},
   {k:'tank',n:'튼튼 덱',d:'느려도 잘 안 쓰러지는 새들',c:['kiwi','e_flop','turkey','e_guide','goose','smpigeon','duck','peacock','dodo','owl','quail','crocbird','ostrich','sandpip']},
@@ -20,6 +22,9 @@ const DK={on:/[?&]deck=1/.test(typeof location!=='undefined'?location.search:'')
  F.sort=L=>L.slice().sort((a,b)=>UB[a].c-UB[b].c);
  /* 컴퓨터 덱: 추천 덱 하나에서 네 장까지 바꿈(사람과 같은 규칙) */
  F.rnd=()=>{const L=F.P[Math.floor(Math.random()*F.P.length)].c.slice();for(let i=Math.floor(Math.random()*5);i>0;i--){const j=Math.floor(Math.random()*L.length),q=F.pool().filter(u=>!L.includes(u.id)),o=L[j];if(!q.length)break;L[j]=q[Math.floor(Math.random()*q.length)].id;if(F.why(L))L[j]=o}return L};
+ const live=F.live=()=>!!(F.on&&S&&S.egw&&S.dkS);
+ if(EGW.pow){const f=EGW.pow;EGW.pow=()=>{const g=F.grow;return f()*(live()?g.a*g.r**(Math.max(0,Math.min(S.t,g.e||EGW.T)-g.t)/60):1)}}
+ {const f=aiTick;aiTick=function(p){const g=F.gd;if(g&&live()&&p.cfg&&S.t<g[2]&&Math.random()<(g[3][diff]??1)){let n=0;for(const r of p.grid)for(const t of r)if(t&&t.bp&&!t.gh)n+=t.inv||0;if(n<g[0]+g[1]*S.t&&buildT(p,phaseG(p),false))return}return f.apply(this,arguments)}}
  const T0=typeof DMS!=='undefined'?[DMS.t,DMS.g]:null;
  {const _i=duoInit;duoInit=function(){const r=_i.apply(this,arguments);const e=!!S.egw&&F.on&&!S.net;if(T0){DMS.t=e?F.ms.t:T0[0];DMS.g=e?F.ms.g:T0[1]}
   if(typeof EGT!=='undefined'&&EGT.m)for(const k in F.um){const w=typeof EGN!=='undefined'&&EGN.on&&EGN.um[k];if(e)EGT.m[k]=(w||1)*F.um[k];else if(w)EGT.m[k]=w;else delete EGT.m[k]}

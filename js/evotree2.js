@@ -129,7 +129,7 @@ const EV2={on:!/[?&]ev2=0/.test(typeof location!=='undefined'?location.search:''
    else if(A==='puff'){u.evM=S.t+X.puff.ev;const dx=NEST.X-u.x,dy=(u.egb?-1:1)*Math.max(.1,Math.abs(NEST.Y-u.y)),m=Math.hypot(dx,dy)||1,c=nearCell(u.x+dx/m*X.puff.ah,u.y+dy/m*X.puff.ah);doll(p,u,cellX(c.x,c.y),cellY(c.y),X.puff.hp*EGW.pow(),X.puff.s)}
    else if(A==='zap'){if(zap(p,u.x,u.y,X.zap.R,X.zap.s,X.zap.n,'z',X.stop.cd))u.evM=S.t+X.zap.ev}
    else if(A==='ice'){u.evM=S.t+X.ice.ev;u.sh=Math.max(u.sh||0,(u.mh||u.bp.hp)*X.ice.k)}
-   else if(A==='call'){u.evM=S.t+X.call.ev;for(let q=0;q<X.call.n;q++){const h=X.call.hp*EGW.pow(),c=spawnAt(p,UB[X.call.b],u.owner,h,Math.max(.4,Math.min(COLS+.1,u.x+(q?.45:-.45))),u.y,{cp:1,evn:1,ln:u.ln});c.mh=h}}}};
+   else if(A==='call'){u.evM=S.t+X.call.ev;for(let q=0;q<X.call.n;q++){const h=X.call.hp*EGW.pow(),c=spawnAt(p,UB[X.call.b],u.owner,h,Math.max(.4,Math.min(COLS+.1,u.x+(q?.45:-.45))),u.y,{cp:1,evn:1,ln:u.ln,nst:u.nst});c.mh=h}}}};
  /* 둥지 앞 줄(js/eggline.js)은 이 나무에서 안 씀(사용자 12-31 '새가 알 훔치는데 왜 기다려야 해?'): 한꺼번에 몰아 보내기를 막던 규칙인데 여기선 새가 저절로 하나씩 나옴. 닿으면 바로 물고 감. X.wait=1이면 예전처럼 줄 섬 */{const f=escape;escape=function(){if(X.wait||!live()||!E.keep)return f.apply(this,arguments);const q=EGQ.q;EGQ.q=0;try{return f.apply(this,arguments)}finally{EGQ.q=q}}}
  /* 경호·택시: 알 문 친구를 만나 붙어서 같이 옴 */
  const esc=(p,i,dt)=>{const L=p.units.filter(u=>u.owner!==i&&u.hp>0&&u.evn);for(const w of L){const tx=w.evA==='taxi';if(!tx&&w.evA!=='esc')continue;let c=w.evT;if(c&&(!L.includes(c)||!c.egb||w.egb||w.stun>0)){/* 집까지 데려다줬으면 같이 퇴근(안 그러면 집 앞에 쌓임) */if(w.evS&&!w.egb&&c.hp>0&&!L.includes(c)&&w.y<EGW.D*.25){p.units=p.units.filter(o=>o!==w);continue}c.evG=null;w.evT=c=null;w.evS=0;setK(w,1);path0(p,w)}if(w.egb||w.stun>0)continue;
@@ -138,7 +138,7 @@ const EV2={on:!/[?&]ev2=0/.test(typeof location!=='undefined'?location.search:''
    w.x=c.x+(tx?0:.34);w.y=c.y+(tx?.02:.12)}
   for(const u of L)if(u.egb||u._k2){const g=u.evG;if(u.evT||u.evD)continue;if(g&&(!(g.hp>0)||g.evT!==u))u.evG=null;setK(u,(u.evG&&u.evG.evA==='taxi'?X.taxi:1)*(u.evi&&u.evi.has('n12')&&S.t-u.ev0<X.boost.s?X.boost.k:1))}else if(u.evi&&u.evi.has('n12')&&!u.evT&&!u.evD)setK(u,S.t-u.ev0<X.boost.s?X.boost.k:1)};
  const died=(p,i,u)=>{const T=u.evi,o=S.pl[u.owner];if(!T||u.cp||!o||!o.ev)return;const h=u.mh||u.bp.hp;
-  if(T.has('n11')&&(o.ev.k11=(o.ev.k11||0)+1)%X.chick.ev===0){const q=X.chick.hp*EGW.pow(),c=spawnAt(p,UB.chick,u.owner,q,u.x,u.y,{cp:1,evn:1,ln:u.ln});c.mh=q}
+  if(T.has('n11')&&(o.ev.k11=(o.ev.k11||0)+1)%X.chick.ev===0){const q=X.chick.hp*EGW.pow(),c=spawnAt(p,UB.chick,u.owner,q,u.x,u.y,{cp:1,evn:1,ln:u.ln,nst:u.nst});c.mh=q}
   if(T.has('n31'))zap(p,u.x,u.y,X.smoke.R,X.smoke.s,1,'n31',X.smoke.cd);
   if(T.has('n32'))near(p.units,u,X.heal.R,q=>{const m=q.mh||q.bp.hp;if(q.hp<m)q.hp=Math.min(m,q.hp+Math.min(m*.4,h*X.heal.k))});
   if(T.has('n33')){const c=nearCell(u.x,u.y);doll(p,u,cellX(c.x,c.y),cellY(c.y),h*X.doll.hp,X.doll.s)}};
@@ -159,10 +159,10 @@ const EV2={on:!/[?&]ev2=0/.test(typeof location!=='undefined'?location.search:''
    if(gd.md==='mark')for(const u of T)if(Math.hypot(u.x-b.x,u.y-b.y)<=X.gd.mark.R){u.mkT=S.t+X.gd.mark.s;u.seen=true}
    if(gate&&!b.evst){b.evst=1;b.stun=Math.max(b.stun||0,X.gd.stare)}
    if(gd.md==='kick'&&b.rl!=='a'&&S.t>=(b.evKk||0)){b.evKk=S.t+3;b.stun=Math.max(b.stun||0,.35);if(b.path&&b.path.length){const k=Math.max(0,b.pi-2),c=b.path[k];if(c){b.x=cellX(c.x,c.y);b.y=cellY(c.y);b.pi=k}}else b.y=Math.max(cellY(0),b.y+(b.egb?1:-1)*1.1)}
-   const h0=b.hp;dmgU(b,gd.d*pw,0,'gd');p.ev.gd=(p.ev.gd||0)+Math.max(0,h0-Math.max(0,b.hp));return true})};
+   const h0=b.hp;dmgU(b,gd.d*pw,0,'gd');if(h0>0&&b.hp<=0&&t&&t.nst&&!b.evD)t.nst.kl++;p.ev.gd=(p.ev.gd||0)+Math.max(0,h0-Math.max(0,b.hp));return true})};
  /* ---------- 공격 새 ---------- 상대 새·지킴이가 닿는 칸에 들면 멈춰 싸움, 도둑은 지나가며 때림. 지나는 길의 타워를 잠깐 멈추고, 상대 둥지 앞에 닿으면 얼마 동안 버티다 돌아감(알은 안 묾)
     i의 공격 새는 상대 판(b)에 있음. 상대 새는 i의 판에 있으니 자리를 돌려 맞춤(두 판은 같은 땅) */
- const slay=(o,d,A)=>{if(o.g){o.u.hp-=d*(o.u.polT>S.t?X.ft.pk:1);o.u.hit=.12}else dmgU(o.u,d,0,'gd');if(o.u.hp<=0&&!o.dd){o.dd=1;A.wk=(A.wk||0)+1;const e=S.pl[A.owner].ev;e.kl=(e.kl||0)+1;if(A.evi&&A.evi.has('n23')&&A.wp.k==='w')A.wT=Math.min(A.wT,S.t+.5)}};
+ const slay=(o,d,A)=>{if(o.g){o.u.hp-=d*(o.u.polT>S.t?X.ft.pk:1);o.u.hit=.12}else dmgU(o.u,d,0,'gd');if(o.u.hp<=0&&!o.dd){o.dd=1;A.wk=(A.wk||0)+1;if(A.nst&&!o.u.evD)A.nst.kl++;const e=S.pl[A.owner].ev;e.kl=(e.kl||0)+1;if(A.evi&&A.evi.has('n23')&&A.wp.k==='w')A.wT=Math.min(A.wT,S.t+.5)}};
  const fight=(b,dt)=>{const P=S.pl[b],i=foe(b),L=P.units.filter(u=>u.rl==='a'&&u.owner===i&&u.hp>0&&!u.egb);if(!L.length)return;const F=X.ft,o0=S.pl[i],T=[],W=COLS+.5,D=EGW.D,pw=EGW.pow()*(o0.ev.ul==='s'?F.lab:1);
   for(const g of G0(P))if(g.hp>0)T.push({u:g,x:g.x,y:g.y,g:1,f:1});for(const u of o0.units)if(u.owner===b&&u.hp>0&&!(u.bur>0)&&!(u.ivT>S.t))T.push({u,x:W-u.x,y:D-u.y,f:u.rl==='a'||u.evD?1:0});
   for(const a of L){if(a.polT&&S.t>=a.polT)a.polT=0;if(a.stun>0)continue;const w=a.wp,see=w.r+F.see;let t=null,bv=1e9,td=0,foes=0;for(const o of T){if(!(o.u.hp>0))continue;const d=Math.hypot(o.x-a.x,o.y-a.y);if(d>see)continue;if(o.f)foes++;const v=d+(o.f?0:4)-(o.u.wp&&o.u.wp.ta?3:0)-(w.big?Math.min(3,o.u.hp/2500):0)+(w.po&&o.u.polT>S.t||w.fd&&o.u.fdF>S.t?9:0);if(v<bv){bv=v;t=o;td=d}}
