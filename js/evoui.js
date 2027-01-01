@@ -17,7 +17,7 @@ const EVU={tint:0xada298/* 둥지 위 새 사진은 흐린 색: 날아다니는 
  U1.tell=(id,t)=>{const n=N[id],z=n.k==='n'&&spec(id,t);return n.k==='r'?n.x:n.gd&&!n.z?`내 땅에 ${n.gd.mx}마리`:z?`${one(z.s)} ${UB[z.b].n} ${z.c}마리`:n.k==='d'?`${AG[TB[id].t]||'땅·하늘 다'} · ${n.x}`:n.inc?`4초마다 +${n.inc}G`:n.egg?`${E.eggT}초마다 +${n.egg}G`:`판에서 새가 쓰러질 때마다 +${n.coin}G`};
  /* 둘레 단추 하나: a 자리(도, 0=오른쪽·90=위), k 종류, c 값, w 못 사는 까닭, n 이름, x 짧은 말, d 길게 누르면 설명 */
  /* 단추 밑 글은 아홉 자까지(판을 덜 가리게), 온 설명은 길게 누르면 아래 줄에 */const shrt=(d,b)=>{const a=d.split(/[,:·]/)[0].trim();return a.length<10?a:b.replace('<br>',' ')};
- /* 역할 표시(v43): 알 = 훔침 · 칼 = 싸움 · 방패 = 지킴 */const RI={t:'egg',a:'swords',g:'shield'},RN={t:'도둑',a:'공격',g:'방어'},rb=id=>{const q=E.role&&E.role(id);return q?`<s class="rl${q}">${si(RI[q])}</s>`:''};
+ /* 역할 표시(v43): 알 = 훔침 · 칼 = 싸움 · 방패 = 지킴 */const RI={t:'egg',a:'swords',g:'shield'},RN={t:'도둑',a:'싸움꾼',g:'지킴이'},rb=id=>{const q=E.role&&E.role(id);return q?`<s class="rl${q}">${si(RI[q])}</s>`:''};
  const one2=(id,a,o)=>{const n=N[id],p=S.pl[0],z=n.k==='n'?spec(id):{c:1},w=o&&o.w||E.lock(p,id);return Object.assign({a,at:`data-id="${id}"`,i:()=>pic(id)+rb(id)+(z.c>1?`<u>×${z.c}</u>`:''),c:E.cost(p,id),n:E.nm(p,id),x:shrt(E.ds(p,id),U1.sub(id)),d:`${E.ds(p,id)} · ${U1.tell(id)}${E.TR&&E.TR[id]?' · 이어받음: '+E.TR[id]:''}`,col:KC[n.k]},o,{w})};
 U1.gx=(k,l)=>{const g=E.GR[k],i=l-1;return k==='h'?`피해 -${Math.round(g.dr[i]*100)}%`:k==='k'?`빠르기 +${Math.round(g.sp[i]*100-100)}%`:`알 ${g.eg[i]}개씩`};
  /* 장비: 그 둥지의 새가 장비를 입은 모습 */const gear=(id,t,k,a)=>{const g=E.GR[k],l=(t.gl||0)+1;return{a,at:`data-g="${k}"`,i:()=>pic(0,'w_'+spec(id).b+'_'+k+l),c:E.gcost(t),n:`${g.n} ${l}`,x:U1.gx(k,l),d:`${U1.gx(k,l)} · 체력 ${g.hp[l-1]}배`,col:KC.n}};
