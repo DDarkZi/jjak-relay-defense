@@ -277,7 +277,7 @@ const BFM=(function(){
   if(b.coffee&&up(u.cf,n.cf))AB.coffee(u,p);if(b.umb&&up(u.ub,n.ub))AB.umb(u,p,P);if(b.cof&&up(u.cfT,n.cfT))AB.treat(u,p,P);
   if(b.bur){if(u.bur>0&&!(n.bur>0))AB.dig(u,p);else if(!(u.bur>0)&&n.bur>0)AB.undig(u,p);if(u.bur>0){const q=m.userData.mnd;if(q)q.visible=false}if(u.bur>0&&(n.tr=(n.tr||0)-dt)<=0){n.tr=.16;T('puff',p.x+rr(-.15,.15)/XK,p.y+.2,.1,{w:.26,w0:.5,w1:1.3,l:.45,c:0xb98d5f,lo:1})}}
   if(b.cpy&&(u.cpN||0)>(n.cpN||0))AB.copy(u,p);if(b.stl&&up(u.slT,n.slT)&&u.slT>1)AB.steal(u,p,P);if(b.ut&&u.utd&&!n.utd)AB.uturn(u,p);if(b.brk&&up(u.bk,n.bk)&&u.bk>1)AB.off(u,p,P);
-  if(b.wig&&u.wg&&!n.wg)AB.wig(u,p,P);if(b.grab&&u.carry&&!n.car)AB.grab(u,p);if(b.rage&&u.hp<b.hp*.35){if(n.hp>=b.hp*.35)AB.rage(u,p);else if((n.tr=(n.tr||0)-dt)<=0&&!busy){n.tr=.4;for(const q of[-1,1])T('puff',p.x+q*.22/XK,p.y+.2,p.z+.4,{u,vx:q*1/XK,vy:.3,dr:2,w:.2,w1:1.4,l:.4,lo:1})}}
+  if(b.wig&&u.wg&&!n.wg)AB.wig(u,p,P);if(b.grab&&u.carry&&!n.car)AB.grab(u,p);if(b.rage&&u.hp<hpOf(u)*.35){if(n.hp>=hpOf(u)*.35)AB.rage(u,p);else if((n.tr=(n.tr||0)-dt)<=0&&!busy){n.tr=.4;for(const q of[-1,1])T('puff',p.x+q*.22/XK,p.y+.2,p.z+.4,{u,vx:q*1/XK,vy:.3,dr:2,w:.2,w1:1.4,l:.4,lo:1})}}
   if(u.jt>0&&!(n.jt>0))AB.jump(u,p);else if(!(u.jt>0)&&n.jt>0)AB.land(u,p);
   if(n.rv&&!u.rv&&u.hp>0)AB.revive(u,p);if((u.ext||0)>(n.ext||0))AB.extinct(u,p);if(n.sh>0&&!(u.sh>0)&&!b.coffee|0)AB.shbreak(u,p);else if(n.sh>0&&!(u.sh>0)&&b.coffee)AB.shbreak(u,p);
   if(b.stealth||n.vl){const hd=(b.stealth&&u.y<BH*b.stealth||u.vl>0)&&!u.seen;if(n.hd&&!hd&&u.hp>0)AB.poof(u,p);n.hd=hd}

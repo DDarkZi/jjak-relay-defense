@@ -30,3 +30,15 @@
 /* 덱 시험판: 상대 칸을 누르면 상대 덱, 고른 특기 그림은 숫자 옆 */
 body.dkon #game.egw.egv .dus.op::after{content:"덱";position:absolute;right:4px;bottom:5px;padding:1px 6px;border:var(--u-b2,2px solid #000);border-radius:var(--u-r3,8px);background:var(--u-btn,#3D3958);font-size:var(--u-t2,12px);font-weight:800;line-height:14px;color:#fff}
 #game.egw.egv .dus .dmsk{position:absolute;right:3px;bottom:5px}body.dkon #game.egw.egv .dus.op .dmsk{display:none}
+
+/* 👀 v43.2 js/egclear.js: 나무엔 속성이 없음 · 덱 상점 칸 키우기(--ch) · 첫 설명 세 장 */
+#game.evm #duoV .dte{display:none}
+#game.s3 .sh.chb{grid-auto-rows:var(--ch)}#game.s3 .sh.chb button{height:var(--ch);padding:3px 0 4px;align-content:center;row-gap:2px}
+#game.s3 .sh.chb button>i{height:calc(var(--ch) - 36px);line-height:calc(var(--ch) - 36px)}#game.s3 .sh.chb button.pic>i img{width:min(46px,calc(var(--ch) - 34px));height:min(46px,calc(var(--ch) - 34px));margin:0;align-self:center}#game.s3 .sh.chb button>i:not([data-ph])>.si{width:min(40px,calc(var(--ch) - 36px));height:min(40px,calc(var(--ch) - 36px))}
+#game.s3 #shU.chb button:not(.k4)>u:after{font-size:12.5px;letter-spacing:-.7px}#game.s3 #shU.chb button>s:after{font-size:11.5px;letter-spacing:-1px;margin-left:1px}#game.s3 #shU.chb button{gap:2px 0;padding-left:0;padding-right:0}#game.s3 #shU.chb button>s,#game.s3 .sh.chb button>u{line-height:14px}#game.s3 .sh.chb button>u{font-size:13px}
+body.egtu #tut .tuti i,body.egtu #tut .tuti .tuai{display:none}body.egtu #tut .tusp{display:none}body.egtu #tut .tutc b{line-height:1.25}body.egtu #tut .tutc p b{line-height:inherit}
+.egT{display:flex;align-items:flex-start;justify-content:center;gap:8px;margin:4px 0 10px}.egT>span{width:78px;display:flex;flex-direction:column;align-items:center;gap:4px}.egT img,.egT .si{width:58px;height:58px;padding:4px;box-sizing:border-box;object-fit:contain;background:var(--u-card,#2A2740);border:var(--u-b,3px solid #000);border-radius:var(--u-r2,12px)}.egT .y .si{background:var(--u-yl,#FFD23F)}
+.egT small{font:800 var(--u-t3,13px)/1.2 system-ui;color:var(--u-ink,#1C1917);white-space:nowrap}.egT em{flex:none;width:10px;height:10px;margin:22px 0 0 -4px;border:solid var(--u-ink,#1C1917);border-width:4px 4px 0 0;transform:rotate(45deg)}
+/* 둘레 단추 테 = 역할 색(노랑 도둑·빨강 싸움꾼·초록 지킴이), 첫 설명도 같은 색 */
+#evR button:not(.no):has(.rlt)>i{border-color:var(--u-yl)}#evR button:not(.no):has(.rla)>i{border-color:#FF6B5E}#evR button:not(.no):has(.rlg)>i{border-color:#4ADE80}
+.egT .t img{background:#6B5410}.egT .g img{background:#14613A}.egT .a img{background:#8F2222}

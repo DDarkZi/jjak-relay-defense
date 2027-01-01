@@ -6,7 +6,7 @@ EGT.k=b=>EGT.k0(b)*(EGT.m[b.id]||1);
 EGT.k0=b=>{if(EGT.hp[b.id])return EGT.hp[b.id];if(!EGT.L||!b.c)return 1;const e=(b.hp*(b.count||1)+(b.shield||0))/b.c;return Math.min(1,EGT.L/e)};
 (function(){if(typeof EGW==='undefined'||typeof DUO==='undefined'||!DUO.on)return;const on=()=>!!(EGT.on&&S&&S.egw);
  const _w=EGW.want;EGW.want=u=>{const w=_w(u);if(!on()||!EGT.cap)return w;const d=u.cp?1:u.bp.dm||1,b=d>=13?5:d>=9?4:d>=4?3:d>=2?2:1;return Math.max(b,Math.min(EGT.cap,w))};
- const _s=spawn;spawn=function(t,b,ow,hp){const k=on()&&hp===undefined&&ow!==t.id?EGT.k(b):1;if(k>=1)return _s.apply(this,arguments);const n=t.units.length,r=_s.apply(this,arguments);for(let i=n;i<t.units.length;i++){const u=t.units[i];if(u.bp!==b||u.egk)continue;u.egk=1;u.mh=(u.mh||u.hp)*k;u.hp*=k}if(r&&r.bp===b&&!r.egk){r.egk=1;r.mh=(r.mh||r.hp)*k;r.hp*=k}return r};
+ const _s=spawn;spawn=function(t,b,ow,hp){const k=on()&&hp===undefined&&ow!==t.id?EGT.k(b):1;if(k===1)return _s.apply(this,arguments);const n=t.units.length,r=_s.apply(this,arguments);for(let i=n;i<t.units.length;i++){const u=t.units[i];if(u.bp!==b||u.egk)continue;u.egk=1;u.mh=(u.mh||u.hp)*k;u.hp*=k}if(r&&r.bp===b&&!r.egk){r.egk=1;r.mh=(r.mh||r.hp)*k;r.hp*=k}return r};
 })();
 /* 처음 하는 사람이 '타워' 칸만 보고 새를 안 보내 지던 것: 시작하면 '새' 칸을 열고, 첫 할 일을 '첫 새를 보내요'로(한 마리 보내면 하던 대로) */
 (function(){if(typeof document==='undefined'||typeof EGW==='undefined'||!EGT.on||typeof U35==='undefined'||!U35.next)return;const on=()=>!!(S&&S.egw&&!S.sim&&!S.net);
