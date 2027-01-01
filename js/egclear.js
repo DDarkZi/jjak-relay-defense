@@ -2,11 +2,12 @@
    ① 편 발판을 더 크게(EGR.pad) — 다섯 답 중 네 답이 첫째로 꼽음 ② 덱 모드도 타워 색을 차분하게(진화 나무와 같은 방법, E.calm) → 새가 먼저 보임
    ③ 덱 모드 상점: 아래에 비던 자리만큼 칸을 키움(한 줄 7칸 그대로) ④ 첫 설명을 이 모드 것 세 장으로(전엔 8인 대전 설명 5장), 모드마다 처음 한 번
    ⑤ 나무엔 속성이 없는데 '상대 인컴' 옆에 속성 그림이 뜨던 것 없앰 ⑥ 둘레 단추 테 = 역할 색(css/egbig.css) ⑦ '유동 수비형의 ○○ 접근!' → '상대 ○○ 접근!'. load: nestcard.js 다음. smoke egr */
-const EGR={on:!/[?&]egr=0/.test(typeof location!=='undefined'?location.search:''),pad:1.2,cardMax:86};
+const EGR={on:!/[?&]egr=0/.test(typeof location!=='undefined'?location.search:''),pad:1.2,cardMax:86,bush:.5};
 (function(){if(!EGR.on||typeof EGW==='undefined'||typeof DUO==='undefined'||typeof document==='undefined')return;
  const egg=()=>!!(S&&S.egw&&!S.sim),deck=()=>!!(egg()&&typeof DK!=='undefined'&&DK.on&&!S.pl[0].ev);
- if(typeof ETM!=='undefined')ETM.r*=EGR.pad;
+ if(typeof ETM!=='undefined'){ETM.r*=EGR.pad;ETM.col=[0x1cf07c,0xff2020]/* 땅의 초록·빨강보다 훨씬 밝게 */}
  if(typeof EVT!=='undefined'&&EVT.calmX)EVT.calmX=deck;
+ /* 판 둘레 덤불을 어둡게: 판과 새가 먼저 보임 */{const t=EGW.tile;EGW.tile=function(c,r,b){const q=t.apply(this,arguments);return b?q:q.map(v=>v*EGR.bush)}}
  /* 덱 모드도 물고 가는 알을 크게(1.2배, 나무 모드는 1.3배) */if(typeof EPL!=='undefined')EPL.eggX=deck;
  /* 상점 칸 키우기: 보이는 칸 수로 줄 수를 세고, 남는 높이를 나눠 가짐(55~86px). 작은 폰처럼 남는 자리가 없으면 예전 그대로 */
  const G=$('game');EGR.fit=()=>{const o=deck()&&G.classList.contains('s3')&&G.classList.contains('egw1');for(const id of['shA0','shB','shU']){const e=$(id);if(!e)continue;if(!o){if(e._eh){e._eh=0;e.style.removeProperty('--ch');e.classList.remove('chb')}continue}if(!e.offsetParent)continue;
