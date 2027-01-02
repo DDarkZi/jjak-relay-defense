@@ -10,7 +10,7 @@ EGT.k0=b=>{if(EGT.hp[b.id])return EGT.hp[b.id];if(!EGT.L||!b.c)return 1;const e=
 })();
 /* 처음 하는 사람이 '타워' 칸만 보고 새를 안 보내 지던 것: 시작하면 '새' 칸을 열고, 첫 할 일을 '첫 새를 보내요'로(한 마리 보내면 하던 대로) */
 (function(){if(typeof document==='undefined'||typeof EGW==='undefined'||!EGT.on||typeof U35==='undefined'||!U35.next)return;const on=()=>!!(S&&S.egw&&!S.sim&&!S.net);
- const _a=actSend;actSend=function(pid){const g=on()&&pid===0?S.pl[0].gold:0,r=_a.apply(this,arguments);if(g&&S&&S.pl[0].gold<g)S.egS=1;return r};
+ const _a=actSend;actSend=function(pid){const g=on()&&pid===0?S.pl[0].gold:0,r=_a.apply(this,arguments);if(g&&S&&S.pl[0].gold<g)S.egS=(S.egS||0)+1;return r};
  const _n=U35.next;U35.next=function(){if(on()&&!S.egS&&!(S.cdn>0)&&S.t<90)return['첫 새를 보내요','go',()=>{const t=$('t2');if(t&&t.onclick)t.onclick()},{s:'알 훔치러 가기',tab:'t2'}];return _n.apply(this,arguments)};
  const _s=step;step=function(){const r=_s.apply(this,arguments);if(on()&&!S.egO&&!(S.cdn>0)&&S.t>0){S.egO=1;if(!S.egS&&!sel&&!insp)try{$('t2').onclick()}catch(e){console.error(e)}}return r};
  /* 졌을 때 아나운서 말: 뽑기 말고 이 판에서 실제로 밀린 것(타워부터 지어 진 사람에게 '타워를 더 빨리'라고 하던 것) */
