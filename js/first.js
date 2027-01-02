@@ -2,11 +2,14 @@
    - 메인 '1-1 시작' → 지도·설명 창 없이 바로 첫 판
    - 상점은 세 칸(둥지·새총·대포)만, 속성 고르기는 1-2부터
    - 손가락 말풍선 네 번: 새총 짓기 → 대포 짓기 → 타워 누르기 → 강화. 다 할 때까지 새가 기다려 줌
+   - 1-2~1-4는 타워를 한두 가지씩만 새로 보여 줌(FST.nw, p.hT에 든 타워는 techOK가 막음). 1-5부터 전부. 예전부터 하던 사람(SV.fst 없음)은 그대로
    - 한 번 끝나면(이기든 지든) SV.fst=1, 그다음부터는 예전과 같음
    또: 스테이지 웨이브 카드를 고르는 동안 돈·시간이 계속 흐르던 버그를 여기서 멈춤(전엔 오래 볼수록 돈이 쌓였음)
    load: store.js 다음(step·start를 바깥에서 감쌈) */
 const FST={on:!/[?&]fst=0/.test(location.search),ids:['wall','egg','acorn'],at:[[3,6],[2,9]],
  say:['여기를 눌러 새총을 지어요','하나 더! 대포를 지어요','지은 타워를 눌러요','강화해서 더 세게!'],
+ /* 몇 번째 스테이지에서 처음 보이나 */nw:{2:['air','snack'],3:['net'],4:['n_slip'],5:['pylon','cctv']},
+ early:d=>{if(!FST.on||!SV.fst||!d||d.c!==0||d.h||d.mode||SV.fst!==1)return null;const C=SV.stg||{};if(C['1-5']||Object.keys(C).some(k=>!/^1-/.test(k)))return null;let r=1;while(r<5&&C['1-'+r])r++;r=Math.max(r,d.s+1);const hid=[];for(const k in FST.nw)if(+k>r)hid.push(...FST.nw[k]);return{hid,nw:r===d.s+1?FST.nw[r]||[]:[]}},
  fresh:()=>FST.on&&!SV.fst&&!Object.keys(SV.stg||{}).length,
  st:()=>S&&!S.sim&&!over&&S.stg&&S.stg.fst||null};
 (function(){const G=$('game'),safe=f=>{try{return f()}catch(e){console.error(e)}};
@@ -14,6 +17,7 @@ const FST={on:!/[?&]fst=0/.test(location.search),ids:['wall','egg','acorn'],at:[
   const f=FST.st();if(f&&f.k<4&&!(S.cdn>0))S.stg.nt=Math.max(S.stg.nt,3);return _q.apply(this,arguments)};
  if(!FST.on)return;
  const _s=start;start=function(){const d=STG.pend,go=d&&d.key==='1-1'&&!d.h&&!d.mode&&!STG.auto&&FST.fresh();const r=_s.apply(this,arguments);safe(()=>{const me=S&&S.pl[0];G.classList.toggle('fstS',!!(go&&S.stg));G.classList.toggle('fstG',!!(go&&S.stg));
+   {const q=!go&&S.stg&&!S.sim&&!STG.auto?FST.early(S.stg.d):null;if(me)me.hT=q&&q.hid.length?new Set(q.hid):null;T.concat(TB.n_slip||[]).forEach(t=>t.el&&t.el.classList&&t.el.classList.toggle('fnew',!!(q&&q.nw.includes(t.id))));G.classList.toggle('fstT',!!(q&&S.stg.d.s<3));if(q)ui()}
    if(!go||!S.stg)return bub();S.stg.fst={k:0};me.tOff=null;/* 처음부터 놓여 있는 새총 하나를 치우고 그 값을 돌려줌(직접 지어 보게) */me.grid.forEach(r=>r.forEach((t,x)=>{if(t){r[x]=null;me.gold+=100}}));try{augClose()}catch(e){}S.cdn=0;cdnUI();FST.ids.forEach(i=>{const b=TB[i];if(b&&b.el&&b.el.classList)b.el.classList.add('fsk')});try{$('t1').onclick()}catch(e){}ui()});return r};
  const _c=cell;cell=function(x,y){const f=FST.st();if(f&&f.k<2&&!S.pl[0].grid[y][x]&&y>0&&y<ROWS-1){sel=TB[f.k?'acorn':'egg'];pend={x,y,id:sel.id};/* 안내 중엔 한 번만 눌러도 지어짐 */}const r=_c.apply(this,arguments);if(f)safe(tick);return r};
  const _u=ui;ui=function(){const r=_u.apply(this,arguments);if(G.classList.contains('fstS')){const t=$('t1');if(t&&/속성/.test(t.textContent)){t.innerHTML=`${si('tower')} 타워`}}return r};

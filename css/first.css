@@ -17,3 +17,7 @@
 /* 첫 판엔 길·인컴 숫자와 탭 줄도 숨김(01-03 심사 "숫자가 빽빽") */
 #game.fstS .st.u35i,#game.fstS .st.u35d{display:none!important}
 #game.fstS #t1{display:none!important}
+#game.fstT #shB>.tch{display:none!important}/* 1-2·1-3: 둘째 속성은 위 '속성 +1'에서만 */
+/* 1-2~1-5에서 처음 보이는 타워 */
+#shB>.fnew{outline:3px solid var(--u-yl);outline-offset:-3px;position:relative}
+#shB>.fnew::before{content:"새 타워";position:absolute;left:50%;top:-1px;transform:translateX(-50%);z-index:2;padding:0 5px;background:var(--u-yl);color:var(--u-ink);border:var(--u-b2);border-radius:var(--u-r3);font-size:var(--u-t1);font-weight:800;line-height:14px;white-space:nowrap}

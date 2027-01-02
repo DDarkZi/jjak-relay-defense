@@ -394,7 +394,7 @@ const upc=(t,p)=>Math.floor(t.bp.c*BAL.upk*t.lv*(1+BAL.upg*(t.lv-1))*1);
 let tcost=(p,b)=>b.c,ucost=(p,b)=>b.c,refR=p=>.7,mkR=(b,p)=>mk(b);/* 종족전 삭제(v22.2): 예전 종족 할인 자리만 남김 */
 /* 한국어 조사: 마지막 글자 받침이 있으면 a(을·은·이), 없으면 b(를·는·가) */
 const jo=(w,a,b)=>{const c=String(w).replace(/[^가-힣0-9A-Za-z]+$/,'').slice(-1),k=c.charCodeAt(0);if(k>=0xAC00&&k<=0xD7A3)return w+((k-0xAC00)%28?a:b);return w+(/[136780LMNRlmnr]$/.test(c)?a:b)};
-const has=(p,k)=>p.tech===k||p.tech2===k,dkOK=(p,x)=>!p.dk||UB[x.id]!==x||p.dk.has(x.id)||!!(x.tech||x.combo),/* 🃏 새 덱(js/deck.js): p.dk가 있으면 덱에 든 새 + 고른 속성 새만 */techOK=(p,x)=>dkOK(p,x)&&(!x.tech||has(p,x.tech))&&(!x.combo||(has(p,x.combo[0])&&has(p,x.combo[1])))&&(!x.ord||(p.tech===x.ord[0]&&p.tech2===x.ord[1]&&(!p.ai||MEGA_AI))),hasBat=p=>has(p,'dark');
+const has=(p,k)=>p.tech===k||p.tech2===k,dkOK=(p,x)=>!p.dk||UB[x.id]!==x||p.dk.has(x.id)||!!(x.tech||x.combo),/* 🃏 새 덱(js/deck.js): p.dk가 있으면 덱에 든 새 + 고른 속성 새만 */techOK=(p,x)=>!(p.hT&&p.hT.has(x.id))&&dkOK(p,x)&&(!x.tech||has(p,x.tech))&&(!x.combo||(has(p,x.combo[0])&&has(p,x.combo[1])))&&(!x.ord||(p.tech===x.ord[0]&&p.tech2===x.ord[1]&&(!p.ai||MEGA_AI))),hasBat=p=>has(p,'dark');
 /* 🛡 보호막이 남아 있으면 독·화상·감속에 안 걸림 */const SHIM={poison:1,burn:1,slow:1},im=(u,k)=>(u.sh>0&&!!SHIM[k])||!!(u.bp.imm&&u.bp.imm.includes(k)),comboOf=(a,b)=>COMBO.find(c=>c.k.includes(a)&&c.k.includes(b)),tIcons=p=>(p.tech?TECH[p.tech].ic:'')+(p.tech2?TECH[p.tech2].ic:'');
 const cnt=g=>g.flat().filter(t=>t&&!t.gh).length;/* gh: 땅 규칙에서 상대 타워가 차지한 칸 표시(js/eggland.js) */
 let LAB=false;/* 🧪 v19.9 실험실: 실제 난이도는 A(알파고)와 같고, 자리만 실험 알파고 7명 + 전원 기록 */let pend=null,S=null,diff='M',sel=null,view=0,insp=null,spd=1,paused=false,over=false,uid=0;
