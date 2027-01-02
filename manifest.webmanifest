@@ -36,32 +36,32 @@
   "prefer_related_applications": false,
   "screenshots": [
     {
-      "src": "assets/store/screenshots/01_s2_battle.png",
+      "src": "assets/store/screenshots/01_stage.png",
       "sizes": "1080x1920",
       "type": "image/png",
       "form_factor": "narrow",
-      "label": "타워를 세워 막아라"
+      "label": "이상한 새떼가 몰려온다"
     },
     {
-      "src": "assets/store/screenshots/02_s3_weird.png",
+      "src": "assets/store/screenshots/02_nest.png",
       "sizes": "1080x1920",
       "type": "image/png",
       "form_factor": "narrow",
-      "label": "이상한 새 55종"
+      "label": "둥지를 짓고 진화시켜라"
     },
     {
-      "src": "assets/store/screenshots/04_s4_units.png",
+      "src": "assets/store/screenshots/03_deck.png",
       "sizes": "1080x1920",
       "type": "image/png",
       "form_factor": "narrow",
-      "label": "새를 보내 공격"
+      "label": "상대 둥지의 알을 훔쳐라"
     },
     {
-      "src": "assets/store/screenshots/07_s1_lobby.png",
+      "src": "assets/store/screenshots/04_quad.png",
       "sizes": "1080x1920",
       "type": "image/png",
       "form_factor": "narrow",
-      "label": "나만의 영웅 새"
+      "label": "네 명이 둥글게 새를 넘겨라"
     }
   ]
 }
