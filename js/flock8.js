@@ -3,7 +3,7 @@
    - 세기는 살아 있는 사람 인컴의 가운데 값에 맞춤(8명 모두 같은 체력). 다 막으면 인컴 rw번치 골드.
    - 무리 새는 대이동 새(mig)와 같은 취급: 목숨 훔치기 없음, 다음 판으로 안 넘어감. 스테이지·2인 대전엔 없음. */
 const FLK={on:/[?&]flk=1/.test(typeof location!=='undefined'?location.search:''),warn:20,gap:.55,rw:3,W:[{t:240,b:'goose',n:6,k:1.3,nm:'거위 떼'},{t:360,b:'pigeon',n:9,k:1.3,nm:'비둘기 떼'}],ref:[260,560]};
-const flkOK=()=>!!(FLK.on&&S&&S.pl&&S.pl.length===8&&!S.stg&&!S.duo);
+const flkOK=()=>!!(FLK.on&&S&&S.pl&&S.pl.length===8&&!S.stg&&!S.duo&&!S.four);/* 4인 대전엔 손님 떼(js/quad.js)가 따로 있음 */
 function flkTick(dt){let f=S.flk;if(!f)f=S.flk={i:0,st:'',q:null,r:null};const w=FLK.W[f.i];
  if(!f.st&&w&&S.t>=w.t-FLK.warn)f.st='w';
  if(f.st==='w'&&S.t>=w.t){const L=S.pl.filter(p=>p.alive).map(p=>p.income).sort((a,b)=>a-b),md=L.length?(L[(L.length-1)>>1]+L[L.length>>1])/2:0,b=UB[w.b];f.hp=b.hp*w.k*Math.max(.6,Math.pow(md/FLK.ref[f.i],.8));f.st='c';f.n=w.n;f.nt=0;S.pl.forEach(p=>{p.fkL=0;p.fkA=p.alive})}

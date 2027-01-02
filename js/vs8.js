@@ -36,16 +36,17 @@ VS8.filter=function(m){const v=VS8.st(),t=S.t;m=String(m);let k=null,out=m;
 VS8.draw=function(c,v,now){const x=c.getContext('2d'),K=c.width/96,cx=48,o=VS8.arw?41.5:46.5,n=15,Q=Math.PI*2/VS8.n(),pu=(Math.sin(now/170)+1)/2;x.setTransform(K,0,0,K,0,0);x.clearRect(0,0,96,96);x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';
  const tg=VS8.tgt||{},arc=(a,r0,r1)=>{x.beginPath();x.arc(cx,cx,r1,a+.025,a+Q-.025);x.arc(cx,cx,r0,a+Q-.05,a+.05,true);x.closePath()},
   txt=(s,X,Y,sz,col,lw)=>{x.font=`900 ${sz}px system-ui,"Noto Sans KR",sans-serif`;if(lw!==0){x.lineWidth=2.6;x.strokeStyle='#000';x.strokeText(s,X,Y)}x.fillStyle=col;x.fillText(s,X,Y)};
- for(let i=0;i<8;i+=VS8.st8()){const a=-Math.PI/2+VS8.at(i)*Q,m=a+Q/2,p=S.pl[i],cs=Math.cos(m),sn=Math.sin(m),L=Math.max(0,Math.min(1,p.life/100)),at=p.alive&&i&&v.atk[i]&&S.t-v.atk[i]<1.5,my=p.alive&&tg[i],bd=at||my||(i&&view===i),R3=bd?37.5:32,X=cx+R3*cs,Y=cx+R3*sn;
+ for(let i=0;i<8;i+=VS8.st8()){const a=-Math.PI/2+VS8.at(i)*Q,m=a+Q/2,p=S.pl[i],cs=Math.cos(m),sn=Math.sin(m),L=Math.max(0,Math.min(1,p.life/100)),at=p.alive&&i&&v.atk[i]&&S.t-v.atk[i]<1.5,my=p.alive&&tg[i],bd=at||my||(i&&view===i),R3=S.four?29.5:bd?37.5:32,X=cx+R3*cs,Y=cx+R3*sn+(S.four&&bd?(sn>0?3:5.5):0);
   arc(a,n,o);x.fillStyle=p.alive?'#1D1B2C':'#0b0a14';x.fill();
   if(p.alive&&L>0){arc(a,n,n+(o-n)*L);x.globalAlpha=view===i?.9:.55;x.fillStyle=p.color;x.fill();x.globalAlpha=1}
+  /* v44 위험한 사람(목숨 40 아래)은 조각 전체가 빨갛게 숨쉼: 누가 위험한지 한눈에 */if(p.alive&&p.life<40){arc(a,n,o);x.globalAlpha=.3+.4*pu;x.fillStyle='#EF4444';x.fill();x.globalAlpha=1}
   if(p.alive&&S.t-v.fl[i]<.7){arc(a,n,o);x.fillStyle='#ffffffcc';x.fill()}
   arc(a,n+.8,o-.8);x.lineWidth=view===i?2.8:1.4;x.strokeStyle=view===i?'#fff':'#000';x.stroke();
   /* 번호표는 지금 얽힌 사람만: 빨강=나를 공격 중(깜빡), 노랑=내 새가 가 있는 곳, 흰색=보고 있는 판. 나머지는 목숨만 크게(숫자가 바글바글하다는 회의 지적) */
   if(bd){let s=String(VS8.no(i)),nk=null;try{nk=S.net&&typeof NET!=='undefined'&&NET.nick?NET.nick(i):null}catch(e){}if(nk)s=Array.from(nk)[0];
-  const bx=cx+21.8*cs,by=cx+21.8*sn;x.beginPath();x.arc(bx,by,at?6.3+pu*1.2:6.3,0,7);x.fillStyle=!p.alive?'#2a2838':at?'#EF4444':my?'#FFD23F':'#d9d6ee';x.fill();x.lineWidth=1.3;x.strokeStyle='#000';x.stroke();txt(s,bx,by+.6,11.6,!p.alive?'#6b6780':at?'#fff':'#1D1B2C',0)}
+  const bx=S.four?X:cx+21.8*cs,by=S.four?Y-12.5:cx+21.8*sn;/* 네 조각은 넓어서 번호표를 숫자 위에 */x.beginPath();x.arc(bx,by,at?6.3+pu*1.2:6.3,0,7);x.fillStyle=!p.alive?'#2a2838':at?'#EF4444':my?'#FFD23F':'#d9d6ee';x.fill();x.lineWidth=1.3;x.strokeStyle='#000';x.stroke();txt(s,bx,by+.6,11.6,!p.alive?'#6b6780':at?'#fff':'#1D1B2C',0)}
   if(!p.alive){x.strokeStyle='#6b6780';x.lineWidth=3;x.beginPath();x.moveTo(X-4,Y-4);x.lineTo(X+4,Y+4);x.moveTo(X+4,Y-4);x.lineTo(X-4,Y+4);x.stroke()}
-  /* v35.4 다친 사람만 숫자(심사 12-24: 100이 여덟 개 붙어 읽힘). 꽉 찬 조각 = 100 */else if(!i||p.life<99.5)txt(i?Math.max(0,Math.round(p.life)):'나',X,Y+.6,bd?(p.life>=99.5?11.6:12):13.5,!i?'#FFD23F':p.life<30?'#FF8A8A':'#fff')}
+  /* v35.4 다친 사람만 숫자(심사 12-24: 100이 여덟 개 붙어 읽힘). 꽉 찬 조각 = 100 */else if(!i||p.life<99.5)txt(i?Math.max(0,Math.round(p.life)):'나',X,Y+.6,(bd?(p.life>=99.5?11.6:12):13.5)+(S.four&&i?2:0),!i?'#FFD23F':p.life<30&&!S.four?'#FF8A8A':'#fff')}
  if(VS8.arw)VS8.arrows(x,cx,Q,v,pu);
  x.beginPath();x.arc(cx,cx,n-1.2,0,7);x.fillStyle='#14123a';x.fill();if(view)txt('내 판',cx,cx+.6,11.6,'#7dd3fc');else txt(VS8.rank()+'등',cx,cx+.6,13.5,'#FFD23F')};
 /* v37 바깥 테두리 화살표(제미나이 둘 다 '공격 방향이 안 보인다'): 노랑 = 내 새가 가는 쪽, 빨강 = 지금 나에게 오는 쪽(맞는 동안만). 끄기 ?arw=0 */
@@ -71,7 +72,7 @@ VS8.say=function(v){if(!v.q.length||NEWS||over)return;const ds=v.q;v.q=[];const 
 /* 화면 한 번 그릴 때마다: 바뀐 것만 찾아 연출(온라인 손님도 받은 값만으로) */
 VS8.tick=function(){const g=$('game');const ok=VS8.ok();if(g.classList.contains('vs8')!==ok)g.classList.toggle('vs8',ok);if(!ok)return;const v=VS8.st(),t=S.t,me=S.pl[0];if(t===v.t)return;v.t=t;
  if(S.net==='guest'){S.dealt=me.dealt||0;S.kills=me.kills||0}/* 손님 화면의 '준 피해'가 늘 0이던 것 */
- const dead=[];for(let i=0;i<8;i++){const p=S.pl[i];if(p.life<v.life[i])v.fl[i]=t;v.life[i]=p.life;if(!p.alive&&v.alive[i]){v.alive[i]=false;if(i)dead.push(i)}else if(p.alive)v.alive[i]=true}
+ const dead=[];for(let i=0;i<8;i++){const p=S.pl[i];if(S.four&&i&1)continue;/* 4인: 빈 자리를 '탈락'으로 세던 것 */if(p.life<v.life[i])v.fl[i]=t;v.life[i]=p.life;if(!p.alive&&v.alive[i]){v.alive[i]=false;if(i)dead.push(i)}else if(p.alive)v.alive[i]=true}
  if(dead.length){const n=S.pl.filter(p=>p.alive).length;dead.forEach(d=>VS8.out(v,d,n))}VS8.say(v);
  if(t-(v.sT??-9)>=.2){v.sT=t;VS8.tgt=me.alive?laneTargets():{};if(me.alive&&(S.net!=='guest'||view===0))for(const u of me.units)if(u.owner>0&&u.owner<8)v.atk[u.owner]=t}
  if(t-(v.fT??-9)>=2){v.fT=t;const h=document.querySelector('.side').offsetHeight;if(h!==v.fH){v.fH=h;laneFit()}}/* 작은 폰에서 조합 스킬 칸이 상대 판에 가리던 것 */

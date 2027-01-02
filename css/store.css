@@ -1,9 +1,9 @@
 /* 🛍 v44.0 상점·할 일·기록 옮기기(js/store.js). 색은 unify.css 변수만 */
 #shopo{position:relative}.stdot{position:absolute;top:2px;right:calc(50% - 30px);min-width:20px;height:20px;padding:0 4px;box-sizing:border-box;border:var(--u-b2);border-radius:10px;background:var(--u-rd);color:#fff;font:800 var(--u-t2)/16px system-ui,sans-serif;text-align:center;text-decoration:none}
 .stday{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
-.strow{display:flex;align-items:center;gap:10px;min-height:52px;padding:4px 6px 4px 10px;background:var(--u-card);border:var(--u-b);border-radius:var(--u-r2)}
+.strow{display:flex;align-items:center;gap:10px;min-height:58px;padding:4px 6px 4px 10px;background:var(--u-card);border:var(--u-b);border-radius:var(--u-r2)}
 .strow>.si{width:30px;height:30px;flex:none;margin:0}.strow>div{flex:1;min-width:0}.strow b{display:block;font-size:var(--u-t4);word-break:keep-all}
-.strow u{display:block;height:8px;margin-top:4px;background:var(--u-in);border-radius:4px;overflow:hidden}.strow u i{display:block;height:100%;background:var(--u-yl)}
+.strow u{display:block;height:12px;margin-top:5px;background:var(--u-in);border-radius:6px;overflow:hidden}.strow u i{display:block;height:100%;background:var(--u-yl)}
 .strow button{flex:none;min-width:78px;min-height:44px;border:var(--u-b);border-radius:var(--u-r2);background:var(--u-go);color:var(--u-ink);font-weight:800;font-size:var(--u-t4);box-shadow:var(--u-s2)}
 .strow button:disabled{background:var(--u-in);color:var(--u-sub);box-shadow:none}.strow button .si{width:22px;height:22px;margin:0}.strow.got{opacity:.62}
 .ststar{display:grid;grid-template-columns:92px 1fr;gap:8px 12px;align-items:center;padding:12px;margin-bottom:10px;background:var(--u-card);border:3px solid var(--u-yl);border-radius:var(--u-r2)}
@@ -22,3 +22,6 @@
 .stbx button{display:flex;align-items:center;justify-content:center;gap:5px;min-height:48px;border:var(--u-b);border-radius:var(--u-r2);background:var(--u-main);color:var(--u-ink);font-weight:800;font-size:var(--u-t4);box-shadow:var(--u-s2)}.stbx button .si{width:20px;height:20px}.stbx button:disabled{background:var(--u-in);color:var(--u-sub);box-shadow:none}
 #stmv small{color:var(--u-sub);font-size:var(--u-t2);word-break:keep-all}
 #shopm #shopmsg{color:var(--u-yl);font-size:var(--u-t4);font-weight:800}
+.stpr{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 6px;margin:0 0 10px;font-size:var(--u-t4);color:var(--u-gn)}.stpr .si{width:18px;height:18px;margin:0}.stpr b+.si{margin-left:8px}
+#shopl .shpk em i{font-size:var(--u-t3);font-weight:900;color:var(--u-ink);background:var(--u-yl);padding:1px 7px}
+.stbx span em{display:block;margin-top:4px;font-style:normal;font-weight:800;color:#FF8A7A}

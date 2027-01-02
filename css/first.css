@@ -14,3 +14,6 @@
 #game.fstS #shB>.fsk{height:118px!important;aspect-ratio:auto!important}
 #game.fstS #shB>.fsk i,#game.fstS #shB>.fsk i img{width:62px!important;height:62px!important}
 #game.fstS #shB>.fsk span:after{font-size:var(--u-t5)!important}#game.fstS #shB>.fsk u{font-size:var(--u-t4)!important}
+/* 첫 판엔 길·인컴 숫자와 탭 줄도 숨김(01-03 심사 "숫자가 빽빽") */
+#game.fstS .st.u35i,#game.fstS .st.u35d{display:none!important}
+#game.fstS #t1{display:none!important}
