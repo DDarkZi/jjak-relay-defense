@@ -1,0 +1,16 @@
+/* 🐣 v44.0 첫 판 안내(js/first.js) */
+#game.fstS #shB>*:not(.fsk),#game.fstS .tch{display:none!important}
+#game.fstG #funB,#game.fstG #stgB,#game.fstG #nxt,#game.fstG #skb{visibility:hidden}
+#fstB{position:absolute;left:0;top:0;z-index:30;pointer-events:none}#fstB.hide{display:none}
+#fstB i{position:absolute;left:-24px;top:-24px;width:48px;height:48px;box-sizing:border-box;border:5px solid var(--u-yl);border-radius:50%;box-shadow:0 0 0 3px #000,inset 0 0 0 2px #000;animation:fstP 1s ease-in-out infinite alternate}
+#fstB b{position:absolute;left:0;bottom:36px;transform:translateX(-50%);white-space:nowrap;padding:8px 14px;background:#fff;color:var(--u-ink);border:var(--u-b);border-radius:var(--u-r2);box-shadow:var(--u-s2);font-size:var(--u-t4);font-weight:800}
+#fstB b:after{content:"";position:absolute;left:50%;bottom:-11px;width:14px;height:14px;margin-left:-8px;background:#fff;border:solid #000;border-width:0 3px 3px 0;transform:rotate(45deg)}
+@keyframes fstP{to{transform:scale(1.2)}}
+#game.fst3 #ispU{animation:fstU .6s ease-in-out infinite alternate;outline:4px solid #fff}@keyframes fstU{to{transform:scale(1.06)}}
+@media (prefers-reduced-motion:reduce){#fstB i,#game.fst3 #ispU{animation:none}}
+#game.fstS #skb{visibility:hidden}
+/* 첫 판은 세 칸뿐이라 크게 */
+#game.fstS #shB{grid-template-columns:repeat(3,1fr)!important;gap:10px!important;padding:6px 4px!important}
+#game.fstS #shB>.fsk{height:118px!important;aspect-ratio:auto!important}
+#game.fstS #shB>.fsk i,#game.fstS #shB>.fsk i img{width:62px!important;height:62px!important}
+#game.fstS #shB>.fsk span:after{font-size:var(--u-t5)!important}#game.fstS #shB>.fsk u{font-size:var(--u-t4)!important}
