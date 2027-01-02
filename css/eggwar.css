@@ -60,3 +60,5 @@
 @media(max-width:380px){#modem.duo .mhd{padding-left:14px;padding-right:14px;letter-spacing:-.6px}}
 /* 난이도 창의 '시작'은 어느 폰에서도 늘 보이게(v40.6: 난이도를 눌러도 시작되지 않으니 이 단추가 꼭 보여야 함) */
 #modem #mPlay{position:sticky;bottom:4px;z-index:3}@media(max-height:700px){#modem.duo .mbox{gap:6px;padding-top:10px;padding-bottom:10px}#modem.duo #egwS{margin:2px 0 0}#modem.duo #dkS{margin:2px 0 4px;padding:6px 10px}#modem.duo #dkS div>span{height:34px}}
+/* v44 남은 알 숫자: 이기고 있는지가 이 숫자라 크게(25 → 36), 내 것 초록·상대 것 빨강(인컴 칸과 같은 색) */
+.egn.me,.egn.op{font-size:36px;-webkit-text-stroke-width:8px;margin:-6px 0 0 2px}.egn.me:not(.low){color:#7CFFB0}.egn.op:not(.low){color:#FFB3A6}
