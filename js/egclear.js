@@ -27,3 +27,7 @@ const EGR={on:!/[?&]egr=0/.test(typeof location!=='undefined'?location.search:''
   const t=tutOpen;tutOpen=function(){if(EGR.o){TUT.splice(0,TUT.length,...EGR.o);EGR.o=null}const r=t.apply(this,arguments),e=$('tut');document.body.classList.toggle('egtu',!!(e&&S&&S.egw));if(e&&S&&S.egw){SV.tutE=Object.assign({},SV.tutE,{[S.pl[0].ev?'n':'d']:1});svSave()}return r};
   /* 다른 모드를 해 본 사람도 이 모드는 처음이니 한 번 */const s=start;start=function(gs){const r=s.apply(this,arguments);if(!gs&&SV.tut&&egg()&&!S.net&&!(SV.tutE&&SV.tutE[S.pl[0].ev?'n':'d']))setTimeout(()=>{if(egg()&&!over)tutOpen()},400);return r}}
 })();
+
+/* v44 판이 타워로 차면 타워를 조금씩 작게(둘이 합쳐 24개부터, 64개에서 가장 작게): 새와 편 색 칸이 먼저 보이게. 그림만이고 사거리·길은 그대로. 진화 나무는 건물 크기 규칙이 따로라 뺌. 끄기 ?etw=0 */
+(function(){if(typeof TWS==='undefined'||typeof EGW==='undefined'||/[?&]etw=0/.test(location.search))return;const W={a:24,b:64,k:.76,n:0,t:-9,S:null};if(typeof EGR!=='undefined')EGR.tw=W;const _k=TWS.k;
+ TWS.k=function(t){const k=_k.apply(this,arguments);if(!S||!S.egw||S.sim||S.evo||!t||t.bp&&t.bp.ev)return k;if(W.S!==S||Math.abs(S.t-W.t)>1){W.S=S;W.t=S.t;let n=0;for(const i of[0,DUO.opp])S.pl[i].grid.forEach(r=>r.forEach(q=>{if(q&&q.bp&&q.bp.id!=='wall')n++}));W.n=n}return k*(1-(1-W.k)*Math.max(0,Math.min(1,(W.n-W.a)/(W.b-W.a))))}})();
