@@ -28,7 +28,7 @@ function hrtTick(){const m=$('stgm');if(!m||m.style.display==='none'){clearInter
 function hrtNo(){let m=$('hrtm');if(!m){m=document.createElement('div');m.id='hrtm';m.className='ovl';document.body.append(m)}
  const poor=SV.coins<HRT.fF;
  m.innerHTML=`<div class="mbox hrtbox"><button class="hrtx" aria-label="닫기">✕</button><div class="hrtbig">${si('heart')}<b>0</b></div><h3>하트가 없어요</h3><p>${si('time')} 다음 하트까지 <b class="hrtt">${hrtClock(hrtLeft())}</b><small>${HRT.min}분마다 1개 · 최대 ${HRT.max}개 · 이기면 하트를 돌려받아요</small></p>
- <button class="hrtf"${poor?' disabled':''}>${si('heart')} 가득 채우기 <span>${si('feather')} ${HRT.fF}</span></button><small class="hrtfc">${si('feather')} 보유 ${SV.coins}${poor?' · 깃털이 모자라요':''}</small><button class="hrt8">${si('send')} 하트 없이 8인 대전 하기</button></div>`;
+ <button class="hrtf"${poor?' disabled':''}>${si('heart')} 가득 채우기 <span>${si('feather')} ${HRT.fF}</span></button><small class="hrtfc">${si('feather')} 보유 ${SV.coins}${poor?' · 깃털이 모자라요':''}</small><button class="hrt8">${si('send')} 하트 없이 4인 대전 하기</button></div>`;
  m.querySelector('.hrtx').onclick=()=>ovl('hrtm',0);
  m.querySelector('.hrtf').onclick=()=>{if(!hrtFill())return;try{sfx('buy')}catch(e){}ovl('hrtm',0);try{stgMenu()}catch(e){}};
  m.querySelector('.hrt8').onclick=()=>{ovl('hrtm',0);try{ovl('stgm',0)}catch(e){}try{const e=$('end');if(e&&S&&S.stg&&over){e.style.display='none';$('home').onclick()}}catch(e){}};

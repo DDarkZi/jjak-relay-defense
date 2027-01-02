@@ -71,8 +71,8 @@ const duoHeld=()=>!!(S&&S.duo&&S.hold);
   if(typeof lobModes==='function'){const _lm=lobModes;lobModes=function(){const r=_lm.apply(this,arguments);const e=$('mDuoS'),d=duoSV();if(e)e.textContent=d.w+d.l?`${d.w}승 ${d.l}패`:'1대1';return r};lobModes()}}
 })();
 const duoCoin=k=>Math.ceil((COIN_WIN[k]||2)/2);
-function duoWin(){const m=$('modem');if(!m)return;const on=!!DUO.win;m.classList.toggle('duo',on);const h=m.querySelector('.mhd');if(h)h.innerHTML=on?`${si('swords')} 2인 대전`:`${si('vs8')} 8인 대전`;
- document.querySelectorAll('#dif .dk em').forEach(e=>{const k=e.parentNode.dataset.k;e.innerHTML=`${si('feather')}+${on?duoCoin(k):COIN_WIN[k]}`});const p=$('mPlay');if(p)p.innerHTML=`${si('play')} ${on?'컴퓨터와 1대1 시작':'AI와 8인 대전 시작'}`;
+function duoWin(){const m=$('modem');if(!m)return;const on=!!DUO.win;m.classList.toggle('duo',on);const h=m.querySelector('.mhd');if(h)h.innerHTML=on?`${si('swords')} 2인 대전`:`${si('vs8')} 4인 대전`;
+ document.querySelectorAll('#dif .dk em').forEach(e=>{const k=e.parentNode.dataset.k;e.innerHTML=`${si('feather')}+${on?duoCoin(k):COIN_WIN[k]}`});const p=$('mPlay');if(p)p.innerHTML=`${si('play')} ${on?'컴퓨터와 1대1 시작':'AI와 4인 대전 시작'}`;
  const n=$('netb');if(n){const b=n.querySelector('b'),s=n.querySelector('small');if(!n._t)n._t=[b.textContent,s.textContent];b.textContent=on?'친구와 1대1':n._t[0];s.textContent=on?'방 코드를 보내 둘이 붙어요':n._t[1]}}
 /* 📈 두 사람 목숨 흐름(결과창): 방장은 step, 손님은 화면 그릴 때 3초마다 적음 */
 function duoLog(){if(!S||!S.duo||S.sim)return;const L=S.dlg||(S.dlg=[]),l=L[L.length-1];if(!l||S.t-l[0]>=3)L.push([S.t,Math.max(0,S.pl[0].life),Math.max(0,S.pl[DUO.opp].life)]);const r=S.deg&&S.deg.r;if(r&&(S.dlr||0)!==r[0]){S.dlr=r[0];(S.dle||(S.dle=[])).push([S.t,r[1],r[2]])}}

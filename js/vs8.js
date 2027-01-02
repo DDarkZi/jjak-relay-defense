@@ -8,10 +8,12 @@
 const VS8={on:!/[?&]vs8=0/.test(typeof location!=='undefined'?location.search:''),rep:120,gap:12,keep:2.6,S:null,mute:0};
 VS8.ok=()=>!!(VS8.on&&typeof S!=='undefined'&&S&&S.pl&&S.pl.length===8&&!S.sim&&!S.stg&&!S.duo&&!(typeof NET!=='undefined'&&NET.srv));
 VS8.st=()=>{if(VS8.S!==S){VS8.S=S;VS8.v={seen:{},low:-99,imp:-99,tip:{},life:S.pl.map(p=>p.life),alive:S.pl.map(p=>p.alive),fl:Array(8).fill(-99),atk:{},dl:S.pl[0].dealt||0,acc:0,accT:-99,esc:{},q:[],by:{},bb:{},rT:0,n:0,cut:0}}return VS8.v};
-VS8.no=i=>(i+S.off)%8+1;
+VS8.no=i=>seatNo(i);
+/* 둥근 지도 조각 수와 i번 사람의 조각 자리(4인 대전은 짝수 칸 넷만) */
+VS8.n=()=>S.four?4:8;VS8.at=i=>{const q=(i+S.off)%8;return S.four?q>>1:q};VS8.st8=()=>S.four?2:1;
 /* 이름: 온라인 친구는 별명, 나머지는 번호 */
 VS8.nm=i=>{let k=null;try{k=S.net&&typeof NET!=='undefined'&&NET.nick?NET.nick(i):null}catch(e){}return i===0?'나':k?Array.from(k).slice(0,6).join(''):VS8.no(i)+'번'};
-VS8.order=()=>S.pl.slice().sort((a,b)=>(b.alive-a.alive)||(b.alive?b.life-a.life:(b.dieT||0)-(a.dieT||0)));
+VS8.order=()=>S.pl.filter(p=>!p.off).sort((a,b)=>(b.alive-a.alive)||(b.alive?b.life-a.life:(b.dieT||0)-(a.dieT||0)));
 VS8.rank=()=>{const m=S.pl[0];return 1+S.pl.filter(p=>p!==m&&(m.alive?p.alive&&p.life>m.life:p.alive||(p.dieT||0)>(m.dieT||0))).length};
 
 /* ---------- ① 알림 정리 ---------- */
@@ -31,10 +33,10 @@ VS8.filter=function(m){const v=VS8.st(),t=S.t;m=String(m);let k=null,out=m;
 /* ---------- ② 둥근 지도 ---------- */
 {const _m=minimap;minimap=function(){const c=$('mm');if(!VS8.ok()){if(c.width!==164){c.width=c.height=164}return _m.apply(this,arguments)}
  if(c.width!==300)c.width=c.height=300;const v=VS8.st(),now=performance.now();if(v.vw===view&&now-v.rT<110)return;v.rT=now;v.vw=view;VS8.draw(c,v,now)}}
-VS8.draw=function(c,v,now){const x=c.getContext('2d'),K=c.width/96,cx=48,o=VS8.arw?41.5:46.5,n=15,Q=Math.PI/4,pu=(Math.sin(now/170)+1)/2;x.setTransform(K,0,0,K,0,0);x.clearRect(0,0,96,96);x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';
+VS8.draw=function(c,v,now){const x=c.getContext('2d'),K=c.width/96,cx=48,o=VS8.arw?41.5:46.5,n=15,Q=Math.PI*2/VS8.n(),pu=(Math.sin(now/170)+1)/2;x.setTransform(K,0,0,K,0,0);x.clearRect(0,0,96,96);x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';
  const tg=VS8.tgt||{},arc=(a,r0,r1)=>{x.beginPath();x.arc(cx,cx,r1,a+.025,a+Q-.025);x.arc(cx,cx,r0,a+Q-.05,a+.05,true);x.closePath()},
   txt=(s,X,Y,sz,col,lw)=>{x.font=`900 ${sz}px system-ui,"Noto Sans KR",sans-serif`;if(lw!==0){x.lineWidth=2.6;x.strokeStyle='#000';x.strokeText(s,X,Y)}x.fillStyle=col;x.fillText(s,X,Y)};
- for(let i=0;i<8;i++){const a=-Math.PI/2+((i+S.off)%8)*Q,m=a+Q/2,p=S.pl[i],cs=Math.cos(m),sn=Math.sin(m),L=Math.max(0,Math.min(1,p.life/100)),at=p.alive&&i&&v.atk[i]&&S.t-v.atk[i]<1.5,my=p.alive&&tg[i],bd=at||my||(i&&view===i),R3=bd?37.5:32,X=cx+R3*cs,Y=cx+R3*sn;
+ for(let i=0;i<8;i+=VS8.st8()){const a=-Math.PI/2+VS8.at(i)*Q,m=a+Q/2,p=S.pl[i],cs=Math.cos(m),sn=Math.sin(m),L=Math.max(0,Math.min(1,p.life/100)),at=p.alive&&i&&v.atk[i]&&S.t-v.atk[i]<1.5,my=p.alive&&tg[i],bd=at||my||(i&&view===i),R3=bd?37.5:32,X=cx+R3*cs,Y=cx+R3*sn;
   arc(a,n,o);x.fillStyle=p.alive?'#1D1B2C':'#0b0a14';x.fill();
   if(p.alive&&L>0){arc(a,n,n+(o-n)*L);x.globalAlpha=view===i?.9:.55;x.fillStyle=p.color;x.fill();x.globalAlpha=1}
   if(p.alive&&S.t-v.fl[i]<.7){arc(a,n,o);x.fillStyle='#ffffffcc';x.fill()}
@@ -48,7 +50,7 @@ VS8.draw=function(c,v,now){const x=c.getContext('2d'),K=c.width/96,cx=48,o=VS8.a
  x.beginPath();x.arc(cx,cx,n-1.2,0,7);x.fillStyle='#14123a';x.fill();if(view)txt('내 판',cx,cx+.6,11.6,'#7dd3fc');else txt(VS8.rank()+'등',cx,cx+.6,13.5,'#FFD23F')};
 /* v37 바깥 테두리 화살표(제미나이 둘 다 '공격 방향이 안 보인다'): 노랑 = 내 새가 가는 쪽, 빨강 = 지금 나에게 오는 쪽(맞는 동안만). 끄기 ?arw=0 */
 VS8.arw=!/[?&]arw=0/.test(location.search);
-VS8.arrows=function(x,cx,Q,v,pu){const me=S.pl[0];if(!me||!me.alive)return;const mid=i=>-Math.PI/2+((i+S.off)%8)*Q+Q/2,R=45,go=(i,j,col,w)=>{let a=mid(i),b=mid(j);while(b<=a)b+=Math.PI*2;a+=.2;b-=.02;const h=.17,dr=(c,W,H)=>{x.strokeStyle=x.fillStyle=c;x.lineWidth=W;x.lineCap='round';x.beginPath();x.arc(cx,cx,R,a,b-h);x.stroke();const P=(r,t)=>[cx+r*Math.cos(t),cx+r*Math.sin(t)],q=[P(R-H,b-h-.02),P(R+H*.62,b-h-.02),P(R-H*.15,b+(H>4?.05:0))];x.beginPath();q.forEach((p,k)=>x[k?'lineTo':'moveTo'](p[0],p[1]));x.closePath();x.fill();if(H>4){x.lineWidth=1.4;x.stroke()}};x.lineJoin='round';dr('#000',w+2.4,5.2);dr(col,w,3.9)};
+VS8.arrows=function(x,cx,Q,v,pu){const me=S.pl[0];if(!me||!me.alive)return;const mid=i=>-Math.PI/2+VS8.at(i)*Q+Q/2,R=45,go=(i,j,col,w)=>{let a=mid(i),b=mid(j);while(b<=a)b+=Math.PI*2;a+=.2;b-=.02;const h=.17,dr=(c,W,H)=>{x.strokeStyle=x.fillStyle=c;x.lineWidth=W;x.lineCap='round';x.beginPath();x.arc(cx,cx,R,a,b-h);x.stroke();const P=(r,t)=>[cx+r*Math.cos(t),cx+r*Math.sin(t)],q=[P(R-H,b-h-.02),P(R+H*.62,b-h-.02),P(R-H*.15,b+(H>4?.05:0))];x.beginPath();q.forEach((p,k)=>x[k?'lineTo':'moveTo'](p[0],p[1]));x.closePath();x.fill();if(H>4){x.lineWidth=1.4;x.stroke()}};x.lineJoin='round';dr('#000',w+2.4,5.2);dr(col,w,3.9)};
  const n=nextAlive(0);let k=null;for(let d=1;d<8;d++){const j=(8-d)%8;if(S.pl[j].alive){k=j;break}}
  if(k&&S.pl.some((p,i)=>i&&p.alive&&v.atk[i]&&S.t-v.atk[i]<1.5)){x.globalAlpha=.6+.4*pu;go(k,0,'#EF4444',2.6);x.globalAlpha=1}if(n)go(0,n,'#FFD23F',2.6)};
 /* 가운데(지름 32px)를 누르면 내 판으로: 예전엔 가운데 8px만 눌려서 엉뚱한 판이 열렸음 */
