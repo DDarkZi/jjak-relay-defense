@@ -6,7 +6,7 @@
    load: duo.js 다음, flock8.js·net.js 앞(서버 server.js 목록에도 있음) */
 const QUAD={on:!/[?&]p8=1/.test(typeof location!=='undefined'?location.search:''),sim:0,w:0,L:[0,2,4,6],
  /* 난이도별: late1·late2 = 탈출 피해가 2배·3배가 되는 때, mig0 = 철새 대이동 시작(BAL은 420·540·600) */
- bal:{N:{late1:300,late2:420,mig0:540},M:{late1:390,late2:480,mig0:540},H:{late1:390,late2:480,mig0:540},A:{late1:300,late2:420,mig0:540}},
+ bal:{N:{late1:300,late2:420,mig0:480},M:{late1:390,late2:480,mig0:540},H:{late1:390,late2:480,mig0:480},A:{late1:300,late2:420,mig0:540}},
  /* 🧳 손님 떼: 2분·3분 30초·5분에 네 판 모두에 똑같은 떼(보낸 사람 없음, 훔치기 없음). 크기는 그때 살아 있는 사람들 인컴 평균 × ek× 셋째 값(새값으로 셈)이고, 이미 빠른 어려움·헬은 ed로 작게. 20초 전에 땅인지 하늘인지 알려 줌 */
  ev:[[120,'G',1],[210,'A',.8],[300,'G',.55]],ek:14,ed:{X:.4,Z:.3},ewn:20};
 QUAD.evPick=(k,t)=>{const G=k*QUAD.ek,L=U.filter(u=>!u.hidden&&!u.mega&&!u.tech&&u.t===t&&u.c>=50&&!u.hatch&&!u.flock).sort((a,b)=>a.c-b.c);let b=L[0];for(const u of L)if(u.c<=G/5)b=u;return{b,n:Math.max(4,Math.min(9,Math.round(G/b.c)))}};
