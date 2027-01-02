@@ -55,7 +55,7 @@ const EGI={k:((/[?&]egi=([\d,]+)/.exec(typeof location!=='undefined'?location.se
 })();
 /* ---------- 화면(그림·누르기) ---------- */
 (function(){if(typeof document==='undefined'||typeof EGW==='undefined'||!EGI.k.length||typeof $!=='function'||!$('cv')||!$('cv').addEventListener)return;const O=DUO.opp,V={};EGI.V=V;
- const tex=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.lineJoin=g.lineCap='round';f(g);const t=new THREE.CanvasTexture(c);t.anisotropy=4;return t},
+ const tex=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.lineJoin=g.lineCap='round';f(g);const t=new THREE.CanvasTexture(c);t.anisotropy=4;(EGW.junk=EGW.junk||[]).push(t);return t},
  pl=(t,w,h,ro=60)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:t,transparent:true,depthTest:false,depthWrite:false}));m.renderOrder=ro;return m},
  eye=(g,x,y,r,a)=>{g.lineWidth=5;g.strokeStyle='#000';if(a==='z'){g.beginPath();g.arc(x,y-3,r*.75,.25,Math.PI-.25);g.stroke();return}g.fillStyle='#fff';g.beginPath();g.arc(x,y,r,0,7);g.fill();g.stroke();g.fillStyle='#000';g.beginPath();g.arc(x+(a||0),y+1,r*.5,0,7);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(x+(a||0)+r*.18,y-r*.2,r*.17,0,7);g.fill()},
  FT=(col,flip)=>tex(160,192,g=>{/* 깃대 + 우리 새 얼굴이 그려진 깃발 */g.strokeStyle='#000';g.lineWidth=20;g.beginPath();g.moveTo(24,14);g.lineTo(24,182);g.stroke();g.strokeStyle='#ffe2a8';g.lineWidth=9;g.stroke();g.beginPath();g.moveTo(30,14);g.lineTo(150,22);g.lineTo(128,64);g.lineTo(150,108);g.lineTo(30,112);g.closePath();g.fillStyle=col;g.fill();g.strokeStyle='#000';g.lineWidth=9;g.stroke();

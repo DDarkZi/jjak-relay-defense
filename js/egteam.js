@@ -7,7 +7,7 @@ const ETM={k:(m=>m?+m[1]:1)(/[?&]etm=(\d)/.exec(typeof location!=='undefined'?lo
  const pad=(c,dia)=>{const e=document.createElement('canvas');e.width=e.height=128;const g=e.getContext('2d');g.lineJoin='round';const col='#'+c.toString(16).padStart(6,'0');
   if(dia){const P=r=>{g.beginPath();g.moveTo(64,64-r);g.lineTo(64+r,64);g.lineTo(64,64+r);g.lineTo(64-r,64);g.closePath()};[[52,'#120f1c',20],[53,"#fff",5],[42,col,5]].forEach(([r,s,w])=>{P(r);g.fillStyle=g.strokeStyle=s;g.lineWidth=w;g.fill();g.stroke()})}
   else[[60,'#120f1c'],[54,"#fff"],[45,col]].forEach(([r,s])=>{g.beginPath();g.arc(64,64,r,0,7);g.fillStyle=s;g.fill()});
-  const t=new THREE.CanvasTexture(e);t.anisotropy=4;return t};
+  const t=new THREE.CanvasTexture(e);t.anisotropy=4;(EGW.junk=EGW.junk||[]).push(t);return t};
  /* 발판이 몸에 가리거나(독수리) 몸과 떨어지지(닭둘기) 않게: 새·보는 방향(8칸)마다 화면에서 몸 맨 아래를 한 번만 재 두고, 카메라에서 볼 때 바로 그 밑의 땅에 놓음 */
  const v=new THREE.Vector3(),c0=new THREE.Vector3(),Z=.058,shown=(o,m)=>{for(let q=o;q&&q!==m;q=q.parent)if(!q.visible)return false;return true};
  const foot=ETM.foot=(m,id)=>{const g=m.userData.nrot||m.userData.wob,k=id+'_'+(((Math.round((g?g.rotation.z:0)/(Math.PI/4))%8)+8)%8);let d=ETM.dn[k];if(d)return d;m.updateMatrixWorld(true);c0.setFromMatrixPosition(m.matrixWorld);let lo=1e9,x0=1e9,x1=-1e9;d=[0,0,0];

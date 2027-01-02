@@ -16,8 +16,10 @@ const HEROM=(function(){
   B=(x,y,z)=>new THREE.BoxGeometry(x,y,z),
   L=(pts,r,n)=>new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),n||28,r,12,false);
  function tex(w,h,f){const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.anisotropy=4;return t}
- const plaid=()=>{const t=tex(128,128,(x,w)=>{x.fillStyle='#dc3b3b';x.fillRect(0,0,w,w);x.fillStyle='rgba(60,10,40,.55)';for(let i=0;i<w;i+=64){x.fillRect(i,0,26,w);x.fillRect(0,i,w,26)}x.fillStyle='rgba(255,226,140,.9)';for(let i=44;i<w;i+=64){x.fillRect(i,0,5,w);x.fillRect(0,i,w,5)}});t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(3,1.4);return t};
- const weave=(a,b)=>{const t=tex(64,64,(x,w)=>{x.fillStyle=a;x.fillRect(0,0,w,w);x.strokeStyle=b;x.lineWidth=3;for(let i=0;i<w;i+=16){x.beginPath();x.moveTo(i,0);x.lineTo(i+8,w);x.stroke()}});t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(7,1);return t};
+ const MM={},memo=(k,f)=>MM[k]||(MM[k]=f());
+ const plaid=()=>memo('p',plaid0),weave=(a,b)=>memo(a+b,()=>weave0(a,b));
+ const plaid0=()=>{const t=tex(128,128,(x,w)=>{x.fillStyle='#dc3b3b';x.fillRect(0,0,w,w);x.fillStyle='rgba(60,10,40,.55)';for(let i=0;i<w;i+=64){x.fillRect(i,0,26,w);x.fillRect(0,i,w,26)}x.fillStyle='rgba(255,226,140,.9)';for(let i=44;i<w;i+=64){x.fillRect(i,0,5,w);x.fillRect(0,i,w,5)}});t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(3,1.4);return t};
+ const weave0=(a,b)=>{const t=tex(64,64,(x,w)=>{x.fillStyle=a;x.fillRect(0,0,w,w);x.strokeStyle=b;x.lineWidth=3;for(let i=0;i<w;i+=16){x.beginPath();x.moveTo(i,0);x.lineTo(i+8,w);x.stroke()}});t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(7,1);return t};
  const flat=c=>new THREE.MeshBasicMaterial({color:c});
  function eye(p,x,y,z,r,o){o=o||{};const g=new THREE.Group();g.position.set(x,y,z);if(o.r)g.rotation.set(...o.r);const w=new THREE.Mesh(S(r),flat(0xffffff));w.scale.y=.45;const k=ol(S(r),.012);k.scale.y=.45;g.add(k,w);
   const b=new THREE.Mesh(S(r*.62),flat(0x1a1626));b.position.set((o.lx||0)*r,-r*.3,(o.lz||0)*r);b.scale.y=.4;g.add(b);const h=new THREE.Mesh(S(r*.22),flat(0xffffff));h.position.set((o.lx||0)*r+r*.2,-r*.56,(o.lz||0)*r+r*.24);g.add(h);p.add(g);return g}

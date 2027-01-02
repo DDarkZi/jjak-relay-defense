@@ -174,10 +174,10 @@ const fCyl=(a,b,h,n)=>new THREE.CylinderGeometry(a,b,h,n||18),fSph=(r)=>new THRE
 function fShade(g,r){const m=new THREE.Mesh(new THREE.CircleGeometry(r,20),fBas(0x000000,.28));m.position.set(.05,-.05,.035);g.add(m);return m}
 function fHexRing(c,a,b,op){const m=new THREE.Mesh(new THREE.RingGeometry(a,b,6,1),fBas(c,op));m.rotation.z=Math.PI/6;m.renderOrder=3;return m}
 /* 동그란 끝면에 소용돌이(건초)·불꽃 표시(화약통 뚜껑) */
-function fTex(k){const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');if(k==='hay'){x.fillStyle='#f6c944';x.fillRect(0,0,128,128);x.strokeStyle='#a8650f';x.lineWidth=7;x.lineCap='round';x.beginPath();for(let a=0;a<Math.PI*7;a+=.15){const r=4+a*2.55;x.lineTo(64+Math.cos(a)*r,64+Math.sin(a)*r)}x.stroke()}
+function fTex(k){if(fTex.m&&fTex.m[k])return fTex.m[k];/* 한 번 그린 그림은 계속 씀(전엔 판마다 새로 그려 쌓였음) */const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');if(k==='hay'){x.fillStyle='#f6c944';x.fillRect(0,0,128,128);x.strokeStyle='#a8650f';x.lineWidth=7;x.lineCap='round';x.beginPath();for(let a=0;a<Math.PI*7;a+=.15){const r=4+a*2.55;x.lineTo(64+Math.cos(a)*r,64+Math.sin(a)*r)}x.stroke()}
  else if(k==='straw'){x.fillStyle='#f2bd35';x.fillRect(0,0,128,128);for(let i=0;i<190;i++){x.strokeStyle=['#ffe27a','#cf9222','#f9d154','#e0a526'][i%4];x.lineWidth=1.5+i%2;const a=i*37%128,b=i*71%128,q=i*2.4;x.beginPath();x.moveTo(a,b);x.lineTo(a+Math.cos(q)*9,b+Math.sin(q)*16);x.stroke()}}
  else{x.fillStyle='#ffd23f';x.fillRect(0,0,128,128);x.fillStyle='#1b1512';x.beginPath();x.arc(64,72,30,0,7);x.fill();x.strokeStyle='#1b1512';x.lineWidth=9;x.beginPath();x.moveTo(78,46);x.quadraticCurveTo(88,26,104,30);x.stroke();x.fillStyle='#ef4444';x.beginPath();x.arc(104,28,12,0,7);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(54,62,8,0,7);x.fill()}
- return new THREE.CanvasTexture(c)}
+ return(fTex.m=fTex.m||{})[k]=new THREE.CanvasTexture(c)}
 const FMK={
  hay(){const g=new THREE.Group(),b=new THREE.Group();g.add(b);b.name='roll';const w=new THREE.MeshLambertMaterial({map:fTex('straw')}),e=new THREE.MeshLambertMaterial({map:fTex('hay')}),geo=fCyl(.4,.4,.62,24);const m=fAdd(b,geo,0,[0,0,0],[0,0,Math.PI/2],null,{mat:[w,e,e]});
   [-.17,.17].forEach(x=>fAdd(b,fCyl(.415,.415,.06,24),0xb3541e,[x,0,0],[0,0,Math.PI/2],null,{no:1}));/* 삐죽 튀어나온 지푸라기 */for(let i=0;i<16;i++){const a=i*2.39,s=i%2?1:-1;fAdd(b,new THREE.BoxGeometry(.2,.035,.035),i%3?0xffe27a:0xcf9222,[s*(.3+.05*(i%3)),Math.cos(a)*.38,Math.sin(a)*.38],[0,s*.5+a,a],null,{no:1})}return g},
