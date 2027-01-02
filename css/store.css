@@ -25,3 +25,4 @@
 .stpr{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 6px;margin:0 0 10px;font-size:var(--u-t4);color:var(--u-gn)}.stpr .si{width:18px;height:18px;margin:0}.stpr b+.si{margin-left:8px}
 #shopl .shpk em i{font-size:var(--u-t3);font-weight:900;color:var(--u-ink);background:var(--u-yl);padding:1px 7px}
 .stbx span em{display:block;margin-top:4px;font-style:normal;font-weight:800;color:#FF8A7A}
+#shopl #shFr:not(:disabled){background:var(--u-go)}/* 공짜로 받는 단추는 모두 초록 */

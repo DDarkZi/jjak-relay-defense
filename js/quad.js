@@ -22,3 +22,11 @@ QUAD.seat=cf=>{const a=cf.splice(0,7),o=[a[3],a[0],a[4],a[1],a[5],a[2],a[6]].fil
 QUAD.init=()=>{S.pl.forEach((p,i)=>{if(!(i&1))return;p.alive=false;p.ai=false;p.cfg=null;p.units=[];p.grid.forEach(r=>r.fill(null));p.life=0;p.dieT=0;p.hero=null;p.name='';p.off=1});if(typeof REC!=='undefined'&&REC){REC.np=4;REC.ai=REC.ai.map((n,i)=>i&1?null:n)}};
 (function(){const _s=start;start=function(gs){QUAD.w=QUAD.on&&!DUO.pend&&!(typeof STG!=='undefined'&&STG.pend)?1:0;try{const r=_s.apply(this,arguments);if(S&&S.four){QUAD.init();if(!S.sim)try{ui()}catch(e){}}return r}finally{QUAD.w=0}};
  const _t=step;step=function(){if(!S||!S.four)return _t.apply(this,arguments);const n=QUAD.bal[diff]||{},b={};for(const k in n){b[k]=BAL[k];BAL[k]=n[k]}try{if(!over)QUAD.evTick();return _t.apply(this,arguments)}finally{Object.assign(BAL,b)}}})();
+/* 화면 두 가지(01-03 제미나이 심사 "남의 판인지 모르겠다"·"손님 떼가 언제 오는지 안 보인다"): ① 남의 판을 보는 동안 노란 테두리와 '내 판으로' 단추 ② 시계 옆에 다음 떼까지 남은 초(1분 전부터) */
+QUAD.ui=()=>{const ok=!!(S&&S.four&&!S.sim&&!over),G=$('game');if(!G||!G.classList)return;let v=$('qvw'),c=$('qev');const o=ok&&view?view:0;
+ if(!o){if(v)v.style.display='none'}else{if(!v){v=document.createElement('div');v.id='qvw';v.innerHTML='<button><b></b><span>내 판으로</span></button>';v.firstChild.onclick=()=>{view=0;ui();QUAD.ui()};document.querySelector('#game main').append(v)}
+  v.style.display='';const t=`${VS8.nm(o)} 판 보는 중`,b=v.querySelector('b');if(b.textContent!==t)b.textContent=t}
+ let n=0,w='';if(ok){const e=QUAD.ev.find(e=>e[0]>S.t),m=(QUAD.bal[diff]||{}).mig0||BAL.mig0;if(e){n=Math.ceil(e[0]-S.t);w=e[1]==='A'?'하늘 떼':'땅 떼'}else if(m>S.t){n=Math.ceil(m-S.t);w='대이동'}}
+ if(!n||n>60||S.cdn>0){if(c)c.style.display='none';return}if(!c){c=document.createElement('span');c.id='qev';c.innerHTML='<small></small><b></b>';$('al').before(c)}
+ c.style.display='';c.classList.toggle('hot',n<=20);if(c.firstChild.textContent!==w)c.firstChild.textContent=w;const q=n+'초';if(c.lastChild.textContent!==q)c.lastChild.textContent=q};
+{const _h=hud;hud=function(){const r=_h.apply(this,arguments);try{QUAD.ui()}catch(e){console.error(e)}return r}}

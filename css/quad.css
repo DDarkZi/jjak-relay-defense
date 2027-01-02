@@ -1,0 +1,9 @@
+/* 4인 대전(js/quad.js): 남의 판 표시 · 다음 떼까지 남은 초 */
+#qvw{position:absolute;inset:0;z-index:12;pointer-events:none;box-sizing:border-box;border:4px solid var(--u-yl)}
+#qvw button{position:absolute;left:8px;top:8px;display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 6px 4px 12px;pointer-events:auto;background:var(--u-yl);color:var(--u-ink);border:var(--u-b);border-radius:var(--u-r2);box-shadow:var(--u-s2);font-size:var(--u-t4);font-weight:800;white-space:nowrap}
+#qvw span{padding:5px 9px;background:var(--u-win);color:#fff;border-radius:var(--u-r3);font-size:var(--u-t3)}
+#qev{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin-left:4px;padding:2px 7px;background:var(--u-card);color:#fff;border:var(--u-b2);border-radius:var(--u-r3);line-height:1.1;white-space:nowrap}
+#qev small{font-size:var(--u-t1);font-weight:800;color:var(--u-sub)}#qev b{font-size:var(--u-t3)}
+#qev.hot{background:var(--u-rd)}#qev.hot small{color:#fff}
+.vsW small{font-size:var(--u-t4)!important;font-weight:800;color:#FF8A7A!important}
+@media (max-width:380px){#qev{margin-left:0;padding:2px 4px}}
