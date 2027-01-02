@@ -3,7 +3,7 @@
 > 2026-11-20 다이어트: 이 파일은 **매번 꼭 알아야 할 규칙만** 둬요. 지난 실험·버전별 기록 전문은 `docs/history.md`(옛 CLAUDE.md 그대로), 알파고 학습은 `docs/alphago_training.md`, 새 디자인은 `docs/design/README.md`. 필요할 때 그 파일을 grep/읽어서 쓸 것.
 
 ## 프로젝트
-- 게임 이름 **새떼 주의보: 짹짹 디펜스**(짧은 이름 "새떼 주의보", 저장소는 jjak-relay-defense). 3D 육각 타일 타워 디펜스 웹게임. 모드: 스테이지·4인 대전(네 명이 둥글게, 새를 다음 사람 판으로)·2인 대전·알 훔치기 2종. 빌드 도구 없는 순수 HTML/CSS/JS + Three.js r128(CDN). 구글 플레이(TWA) 출시 준비 중.
+- 게임 이름 **새떼 주의보: 짹짹 디펜스**(짧은 이름 "새떼 주의보", 저장소는 jjak-relay-defense). 3D 육각 타일 타워 디펜스 웹게임. 모드: 스테이지·4인 대전(네 명이 둥글게, 새를 다음 사람 판으로)·2인 대전·알 훔치기 2종. 빌드 도구 없는 순수 HTML/CSS/JS + Three.js r128(js/vendor). 구글 플레이(TWA) 출시 준비 중.
 - 로드맵: 유저 제작 영웅 · 새 종류 확장 · 광장 · 온라인 대전 · 출시. 홍보 영상은 `tools/trailer/`.
 
 ## 사용자와 일하는 방식
@@ -114,6 +114,7 @@
 - 🔁 v44.0 (사용자 01-03) **8인 대전 → 4인 대전** js/quad.js(`QUAD`, 예전 8인 ?p8=1): 0·2·4·6번 자리만 살고 홀수 자리는 `p.off`(빈 칸을 '탈락'으로 세지 말 것), `S.four`, 화면 번호는 늘 `seatNo(i)`. 손님 떼 `QUAD.ev`(2분·3분 30초·5분, 네 판 똑같이), 난이도별 수치 `QUAD.bal`은 step 동안만 BAL에 끼움. 재기 `tools/sim/quadlab.js`. smoke quad.
 - 🛍 v44.0 상점·결제 js/store.js(`STO`, 끄기 ?sto=0, 내 컴퓨터 시험 ?fakepay=1): **켜는 스위치 = 콘솔 상품 등록**(앱 안 + 상품이 있을 때만 결제 칸이 보임). 상품은 모두 소모성만(영구 상품은 서버 확인이 필요), 폰에 적힌 걸 다시 읽은 뒤에만 consume. 할 일에 돈 쓰기·광고 보기를 시키지 않기. 저장 항목을 새로 만들면 '기록 옮기기'(`STO.read`)에도 통과하는지 볼 것. smoke store.
 - 🐣 v44.0 처음 켠 사람의 1-1은 js/first.js(`FST`, 끄기 ?fst=0, 한 번만 `SV.fst`): 세 칸 상점·손가락 네 번·속성 없음. 여기에 새 요소를 얹지 말 것. 스테이지에서 창이 떠 있는 동안(`st.cOpen`) 시간이 멈춰야 함. smoke first.
+- 📶 v44.0 불러오기 화면은 index.html 맨 위 `BOOT`(끝 줄 `BOOT.ok()` 지우지 말 것): **게임을 켜는 데 꼭 필요한 파일을 남의 서버(CDN)에서 받지 말 것**(three.js는 js/vendor). 처음 하는 사람이 이길 만한지는 `tools/sim/novice.js 초 deck|nest|duo|quad 난이도 몇초마다`로 재기. smoke load.
 - 🎭 v28.7 얼굴 표 `FACE`는 꺼져 있음(`FACE_ON=false`) → 새 얼굴 부품은 `FACE2[id]`에 넣을 것(sw 흰자·dc 다크서클·pp 졸린 눈동자·lid 'brow'·bl:'none' 볼터치 끔). 그림으로 꼭 전후 비교(v28.2 때 안 붙었는데 붙었다고 잘못 말함).
 - 🏁 v29.2 스테이지 결과창은 `stgResUI`(#end.stgr): 큰 것만 보이고 상세는 #eInfo로 펼침. 결과창에 새 줄을 넣을 땐 펼침(#eres)에 넣거나 `.stgr` 규칙에 맞출 것(남색 #1D1B2C·검은 3px 테두리·아래 그림자 버튼, 안내 문구 대신 연출).
 - 🦸 영웅 아이디어 모음 docs/hero_ideas.md(적용 결정 전, 사용자 "최대한 모아서 최종 판단").
@@ -123,7 +124,7 @@
 
 ## 테스트 방법
 - 로컬: `python3 -m http.server 8123`(또는 `npx serve .`). 온라인 테스트는 `?net=local` 창 여러 개.
-- Playwright: 크로미움 내장. **서비스워커가 three CDN을 직접 받으므로 `serviceWorkers:'block'`** 필요. 3D 렌더는 `--use-gl=swiftshader`. 이 컨테이너엔 한글 시스템 글꼴이 없어 PIL로 한글을 그리면 깨짐 → 브라우저(Noto Sans KR)로 렌더.
+- Playwright: 크로미움 내장. **서비스워커가 파일을 가로채므로 `serviceWorkers:'block'`** 필요. 3D 렌더는 `--use-gl=swiftshader`. 이 컨테이너엔 한글 시스템 글꼴이 없어 PIL로 한글을 그리면 깨짐 → 브라우저(Noto Sans KR)로 렌더.
 - 시뮬(3D 없이): `tools/sim/report.js 판수 out.json "M,H,X,Z,A"` → `report_an.py`(속성·새·타워·성향 등수), 성향 진화 `tools/sim/evolve.js`(ARCH·HUM·SEEDN 등 환경변수, 자세한 건 docs/alphago_training.md), 사람 기록 대결 `tools/sim/human/vs7.js`. 수치 후보 비교·채택 `tools/sim/ratchet.js 설정.json`(오차를 넘게 좋아질 때만 채택, 장부로 이어 돌리기), 전봇대 격자 `tools/sim/pylab.js`. 타워 9개 4성 비교 `tools/sim/towerlab.js 새 마리수`. 표본 오차가 크니 한 번 결과로 판단하지 말 것.
 - 도감 캡처 다시 뽑기 `tools/codex/cap.js`.
 
