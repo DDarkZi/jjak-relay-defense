@@ -25,7 +25,8 @@ const MNU={on:!/[?&]mnu=0/.test(location.search)};
 
  /* ---------- ② 스테이지 결과 ---------- */
  const starN=()=>{const a=$('eT').innerHTML,t=document.createElement('div');for(const n of[3,2,1]){t.innerHTML=siStars(n,'sib');if(t.innerHTML===a)return n}return 0};
- const _r=stgResUI;stgResUI=function(win){const r=_r.apply(this,arguments);safe(()=>{const E=$('end'),f=document.querySelector('#ew .stgfw');E.classList.remove('mnp');if(!win||!f||S.sim)return;const n=starN(),d=document.createElement('div');d.className='mn-ch';d.innerHTML=`<span class="b">${n?`<q>${['','휴, 막았다!','해냈다!','완벽해!'][n]}</q>`:''}<i></i></span>`;f.before(d);d.append(f);
+ /* 별을 왜 못 받았는지 바로 보이게: '♥48 남기면 별 3개!' */const say=n=>{const st=S.stg,d=['','휴, 막았다!','해냈다!','완벽해!'][n];if(n===3||!st||st.d.mode)return d;if(st.rv&&n===2)return'이어하기 없이 별 3개!';return`${si('heart')}${Math.ceil(st.l0*(n===2?.8:.4))} 남기면 별 ${n+1}개!`};
+ const _r=stgResUI;stgResUI=function(win){const r=_r.apply(this,arguments);safe(()=>{const E=$('end'),f=document.querySelector('#ew .stgfw');E.classList.remove('mnp');if(!win||!f||S.sim)return;const n=starN(),d=document.createElement('div');d.className='mn-ch';d.innerHTML=`<span class="b">${n?`<q>${say(n)}</q>`:''}<i></i></span>`;f.before(d);d.append(f);
    requestAnimationFrame(()=>{const p=pic(myBird());if(p)d.querySelector('i').innerHTML=`<img src="${p}" alt="">`;else d.querySelector('.b').remove()})});return r};
  /* 카드 앞면: 테두리 색 대신 속성 딱지 */
  const _f=mscFace;mscFace=function(id){const h=_f.apply(this,arguments),t=TB[id],k=t&&(t.tech?{thunder:'bolt',dark:'poison'}[t.tech]||t.tech:t.combo?'cb_'+id:'');return k?h.replace('<div class="cdf">',`<div class="cdf"><u class="mn-el">${si(k)}</u>`):h};

@@ -99,3 +99,4 @@
 /* 정찰새: 새를 크게 */.mnu #herom .hpv{background:radial-gradient(ellipse at 50% 88%,#7C5CE0 0,#0000 46%),linear-gradient(#241d5c,#5b3fa8 70%,#3a2a78)}
 #hopt small.mn-ow{display:inline-block;margin-top:3px;padding:2px 8px;border-radius:99px;background:var(--u-btn,#3D3958);color:#fff;font-size:var(--u-t1,11px);font-weight:800}#hopt small.mn-ow.on{background:var(--u-yl,#FFD23F);color:var(--u-ink,#1C1917)}.mnu #hopt button.hlk>i{filter:brightness(.62) saturate(.8)}.mnu #hopt button.hlk.on>i{filter:none}
 /* 다시 뽑기는 카드보다 약하게(카드보다 더 단추 같아 보임, 심사 12-24) */.mnu #aug .augr{background:var(--u-btn,#3D3958)}
+.mn-ch q .si{width:20px;height:20px;margin:0 2px 0 0;vertical-align:-4px}
