@@ -30,3 +30,10 @@ QUAD.ui=()=>{const ok=!!(S&&S.four&&!S.sim&&!over),G=$('game');if(!G||!G.classLi
  if(!n||n>60||S.cdn>0){if(c)c.style.display='none';return}if(!c){c=document.createElement('span');c.id='qev';c.innerHTML='<small></small><b></b>';$('al').before(c)}
  c.style.display='';c.classList.toggle('hot',n<=20);if(c.firstChild.textContent!==w)c.firstChild.textContent=w;const q=n+'초';if(c.lastChild.textContent!==q)c.lastChild.textContent=q};
 {const _h=hud;hud=function(){const r=_h.apply(this,arguments);try{QUAD.ui()}catch(e){console.error(e)}return r}}
+
+/* 처음 하는 사람이 꼴찌만 하던 까닭(01-03 잼: 새를 한 번도 안 보내면 쉬움에서도 30판 모두 4등, 가끔 보내면 12판 1등) → ① 45초 동안 안 보냈으면 '유닛 전송' 단추가 깜빡 ② 진 까닭을 무작위 대신 진짜로 말함 */
+QUAD.why=()=>{const P=S.pl[0],O=S.pl.filter(p=>!p.off&&p.id),av=f=>O.reduce((a,p)=>a+f(p),0)/O.length,tw=p=>p.grid.flat().filter(t=>t&&t.bp&&t.bp.id!=='wall').length,lv=p=>p.grid.flat().reduce((a,t)=>a+(t&&t.bp&&t.bp.id!=='wall'?t.lv:0),0),n=x=>Math.round(x).toLocaleString();
+ const a=P.income,b=av(p=>p.income),c=lv(P),d=av(lv);if(a<b*.25)return`새를 거의 안 보냈어! 새를 보내야 인컴이 올라. 나 +${n(a)}, 다른 사람 +${n(b)}`;if(a<b*.6)return`인컴이 모자랐어. 나 +${n(a)}, 다른 사람 +${n(b)}. 처음 3분에 싼 새를 자주 보내 봐`;
+ if(c<d*.65)return`타워가 모자랐어. 나 ${n(tw(P))}개, 다른 사람 ${n(av(tw))}개. 인컴은 좋으니 이제 타워에 써 봐`;return null};
+{const _e=aiEnd;aiEnd=function(win){const r=_e.apply(this,arguments);if(win===false&&S&&S.four&&!S.sim)try{const w=QUAD.why(),p=document.querySelector('.aiend p');if(w&&p)p.textContent=w}catch(e){console.error(e)}return r}}
+{const _h=hud;hud=function(){const r=_h.apply(this,arguments);try{const b=$('t2'),P=S&&S.pl&&S.pl[0];if(b&&b.classList)b.classList.toggle('qsnd',!!(S&&S.four&&!S.sim&&!over&&!S.srv&&P&&P.alive&&!P.cfg&&S.t>45&&P.income<=(S.qi0===undefined?(S.qi0=P.income):S.qi0)&&!b.classList.contains('on')))}catch(e){}return r}}

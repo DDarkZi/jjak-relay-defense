@@ -7,3 +7,4 @@
 #qev.hot{background:var(--u-rd)}#qev.hot small{color:#fff}
 .vsW small{font-size:var(--u-t4)!important;font-weight:800;color:#FF8A7A!important}
 @media (max-width:380px){#qev{margin-left:0;padding:2px 4px}}
+/* 45초 동안 새를 한 번도 안 보냈을 때 */#t2.qsnd{animation:qsnd .8s ease-in-out infinite alternate}@keyframes qsnd{to{outline:4px solid var(--u-yl);outline-offset:-1px;transform:scale(1.03)}}@media (prefers-reduced-motion:reduce){#t2.qsnd{animation:none;outline:4px solid var(--u-yl)}}
