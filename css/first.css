@@ -21,3 +21,4 @@
 /* 1-2~1-5에서 처음 보이는 타워 */
 #shB>.fnew{outline:3px solid var(--u-yl);outline-offset:-3px;position:relative}
 #shB>.fnew::before{content:"새 타워";position:absolute;left:50%;top:-1px;transform:translateX(-50%);z-index:2;padding:0 5px;background:var(--u-yl);color:var(--u-ink);border:var(--u-b2);border-radius:var(--u-r3);font-size:var(--u-t1);font-weight:800;line-height:14px;white-space:nowrap}
+#game.fstG #tip{display:none!important}/* 말풍선과 같은 말이라 */
