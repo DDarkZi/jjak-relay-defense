@@ -21,7 +21,7 @@ VS8.rank=()=>{const m=S.pl[0];return 1+S.pl.filter(p=>p!==m&&(m.alive?p.alive&&p
 VS8.filter=function(m){const v=VS8.st(),t=S.t;m=String(m);let k=null,out=m;
  if(/^🚨 .* 접근!$/.test(m)){const p=S.pl.find(q=>m.startsWith('🚨 '+q.name+'의 '));const b=p?m.slice(('🚨 '+p.name+'의 ').length,-4):m;k='b:'+b;if(p)out=`🚨 ${VS8.nm(p.id)}의 ${b} 접근!`}
  else if(/^큰 새 출격!/.test(m)){const u=U.find(b=>m.includes(b.n));k='b:'+(u?u.n:m)}
- else if(/^🐝 벌새 떼/.test(m))k='b:벌새떼';else if(/^🦖 화석이|^🔥 불사조가|^🚌 펠리컨/.test(m))k='x:'+m.slice(0,6);else if(/^🏗 철거반장이/.test(m))k='x:철거';
+ else if(/번이 떼로 보냈어요!/.test(m))k='f:'+m[0];else if(/^🐝 벌새 떼/.test(m))k='b:벌새떼';else if(/^🦖 화석이|^🔥 불사조가|^🚌 펠리컨/.test(m))k='x:'+m.slice(0,6);else if(/^🏗 철거반장이/.test(m))k='x:철거';
  if(k){if(v.seen[k]!==undefined&&(t-v.seen[k]<VS8.rep)||t-v.low<VS8.gap||t-v.imp<VS8.keep){v.cut++;return null}v.seen[k]=t;v.low=t;return out}
  if(/^❤️ 내 새가/.test(m)){v.cut++;return null}/* ③이 대신 보여 줌 */
  if(/^🚨 뚫림/.test(m)){/* 같은 도움말은 40초에 한 번만: 나머지는 한 줄로 짧게 */const i=m.indexOf('\n💡 ');if(i>0){const tp=m.slice(i);if(t-(v.tip[tp]??-99)<40)out=m.slice(0,i);else v.tip[tp]=t}}
