@@ -1628,6 +1628,7 @@ $('pmv').onclick=()=>{SV.vib=SV.vib!==0?0:1;svSave();pmUI();haptic(25)};
 $('pmx').onclick=()=>{if(!pmArm){pmArm=1;$('pmx').textContent='❗ 한 번 더 누르면 나가요 (이번 판은 사라져요)';return}$('pm').style.display='none';pmArm=0;paused=false;wlRel();$('home').onclick()};
 function histPush(){try{history.pushState({jj:1},'')}catch(e){}}
 addEventListener('popstate',()=>{/* 📱 안드로이드 뒤로가기: 도감·메뉴는 닫고, 게임 중이면 일시정지 메뉴, 결과 화면이면 메인으로 */
+ if(typeof BACK!=='undefined'&&BACK.go()){if(BACK.any())histPush();return}/* 맨 위 창 하나만(js/back.js) */
  if($('dexm').style.display==='flex'){dxClose();return histPush()}
  if($('pm').style.display==='flex'){pmClose();return histPush()}
  if(inGame()){pmOpen();return histPush()}
