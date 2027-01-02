@@ -1,0 +1,24 @@
+/* 🛍 v44.0 상점·할 일·기록 옮기기(js/store.js). 색은 unify.css 변수만 */
+#shopo{position:relative}.stdot{position:absolute;top:2px;right:calc(50% - 30px);min-width:20px;height:20px;padding:0 4px;box-sizing:border-box;border:var(--u-b2);border-radius:10px;background:var(--u-rd);color:#fff;font:800 var(--u-t2)/16px system-ui,sans-serif;text-align:center;text-decoration:none}
+.stday{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+.strow{display:flex;align-items:center;gap:10px;min-height:52px;padding:4px 6px 4px 10px;background:var(--u-card);border:var(--u-b);border-radius:var(--u-r2)}
+.strow>.si{width:30px;height:30px;flex:none;margin:0}.strow>div{flex:1;min-width:0}.strow b{display:block;font-size:var(--u-t4);word-break:keep-all}
+.strow u{display:block;height:8px;margin-top:4px;background:var(--u-in);border-radius:4px;overflow:hidden}.strow u i{display:block;height:100%;background:var(--u-yl)}
+.strow button{flex:none;min-width:78px;min-height:44px;border:var(--u-b);border-radius:var(--u-r2);background:var(--u-go);color:var(--u-ink);font-weight:800;font-size:var(--u-t4);box-shadow:var(--u-s2)}
+.strow button:disabled{background:var(--u-in);color:var(--u-sub);box-shadow:none}.strow button .si{width:22px;height:22px;margin:0}.strow.got{opacity:.62}
+.ststar{display:grid;grid-template-columns:92px 1fr;gap:8px 12px;align-items:center;padding:12px;margin-bottom:10px;background:var(--u-card);border:3px solid var(--u-yl);border-radius:var(--u-r2)}
+.sthr{width:92px;height:92px;display:grid;place-items:center;background:var(--u-in);border-radius:var(--u-r2)}.sthr img{width:88px;height:88px;object-fit:contain}.sthr .si{width:56px;height:56px}
+.ststar b{font:400 var(--u-t6)/1.1 var(--u-font);color:var(--u-yl)}.ststar p{margin:6px 0 4px;font-weight:800;font-size:var(--u-t4);word-break:keep-all}.ststar p .si{width:20px;height:20px}.ststar i{font-style:normal;color:var(--u-sub)}.ststar small{color:var(--u-sub);font-size:var(--u-t2);word-break:keep-all}
+.ststar button{grid-column:1/3;min-height:50px;border:var(--u-b);border-radius:var(--u-r2);background:var(--u-main);color:var(--u-ink);font:400 var(--u-t5) var(--u-font);box-shadow:var(--u-s2)}
+.sthist{margin:6px 0;color:var(--u-sub);font-size:var(--u-t3)}.sthist summary{min-height:44px;line-height:44px;cursor:pointer}.sthist p{display:flex;gap:8px;margin:0 0 6px}.sthist b{flex:1;color:#fff}.sthist em{font-style:normal}
+.stlaw{font-size:var(--u-t2);color:var(--u-sub);word-break:keep-all}
+.stmv{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 12px;margin-left:6px;border:var(--u-b);border-radius:var(--u-r2);background:var(--u-btn);color:#fff;font-weight:800;font-size:var(--u-t3)}.stmv .si{width:18px;height:18px}
+.stad{display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap;width:100%;min-height:48px;margin-top:8px;border:var(--u-b);border-radius:var(--u-r2);background:var(--u-main);color:var(--u-ink);font-weight:800;font-size:var(--u-t4);box-shadow:var(--u-s2)}.stad .si{width:20px;height:20px}.stad small{font-size:var(--u-t2)}
+#stmv{position:fixed;inset:0;z-index:400;display:flex;align-items:center;justify-content:center;padding:12px;background:var(--u-dim)}
+#stmv>div{position:relative;width:min(100%,420px);max-height:92vh;overflow:auto;box-sizing:border-box;padding:16px;background:var(--u-win);border:var(--u-b);border-radius:var(--u-r1);box-shadow:var(--u-s1);color:#fff}
+#stmv h2{margin:4px 48px 8px 0;font:400 var(--u-t6) var(--u-font);color:var(--u-yl)}#stmv p{margin:0 0 12px;font-size:var(--u-t4);line-height:1.5;word-break:keep-all}#stmv .stx{position:absolute;top:10px;right:10px}
+.stbx{display:flex;flex-direction:column;gap:8px;padding:12px;margin-bottom:10px;background:var(--u-card);border:var(--u-b);border-radius:var(--u-r2)}.stbx span{font-size:var(--u-t3);color:var(--u-sub);min-height:18px}.stbx span .si{width:18px;height:18px}
+.stbx textarea{width:100%;box-sizing:border-box;resize:none;padding:8px;background:var(--u-in);color:#fff;border:var(--u-b2);border-radius:var(--u-r3);font:var(--u-t4) monospace}
+.stbx button{display:flex;align-items:center;justify-content:center;gap:5px;min-height:48px;border:var(--u-b);border-radius:var(--u-r2);background:var(--u-main);color:var(--u-ink);font-weight:800;font-size:var(--u-t4);box-shadow:var(--u-s2)}.stbx button .si{width:20px;height:20px}.stbx button:disabled{background:var(--u-in);color:var(--u-sub);box-shadow:none}
+#stmv small{color:var(--u-sub);font-size:var(--u-t2);word-break:keep-all}
+#shopm #shopmsg{color:var(--u-yl);font-size:var(--u-t4);font-weight:800}
